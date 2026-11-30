@@ -258,7 +258,6 @@ const fi: Translation = {
     breadcrumbLabel: 'Murupolku',
     breadcrumbHome: 'Etusivu',
     buySystem: 'Osta järjestelmä',
-    seeDocs: 'Tietolehdet',
     layersLabel: 'Järjestelmän kerrokset',
     supportLabel: 'Nykyinen alusta',
     rangeTitle: 'Tuotesarja',
@@ -271,10 +270,6 @@ const fi: Translation = {
     stepsTitle: 'Näin se levitetään',
     stepTime: 'Aika',
     colorsTitle: 'Värit',
-    docsTitle: 'Dokumentaatio',
-    docsText: 'Tekniset tietolehdet ja käyttöturvallisuustiedotteet, aina ajan tasalla.',
-    docPending: 'TODO: todellinen PDF',
-    download: 'Lataa PDF',
     faqTitle: 'Usein kysytyt kysymykset',
     ctaTitle: ['Puhutaanko', 'projektistasi?'],
     ctaText:

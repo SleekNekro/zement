@@ -1,0 +1,81 @@
+---
+import Value from '../../ui/Value.astro';
+import type { SystemPageText } from '../../../data/systemPage';
+import type { LocalizedSystem } from '../../../lib/systems';
+import { colorChart, colorChartNotes } from '../../../data/colorChart';
+import { sortLightToDark } from '../../../lib/colors';
+import type { Locale } from '../../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  system: LocalizedSystem;
+  text: SystemPageText;
+}
+
+const { locale, system, text } = Astro.props;
+const swatches = sortLightToDark(colorChart);
+const first = swatches[0];
+const [customNote, ...otherNotes] = colorChartNotes[locale];
+---
+
+<!--
+  Colores: la carta NCS completa de Zement Color Lab (data/colorChart.ts) como una tira continua a
+  sangre, de claro a oscuro, del blanco al negro (lib/colors.ts). La tira es un único control
+  deslizante (colorStrip.ts): con el ratón, el dedo o las flechas se recorre y debajo se lee el
+  código. Sin JavaScript: la tira, con el código al pasar el ratón.
+-->
+<section
+  id="colores"
+  class="py-section"
+>
+  <div class="container-site grid gap-6 lg:grid-cols-12 lg:items-end">
+    <h2 class="display-lg text-navy lg:col-span-5">{text.colorsTitle}</h2>
+    <p class="text-muted lg:col-span-6 lg:col-start-7">
+      <Value text={system.colors} />
+    </p>
+  </div>
+
+  <div
+    class="mt-10 grid cursor-crosshair touch-pan-y grid-cols-25 md:grid-cols-50"
+    role="slider"
+    tabindex="0"
+    aria-label={text.colorsTitle}
+    aria-valuemin="1"
+    aria-valuemax={swatches.length}
+    aria-valuenow="1"
+    aria-valuetext={first?.code}
+    data-color-strip
+  >
+    {swatches.map((swatch, index) => (
+      <span
+        class="h-16 transition-transform duration-(--zm-duration-fast) data-active:z-10 data-active:-translate-y-2 md:h-56 md:data-active:-translate-y-4"
+        style={`background-color: ${swatch.hex}`}
+        title={swatch.code}
+        data-color-index={index}
+        data-color-code={swatch.code}
+        data-active={index === 0 ? '' : undefined}
+      />
+    ))}
+  </div>
+
+  <div class="container-site">
+    <div class="border-navy border-t pt-4">
+      <p
+        class="display text-navy text-2xl whitespace-nowrap md:text-3xl"
+        aria-hidden="true"
+        data-color-readout
+      >
+        {first?.code}
+      </p>
+    </div>
+    <!-- Primero, grande: cualquier color se fabrica bajo pedido; debajo, la variación al aplicarlo -->
+    <div class="mx-auto mt-12 max-w-3xl text-center md:mt-16">
+      <p class="display text-navy text-2xl md:text-4xl">{customNote}</p>
+      {otherNotes.map((note) => (
+        <p class="text-muted mx-auto mt-4 max-w-xl text-sm">{note}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script src="../../../scripts/colorStrip.ts"></script>

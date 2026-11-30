@@ -4,7 +4,7 @@ import SystemRange from './SystemRange.astro';
 import SystemPro from './SystemPro.astro';
 import SystemSpecs from './SystemSpecs.astro';
 import SystemSteps from './SystemSteps.astro';
-import SystemResources from './SystemResources.astro';
+import SystemColors from './SystemColors.astro';
 import SystemFaq from './SystemFaq.astro';
 import SystemCta from './SystemCta.astro';
 import { systemPageText } from '../../../data/systemPage';
@@ -22,7 +22,7 @@ const text = systemPageText[locale];
 
 <!--
   Página de sistema: qué es → gama con «Comprar» por producto → datos técnicos → cómo se aplica →
-  colores y documentación → acceso profesional → preguntas frecuentes → hablar con un técnico o
+  colores → acceso profesional → preguntas frecuentes → hablar con un técnico o
   comprar. La información del producto va seguida; las bandas oscuras no quedan juntas.
 -->
 <SystemHero
@@ -43,7 +43,7 @@ const text = systemPageText[locale];
   system={system}
   text={text}
 />
-<SystemResources
+<SystemColors
   locale={locale}
   system={system}
   text={text}
