@@ -19,14 +19,14 @@ const { system, text } = Astro.props;
 -->
 <section
   id="aplicacion-sistema"
-  class="bg-navy text-paper py-section landscape-short:py-12"
+  class="bg-navy text-paper py-14 md:py-16 landscape-short:py-12"
 >
   <div class="container-site">
     <h2 class="display-lg">{text.stepsTitle}</h2>
-    <ol class="border-line-dark mt-14 border-t landscape-short:mt-6 landscape-short:grid landscape-short:grid-cols-2 landscape-short:gap-x-8">
+    <ol class="border-line-dark mt-8 border-t landscape-short:mt-6 landscape-short:grid landscape-short:grid-cols-2 landscape-short:gap-x-8">
       {system.steps.map((step, index) => (
         <li
-          class="border-line-dark grid gap-4 border-b py-8 sm:grid-cols-[4rem_1fr_auto] sm:gap-x-8 lg:grid-cols-12 lg:items-baseline landscape-short:grid-cols-[3rem_1fr] landscape-short:gap-x-6 landscape-short:gap-y-2 landscape-short:py-5"
+          class="border-line-dark grid gap-4 border-b py-5 sm:grid-cols-[4rem_1fr_auto] sm:gap-x-8 lg:grid-cols-12 lg:items-baseline landscape-short:grid-cols-[3rem_1fr] landscape-short:gap-x-6 landscape-short:gap-y-2 landscape-short:py-5"
           data-reveal
           style={`--reveal-index: ${index}`}
         >

@@ -18,7 +18,7 @@ const { locale, system, text } = Astro.props;
 <!-- La gama: un producto por capa, en orden de aplicación, cada uno con su «Comprar». -->
 <section
   id="gama"
-  class="py-section"
+  class="py-14 md:py-16"
 >
   <div class="container-site">
     <div class="grid gap-6 md:grid-cols-12">
@@ -26,10 +26,10 @@ const { locale, system, text } = Astro.props;
       <p class="text-muted self-end md:col-span-5 md:col-start-8">{text.rangeText}</p>
     </div>
 
-    <ol class="border-navy mt-14 border-t">
+    <ol class="border-navy mt-8 border-t">
       {system.products.map((product, index) => (
         <li
-          class="border-line grid gap-4 border-b py-8 md:grid-cols-12 md:items-center md:gap-8"
+          class="border-line grid gap-4 border-b py-5 md:grid-cols-12 md:items-center md:gap-8"
           data-reveal
           style={`--reveal-index: ${index}`}
         >

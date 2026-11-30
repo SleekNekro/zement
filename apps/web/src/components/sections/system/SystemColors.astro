@@ -26,7 +26,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
 -->
 <section
   id="colores"
-  class="py-section"
+  class="py-14 md:py-16"
 >
   <div class="container-site grid gap-6 lg:grid-cols-12 lg:items-end">
     <h2 class="display-lg text-navy lg:col-span-5">{text.colorsTitle}</h2>
@@ -36,7 +36,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   </div>
 
   <div
-    class="mt-10 grid cursor-crosshair touch-pan-y grid-cols-25 md:grid-cols-50"
+    class="mt-8 grid cursor-crosshair touch-pan-y grid-cols-25 md:grid-cols-50"
     role="slider"
     tabindex="0"
     aria-label={text.colorsTitle}
@@ -48,7 +48,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   >
     {swatches.map((swatch, index) => (
       <span
-        class="h-16 transition-transform duration-(--zm-duration-fast) data-active:z-10 data-active:-translate-y-2 md:h-56 md:data-active:-translate-y-4"
+        class="data-active:outline-night h-16 transition-transform duration-(--zm-duration-fast) data-active:z-10 data-active:-translate-y-2 data-active:outline-2 md:h-56 md:data-active:-translate-y-4"
         style={`background-color: ${swatch.hex}`}
         title={swatch.code}
         data-color-index={index}
@@ -59,7 +59,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   </div>
 
   <div class="container-site">
-    <div class="border-navy border-t pt-4">
+    <div class="pt-6">
       <p
         class="display text-navy text-2xl whitespace-nowrap md:text-3xl"
         aria-hidden="true"
@@ -69,7 +69,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
       </p>
     </div>
     <!-- Primero, grande: cualquier color se fabrica bajo pedido; debajo, la variación al aplicarlo -->
-    <div class="mx-auto mt-12 max-w-3xl text-center md:mt-16">
+    <div class="mx-auto mt-10 max-w-3xl text-center md:mt-12">
       <p class="display text-navy text-2xl md:text-4xl">{customNote}</p>
       {otherNotes.map((note) => (
         <p class="text-muted mx-auto mt-4 max-w-xl text-sm">{note}</p>

@@ -14,7 +14,7 @@ const { system, text } = Astro.props;
 <!-- Comparativa técnica: filas = datos, columnas = productos (desplazable en móvil). -->
 <section
   id="datos-tecnicos"
-  class="bg-stone py-section"
+  class="bg-stone py-14 md:py-16"
 >
   <div class="container-site">
     <div class="grid gap-6 md:grid-cols-12">
@@ -22,7 +22,7 @@ const { system, text } = Astro.props;
       <p class="text-ink/75 self-end md:col-span-5 md:col-start-8">{text.specsText}</p>
     </div>
 
-    <div class="-mx-gutter px-gutter mt-14 overflow-x-auto">
+    <div class="-mx-gutter px-gutter mt-8 overflow-x-auto">
       <table class="w-full min-w-[44rem] border-collapse text-left tabular-nums">
         <thead>
           <tr class="border-navy border-b">
