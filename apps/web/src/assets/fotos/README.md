@@ -12,15 +12,15 @@ obligatoria), elegidas por mostrar superficies continuas de microcemento. Se gua
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
-| Archivo                      | Uso                                                                  | Original                           |
-| ---------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
-| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)           | `IMG_7797.HEIC` (Descargas)        |
-| `salon-suelo-continuo.jpg`   | Portada: «Tu espacio», a sangre (salón y comedor con suelo continuo) | `1Z0A1208.jpg` (sesión del chalet) |
+| Archivo                      | Uso                                                                          | Original                    |
+| ---------------------------- | ---------------------------------------------------------------------------- | --------------------------- |
+| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)                   | `IMG_7797.HEIC` (Descargas) |
+| `sala-arbol-escultura.jpg`   | Portada: «Tu espacio», a sangre (sala con suelo continuo, árbol y escultura) | `IMG_1189.HEIC` (Descargas) |
 
 `fondo-aluminio-relieve.jpg` es el 60 % izquierdo de la foto (solo la pared metálica, sin la piedra
 ni la lámpara), en 16:10, sin color, con más contraste y un tinte frío para que parezca
 aluminio.
 
-`salon-suelo-continuo.jpg` se ha reducido a 2400 px por el lado mayor desde el original de 5396 × 3597.
+`sala-arbol-escultura.jpg` se ha reducido a 2400 px por el lado mayor desde el original de 5712 × 4284.
 
 Se sustituyen por fotografía propia de obras Zement cuando exista.
