@@ -5,7 +5,7 @@ import RevealHeading from '../../ui/RevealHeading.astro';
 import type { HomeContent } from '../../../data/home';
 import { shopUrl } from '../../../lib/shop';
 import { t, type Locale } from '../../../i18n/ui';
-import room from '../../../assets/fotos/acabados/sala-arbol-escultura.jpg';
+import wall from '../../../assets/fotos/acabados/pared-relieve-arbol.jpg';
 
 interface Props {
   locale: Locale;
@@ -25,11 +25,11 @@ const headingTag = `h${level}` as 'h2' | 'h3';
   <!-- La única sección que arranca desde la imagen: el espacio terminado, con el titular encima -->
   <div class="bg-night text-paper relative isolate flex min-h-[58svh] items-end overflow-hidden md:aspect-16/10 md:max-h-[90svh] md:min-h-[70svh]">
     <Image
-      src={room}
+      src={wall}
       alt=""
-      widths={[640, 1024, 1600, 2000, 2400]}
+      widths={[640, 1024, 1600, 2000]}
       sizes="100vw"
-      class="hero-media absolute inset-0 -z-10 size-full object-cover object-[78%_85%] md:object-[50%_80%]"
+      class="hero-media absolute inset-0 -z-10 size-full object-cover object-[62%_50%] md:object-center"
     />
     <div
       class="from-night/85 via-night/40 to-night/0 absolute inset-0 -z-10 bg-linear-to-t via-20% to-45%"
@@ -44,16 +44,17 @@ const headingTag = `h${level}` as 'h2' | 'h3';
     </div>
   </div>
 
-  <div class="container-site py-section grid gap-16 lg:grid-cols-12">
-    <div class="lg:col-span-6">
+  <!-- Texto y botones a la izquierda; la lista, a la derecha y centrada en altura con ese bloque -->
+  <div class="container-site grid gap-x-10 gap-y-10 py-14 md:py-16 lg:grid-cols-12 lg:items-center">
+    <div class="lg:col-span-5 xl:col-span-6">
       <p
-        class="text-muted max-w-md"
+        class="text-muted max-w-lg"
         data-reveal
       >
         {application.text}
       </p>
       <div
-        class="mt-10 flex flex-wrap gap-3"
+        class="mt-8 flex flex-wrap gap-3"
         data-reveal
       >
         <Button
@@ -75,8 +76,8 @@ const headingTag = `h${level}` as 'h2' | 'h3';
       </div>
     </div>
 
-    <!-- Dónde se aplica: una lista de texto corrido, sin numerar ni simular interacción -->
-    <ul class="display grid content-start gap-x-8 gap-y-4 text-2xl sm:grid-cols-2 md:text-3xl lg:col-span-5 lg:col-start-8 lg:grid-cols-1">
+    <!-- Dónde se aplica: lista de texto corrido en 2 columnas, sin numerar ni simular interacción -->
+    <ul class="display grid grid-cols-2 content-start gap-x-6 gap-y-4 text-lg md:text-xl lg:col-span-7 lg:col-start-6 lg:text-lg xl:col-span-6 xl:col-start-7 xl:text-2xl">
       {application.areas.map((area, index) => (
         <li
           class="flex items-baseline gap-3"
