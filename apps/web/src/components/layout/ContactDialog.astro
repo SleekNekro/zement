@@ -1,0 +1,77 @@
+---
+import ContactChannels from '../ui/ContactChannels.astro';
+import ContactForm from '../ui/ContactForm.astro';
+import { home } from '../../data/home';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { contact } = home[locale];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<!--
+  Contacto en minipágina (lo abre «Contacto» del menú, dialogs.ts): titular, texto, canales directos y el
+  mismo formulario que la sección #contacto, que sigue en su sitio. En pantalla grande, titular y formulario
+  lado a lado; en tableta, uno encima del otro; en móvil, a pantalla completa. Sin JavaScript, el enlace sigue bajando a la sección.
+-->
+<dialog
+  id="contacto-ventana"
+  class="site-dialog bg-navy text-paper backdrop:bg-night/70 m-0 h-dvh max-h-none w-full max-w-none p-0 md:m-auto md:h-fit md:max-h-[calc(100dvh-4rem)] md:w-[min(76rem,calc(100%-2*var(--zm-gutter)))]"
+  aria-labelledby="contacto-ventana-titulo"
+  data-dialog
+>
+  <div class="relative grid gap-8 px-6 pt-14 pb-8 md:px-10 md:pt-12 md:pb-10 lg:grid-cols-12 lg:gap-10">
+    <form
+      method="dialog"
+      class="absolute top-3 right-3"
+    >
+      <button
+        class="label text-sand hover:text-paper flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-3"
+        aria-label={t(locale, 'nav.close')}
+      >
+        <span
+          class="text-2xl leading-none"
+          aria-hidden="true"
+        >
+          ×
+        </span>
+      </button>
+    </form>
+
+    <div class="lg:col-span-5">
+      <h2
+        id="contacto-ventana-titulo"
+        class="display-lg"
+      >
+        {contact.title.map((line) => (
+          <span class="block">{line}</span>
+        ))}
+      </h2>
+      <p class="text-paper/70 mt-6 max-w-sm">{contact.text}</p>
+      <ContactChannels
+        locale={locale}
+        class="mt-8"
+      />
+    </div>
+
+    <ContactForm
+      locale={locale}
+      contact={contact}
+      class="lg:col-span-7"
+    />
+  </div>
+</dialog>
+
+<!-- Turnstile (anti-bots) para todos los formularios de la página; se carga una sola vez aquí -->
+{siteKey && (
+  <script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+  />
+)}

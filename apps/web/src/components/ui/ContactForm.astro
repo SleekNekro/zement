@@ -1,0 +1,240 @@
+---
+import Arrow from './Arrow.astro';
+import Todo from './Todo.astro';
+import type { HomeContent } from '../../data/home';
+import { formMessages, formText, interestValues } from '../../i18n/form';
+import { legalPath } from '../../lib/legal';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  contact: HomeContent['contact'];
+  /** Clases del <form> en su contenedor (columna de la rejilla, etc.). */
+  class?: string;
+}
+
+const { locale, contact, class: className } = Astro.props;
+const text = formText[locale];
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const fieldLabel = 'label text-sand grid gap-1';
+const field = 'field tracking-normal normal-case';
+---
+
+<!--
+  Formulario de contacto (sección #contacto y ventana de Contacto). Sin ids fijos: puede estar dos veces
+  en la misma página. contact.ts se encarga de todos los formularios con data-contact-form; el script
+  de Turnstile se carga una sola vez en ContactDialog.
+-->
+<form
+  class:list={['grid gap-5', className]}
+  action="/api/contact.php"
+  method="post"
+  data-contact-form
+  data-network-error={formMessages[locale].network}
+  data-unavailable-error={formMessages[locale].unavailable}
+  data-reveal
+>
+  <input
+    type="hidden"
+    name="lang"
+    value={locale}
+  />
+  <!-- Campo trampa contra bots: oculto para personas y lectores de pantalla -->
+  <div
+    class="sr-only"
+    aria-hidden="true"
+  >
+    <label>
+      Website
+      <input
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </label>
+  </div>
+
+  <p
+    class="border-line-dark hidden border p-4 text-sm"
+    role="status"
+    aria-live="polite"
+    tabindex="-1"
+    data-form-status
+  ></p>
+
+  <label class={fieldLabel}>
+    {text.interest}
+    <select
+      class:list={[field, '[&>option]:text-navy']}
+      name="interest"
+      data-interest-select
+    >
+      {interestValues.map((value, index) => (
+        <option value={value}>{contact.interests[index] ?? value}</option>
+      ))}
+    </select>
+  </label>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class={fieldLabel}>
+      <span>
+        {text.name} <span aria-hidden="true">*</span>
+      </span>
+      <input
+        class={field}
+        name="name"
+        autocomplete="name"
+        required
+        minlength="2"
+        maxlength="100"
+        placeholder={contact.placeholders.name}
+      />
+      <span
+        class="text-xs tracking-normal text-gold normal-case"
+        data-error-for="name"
+      ></span>
+    </label>
+    <label class={fieldLabel}>
+      <span>
+        {text.email} <span aria-hidden="true">*</span>
+      </span>
+      <input
+        class={field}
+        type="email"
+        name="email"
+        autocomplete="email"
+        required
+        maxlength="254"
+        placeholder={contact.placeholders.email}
+      />
+      <span
+        class="text-xs tracking-normal text-gold normal-case"
+        data-error-for="email"
+      ></span>
+    </label>
+  </div>
+
+  <!-- En tableta el formulario ocupa media pantalla: tres columnas no caben, se apilan. -->
+  <div class="grid gap-5 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+    <label class={fieldLabel}>
+      <span>
+        {text.phone} <span class="text-paper/65 normal-case">({text.optional})</span>
+      </span>
+      <input
+        class={field}
+        type="tel"
+        name="phone"
+        autocomplete="tel"
+        maxlength="30"
+        placeholder={contact.placeholders.phone}
+      />
+      <span
+        class="text-xs tracking-normal text-gold normal-case"
+        data-error-for="phone"
+      ></span>
+    </label>
+    <label class={fieldLabel}>
+      <span>
+        {text.postalCode} <span class="text-paper/65 normal-case">({text.optional})</span>
+      </span>
+      <input
+        class={field}
+        name="postalCode"
+        autocomplete="postal-code"
+        maxlength="20"
+        placeholder={contact.placeholders.postalCode}
+      />
+    </label>
+    <label class={fieldLabel}>
+      <span>
+        {text.area} <span class="text-paper/65 normal-case">({text.optional})</span>
+      </span>
+      <input
+        class={field}
+        name="area"
+        inputmode="decimal"
+        pattern="\d{1,6}([.,]\d{1,2})?"
+        placeholder="40"
+      />
+      <span
+        class="text-xs tracking-normal text-gold normal-case"
+        data-error-for="area"
+      ></span>
+    </label>
+  </div>
+
+  <label class={fieldLabel}>
+    <span>
+      {text.message} <span aria-hidden="true">*</span>
+    </span>
+    <textarea
+      class:list={[field, 'min-h-28 resize-y']}
+      name="message"
+      required
+      minlength="10"
+      maxlength="5000"
+      placeholder={contact.placeholders.message}
+    ></textarea>
+    <span
+      class="text-xs tracking-normal text-gold normal-case"
+      data-error-for="message"
+    ></span>
+  </label>
+
+  <div class="grid gap-2">
+    <label class="text-paper/80 flex items-start gap-3 text-sm">
+      <input
+        class="accent-gold mt-1 size-4 shrink-0"
+        type="checkbox"
+        name="privacy"
+        required
+      />
+      <span>
+        {text.privacyBefore}{' '}
+        <a
+          class="text-paper underline"
+          href={legalPath(locale, 'privacy')}
+          target="_blank"
+          rel="noopener"
+        >
+          {text.privacyLink}
+        </a>
+        .
+      </span>
+    </label>
+    <span
+      class="text-xs text-gold"
+      data-error-for="privacy"
+    ></span>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-6">
+    <button
+      class="btn btn-solid-light"
+      type="submit"
+      data-submit
+      data-sending-label={text.sending}
+    >
+      <span data-submit-label>{text.submit}</span>
+      <Arrow
+        direction="next"
+        class="btn-arrow"
+      />
+    </button>
+    <p class="text-paper/60 text-sm">{text.required}</p>
+    <!-- Turnstile oculto: widget «Invisible» en Cloudflare; con -ml-6 no añade hueco y solo aparecería si pidiera interacción -->
+    {siteKey ? (
+      <div
+        class="cf-turnstile -ml-6"
+        data-sitekey={siteKey}
+        data-action="contact"
+        data-theme="dark"
+        data-appearance="interaction-only"
+      />
+    ) : (
+      <Todo text="TODO: clave pública de Turnstile (PUBLIC_TURNSTILE_SITE_KEY)" />
+    )}
+  </div>
+</form>
+
+<script src="../../scripts/contact.ts"></script>

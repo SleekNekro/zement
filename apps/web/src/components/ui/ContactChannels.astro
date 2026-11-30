@@ -1,0 +1,75 @@
+---
+import Arrow from './Arrow.astro';
+import Todo from './Todo.astro';
+import Value from './Value.astro';
+import { company, isPending } from '../../data/company';
+import { formText } from '../../i18n/form';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const text = formText[locale];
+const phoneHref = isPending(company.phone) ? '' : `tel:${company.phone.replace(/\s+/g, '')}`;
+const emailHref = isPending(company.email) ? '' : `mailto:${company.email}`;
+const whatsappHref = company.whatsapp ? `https://wa.me/${company.whatsapp}` : '';
+---
+
+<!-- Canales directos (sección #contacto y ventana de Contacto): siempre disponibles, también si el formulario falla -->
+<div class:list={['border-line-dark grid gap-4 border-t pt-6', className]}>
+  <p class="label text-sand">{text.directTitle}</p>
+  <div class="flex flex-wrap gap-3">
+    {phoneHref ? (
+      <a
+        class="btn btn-outline-light"
+        href={phoneHref}
+      >
+        <span>
+          {text.callUs} · {company.phone}
+        </span>
+      </a>
+    ) : (
+      <Todo text={company.phone} />
+    )}
+    {emailHref ? (
+      <a
+        class="btn btn-outline-light"
+        href={emailHref}
+      >
+        <span>{text.writeUs}</span>
+      </a>
+    ) : (
+      <Todo text={company.email} />
+    )}
+    {whatsappHref && (
+      <a
+        class="btn btn-outline-light"
+        href={whatsappHref}
+        rel="noopener"
+      >
+        <span>{text.whatsapp}</span>
+        <Arrow
+          direction="out"
+          class="btn-arrow"
+        />
+      </a>
+    )}
+  </div>
+  <dl class="text-paper/70 grid gap-1 text-sm">
+    <div class="flex flex-wrap gap-2">
+      <dt>{text.hours}:</dt>
+      <dd>
+        <Value text={company.hours[locale]} />
+      </dd>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <dt>{text.responseTime}:</dt>
+      <dd>
+        <Value text={company.responseTime[locale]} />
+      </dd>
+    </div>
+  </dl>
+</div>
