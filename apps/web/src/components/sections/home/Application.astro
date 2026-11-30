@@ -5,7 +5,7 @@ import RevealHeading from '../../ui/RevealHeading.astro';
 import type { HomeContent } from '../../../data/home';
 import { shopUrl } from '../../../lib/shop';
 import { t, type Locale } from '../../../i18n/ui';
-import livingRoom from '../../../assets/fotos/acabados/salon-suelo-continuo.jpg';
+import room from '../../../assets/fotos/acabados/sala-arbol-escultura.jpg';
 
 interface Props {
   locale: Locale;
@@ -23,16 +23,16 @@ const headingTag = `h${level}` as 'h2' | 'h3';
   class="bg-paper text-navy"
 >
   <!-- La única sección que arranca desde la imagen: el espacio terminado, con el titular encima -->
-  <div class="bg-night text-paper relative isolate flex min-h-[70svh] items-end overflow-hidden">
+  <div class="bg-night text-paper relative isolate flex min-h-[58svh] items-end overflow-hidden md:aspect-16/10 md:max-h-[90svh] md:min-h-[70svh]">
     <Image
-      src={livingRoom}
+      src={room}
       alt=""
       widths={[640, 1024, 1600, 2000, 2400]}
       sizes="100vw"
-      class="hero-media absolute inset-0 -z-10 size-full object-cover object-[20%_70%] md:object-[60%_70%]"
+      class="hero-media absolute inset-0 -z-10 size-full object-cover object-[78%_85%] md:object-[50%_80%]"
     />
     <div
-      class="from-night/90 via-night/50 to-night/0 absolute inset-0 -z-10 bg-linear-to-t via-25% to-55%"
+      class="from-night/85 via-night/40 to-night/0 absolute inset-0 -z-10 bg-linear-to-t via-20% to-45%"
       aria-hidden="true"
     />
     <div class="container-site pt-32 pb-12 md:pb-16">
