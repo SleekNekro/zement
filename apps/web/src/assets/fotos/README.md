@@ -12,15 +12,16 @@ obligatoria), elegidas por mostrar superficies continuas de microcemento. Se gua
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
-| Archivo                      | Uso                                                                 | Original                            |
-| ---------------------------- | ------------------------------------------------------------------- | ----------------------------------- |
-| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)          | `IMG_7797.HEIC` (Descargas)         |
-| `pared-relieve-arbol.jpg`    | Portada: «Tu espacio», a sangre (pared con relieve, piedra y árbol) | Foto enviada el 30/11 (2000 × 1200) |
+| Archivo                      | Uso                                                                                  | Original                    |
+| ---------------------------- | ------------------------------------------------------------------------------------ | --------------------------- |
+| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)                           | `IMG_7797.HEIC` (Descargas) |
+| `sala-arbol-escultura.jpg`   | Portada: «Tu espacio», a la derecha del titular (sala con árbol, piedra y escultura) | `IMG_1189.HEIC` (Descargas) |
 
 `fondo-aluminio-relieve.jpg` es el 60 % izquierdo de la foto (solo la pared metálica, sin la piedra
 ni la lámpara), en 16:10, sin color, con más contraste y un tinte frío para que parezca
 aluminio.
 
-`pared-relieve-arbol.jpg` se usa tal cual llegó (2000 × 1200), sin reducir.
+`sala-arbol-escultura.jpg` va con la orientación ya aplicada y reducida a 2400 px desde el original de
+5712 × 4284. Va entera (4:3, sin recortar) en las columnas 6-12, hasta el borde derecho; el titular, al lado.
 
 Se sustituyen por fotografía propia de obras Zement cuando exista.
