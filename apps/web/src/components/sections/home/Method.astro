@@ -13,29 +13,31 @@ const { method, level = 2 } = Astro.props;
 const headingTag = `h${level}` as 'h2' | 'h3';
 ---
 
-<!-- Método como recorrido: titular a todo el ancho y los compromisos en una fila, de izquierda a derecha -->
-<section class="bg-stone text-navy py-section">
-  <div class="container-site">
-    <RevealHeading
-      as={headingTag}
-      lines={[method.title.join(' ')]}
-      class="display-xl max-w-6xl"
-    />
-    <p
-      class="text-navy/80 mt-8 max-w-2xl"
-      data-reveal
-    >
-      <Value text={method.text} />
-    </p>
-    <ol class="mt-16 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+<!-- Método: titular y texto a la izquierda; los compromisos en una columna a la derecha, a la altura del titular -->
+<section class="bg-stone text-navy py-14 md:py-16">
+  <div class="container-site grid gap-10 lg:grid-cols-12 lg:items-start">
+    <div class="lg:col-span-8">
+      <RevealHeading
+        as={headingTag}
+        lines={method.title}
+        class="display-xl"
+      />
+      <p
+        class="text-navy/80 mt-6 max-w-xl"
+        data-reveal
+      >
+        <Value text={method.text} />
+      </p>
+    </div>
+    <ol class="border-navy border-b lg:col-span-4 lg:col-start-9">
       {method.points.map((point, index) => (
         <li
-          class="border-navy label grid content-start gap-6 border-t pt-5 pb-8"
+          class="border-navy label flex items-center gap-4 border-t py-5"
           data-reveal
           style={`--reveal-index: ${index}`}
         >
           <span
-            class="bg-gold size-1.5"
+            class="bg-gold size-1.5 shrink-0"
             aria-hidden="true"
           />
           <Value text={point} />

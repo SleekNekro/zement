@@ -29,9 +29,9 @@ const field = 'field tracking-normal normal-case';
 
 <section
   id="contacto"
-  class="bg-navy text-paper py-section"
+  class="bg-navy text-paper py-14 md:py-16"
 >
-  <div class="container-site grid gap-16 md:grid-cols-12">
+  <div class="container-site grid gap-10 md:grid-cols-12">
     <div class="md:col-span-5">
       <RevealHeading
         as={headingTag}
@@ -39,14 +39,14 @@ const field = 'field tracking-normal normal-case';
         class="display-lg"
       />
       <p
-        class="text-paper/70 mt-8 max-w-sm"
+        class="text-paper/70 mt-6 max-w-sm"
         data-reveal
       >
         {contact.text}
       </p>
 
       <!-- Canales directos: siempre disponibles, también si el formulario falla -->
-      <div class="border-line-dark mt-12 grid gap-4 border-t pt-8">
+      <div class="border-line-dark mt-8 grid gap-4 border-t pt-6">
         <p class="label text-sand">{text.directTitle}</p>
         <div class="flex flex-wrap gap-3">
           {phoneHref ? (
@@ -103,7 +103,7 @@ const field = 'field tracking-normal normal-case';
     </div>
 
     <form
-      class="grid gap-7 md:col-span-6 md:col-start-7"
+      class="grid gap-5 md:col-span-6 md:col-start-7"
       action="/api/contact.php"
       method="post"
       data-contact-form
@@ -152,7 +152,7 @@ const field = 'field tracking-normal normal-case';
         </select>
       </label>
 
-      <div class="grid gap-7 sm:grid-cols-2">
+      <div class="grid gap-5 sm:grid-cols-2">
         <label class={fieldLabel}>
           <span>
             {text.name} <span aria-hidden="true">*</span>
@@ -192,7 +192,7 @@ const field = 'field tracking-normal normal-case';
       </div>
 
       <!-- En tableta el formulario ocupa media pantalla: tres columnas no caben, se apilan. -->
-      <div class="grid gap-7 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+      <div class="grid gap-5 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
         <label class={fieldLabel}>
           <span>
             {text.phone} <span class="text-paper/65 normal-case">({text.optional})</span>
