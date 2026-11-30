@@ -245,13 +245,13 @@
   --trowel-ms: 1.8s;
 
   /* Vista fija de la muestra (perspectiva, altura y giro), común a todas las caras. */
-  --scene: perspective(calc(var(--w) * 4)) translateY(calc(var(--u) * 1.5)) rotateX(-34deg)
+  --scene: perspective(calc(var(--w) * 4)) translateY(calc(var(--u) * 0.2)) rotateX(-34deg)
     rotateY(-28deg);
 
   position: relative;
   display: grid;
   place-items: center;
-  height: calc(var(--w) * 1.05);
+  height: calc(var(--w) * 0.76);
 }
 
 .sample {
