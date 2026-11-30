@@ -8,6 +8,7 @@ import Flag from '../ui/Flag.astro';
 import { locales } from '../../i18n/locales';
 import Logo from '../ui/Logo.astro';
 import ProDialog from './ProDialog.astro';
+import ContactDialog from './ContactDialog.astro';
 
 interface Props {
   locale: Locale;
@@ -19,16 +20,20 @@ const { locale, alternates } = Astro.props;
 const systemsPath = mainSystemPath(locale);
 // «Sistema» lleva directo a la página del sistema y se marca como actual en ella.
 const systemsCurrent: 'page' | undefined = Astro.url.pathname === systemsPath ? 'page' : undefined;
+// «Profesionales» y «Contacto» abren su ventana (ProDialog, ContactDialog); sin JavaScript, bajan a
+// su sección de la portada.
 const links = [
   { href: systemsPath, label: t(locale, 'nav.system'), current: systemsCurrent },
-  // «Profesionales» abre la ventana de acceso (ProDialog); sin JavaScript, baja a la sección.
   {
     href: localePath(locale, '/#profesionales'),
     label: t(locale, 'nav.professionals'),
-    opensProDialog: true,
+    dialog: 'acceso-profesional-ventana',
   },
-  { href: localePath(locale, '/#proyecto'), label: t(locale, 'nav.project') },
-  { href: localePath(locale, '/#contacto'), label: t(locale, 'nav.contact') },
+  {
+    href: localePath(locale, '/#contacto'),
+    label: t(locale, 'nav.contact'),
+    dialog: 'contacto-ventana',
+  },
 ];
 ---
 
@@ -89,8 +94,8 @@ const links = [
               class="relative inline-block py-1.5 whitespace-nowrap text-current no-underline after:absolute after:bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-(--zm-duration) hover:after:origin-left hover:after:scale-x-100 aria-[current]:after:scale-x-100"
               href={link.href}
               aria-current={link.current}
-              aria-haspopup={link.opensProDialog ? 'dialog' : undefined}
-              data-pro-dialog-open={link.opensProDialog ? '' : undefined}
+              aria-haspopup={link.dialog ? 'dialog' : undefined}
+              data-dialog-open={link.dialog}
             >
               {link.label}
             </a>
@@ -136,8 +141,8 @@ const links = [
                     class="display flex items-baseline gap-5 py-5 text-3xl no-underline aria-[current]:underline aria-[current]:decoration-1 aria-[current]:underline-offset-8"
                     href={link.href}
                     aria-current={link.current}
-                    aria-haspopup={link.opensProDialog ? 'dialog' : undefined}
-                    data-pro-dialog-open={link.opensProDialog ? '' : undefined}
+                    aria-haspopup={link.dialog ? 'dialog' : undefined}
+                    data-dialog-open={link.dialog}
                   >
                     {link.label}
                   </a>
@@ -189,3 +194,4 @@ const links = [
 </header>
 
 <ProDialog locale={locale} />
+<ContactDialog locale={locale} />

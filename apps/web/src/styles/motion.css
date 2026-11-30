@@ -725,23 +725,23 @@
   }
 }
 
-/* Ventana de acceso profesional: aparece subiendo un poco, con el fondo fundido */
-.motion .pro-dialog[open] {
-  animation: pro-dialog-in var(--zm-duration-fast) var(--zm-ease) both;
+/* Ventanas del menú (acceso profesional, contacto): aparecen subiendo un poco, con el fondo fundido */
+.motion .site-dialog[open] {
+  animation: site-dialog-in var(--zm-duration-fast) var(--zm-ease) both;
 }
 
-.motion .pro-dialog[open]::backdrop {
-  animation: pro-dialog-fade var(--zm-duration-fast) var(--zm-ease) both;
+.motion .site-dialog[open]::backdrop {
+  animation: site-dialog-fade var(--zm-duration-fast) var(--zm-ease) both;
 }
 
-@keyframes pro-dialog-in {
+@keyframes site-dialog-in {
   from {
     opacity: 0;
     transform: translateY(1rem);
   }
 }
 
-@keyframes pro-dialog-fade {
+@keyframes site-dialog-fade {
   from {
     opacity: 0;
   }

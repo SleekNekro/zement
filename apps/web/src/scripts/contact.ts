@@ -1,7 +1,7 @@
 /**
- * Formulario de contacto: envío sin recargar la página, errores por campo y estado accesible.
- * Sin JavaScript el formulario se envía igualmente al endpoint PHP (mejora progresiva).
- * También preselecciona «Te interesa» desde los enlaces con `data-interest` o `?interes=`.
+ * Formularios de contacto (sección #contacto y ventana de Contacto): envío sin recargar la página,
+ * errores por campo y estado accesible. Sin JavaScript se envían igualmente al endpoint PHP (mejora
+ * progresiva). También preseleccionan «Te interesa» desde los enlaces con `data-interest` o `?interes=`.
  */
 
 interface ContactResponse {
@@ -16,8 +16,7 @@ declare global {
   }
 }
 
-const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-if (form) setupContactForm(form);
+document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach(setupContactForm);
 
 function setupContactForm(contactForm: HTMLFormElement): void {
   const status = contactForm.querySelector<HTMLElement>('[data-form-status]');
