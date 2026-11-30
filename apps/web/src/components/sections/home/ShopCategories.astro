@@ -1,12 +1,10 @@
 ---
-import Button from '../../ui/Button.astro';
 import RevealHeading from '../../ui/RevealHeading.astro';
 import type { HomeContent } from '../../../data/home';
-import { shopPathUrl, shopUrl } from '../../../lib/shop';
+import { shopPathUrl } from '../../../lib/shop';
 import { t, type Locale } from '../../../i18n/ui';
 import Arrow from '../../ui/Arrow.astro';
 import ShopTerms from '../../ui/ShopTerms.astro';
-import { company } from '../../../data/company';
 
 interface Props {
   /** Nivel del titular: 3 cuando la sección va dentro de un capítulo. */
@@ -17,14 +15,13 @@ interface Props {
 
 const { locale, shop, level = 2 } = Astro.props;
 const headingTag = `h${level}` as 'h2' | 'h3';
-const SubHeading = `h${level + 1}` as 'h3' | 'h4';
 // Familia destacada: el microcemento es el producto principal de Zement.
 const FEATURED_PATH = 'z/c/microcemento';
 ---
 
 <section
   id="tienda"
-  class="bg-stone pt-section"
+  class="bg-stone pt-16 md:pt-20"
 >
   <div class="container-site">
     <div class="grid gap-10 md:grid-cols-12">
@@ -49,7 +46,7 @@ const FEATURED_PATH = 'z/c/microcemento';
       del mismo tamaño. El microcemento, producto principal, va resaltado en azul con recuadro dorado.
       Cada tarjeta entera es un enlace a su categoría en la tienda, con «Ver en la tienda» visible.
     -->
-    <ul class="mt-16 grid gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
       {shop.categories.map((category, index) => {
         const isFeatured = category.shopPath === FEATURED_PATH;
         return (
@@ -104,50 +101,7 @@ const FEATURED_PATH = 'z/c/microcemento';
 
     <ShopTerms
       locale={locale}
-      class="border-line mt-10 mb-section border-t pt-6"
+      class="border-line mt-8 border-t pt-6 pb-16 md:pb-20"
     />
-  </div>
-
-  <!-- Ventaja profesional: la tarifa aparece al iniciar sesión; primero el alta, después entrar. -->
-  <div
-    id="acceso-profesional"
-    class="bg-navy text-paper"
-    data-reveal
-  >
-    <div class="container-site grid gap-8 py-12 md:grid-cols-12 md:items-end md:py-16">
-      <div class="md:col-span-7">
-        <SubHeading class="display-md">{shop.proTitle}</SubHeading>
-        <p class="text-paper/75 mt-4 max-w-lg">{shop.proText}</p>
-      </div>
-      <!-- Para quien aún no tiene cuenta (casi todos, al empezar): el alta va primero; entrar, después -->
-      <div class="grid gap-4 md:col-span-5">
-        <Button
-          href={shopUrl(locale, 'register')}
-          variant="solid-light"
-          arrow="out"
-          class="w-full sm:w-fit"
-        >
-          {shop.proCta}
-          <span class="sr-only"> {t(locale, 'nav.external')}</span>
-        </Button>
-        <p class="text-paper/70 max-w-sm text-sm">
-          {shop.proSignupSteps} {company.proApprovalTime[locale]}.
-        </p>
-        <p class="text-paper/70 flex flex-wrap items-center gap-x-3 text-sm">
-          {shop.proSignupText}
-          <a
-            class="link-arrow label text-sand hover:text-paper inline-flex min-h-11 items-center bg-none pb-0"
-            href={shopUrl(locale, 'login')}
-          >
-            {shop.proSignupCta}
-            <span class="sr-only"> {t(locale, 'nav.external')}</span>
-            <Arrow
-              direction="out"
-              class="btn-arrow"
-            />
-          </a>
-        </p>
-      </div>
-    </div>
   </div>
 </section>

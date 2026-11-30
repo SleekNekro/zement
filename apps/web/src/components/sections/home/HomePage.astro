@@ -1,9 +1,9 @@
 ---
 import Hero from './Hero.astro';
 import Manifesto from './Manifesto.astro';
-import ChapterBand from './ChapterBand.astro';
 import SystemLayers from './SystemLayers.astro';
 import ShopCategories from './ShopCategories.astro';
+import ProAccess from './ProAccess.astro';
 import Application from './Application.astro';
 import Method from './Method.astro';
 import Contact from './Contact.astro';
@@ -29,28 +29,36 @@ if (!system) throw new Error('No hay ningún sistema en src/content/systems.json
   shopStrip={content.shopStrip}
   layers={system.products.map((product) => ({ code: product.code, name: product.layer }))}
 />
+<!--
+  Orden: portada → un material, dos maneras (presentación breve) → materiales de cada capa → el
+  sistema y su muestra (mini vídeo por capas) → para profesionales (alta) → dónde se aplica →
+  cómo trabajamos → contacto.
+-->
 <Manifesto intro={content.intro} />
 
-<!-- Capítulo 1: profesionales (prueba de calidad → materiales → acceso con tarifa) -->
-<section
-  id={pro.id}
-  aria-label={pro.title}
->
-  <ChapterBand chapter={pro} />
-  <SystemLayers
-    system={content.system}
-    systemHref={systemPath(locale, system.slug)}
-    specs={system.specs.filter((row) => row.highlight)}
-    level={3}
-  />
-  <ShopCategories
-    locale={locale}
-    shop={content.shop}
-    level={3}
-  />
-</section>
+<!-- Materiales de cada capa (tienda) -->
+<ShopCategories
+  locale={locale}
+  shop={content.shop}
+  level={2}
+/>
 
-<!-- Capítulo 2: proyecto (qué aplicamos → cómo trabajamos → pedir presupuesto), sin apertura propia -->
+<SystemLayers
+  system={content.system}
+  systemHref={systemPath(locale, system.slug)}
+  specs={system.specs.filter((row) => row.highlight)}
+  level={2}
+/>
+
+<!-- Para profesionales (bloque azul): presentación, tarifa y alta, debajo del montaje -->
+<ProAccess
+  locale={locale}
+  id={pro.id}
+  intro={{ title: pro.title, text: pro.text }}
+  shop={content.shop}
+/>
+
+<!-- Proyecto: dónde se aplica y cómo trabajamos, justo antes del formulario -->
 <section
   id={project.id}
   aria-label={project.title}
@@ -64,9 +72,11 @@ if (!system) throw new Error('No hay ningún sistema en src/content/systems.json
     method={content.method}
     level={2}
   />
-  <Contact
-    locale={locale}
-    contact={content.contact}
-    level={2}
-  />
 </section>
+
+<!-- Cierre: contacto y presupuesto, para los dos públicos -->
+<Contact
+  locale={locale}
+  contact={content.contact}
+  level={2}
+/>

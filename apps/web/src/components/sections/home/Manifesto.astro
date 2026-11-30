@@ -13,25 +13,26 @@ const { intro } = Astro.props;
 const [lead, ...rest] = intro.paragraphs;
 ---
 
+<!-- Presentación breve y estrecha, en claro: la tienda, que va justo después, es «stone» -->
 <section
   id="manifiesto"
-  class="py-section"
+  class="py-10 md:py-14"
 >
-  <div class="container-site grid gap-12 md:grid-cols-12">
+  <div class="container-site grid gap-6 md:grid-cols-12 md:items-start">
     <div class="md:col-span-5">
       <RevealHeading
         lines={intro.title}
         class="display-lg text-navy"
       />
     </div>
-    <div class="grid content-start gap-10 md:col-span-6 md:col-start-7">
+    <div class="grid content-start gap-4 md:col-span-7 md:col-start-6">
       {isTodo(lead ?? '') ? (
         <p>
           <Value text={lead ?? ''} />
         </p>
       ) : (
         <p
-          class="display-md text-navy font-light"
+          class="display text-navy text-lg font-light md:text-xl"
           data-scrub-words
         >
           {lead}
