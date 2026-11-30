@@ -64,6 +64,14 @@
   font-size: clamp(2.25rem, 6vw, 5.4rem);
 }
 
+/* Titular junto a una foto (media columna): entre display-lg y display-xl, sin pasar de 3 líneas */
+@utility display-split {
+  @apply display;
+
+  font-size: clamp(2.25rem, 4vw, 3.9rem);
+  line-height: 1.02;
+}
+
 @utility display-lg {
   @apply display;
 
