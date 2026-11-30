@@ -15,13 +15,19 @@ Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas par
 | Archivo                      | Uso                                                                                  | Original                    |
 | ---------------------------- | ------------------------------------------------------------------------------------ | --------------------------- |
 | `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)                           | `IMG_7797.HEIC` (Descargas) |
-| `sala-arbol-escultura.jpg`   | Portada: «Tu espacio», a la derecha del titular (sala con árbol, piedra y escultura) | `IMG_1189.HEIC` (Descargas) |
+| `sala-sin-crucifijo.jpg`     | Portada: «Tu espacio», a la derecha del titular (sala con árbol, piedra y escultura) | `IMG_1189.HEIC` (Descargas) |
 
 `fondo-aluminio-relieve.jpg` es el 60 % izquierdo de la foto (solo la pared metálica, sin la piedra
 ni la lámpara), en 16:10, sin color, con más contraste y un tinte frío para que parezca
 aluminio.
 
-`sala-arbol-escultura.jpg` va con la orientación ya aplicada y reducida a 2400 px desde el original de
+`sala-sin-crucifijo.jpg` va con la orientación ya aplicada y reducida a 2400 px desde el original de
 5712 × 4284. Va entera (4:3, sin recortar) en las columnas 6-12, hasta el borde derecho; el titular, al lado.
+Se ha quitado el crucifijo de la pared de piedra (tapado con piedra de la misma pared). En la web
+se muestra casi en blanco y negro (75 % de gris, color tenue), con un filtro de gasa encima (velo claro translúcido).
+
+Al pasar el ratón, cada superficie (paredes de microcemento, pared de piedra y suelo) se ve sin
+efectos. Sus máscaras y el mapa de zonas están en `acabados/zonas/` y se generan con
+`apps/web/tools/tu-espacio-zonas/` (ver su README); si cambia la foto, hay que regenerarlos.
 
 Se sustituyen por fotografía propia de obras Zement cuando exista.
