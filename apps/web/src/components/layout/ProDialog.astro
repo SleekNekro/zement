@@ -1,0 +1,86 @@
+---
+import Arrow from '../ui/Arrow.astro';
+import Button from '../ui/Button.astro';
+import { home } from '../../data/home';
+import { company } from '../../data/company';
+import { shopUrl } from '../../lib/shop';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { pro } = home[locale].chapters;
+const { shop } = home[locale];
+---
+
+<!--
+  Acceso profesional en ventana (lo abre «Profesionales» del menú, proDialog.ts): la misma información
+  que la sección #profesionales, pero con «Entrar» primero. <dialog> nativo: Esc, foco atrapado y
+  vuelta del foco al enlace. Sin JavaScript, el enlace sigue llevando a la sección.
+-->
+<dialog
+  id="acceso-profesional-ventana"
+  class="pro-dialog bg-navy text-paper backdrop:bg-night/70 m-auto w-[min(42rem,calc(100%-2*var(--zm-gutter)))] max-w-none p-0"
+  aria-labelledby="acceso-profesional-titulo"
+  data-pro-dialog
+>
+  <div class="relative grid gap-8 p-8 md:p-12">
+    <form method="dialog">
+      <button
+        class="label text-sand hover:text-paper absolute top-3 right-3 flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 px-3"
+        aria-label={t(locale, 'nav.close')}
+      >
+        <span
+          class="text-2xl leading-none"
+          aria-hidden="true"
+        >
+          ×
+        </span>
+      </button>
+    </form>
+
+    <div>
+      <p class="label text-sand mb-4">{pro.title}</p>
+      <h2
+        id="acceso-profesional-titulo"
+        class="display-md"
+      >
+        {shop.proTitle}
+      </h2>
+      <p class="text-paper mt-4">{pro.text}</p>
+      <p class="text-paper/75 mt-3">{shop.proText}</p>
+    </div>
+
+    <!-- Quien llega desde el menú suele tener ya cuenta: entrar va primero; el alta, debajo -->
+    <div class="border-line-dark grid gap-4 border-t pt-8">
+      <p class="text-paper/70 text-sm">{shop.proSignupText}</p>
+      <Button
+        href={shopUrl(locale, 'login')}
+        variant="solid-light"
+        arrow="out"
+        class="w-full sm:w-fit"
+      >
+        {shop.proSignupCta}
+        <span class="sr-only"> {t(locale, 'nav.external')}</span>
+      </Button>
+      <a
+        class="link-arrow label text-sand hover:text-paper mt-2 inline-flex min-h-11 w-fit items-center bg-none pb-0"
+        href={shopUrl(locale, 'register')}
+      >
+        {shop.proCta}
+        <span class="sr-only"> {t(locale, 'nav.external')}</span>
+        <Arrow
+          direction="out"
+          class="btn-arrow"
+        />
+      </a>
+      <p class="text-paper/60 text-sm">
+        {shop.proSignupSteps} {company.proApprovalTime[locale]}.
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script src="../../scripts/proDialog.ts"></script>
