@@ -258,7 +258,6 @@ const de: Translation = {
     breadcrumbLabel: 'Brotkrumennavigation',
     breadcrumbHome: 'Startseite',
     buySystem: 'System kaufen',
-    seeDocs: 'Technische Merkblätter',
     layersLabel: 'Systemschichten',
     supportLabel: 'Bestehender Untergrund',
     rangeTitle: 'Das Sortiment',
@@ -271,10 +270,6 @@ const de: Translation = {
     stepsTitle: 'So wird es verarbeitet',
     stepTime: 'Zeit',
     colorsTitle: 'Farben',
-    docsTitle: 'Dokumentation',
-    docsText: 'Technische Merkblätter und Sicherheitsdatenblätter, stets aktuell.',
-    docPending: 'TODO: echtes PDF',
-    download: 'PDF herunterladen',
     faqTitle: 'Häufige Fragen',
     ctaTitle: ['Sprechen wir', 'über Ihr Projekt?'],
     ctaText:

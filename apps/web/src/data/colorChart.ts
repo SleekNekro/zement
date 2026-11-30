@@ -69,35 +69,35 @@ export const colorChart: ColorSwatch[] = [
 /** Notas de la carta: otros colores bajo pedido y aviso de diferencias de tono. */
 export const colorChartNotes: Record<Locale, string[]> = {
   es: [
-    'Además de los colores de la carta, bajo pedido se sirve cualquier otro color NCS. Al ser fabricantes, podemos servir cualquier color a su gusto: consulte con nuestro departamento comercial.',
-    'Por razones técnicas y de impresión, los colores una vez aplicados pueden presentar pequeñas diferencias respecto a la carta, debido al tipo de lacado, al tiempo de secado, al espesor aplicado, al aspecto superficial y al método de aplicación. Estas diferencias no serán motivo de reclamación.',
+    'Además de los colores de la carta, fabricamos cualquier color NCS bajo pedido.',
+    'El color aplicado puede variar un poco respecto a la carta según el acabado, el secado, el espesor y la aplicación.',
   ],
   en: [
-    'In addition to the colours in the chart, any other NCS colour is supplied on request. As manufacturers, we can supply any colour to your taste: please contact our sales department.',
-    'For technical and printing reasons, the colours once applied may show slight differences from the chart, due to the type of lacquering, drying time, applied thickness, surface appearance and application method. These differences shall not be grounds for complaint.',
+    'Beyond the colours in the chart, we make any NCS colour to order.',
+    'The applied colour may vary slightly from the chart depending on the finish, drying, thickness and application.',
   ],
   de: [
-    'Zusätzlich zu den Farben der Karte liefern wir auf Anfrage jeden anderen NCS-Farbton. Als Hersteller können wir jede Wunschfarbe liefern: Wenden Sie sich an unsere Vertriebsabteilung.',
-    'Aus technischen und drucktechnischen Gründen können die aufgetragenen Farben geringfügig von der Karte abweichen, bedingt durch Art der Lackierung, Trocknungszeit, Schichtdicke, Oberflächenbeschaffenheit und Verarbeitungsmethode. Diese Abweichungen begründen keine Reklamation.',
+    'Neben den Farben der Karte fertigen wir jeden NCS-Farbton auf Bestellung.',
+    'Die aufgetragene Farbe kann je nach Oberfläche, Trocknung, Schichtdicke und Verarbeitung leicht von der Karte abweichen.',
   ],
   fr: [
-    'Outre les couleurs du nuancier, toute autre couleur NCS est fournie sur demande. En tant que fabricants, nous pouvons fournir la couleur de votre choix : consultez notre service commercial.',
-    "Pour des raisons techniques et d'impression, les couleurs une fois appliquées peuvent présenter de légères différences par rapport au nuancier, en fonction du type de finition, du temps de séchage, de l'épaisseur appliquée, de l'aspect de surface et de la méthode d'application. Ces différences ne pourront donner lieu à aucune réclamation.",
+    'En plus des couleurs du nuancier, nous fabriquons toute couleur NCS sur commande.',
+    "La couleur appliquée peut légèrement varier par rapport au nuancier selon la finition, le séchage, l'épaisseur et l'application.",
   ],
   it: [
-    'Oltre ai colori della cartella, su richiesta è disponibile qualsiasi altro colore NCS. Essendo produttori, possiamo fornire qualsiasi colore a vostro piacimento: contattate il nostro ufficio commerciale.',
-    "Per ragioni tecniche e di stampa, una volta applicati i colori possono presentare lievi differenze rispetto alla cartella, a causa del tipo di finitura, del tempo di essiccazione, dello spessore applicato, dell'aspetto superficiale e del metodo di applicazione. Tali differenze non saranno motivo di reclamo.",
+    'Oltre ai colori della cartella, produciamo qualsiasi colore NCS su ordinazione.',
+    'Il colore applicato può variare leggermente rispetto alla cartella in base a finitura, essiccazione, spessore e applicazione.',
   ],
   pl: [
-    'Oprócz kolorów z karty, na zamówienie dostarczamy dowolny inny kolor NCS. Jako producent możemy dostarczyć dowolny kolor według Państwa upodobań: prosimy o kontakt z naszym działem handlowym.',
-    'Ze względów technicznych i drukarskich kolory po nałożeniu mogą wykazywać niewielkie różnice w stosunku do karty, wynikające z rodzaju lakierowania, czasu schnięcia, grubości nałożonej warstwy, wyglądu powierzchni i metody aplikacji. Różnice te nie stanowią podstawy do reklamacji.',
+    'Poza kolorami z wzornika wykonujemy na zamówienie dowolny kolor NCS.',
+    'Nałożony kolor może nieco różnić się od wzornika w zależności od wykończenia, schnięcia, grubości i sposobu nakładania.',
   ],
   no: [
-    'I tillegg til fargene i kartet leveres enhver annen NCS-farge på bestilling. Som produsent kan vi levere hvilken som helst farge etter ønske: ta kontakt med vår salgsavdeling.',
-    'Av tekniske og trykktekniske årsaker kan fargene etter påføring avvike noe fra kartet, avhengig av type finish, tørketid, påført tykkelse, overflateutseende og påføringsmetode. Slike avvik gir ikke grunnlag for reklamasjon.',
+    'I tillegg til fargene i kartet lager vi hvilken som helst NCS-farge på bestilling.',
+    'Den påførte fargen kan avvike litt fra kartet avhengig av finish, tørking, tykkelse og påføring.',
   ],
   fi: [
-    'Kartan värien lisäksi toimitamme tilauksesta mitä tahansa muuta NCS-väriä. Valmistajana voimme toimittaa minkä tahansa toivomasi sävyn: ota yhteyttä myyntiosastoomme.',
-    'Teknisistä ja painotuksellisista syistä levitetyt värit voivat poiketa hieman kartasta lakkaustavan, kuivumisajan, levityspaksuuden, pinnan ulkonäön ja levitystavan vuoksi. Tällaiset poikkeamat eivät ole reklamaation peruste.',
+    'Värikartan sävyjen lisäksi valmistamme minkä tahansa NCS-sävyn tilauksesta.',
+    'Levitetty sävy voi poiketa hieman värikartasta pintakäsittelyn, kuivumisen, kerrospaksuuden ja levitystavan mukaan.',
   ],
 };

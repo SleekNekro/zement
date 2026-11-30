@@ -257,7 +257,6 @@ const no: Translation = {
     breadcrumbLabel: 'Brødsmulesti',
     breadcrumbHome: 'Hjem',
     buySystem: 'Kjøp systemet',
-    seeDocs: 'Datablad',
     layersLabel: 'Systemets lag',
     supportLabel: 'Eksisterende underlag',
     rangeTitle: 'Serien',
@@ -270,10 +269,6 @@ const no: Translation = {
     stepsTitle: 'Slik påføres det',
     stepTime: 'Tid',
     colorsTitle: 'Farger',
-    docsTitle: 'Dokumentasjon',
-    docsText: 'Tekniske datablad og sikkerhetsdatablad, alltid oppdatert.',
-    docPending: 'TODO: ekte PDF',
-    download: 'Last ned PDF',
     faqTitle: 'Ofte stilte spørsmål',
     ctaTitle: ['Skal vi snakke', 'om prosjektet ditt?'],
     ctaText:

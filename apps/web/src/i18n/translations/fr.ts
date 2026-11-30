@@ -260,7 +260,6 @@ const fr: Translation = {
     breadcrumbLabel: 'Fil d’Ariane',
     breadcrumbHome: 'Accueil',
     buySystem: 'Acheter le système',
-    seeDocs: 'Fiches techniques',
     layersLabel: 'Couches du système',
     supportLabel: 'Support existant',
     rangeTitle: 'La gamme',
@@ -273,10 +272,6 @@ const fr: Translation = {
     stepsTitle: 'Comment l’appliquer',
     stepTime: 'Temps',
     colorsTitle: 'Couleurs',
-    docsTitle: 'Documentation',
-    docsText: 'Fiches techniques et fiches de données de sécurité, toujours à jour.',
-    docPending: 'TODO: PDF réel',
-    download: 'Télécharger le PDF',
     faqTitle: 'Questions fréquentes',
     ctaTitle: ['Parlons', 'de votre chantier ?'],
     ctaText:

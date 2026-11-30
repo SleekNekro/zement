@@ -256,7 +256,6 @@ const it: Translation = {
     breadcrumbLabel: 'Percorso di navigazione',
     breadcrumbHome: 'Home',
     buySystem: 'Acquista il sistema',
-    seeDocs: 'Schede tecniche',
     layersLabel: 'Strati del sistema',
     supportLabel: 'Supporto esistente',
     rangeTitle: 'La gamma',
@@ -269,10 +268,6 @@ const it: Translation = {
     stepsTitle: 'Come si applica',
     stepTime: 'Tempo',
     colorsTitle: 'Colori',
-    docsTitle: 'Documentazione',
-    docsText: 'Schede tecniche e schede di sicurezza, sempre aggiornate.',
-    docPending: 'TODO: PDF reale',
-    download: 'Scarica il PDF',
     faqTitle: 'Domande frequenti',
     ctaTitle: ['Parliamo', 'del tuo progetto?'],
     ctaText:
