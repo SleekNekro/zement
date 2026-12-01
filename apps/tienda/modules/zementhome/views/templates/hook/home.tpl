@@ -2,7 +2,8 @@
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
  *    debajo, una franja de pruebas (fichas, normas, sistema por capas y asesoramiento);
- * 2. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
+ * 2. accesos con foto a todas las familias (nombre y número de productos);
+ * 3. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
  *    todos los productos de la familia y se desliza en horizontal (flechas en la cabecera, que
  *    se desactivan en los extremos; sin JavaScript, la barra de desplazamiento).
@@ -40,6 +41,29 @@
             {/if}
         </ul>
     </div>
+{/if}
+
+{if $zementFamilyTiles.items}
+    <section class="zm-families container" aria-labelledby="zm-families-title">
+        <h2 class="zm-families__title" id="zm-families-title">{$zementFamilyTiles.title}</h2>
+        <ul class="zm-families__list">
+            {foreach from=$zementFamilyTiles.items item=family}
+                <li>
+                    <a class="zm-family" href="{$family.url}">
+                        <span class="zm-family__media{if !$family.photo} zm-family__media--empty{/if}">
+                            {if $family.photo}
+                                <img src="{$family.photo}" alt="" loading="lazy" width="600" height="450">
+                            {else}
+                                <img class="zm-family__logo" src="{$zementFamilyTiles.logo}" alt="" width="2034" height="438" loading="lazy">
+                            {/if}
+                        </span>
+                        <span class="zm-family__name">{$family.name}</span>
+                        <span class="zm-family__count">{$family.countLabel}</span>
+                    </a>
+                </li>
+            {/foreach}
+        </ul>
+    </section>
 {/if}
 
 {if $zementFamilies}

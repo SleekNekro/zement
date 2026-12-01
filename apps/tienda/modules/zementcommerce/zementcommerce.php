@@ -3,7 +3,8 @@
 /**
  * Herramientas de venta de Zement en la tienda (fase 1 del plan comercial):
  *
- * - Miniaturas con el tipo de producto, el formato y el dato clave de la ficha (P7).
+ * - Tarjeta «escaparate» en los listados: para qué sirve (una línea), precio «desde», envases
+ *   que se eligen en la propia tarjeta y botón de compra (el dato técnico, en la vista Tabla).
  * - Sellos de norma (EN 13813, EN 13501-1) junto al resumen del producto (P8).
  * - Calculadora de cantidades con los consumos de la ficha (P2).
  * - «Complete su sistema»: los productos del sistema en orden de aplicación (P1).
@@ -13,7 +14,7 @@
  *   gratuito en el carrito. Datos: ZEMENT_COMPANY (apps/tienda/config/company.php).
  * - Presupuesto: mientras un producto no se vende, «Solicitar presupuesto» abre el formulario
  *   de contacto con el producto, el formato y las cantidades calculadas ya escritos.
- * - Productos sin foto: casilla con la capa del sistema y el envase en lugar de la imagen vacía.
+ * - Productos sin foto: placa de marca con el nombre y el envase en lugar de la imagen vacía.
  * - Listados de familia: filtros rápidos por capa y tipo, y vista en tabla para comparar.
  * - Fase 3: aviso de cookies (packages/consent, copiado en views/consent con pnpm consent:sync).
  *   Google Analytics 4 (ZEMENT_GA4_ID) solo se carga si el visitante acepta la analítica.
@@ -47,6 +48,7 @@ class ZementCommerce extends Module
         'displayZementQuote',
         'displayZementNoPhoto',
         'displayZementListingTools',
+        'displayZementCardBuy',
     ];
 
     /** Sube al añadir finalidades nuevas al aviso de cookies: se vuelve a pedir el consentimiento. */
@@ -110,6 +112,13 @@ class ZementCommerce extends Module
             ['position' => 'bottom', 'priority' => 10]
         );
 
+        // Tarjetas de producto (portada, familias, búsqueda, relacionados): elegir envase.
+        $this->context->controller->registerJavascript(
+            'zementcommerce-card',
+            'modules/' . $this->name . '/views/js/card.js',
+            ['position' => 'bottom', 'priority' => 200]
+        );
+
         if ($this->context->controller->php_self === 'category') {
             $this->context->controller->registerJavascript(
                 'zementcommerce-listing',
@@ -127,12 +136,12 @@ class ZementCommerce extends Module
         }
     }
 
-    /** Miniatura: tipo de producto, formato y dato clave (sale en el hueco de las reseñas). */
+    /** Miniatura: para qué sirve el producto, en una línea (sale en el hueco de las reseñas). */
     public function hookDisplayProductListReviews(array $params): string
     {
         $info = $this->productInfo($this->productId($params));
 
-        if ($info === null) {
+        if ($info === null || empty($info['pitch'])) {
             return '';
         }
 
@@ -149,7 +158,11 @@ class ZementCommerce extends Module
             return '';
         }
 
-        $this->context->smarty->assign(['zementNorms' => $info['norms']]);
+        $this->context->smarty->assign([
+            'zementNorms' => $info['norms'],
+            // En la tarjeta, solo el nombre de la norma, sobre la foto; en la ficha, con su valor.
+            'zementNormsCompact' => ($params['variant'] ?? 'product') === 'card',
+        ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/badges.tpl');
     }
@@ -393,12 +406,121 @@ class ZementCommerce extends Module
             'zementNoPhoto' => [
                 'variant' => ($params['variant'] ?? 'product') === 'miniature' ? 'miniature' : 'product',
                 'label' => $code ?? ($info['layer'] ?? null),
+                'name' => Product::getProductName($productId, null, (int) $this->context->language->id),
                 'format' => $info['formats'] ?? $info['format'] ?? null,
-                'logo' => $this->context->link->getBaseLink() . 'themes/zement/assets/img/zement-logo-paper.svg',
+                'logo' => $this->context->link->getBaseLink() . 'themes/zement/assets/img/zement-logo-navy.svg',
             ],
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/no-photo.tpl');
+    }
+
+    /**
+     * Tarjeta de producto: precio, envases y botón de compra.
+     *
+     * - Precio con o sin IVA según la cuenta (como el resto de la tienda), con descuentos de grupo.
+     *   Con varios envases, «desde» y el más barato, que es el que va marcado y añade el botón.
+     * - Los envases salen como etiquetas; con JavaScript (views/js/card.js) se eligen en la
+     *   tarjeta y cambian el precio y la combinación del formulario.
+     * - Con color o acabado (segundo atributo), el botón lleva a la ficha para elegirlo.
+     * - Sin precio, «Pídenos presupuesto» con el producto ya escrito en el formulario de contacto.
+     */
+    public function hookDisplayZementCardBuy(array $params): string
+    {
+        $product = $params['product'] ?? null;
+        $productId = $this->productId($params);
+        $info = $this->productInfo($productId);
+
+        if ($info === null || $product === null) {
+            return '';
+        }
+
+        $iso = $this->context->language->iso_code;
+        $strings = ZementCommerceStrings::forLanguage($iso);
+        $name = (string) $product['name'];
+        $showPrice = (bool) $product['show_price'];
+        $orderable = $showPrice && !empty($product['add_to_cart_url']);
+        $taxIncluded = (int) Product::getTaxCalculationMethod((int) $this->context->cookie->id_customer) !== PS_TAX_EXC;
+
+        [$formats, $variant] = $this->cardFormats($productId);
+        if ($formats === []) {
+            $label = $info['format'] ?? null;
+            $formats = $label === null ? [] : [['id' => 0, 'label' => $label]];
+        }
+        foreach ($formats as &$format) {
+            $amount = Product::getPriceStatic($productId, $taxIncluded, $format['id'] ?: null);
+            $format['amount'] = $amount;
+            $format['price'] = $this->formatPrice($amount);
+        }
+        unset($format);
+
+        $selected = null;
+        foreach ($formats as $format) {
+            if ($selected === null || $format['amount'] < $selected['amount']) {
+                $selected = $format;
+            }
+        }
+        $distinctPrices = count(array_unique(array_column($formats, 'amount')));
+
+        $quoteLines = [$strings['quoteRequest'], $strings['quoteProduct'] . ': ' . $name, $strings['quoteDelivery'] . ': '];
+
+        $this->context->smarty->assign([
+            'zementBuy' => [
+                'productId' => $productId,
+                'name' => $name,
+                'url' => $product['url'],
+                'showPrice' => $showPrice && $selected !== null,
+                'orderable' => $orderable,
+                'from' => $distinctPrices > 1,
+                'price' => $selected['price'] ?? null,
+                'selected' => $selected['id'] ?? 0,
+                'formats' => $formats,
+                'selectable' => $orderable && $variant === null && count($formats) > 1,
+                'variant' => $variant === null ? null : $strings[$variant === 'color' ? 'cardChooseColor' : 'cardChooseFinish'],
+                'tax' => $params['tax'] ?? '',
+                'minimal' => max(1, (int) ($product['minimal_quantity'] ?? 1)),
+                'quote' => $this->context->link->getPageLink('contact') . '?id_product=' . $productId
+                    . '&message=' . rawurlencode(implode(' | ', $quoteLines)),
+            ],
+            'zementStrings' => $strings,
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/card-buy.tpl');
+    }
+
+    /**
+     * Envases del producto (atributo «Formato») con su primera combinación, en el orden del
+     * catálogo, y si además tiene color o acabado («color» / «finish»).
+     *
+     * @return array{0: list<array{id: int, label: string}>, 1: string|null}
+     */
+    private function cardFormats(int $productId): array
+    {
+        $groups = json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [];
+        $formatGroup = (int) ($groups['format'] ?? 0);
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.id_product_attribute, a.id_attribute, a.id_attribute_group, al.name
+            FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+            JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
+            JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute
+            JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute
+                AND al.id_lang = ' . (int) $this->context->language->id . '
+            WHERE pa.id_product = ' . $productId . '
+            ORDER BY pa.id_product_attribute'
+        ) ?: [];
+
+        $formats = [];
+        $variant = null;
+        foreach ($rows as $row) {
+            $group = (int) $row['id_attribute_group'];
+            if ($group === $formatGroup) {
+                $formats[(int) $row['id_attribute']] ??= ['id' => (int) $row['id_product_attribute'], 'label' => (string) $row['name']];
+            } elseif ($variant === null) {
+                $variant = $group === (int) ($groups['finish'] ?? -1) ? 'finish' : 'color';
+            }
+        }
+
+        return [array_values($formats), $variant];
     }
 
     /**

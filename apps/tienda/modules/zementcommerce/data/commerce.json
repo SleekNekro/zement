@@ -46,7 +46,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Grundschicht für Böden und Wände, einfach mit Wasser anmischen"
    },
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
@@ -69,7 +70,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Base coat for floors and walls; just mix it with water"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -92,7 +94,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Capa base para suelos y paredes; la preparas mezclándola con agua"
    },
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -115,7 +118,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Pohjakerros lattioille ja seinille, sekoitetaan veteen"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
@@ -138,7 +142,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Couche de base pour sols et murs, à mélanger simplement à l’eau"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -161,7 +166,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Strato di base per pavimenti e pareti, si miscela con acqua"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
@@ -184,7 +190,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Grunnstrøk for gulv og vegger, blandes enkelt med vann"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
@@ -207,7 +214,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Warstwa bazowa na podłogi i ściany, wystarczy wymieszać z wodą"
    }
   },
   "basis-direkt-1k": {
@@ -232,7 +240,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gebrauchsfertige Grundschicht: Eimer öffnen und auftragen"
    },
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
@@ -255,7 +264,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Ready-to-use base coat: open the tub and apply"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
@@ -278,7 +288,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Capa base lista al uso: abres el cubo y aplicas"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -301,7 +312,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Käyttövalmis pohjakerros: avaa astia ja levitä"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
@@ -324,7 +336,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Couche de base prête à l’emploi : ouvrir le seau et appliquer"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
@@ -347,7 +360,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Strato di base pronto all’uso: apri il secchio e applica"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
@@ -370,7 +384,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Bruksklart grunnstrøk: åpne spannet og påfør"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
@@ -393,7 +408,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gotowa do użycia warstwa bazowa: otwórz wiadro i nakładaj"
    }
   },
   "basis-direkt-2k": {
@@ -414,7 +430,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Zweikomponentige Grundschicht mit Härter für Böden und Wände"
    },
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
@@ -433,7 +450,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Two-component base coat with hardener for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -452,7 +470,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Capa base bicomponente con endurecedor para suelos y paredes"
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -471,7 +490,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Kaksikomponenttinen pohjakerros kovettimella"
    },
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
@@ -490,7 +510,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Couche de base bicomposant avec durcisseur pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -509,7 +530,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Strato di base bicomponente con indurente per pavimenti e pareti"
    },
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
@@ -528,7 +550,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Tokomponent grunnstrøk med herder for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
@@ -547,7 +570,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Dwuskładnikowa warstwa bazowa z utwardzaczem"
    }
   },
   "basis-grob-0-6-aqua-mix": {
@@ -572,7 +596,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Grobkörnige Grundschicht für Böden und Wände, mit Wasser angemischt"
    },
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
@@ -595,7 +620,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Coarse-grain base coat for floors and walls; mixed with water"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -618,7 +644,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Capa base de grano grueso para suelos y paredes; se mezcla con agua"
    },
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -641,7 +668,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Karkea pohjakerros lattioille ja seinille, sekoitetaan veteen"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
@@ -664,7 +692,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Couche de base à gros grain pour sols et murs, à mélanger à l’eau"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -687,7 +716,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Strato di base a grana grossa per pavimenti e pareti, con acqua"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
@@ -710,7 +740,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Grovkornet grunnstrøk for gulv og vegger, blandes med vann"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
@@ -733,7 +764,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Gruboziarnista warstwa bazowa na podłogi i ściany, z wodą"
    }
   },
   "fein-0-02-0-06-aqua-mix": {
@@ -758,7 +790,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Feine Deckschicht mit Wolkeneffekt für Böden und Wände"
    },
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
@@ -781,7 +814,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Fine finish with a cloudy effect for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -804,7 +838,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Acabado fino con efecto aguas para suelos y paredes"
    },
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -827,7 +862,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Hieno pinta pilvikuvioinnilla lattioille ja seinille"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
@@ -850,7 +886,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Finition fine à effet nuancé pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -873,7 +910,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Finitura fine con effetto nuvolato per pavimenti e pareti"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
@@ -896,7 +934,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Fin finish med skyet effekt for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
@@ -919,7 +958,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Drobne wykończenie z efektem chmurek na podłogi i ściany"
    }
   },
   "fein-0-02-0-06-kork": {
@@ -935,7 +975,8 @@
      "value": "< 0,060",
      "label": "Wärmeleitfähigkeit (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Gebrauchsfertiger feiner Kork für glatte Böden und Wände"
    },
    "en": {
     "subtitle": "READY-TO-USE ACRYLIC COATING WITH CORK",
@@ -949,7 +990,8 @@
      "value": "< 0.060",
      "label": "Thermal conductivity (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ready-to-use fine cork for smooth floors and walls"
    },
    "es": {
     "subtitle": "REVESTIMIENTO ACRÍLICO CON CORCHO, LISTO AL USO",
@@ -963,7 +1005,8 @@
      "value": "< 0,060",
      "label": "Conductividad térmica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Corcho fino listo al uso para suelos y paredes de acabado liso"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS KORKKIPOHJAINEN AKRYYLIPINNOITE",
@@ -977,7 +1020,8 @@
      "value": "< 0,060",
      "label": "Lämmönjohtavuus (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Käyttövalmis hieno korkki sileille lattioille ja seinille"
    },
    "fr": {
     "subtitle": "REVÊTEMENT ACRYLIQUE AU LIÈGE, PRÊT À L'EMPLOI",
@@ -991,7 +1035,8 @@
      "value": "< 0,060",
      "label": "Conductivité thermique (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Liège fin prêt à l’emploi pour sols et murs lisses"
    },
    "it": {
     "subtitle": "RIVESTIMENTO ACRILICO AL SUGHERO, PRONTO ALL'USO",
@@ -1005,7 +1050,8 @@
      "value": "< 0,060",
      "label": "Conducibilità termica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sughero fine pronto all’uso per pavimenti e pareti lisci"
    },
    "no": {
     "subtitle": "AKRYLBELEGG MED KORK, KLAR TIL BRUK",
@@ -1019,7 +1065,8 @@
      "value": "< 0,060",
      "label": "Varmeledningsevne (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Bruksklar fin kork for glatte gulv og vegger"
    },
    "pl": {
     "subtitle": "AKRYLOWA OKŁADZINA Z KORKIEM, GOTOWA DO UŻYCIA",
@@ -1033,7 +1080,8 @@
      "value": "< 0,060",
      "label": "Przewodność cieplna (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Drobny korek gotowy do użycia na gładkie podłogi i ściany"
    }
   },
   "fein-direkt-1k": {
@@ -1058,7 +1106,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gebrauchsfertige feine Deckschicht für Böden und Wände"
    },
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
@@ -1081,7 +1130,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Ready-to-use fine finish for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
@@ -1104,7 +1154,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Acabado fino listo al uso para suelos y paredes"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -1127,7 +1178,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Käyttövalmis hieno pinta lattioille ja seinille"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
@@ -1150,7 +1202,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finition fine prête à l’emploi pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
@@ -1173,7 +1226,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finitura fine pronta all’uso per pavimenti e pareti"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
@@ -1196,7 +1250,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Bruksklar fin finish for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
@@ -1219,7 +1274,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gotowe do użycia drobne wykończenie na podłogi i ściany"
    }
   },
   "fein-direkt-2k": {
@@ -1240,7 +1296,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Zweikomponentige feine Deckschicht mit Härter"
    },
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
@@ -1259,7 +1316,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Two-component fine finish with hardener for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -1278,7 +1336,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Acabado fino bicomponente con endurecedor para suelos y paredes"
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -1297,7 +1356,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Kaksikomponenttinen hieno pinta kovettimella"
    },
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
@@ -1316,7 +1376,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finition fine bicomposant avec durcisseur pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -1335,7 +1396,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finitura fine bicomponente con indurente"
    },
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
@@ -1354,7 +1416,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Tokomponent fin finish med herder for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
@@ -1373,7 +1436,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Dwuskładnikowe drobne wykończenie z utwardzaczem"
    }
   },
   "fein-direkt-level-2k": {
@@ -1394,7 +1458,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Selbstnivellierender Mikrozement für fugenlose Böden"
    },
    "en": {
     "subtitle": "TWO-COMPONENT SELF-LEVELING MICROCEMENT",
@@ -1413,7 +1478,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Self-levelling microcement: it spreads itself for a seamless floor"
    },
    "es": {
     "subtitle": "MICROCEMENTO AUTONIVELANTE BICOMPONENTE",
@@ -1432,7 +1498,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Microcemento autonivelante: se extiende solo y deja el suelo continuo"
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN ITSETASOITTUVA MIKROSEMENTTI",
@@ -1451,7 +1518,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Itsestään tasoittuva mikrosementti saumattomiin lattioihin"
    },
    "fr": {
     "subtitle": "MICROCIMENT AUTOLISSANT BICOMPOSANT",
@@ -1470,7 +1538,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Microciment autonivelant pour un sol continu"
    },
    "it": {
     "subtitle": "MICROCEMENTO AUTOLIVELLANTE BICOMPONENTE",
@@ -1489,7 +1558,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Microcemento autolivellante per un pavimento continuo"
    },
    "no": {
     "subtitle": "TOKOMPONENTS SELVUTJEVNENDE MIKROSEMENT",
@@ -1508,7 +1578,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Selvutjevnende mikrosement for sømløse gulv"
    },
    "pl": {
     "subtitle": "MIKROCEMENT SAMOPOZIOMUJĄCY DWUSKŁADNIKOWY",
@@ -1527,7 +1598,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Samopoziomujący mikrocement na podłogi bez fug"
    }
   },
   "grob-3-4-mm-kork": {
@@ -1543,7 +1615,8 @@
      "value": "< 0,050",
      "label": "Wärmeleitfähigkeit (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Grober Kork für maximale Wärme- und Schalldämmung"
    },
    "en": {
     "subtitle": "READY-TO-USE ACRYLIC COATING WITH CORK",
@@ -1557,7 +1630,8 @@
      "value": "< 0.050",
      "label": "Thermal conductivity (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Coarse cork for maximum thermal and acoustic insulation"
    },
    "es": {
     "subtitle": "REVESTIMIENTO ACRÍLICO CON CORCHO, LISTO AL USO",
@@ -1571,7 +1645,8 @@
      "value": "< 0,050",
      "label": "Conductividad térmica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Corcho grueso para el máximo aislamiento térmico y acústico"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS KORKKIPOHJAINEN AKRYYLIPINNOITE",
@@ -1585,7 +1660,8 @@
      "value": "< 0,050",
      "label": "Lämmönjohtavuus (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Karkea korkki parhaaseen lämpö- ja ääneneristykseen"
    },
    "fr": {
     "subtitle": "REVÊTEMENT ACRYLIQUE AU LIÈGE, PRÊT À L'EMPLOI",
@@ -1599,7 +1675,8 @@
      "value": "< 0,050",
      "label": "Conductivité thermique (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Liège épais pour une isolation thermique et acoustique maximale"
    },
    "it": {
     "subtitle": "RIVESTIMENTO ACRILICO AL SUGHERO, PRONTO ALL'USO",
@@ -1613,7 +1690,8 @@
      "value": "< 0,050",
      "label": "Conducibilità termica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sughero grosso per il massimo isolamento termico e acustico"
    },
    "no": {
     "subtitle": "AKRYLBELEGG MED KORK, KLAR TIL BRUK",
@@ -1627,7 +1705,8 @@
      "value": "< 0,050",
      "label": "Varmeledningsevne (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Grov kork for best mulig varme- og lydisolasjon"
    },
    "pl": {
     "subtitle": "AKRYLOWA OKŁADZINA Z KORKIEM, GOTOWA DO UŻYCIA",
@@ -1641,7 +1720,8 @@
      "value": "< 0,050",
      "label": "Przewodność cieplna (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Gruby korek dla maksymalnej izolacji cieplnej i akustycznej"
    }
   },
   "malla-160g": {
@@ -1657,7 +1737,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Maschenweite"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Verstärkt Mikrozement an Wänden und mindert das Rissrisiko"
    },
    "en": {
     "subtitle": "FIBERGLASS MESH FOR REINFORCING MICROCEMENT SYSTEMS",
@@ -1671,7 +1752,8 @@
      "value": "3.5 × 3.8 mm",
      "label": "Mesh size"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Reinforces microcement on walls and reduces the risk of cracks"
    },
    "es": {
     "subtitle": "MALLA DE FIBRA DE VIDRIO PARA REFORZAR SISTEMAS DE MICROCEMENTO",
@@ -1685,7 +1767,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Luz de malla"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Refuerza el microcemento en paredes y reduce el riesgo de fisuras"
    },
    "fi": {
     "subtitle": "LASIKUITUVERKKO MIKROSEMENTTIJÄRJESTELMIEN VAHVISTAMISEEN",
@@ -1699,7 +1782,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Silmäkoko"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vahvistaa seinien mikrosementtiä ja vähentää halkeiluriskiä"
    },
    "fr": {
     "subtitle": "TREILLIS EN FIBRE DE VERRE POUR RENFORCER LE MICROCIMENT",
@@ -1713,7 +1797,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Taille des mailles"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Renforce le microciment au mur et limite le risque de fissures"
    },
    "it": {
     "subtitle": "RETE IN FIBRA DI VETRO PER RINFORZARE I SISTEMI DI MICROCEMENTO",
@@ -1727,7 +1812,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Maglia"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Rinforza il microcemento a parete e riduce il rischio di crepe"
    },
    "no": {
     "subtitle": "GLASSFIBERNETT FOR ARMERING AV MIKROSEMENTSYSTEMER",
@@ -1741,7 +1827,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Maskevidde"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Forsterker mikrosement på vegg og reduserer faren for sprekker"
    },
    "pl": {
     "subtitle": "SIATKA Z WŁÓKNA SZKLANEGO DO WZMACNIANIA MIKROCEMENTU",
@@ -1755,7 +1842,8 @@
      "value": "3,5 × 3,8 mm",
      "label": "Oczko siatki"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Wzmacnia mikrocement na ścianach i ogranicza ryzyko pęknięć"
    }
   },
   "malla-80g": {
@@ -1771,7 +1859,8 @@
      "value": "5 × 5 mm",
      "label": "Maschenweite"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Armierung zwischen den Schichten gegen Rissbildung"
    },
    "en": {
     "subtitle": "FIBERGLASS MESH FOR REINFORCING MICROCEMENT SYSTEMS",
@@ -1785,7 +1874,8 @@
      "value": "5 × 5 mm",
      "label": "Mesh size"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Reinforcement between coats to reduce the risk of cracks"
    },
    "es": {
     "subtitle": "MALLA DE FIBRA DE VIDRIO PARA REFORZAR SISTEMAS DE MICROCEMENTO",
@@ -1799,7 +1889,8 @@
      "value": "5 × 5 mm",
      "label": "Luz de malla"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Refuerzo entre capas para reducir el riesgo de fisuras"
    },
    "fi": {
     "subtitle": "LASIKUITUVERKKO MIKROSEMENTTIJÄRJESTELMIEN VAHVISTAMISEEN",
@@ -1813,7 +1904,8 @@
      "value": "5 × 5 mm",
      "label": "Silmäkoko"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vahvike kerrosten väliin halkeiluriskin vähentämiseksi"
    },
    "fr": {
     "subtitle": "TREILLIS EN FIBRE DE VERRE POUR RENFORCER LE MICROCIMENT",
@@ -1827,7 +1919,8 @@
      "value": "5 × 5 mm",
      "label": "Taille des mailles"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Armature entre les couches contre le risque de fissures"
    },
    "it": {
     "subtitle": "RETE IN FIBRA DI VETRO PER RINFORZARE I SISTEMI DI MICROCEMENTO",
@@ -1841,7 +1934,8 @@
      "value": "5 × 5 mm",
      "label": "Maglia"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Rinforzo tra gli strati per ridurre il rischio di crepe"
    },
    "no": {
     "subtitle": "GLASSFIBERNETT FOR ARMERING AV MIKROSEMENTSYSTEMER",
@@ -1855,7 +1949,8 @@
      "value": "5 × 5 mm",
      "label": "Maskevidde"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Armering mellom lagene mot fare for sprekker"
    },
    "pl": {
     "subtitle": "SIATKA Z WŁÓKNA SZKLANEGO DO WZMACNIANIA MIKROCEMENTU",
@@ -1869,7 +1964,8 @@
      "value": "5 × 5 mm",
      "label": "Oczko siatki"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Zbrojenie między warstwami ograniczające ryzyko pęknięć"
    }
   },
   "metallic-lasur": {
@@ -1885,7 +1981,8 @@
      "value": "50",
      "label": "ml/m² Produkt (je nach Untergrund)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallic-Lasur, die poröse Oberflächen versiegelt"
    },
    "en": {
     "subtitle": "WATER-BASED METALLIC SEALING GLAZE",
@@ -1899,7 +1996,8 @@
      "value": "50",
      "label": "ml/m² of product (depending on the substrate)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallic-effect glaze that seals porous surfaces"
    },
    "es": {
     "subtitle": "VELADURA METÁLICA SELLANTE AL AGUA",
@@ -1913,7 +2011,8 @@
      "value": "50",
      "label": "ml/m² de producto (según soporte)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Veladura de efecto metálico que sella superficies porosas"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN METALLIHOHTOINEN TIIVISTÄVÄ LASUURI",
@@ -1927,7 +2026,8 @@
      "value": "50",
      "label": "ml/m² tuotetta (alustasta riippuen)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallivaikutteinen lasuuri, joka tiivistää huokoiset pinnat"
    },
    "fr": {
     "subtitle": "LASURE MÉTALLIQUE HYDROFUGE À L'EAU",
@@ -1941,7 +2041,8 @@
      "value": "50",
      "label": "ml/m² de produit (selon le support)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Glacis à effet métallique qui scelle les surfaces poreuses"
    },
    "it": {
     "subtitle": "VELATURA METALLICA SIGILLANTE ALL'ACQUA",
@@ -1955,7 +2056,8 @@
      "value": "50",
      "label": "ml/m² di prodotto (a seconda del supporto)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Velatura effetto metallico che sigilla le superfici porose"
    },
    "no": {
     "subtitle": "FORSEGLENDE METALLISK LASUR PÅ VANNBASIS",
@@ -1969,7 +2071,8 @@
      "value": "50",
      "label": "ml/m² produkt (avhengig av underlag)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallisk lasur som forsegler porøse overflater"
    },
    "pl": {
     "subtitle": "METALICZNA LAZURA USZCZELNIAJĄCA NA BAZIE WODY",
@@ -1983,7 +2086,8 @@
      "value": "50",
      "label": "ml/m² produktu (w zależności od podłoża)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Laserunek z efektem metalicznym uszczelniający porowate powierzchnie"
    }
   },
   "mittel-0-2-aqua-mix": {
@@ -2008,7 +2112,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Mittlere Deckschicht im Stuckstil, einlagig für Böden und Wände"
    },
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
@@ -2031,7 +2136,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Medium stucco-style finish in one coat for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -2054,7 +2160,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Acabado medio estucado a una mano para suelos y paredes"
    },
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -2077,7 +2184,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Keskikarkea stukkopinta yhdellä kerralla lattioille ja seinille"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
@@ -2100,7 +2208,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Finition moyenne façon stuc, en une couche, pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
@@ -2123,7 +2232,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Finitura media effetto stucco, a una mano, per pavimenti e pareti"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
@@ -2146,7 +2256,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Middels finish i stukkstil, ett strøk, for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
@@ -2169,7 +2280,8 @@
       "norm": "EN 13501-1",
       "value": "Bfl-s1"
      }
-    ]
+    ],
+    "pitch": "Średnie wykończenie w stylu stiuku, jedna warstwa"
    }
   },
   "mittel-0-2-kork": {
@@ -2185,7 +2297,8 @@
      "value": "< 0,055",
      "label": "Wärmeleitfähigkeit (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Gebrauchsfertiger mittelkörniger Kork für Böden und Wände"
    },
    "en": {
     "subtitle": "READY-TO-USE ACRYLIC COATING WITH CORK",
@@ -2199,7 +2312,8 @@
      "value": "< 0.055",
      "label": "Thermal conductivity (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ready-to-use medium-grain cork for floors and walls"
    },
    "es": {
     "subtitle": "REVESTIMIENTO ACRÍLICO CON CORCHO, LISTO AL USO",
@@ -2213,7 +2327,8 @@
      "value": "< 0,055",
      "label": "Conductividad térmica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Corcho de grano medio listo al uso para suelos y paredes"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS KORKKIPOHJAINEN AKRYYLIPINNOITE",
@@ -2227,7 +2342,8 @@
      "value": "< 0,055",
      "label": "Lämmönjohtavuus (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Käyttövalmis keskikarkea korkki lattioille ja seinille"
    },
    "fr": {
     "subtitle": "REVÊTEMENT ACRYLIQUE AU LIÈGE, PRÊT À L'EMPLOI",
@@ -2241,7 +2357,8 @@
      "value": "< 0,055",
      "label": "Conductivité thermique (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Liège à grain moyen prêt à l’emploi pour sols et murs"
    },
    "it": {
     "subtitle": "RIVESTIMENTO ACRILICO AL SUGHERO, PRONTO ALL'USO",
@@ -2255,7 +2372,8 @@
      "value": "< 0,055",
      "label": "Conducibilità termica (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sughero a grana media pronto all’uso per pavimenti e pareti"
    },
    "no": {
     "subtitle": "AKRYLBELEGG MED KORK, KLAR TIL BRUK",
@@ -2269,7 +2387,8 @@
      "value": "< 0,055",
      "label": "Varmeledningsevne (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Bruksklar middels kornet kork for gulv og vegger"
    },
    "pl": {
     "subtitle": "AKRYLOWA OKŁADZINA Z KORKIEM, GOTOWA DO UŻYCIA",
@@ -2283,7 +2402,8 @@
      "value": "< 0,055",
      "label": "Przewodność cieplna (W/m·K)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Korek średnioziarnisty gotowy do użycia na podłogi i ściany"
    }
   },
   "mittel-direkt-1k": {
@@ -2308,7 +2428,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gebrauchsfertige mittlere Deckschicht für Böden und Wände"
    },
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
@@ -2331,7 +2452,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Ready-to-use medium finish for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
@@ -2354,7 +2476,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Acabado medio listo al uso para suelos y paredes"
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -2377,7 +2500,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Käyttövalmis keskikarkea pinta lattioille ja seinille"
    },
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
@@ -2400,7 +2524,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finition moyenne prête à l’emploi pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
@@ -2423,7 +2548,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finitura media pronta all’uso per pavimenti e pareti"
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
@@ -2446,7 +2572,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Bruksklar middels finish for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
@@ -2469,7 +2596,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Gotowe do użycia średnie wykończenie na podłogi i ściany"
    }
   },
   "mittel-direkt-2k": {
@@ -2490,7 +2618,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Zweikomponentige mittlere Deckschicht mit Härter"
    },
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
@@ -2509,7 +2638,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Two-component medium finish with hardener for floors and walls"
    },
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -2528,7 +2658,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Acabado medio bicomponente con endurecedor para suelos y paredes"
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
@@ -2547,7 +2678,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Kaksikomponenttinen keskikarkea pinta kovettimella"
    },
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
@@ -2566,7 +2698,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finition moyenne bicomposant avec durcisseur pour sols et murs"
    },
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
@@ -2585,7 +2718,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Finitura media bicomponente con indurente"
    },
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
@@ -2604,7 +2738,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Tokomponent middels finish med herder for gulv og vegger"
    },
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
@@ -2623,7 +2758,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": "Dwuskładnikowe średnie wykończenie z utwardzaczem"
    }
   },
   "mittel-direkt-level-2k": {
@@ -2644,7 +2780,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "en": {
     "subtitle": "TWO-COMPONENT SELF-LEVELING MICROCEMENT",
@@ -2663,7 +2800,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "es": {
     "subtitle": "MICROCEMENTO AUTONIVELANTE BICOMPONENTE",
@@ -2682,7 +2820,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN ITSETASOITTUVA MIKROSEMENTTI",
@@ -2701,7 +2840,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "fr": {
     "subtitle": "MICROCIMENT AUTOLISSANT BICOMPOSANT",
@@ -2720,7 +2860,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "it": {
     "subtitle": "MICROCEMENTO AUTOLIVELLANTE BICOMPONENTE",
@@ -2739,7 +2880,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "no": {
     "subtitle": "TOKOMPONENTS SELVUTJEVNENDE MIKROSEMENT",
@@ -2758,7 +2900,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    },
    "pl": {
     "subtitle": "MIKROCEMENT SAMOPOZIOMUJĄCY DWUSKŁADNIKOWY",
@@ -2777,7 +2920,8 @@
       "norm": "EN 13501-1",
       "value": "A1"
      }
-    ]
+    ],
+    "pitch": null
    }
   },
   "protect-aqua-2k": {
@@ -2793,7 +2937,8 @@
      "value": "1 Std.",
      "label": "Grifffest"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Wasserbasierter Lack zum Schutz von Mikrozementflächen"
    },
    "en": {
     "subtitle": "TWO-COMPONENT WATER-BASED ALIPHATIC ACRYLIC VARNISH",
@@ -2807,7 +2952,8 @@
      "value": "1 h",
      "label": "Touch-dry"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Water-based varnish to protect microcement floors and walls"
    },
    "es": {
     "subtitle": "BARNIZ ACRÍLICO ALIFÁTICO BICOMPONENTE AL AGUA",
@@ -2821,7 +2967,8 @@
      "value": "1 h",
      "label": "Secado al tacto"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Barniz al agua para proteger suelos y paredes de microcemento"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN ALIFAATTINEN AKRYYLILAKKA",
@@ -2835,7 +2982,8 @@
      "value": "1 h",
      "label": "Kosketuskuiva"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vesiohenteinen lakka mikrosementtilattioiden ja -seinien suojaksi"
    },
    "fr": {
     "subtitle": "VERNIS ACRYLIQUE ALIPHATIQUE BICOMPOSANT À L'EAU",
@@ -2849,7 +2997,8 @@
      "value": "1 h",
      "label": "Sec au toucher"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vernis à l’eau pour protéger sols et murs en microciment"
    },
    "it": {
     "subtitle": "VERNICE ACRILICA ALIFATICA BICOMPONENTE ALL'ACQUA",
@@ -2863,7 +3012,8 @@
      "value": "1 h",
      "label": "Secco al tatto"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vernice all’acqua per proteggere pavimenti e pareti in microcemento"
    },
    "no": {
     "subtitle": "VANNBASERT ALIFATISK AKRYLLAKK, TO KOMPONENTER",
@@ -2877,7 +3027,8 @@
      "value": "1 t",
      "label": "Berøringstørr"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vannbasert lakk som beskytter mikrosementgulv og -vegger"
    },
    "pl": {
     "subtitle": "WODNY LAKIER AKRYLOWY ALIFATYCZNY 2K",
@@ -2891,7 +3042,8 @@
      "value": "1 h",
      "label": "Sucha na dotyk"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Lakier wodny chroniący podłogi i ściany z mikrocementu"
    }
   },
   "protect-diluent": {
@@ -2907,7 +3059,8 @@
      "value": "0,87 g/cm³",
      "label": "Dichte bei 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": "MEDIUM-SLOW EVAPORATION SOLVENT FOR POLYURETHANES",
@@ -2921,7 +3074,8 @@
      "value": "0.87 g/cm³",
      "label": "Density at 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "es": {
     "subtitle": "DISOLVENTE DE EVAPORACIÓN MEDIA-LENTA PARA POLIURETANOS",
@@ -2935,7 +3089,8 @@
      "value": "0,87 g/cm³",
      "label": "Densidad a 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": "KESKIHIDAS OHENNE POLYURETAANILAKOILLE",
@@ -2949,7 +3104,8 @@
      "value": "0,87 g/cm³",
      "label": "Tiheys 20 °C:ssa"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": "DILUANT À ÉVAPORATION MI-LENTE POUR POLYURÉTHANES",
@@ -2963,7 +3119,8 @@
      "value": "0,87 g/cm³",
      "label": "Masse volumique à 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": "DILUENTE A EVAPORAZIONE MEDIO-LENTA PER POLIURETANI",
@@ -2977,7 +3134,8 @@
      "value": "0,87 g/cm³",
      "label": "Massa volumica a 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": "MIDDELS LANGSOMTGÅENDE TYNNER FOR POLYURETANLAKK",
@@ -2991,7 +3149,8 @@
      "value": "0,87 g/cm³",
      "label": "Densitet ved 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": "ROZCIEŃCZALNIK ŚREDNIO-WOLNOSCHNĄCY DO POLIURETANÓW",
@@ -3005,7 +3164,8 @@
      "value": "0,87 g/cm³",
      "label": "Gęstość w 20 °C"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "protect-repel": {
@@ -3021,7 +3181,8 @@
      "value": "1:14",
      "label": "Verdünnung mit Wasser (Teile)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Wasser- und ölabweisend für Stein, Mörtel und Ziegel"
    },
    "en": {
     "subtitle": "WATER-BASED WATER- AND OIL-REPELLENT FOR STONE AND MORTAR",
@@ -3035,7 +3196,8 @@
      "value": "1:14",
      "label": "Dilution in water (parts)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repels water and oil on stone, mortar and brick"
    },
    "es": {
     "subtitle": "HIDRO-OLEOFUGANTE DE BASE AGUA PARA PIEDRA Y MORTERO",
@@ -3049,7 +3211,8 @@
      "value": "1:14",
      "label": "Dilución en agua (partes)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repele el agua y el aceite en piedra, mortero y ladrillo"
    },
    "fi": {
     "subtitle": "VETTÄ JA ÖLJYÄ HYLKIVÄ VESIPOHJAINEN SUOJA-AINE KIVELLE",
@@ -3063,7 +3226,8 @@
      "value": "1:14",
      "label": "Vesilaimennus (osaa)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Hylkii vettä ja öljyä kivessä, laastissa ja tiilessä"
    },
    "fr": {
     "subtitle": "HYDRO-OLÉOFUGE À BASE D'EAU POUR PIERRE ET MORTIER",
@@ -3077,7 +3241,8 @@
      "value": "1:14",
      "label": "Dilution dans l'eau (parties)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Hydrofuge et oléofuge pour pierre, mortier et brique"
    },
    "it": {
     "subtitle": "IDRO-OLEOREPELLENTE ALL'ACQUA PER PIETRA E MALTA",
@@ -3091,7 +3256,8 @@
      "value": "1:14",
      "label": "Diluizione in acqua (parti)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Idro-oleorepellente per pietra, malta e mattone"
    },
    "no": {
     "subtitle": "VANN- OG OLJEAVVISENDE IMPREGNERING FOR STEIN OG MØRTEL",
@@ -3105,7 +3271,8 @@
      "value": "1:14",
      "label": "Fortynning med vann (deler)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Avviser vann og olje på stein, mørtel og tegl"
    },
    "pl": {
     "subtitle": "WODNY ŚRODEK HYDRO- I OLEOFOBOWY DO KAMIENIA I ZAPRAWY",
@@ -3119,7 +3286,8 @@
      "value": "1:14",
      "label": "Rozcieńczenie wodą (części)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Odpycha wodę i olej z kamienia, zaprawy i cegły"
    }
   },
   "protect-sanitary-2k": {
@@ -3135,7 +3303,8 @@
      "value": "4:1",
      "label": "Mischungsverhältnis nach Gewicht (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": "TWO-COMPONENT SOLVENT-FREE EPOXY COATING",
@@ -3149,7 +3318,8 @@
      "value": "4:1",
      "label": "Mixing ratio by weight (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "es": {
     "subtitle": "REVESTIMIENTO EPOXI BICOMPONENTE SIN DISOLVENTE",
@@ -3163,7 +3333,8 @@
      "value": "4:1",
      "label": "Proporción de mezcla en peso (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": "LIUOTTIMETON 2K-EPOKSIPINNOITE LATTIOILLE",
@@ -3177,7 +3348,8 @@
      "value": "4:1",
      "label": "Sekoitussuhde painosta (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": "REVÊTEMENT ÉPOXY BICOMPOSANT SANS SOLVANT",
@@ -3191,7 +3363,8 @@
      "value": "4:1",
      "label": "Rapport de mélange en poids (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": "RIVESTIMENTO EPOSSIDICO BICOMPONENTE SENZA SOLVENTI",
@@ -3205,7 +3378,8 @@
      "value": "4:1",
      "label": "Rapporto di miscelazione in peso (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": "LØSEMIDDELFRITT TOKOMPONENTS EPOKSYBELEGG",
@@ -3219,7 +3393,8 @@
      "value": "4:1",
      "label": "Blandingsforhold etter vekt (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": "BEZROZPUSZCZALNIKOWA POWŁOKA EPOKSYDOWA 2K",
@@ -3233,7 +3408,8 @@
      "value": "4:1",
      "label": "Proporcja mieszania wagowo (A:B)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-color-lab": {
@@ -3249,7 +3425,8 @@
      "value": "50",
      "label": "NCS-Farben in Farbkarte"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmente zum Einfärben von Zement-Mikrozement und -Mörteln"
    },
    "en": {
     "subtitle": "PIGMENT PASTES FOR MORTARS AND MICROCEMENTS",
@@ -3263,7 +3440,8 @@
      "value": "50",
      "label": "NCS colours in the chart"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigments to colour your Zement microcement and mortars"
    },
    "es": {
     "subtitle": "PASTAS PIGMENTARIAS PARA MORTEROS Y MICROCEMENTOS",
@@ -3277,7 +3455,8 @@
      "value": "50",
      "label": "Colores NCS en carta"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmentos para dar color a tu microcemento y morteros Zement"
    },
    "fi": {
     "subtitle": "PIGMENTTITAHNAT LAASTEILLE JA MIKROSEMENTEILLE",
@@ -3291,7 +3470,8 @@
      "value": "50",
      "label": "NCS-sävyä värikartassa"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmentit Zement-mikrosementin ja -laastien sävyttämiseen"
    },
    "fr": {
     "subtitle": "PÂTES PIGMENTAIRES POUR MORTIERS ET MICROCIMENTS",
@@ -3305,7 +3485,8 @@
      "value": "50",
      "label": "Couleurs NCS au nuancier"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigments pour colorer le microciment et les mortiers Zement"
    },
    "it": {
     "subtitle": "PASTE PIGMENTARIE PER MALTE E MICROCEMENTI",
@@ -3319,7 +3500,8 @@
      "value": "50",
      "label": "Colori NCS in cartella"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmenti per colorare microcemento e malte Zement"
    },
    "no": {
     "subtitle": "PIGMENTPASTAER FOR MØRTEL OG MIKROSEMENT",
@@ -3333,7 +3515,8 @@
      "value": "50",
      "label": "NCS-farger i fargekartet"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmenter for å farge Zement-mikrosement og -mørtler"
    },
    "pl": {
     "subtitle": "PASTY PIGMENTOWE DO ZAPRAW I MIKROCEMENTÓW",
@@ -3347,7 +3530,8 @@
      "value": "50",
      "label": "Kolorów NCS w karcie"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pigmenty do barwienia mikrocementu i zapraw Zement"
    }
   },
   "zement-dune-fix": {
@@ -3363,7 +3547,8 @@
      "value": "7 %",
      "label": "Bezogen auf das Zuschlaggewicht"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": "BINDER RESIN FOR THE ZEMENT DUNE SAND COATING",
@@ -3377,7 +3562,8 @@
      "value": "7 %",
      "label": "Of the aggregate weight"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "es": {
     "subtitle": "RESINA AGLUTINANTE PARA EL REVESTIMIENTO DE ARENA ZEMENT DUNE",
@@ -3391,7 +3577,8 @@
      "value": "7 %",
      "label": "Sobre el peso del árido"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": "SIDEAINEHARTSI ZEMENT DUNE -HIEKKAPINNOITTEELLE",
@@ -3405,7 +3592,8 @@
      "value": "7 %",
      "label": "Kiviaineksen painosta"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": "RÉSINE LIANTE POUR LE REVÊTEMENT DE SABLE ZEMENT DUNE",
@@ -3419,7 +3607,8 @@
      "value": "7 %",
      "label": "Du poids du granulat"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": "RESINA LEGANTE PER IL RIVESTIMENTO DI SABBIA ZEMENT DUNE",
@@ -3433,7 +3622,8 @@
      "value": "7 %",
      "label": "Sul peso dell'aggregato"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": "BINDEHARPIKS FOR SANDBELEGGET ZEMENT DUNE",
@@ -3447,7 +3637,8 @@
      "value": "7 %",
      "label": "Av tilslagets vekt"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": "ŻYWICA WIĄŻĄCA DO OKŁADZINY PIASKOWEJ ZEMENT DUNE",
@@ -3461,7 +3652,8 @@
      "value": "7 %",
      "label": "Masy kruszywa"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-dune": {
@@ -3477,7 +3669,8 @@
      "value": "3-5 mm",
      "label": "Schichtdicke in einer Lage"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sandbelag für Strandbecken, witterungsbeständig"
    },
    "en": {
     "subtitle": "NATURAL SAND COATING FOR BEACH-STYLE SWIMMING POOLS",
@@ -3491,7 +3684,8 @@
      "value": "3-5 mm",
      "label": "Thickness in a single coat"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sand finish for beach-style pools, weather resistant"
    },
    "es": {
     "subtitle": "REVESTIMIENTO DE ARENA NATURAL PARA PISCINAS TIPO PLAYA",
@@ -3505,7 +3699,8 @@
      "value": "3-5 mm",
      "label": "Espesor en una sola capa"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Arena para piscinas tipo playa, resistente a la intemperie"
    },
    "fi": {
     "subtitle": "LUONNONHIEKKAPINNOITE RANTATYYLISILLE UIMA-ALTAILLE",
@@ -3519,7 +3714,8 @@
      "value": "3-5 mm",
      "label": "Paksuus yhdellä kerroksella"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Hiekkapinnoite rantamallisiin altaisiin, säänkestävä"
    },
    "fr": {
     "subtitle": "REVÊTEMENT DE SABLE NATUREL POUR PISCINES DE TYPE PLAGE",
@@ -3533,7 +3729,8 @@
      "value": "3-5 mm",
      "label": "Épaisseur en une seule couche"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Revêtement de sable pour piscines plage, résistant aux intempéries"
    },
    "it": {
     "subtitle": "RIVESTIMENTO DI SABBIA NATURALE PER PISCINE IN STILE SPIAGGIA",
@@ -3547,7 +3744,8 @@
      "value": "3-5 mm",
      "label": "Spessore in una sola mano"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Rivestimento in sabbia per piscine a spiaggia, resistente"
    },
    "no": {
     "subtitle": "NATURLIG SANDBELEGG FOR BASSENGER I STRANDSTIL",
@@ -3561,7 +3759,8 @@
      "value": "3-5 mm",
      "label": "Tykkelse i ett lag"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sandbelegg for strandbasseng, værbestandig"
    },
    "pl": {
     "subtitle": "NATURALNA OKŁADZINA PIASKOWA DO BASENÓW TYPU PLAŻOWEGO",
@@ -3575,7 +3774,8 @@
      "value": "3-5 mm",
      "label": "Grubość w jednej warstwie"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Piaskowa okładzina do basenów plażowych, odporna na pogodę"
    }
   },
   "zement-flex-sanitary": {
@@ -3591,7 +3791,8 @@
      "value": "60 Min.",
      "label": "Verarbeitungszeit"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Dichtet Duschen, Bäder und Pools vor dem Belag ab"
    },
    "en": {
     "subtitle": "TWO-COMPONENT FLEXIBLE WATERPROOF CEMENTITIOUS MORTAR",
@@ -3605,7 +3806,8 @@
      "value": "60 min",
      "label": "Pot life"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Waterproofs showers, bathrooms and pools before the finish"
    },
    "es": {
     "subtitle": "MORTERO CEMENTOSO FLEXIBLE E IMPERMEABLE BICOMPONENTE",
@@ -3619,7 +3821,8 @@
      "value": "60 min",
      "label": "Vida de la mezcla"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Impermeabiliza duchas, baños y piscinas antes del revestimiento"
    },
    "fi": {
     "subtitle": "JOUSTAVA VEDENPITÄVÄ 2K-SEMENTTILAASTI",
@@ -3633,7 +3836,8 @@
      "value": "60 min",
      "label": "Käyttöaika"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Vedeneristää suihkut, kylpyhuoneet ja altaat ennen pinnoitetta"
    },
    "fr": {
     "subtitle": "MORTIER-CIMENT SOUPLE IMPERMÉABLE BICOMPOSANT",
@@ -3647,7 +3851,8 @@
      "value": "60 min",
      "label": "Durée de vie du mélange"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Imperméabilise douches, salles de bains et piscines"
    },
    "it": {
     "subtitle": "MALTA CEMENTIZIA FLESSIBILE IMPERMEABILE BICOMPONENTE",
@@ -3661,7 +3866,8 @@
      "value": "60 min",
      "label": "Vita utile dell'impasto"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Impermeabilizza docce, bagni e piscine prima del rivestimento"
    },
    "no": {
     "subtitle": "FLEKSIBEL, VANNTETT SEMENTMØRTEL, TO KOMPONENTER",
@@ -3675,7 +3881,8 @@
      "value": "60 min",
      "label": "Brukstid"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Tetter dusjer, bad og basseng før belegget"
    },
    "pl": {
     "subtitle": "ELASTYCZNA, WODOSZCZELNA ZAPRAWA CEMENTOWA 2K",
@@ -3689,7 +3896,8 @@
      "value": "60 min",
      "label": "Czas użyteczności mieszanki"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Uszczelnia prysznice, łazienki i baseny przed okładziną"
    }
   },
   "zement-latex-flex": {
@@ -3705,7 +3913,8 @@
      "value": "1:1",
      "label": "Max. Verdünnung mit Wasser"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Festigt den Untergrund und verbessert die Haftung des Mörtels"
    },
    "en": {
     "subtitle": "AQUEOUS DISPERSION BINDER FOR CONSOLIDATING AND BONDING SUBSTRATES",
@@ -3719,7 +3928,8 @@
      "value": "1:1",
      "label": "Max. dilution with water"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Consolidates the substrate and improves mortar bonding"
    },
    "es": {
     "subtitle": "LIGANTE EN DISPERSIÓN ACUOSA PARA CONSOLIDAR Y ANCLAR SOPORTES",
@@ -3733,7 +3943,8 @@
      "value": "1:1",
      "label": "Dilución máx. con agua"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Consolida el soporte y mejora el anclaje de tus morteros"
    },
    "fi": {
     "subtitle": "SIDEAINE-DISPERSIO ALUSTAN LUJITTAMISEEN JA TARTUNNAN PARANTAMISEEN",
@@ -3747,7 +3958,8 @@
      "value": "1:1",
      "label": "Enim. laimennus vedellä"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Lujittaa alustaa ja parantaa laastin tartuntaa"
    },
    "fr": {
     "subtitle": "LIANT EN DISPERSION AQUEUSE POUR CONSOLIDER ET FIXER LES SUPPORTS",
@@ -3761,7 +3973,8 @@
      "value": "1:1",
      "label": "Dilution max. à l'eau"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Consolide le support et améliore l’accroche des mortiers"
    },
    "it": {
     "subtitle": "LEGANTE IN DISPERSIONE ACQUOSA PER CONSOLIDARE E ANCORARE I SUPPORTI",
@@ -3775,7 +3988,8 @@
      "value": "1:1",
      "label": "Diluizione max. in acqua"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Consolida il supporto e migliora l’aggrappo delle malte"
    },
    "no": {
     "subtitle": "VANDIG BINDEMIDDEL FOR KONSOLIDERING OG HEFT PÅ UNDERLAG",
@@ -3789,7 +4003,8 @@
      "value": "1:1",
      "label": "Maks. vannfortynning"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Konsoliderer underlaget og gir mørtelen bedre heft"
    },
    "pl": {
     "subtitle": "ŻYWICA W DYSPERSJI WODNEJ DO WZMACNIANIA I KOTWIENIA PODŁOŻY",
@@ -3803,7 +4018,8 @@
      "value": "1:1",
      "label": "Maks. rozcieńczenie wodą"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Wzmacnia podłoże i poprawia przyczepność zapraw"
    }
   },
   "zement-latex": {
@@ -3819,7 +4035,8 @@
      "value": "3-5 Std.",
      "label": "Verarbeitungszeit der Mischung"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": "ACRYLIC DISPERSION RESIN FOR TWO-COMPONENT MICROCEMENTS",
@@ -3833,7 +4050,8 @@
      "value": "3-5 h",
      "label": "Pot life"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "es": {
     "subtitle": "RESINA ACRÍLICA EN DISPERSIÓN PARA MICROCEMENTOS BICOMPONENTES",
@@ -3847,7 +4065,8 @@
      "value": "3-5 h",
      "label": "Vida de la mezcla"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": "AKRYYLIHARTSIDISPERSIO KAKSIKOMPONENTTISILLE MIKROSEMENTEILLE",
@@ -3861,7 +4080,8 @@
      "value": "3–5 h",
      "label": "Käyttöaika"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": "RÉSINE ACRYLIQUE EN DISPERSION POUR MICROCIMENTS BICOMPOSANTS",
@@ -3875,7 +4095,8 @@
      "value": "3-5 h",
      "label": "Durée de vie du mélange"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": "RESINA ACRILICA IN DISPERSIONE PER MICROCEMENTI BICOMPONENTI",
@@ -3889,7 +4110,8 @@
      "value": "3-5 h",
      "label": "Durata della miscela"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": "AKRYLDISPERSJON FOR TOKOMPONENTS MIKROSEMENT",
@@ -3903,7 +4125,8 @@
      "value": "3-5 t",
      "label": "Brukstid etter blanding"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": "DYSPERSJA AKRYLOWA DO MIKROCEMENTÓW DWUSKŁADNIKOWYCH",
@@ -3917,7 +4140,8 @@
      "value": "3-5 h",
      "label": "Czas przydatności mieszanki"
     },
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-metallic": {
@@ -3933,7 +4157,8 @@
      "value": "50",
      "label": "ml/m² Produkt (je nach Untergrund)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallic-Finish, der vor Wasser und Ölflecken schützt"
    },
    "en": {
     "subtitle": "WATER-BASED METALLIC SEALING GLAZE",
@@ -3947,7 +4172,8 @@
      "value": "50",
      "label": "ml/m² of product (depending on the substrate)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallic finish that protects against water and oil stains"
    },
    "es": {
     "subtitle": "VELADURA METÁLICA SELLANTE AL AGUA",
@@ -3961,7 +4187,8 @@
      "value": "50",
      "label": "ml/m² de producto (según soporte)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Acabado metálico que protege del agua y de las manchas de aceite"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN METALLIHOHTOINEN TIIVISTÄVÄ LASUURI",
@@ -3975,7 +4202,8 @@
      "value": "50",
      "label": "ml/m² tuotetta (alustasta riippuen)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallipinta, joka suojaa vedeltä ja öljytahroilta"
    },
    "fr": {
     "subtitle": "LASURE MÉTALLIQUE HYDROFUGE À L'EAU",
@@ -3989,7 +4217,8 @@
      "value": "50",
      "label": "ml/m² de produit (selon le support)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Finition métallique qui protège de l’eau et des taches d’huile"
    },
    "it": {
     "subtitle": "VELATURA METALLICA SIGILLANTE ALL'ACQUA",
@@ -4003,7 +4232,8 @@
      "value": "50",
      "label": "ml/m² di prodotto (a seconda del supporto)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Finitura metallica che protegge da acqua e macchie d’olio"
    },
    "no": {
     "subtitle": "FORSEGLENDE METALLISK LASUR PÅ VANNBASIS",
@@ -4017,7 +4247,8 @@
      "value": "50",
      "label": "ml/m² produkt (avhengig av underlag)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metallisk finish som beskytter mot vann og oljeflekker"
    },
    "pl": {
     "subtitle": "METALICZNA LAZURA USZCZELNIAJĄCA NA BAZIE WODY",
@@ -4031,7 +4262,8 @@
      "value": "50",
      "label": "ml/m² produktu (w zależności od podłoża)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Metaliczne wykończenie chroniące przed wodą i plamami oleju"
    }
   },
   "zement-prime-grip": {
@@ -4047,7 +4279,8 @@
      "value": "60 %",
      "label": "Feststoffgehalt"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Verleiht Mörteln und Dichtstoffen Elastizität und Haftung"
    },
    "en": {
     "subtitle": "WATER-BASED ACRYLIC DISPERSION FOR PRIMING AND MORTAR MODIFICATION",
@@ -4061,7 +4294,8 @@
      "value": "60 %",
      "label": "Solids content"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Adds elasticity and adhesion to mortars and sealants"
    },
    "es": {
     "subtitle": "DISPERSIÓN ACRÍLICA AL AGUA PARA IMPRIMACIÓN Y MORTEROS",
@@ -4075,7 +4309,8 @@
      "value": "60 %",
      "label": "Contenido en sólidos"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Aporta elasticidad y adherencia a morteros y sellantes"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN AKRYYLIDISPERSIO POHJUSTEEKSI JA LAASTIEN MUUNTELUUN",
@@ -4089,7 +4324,8 @@
      "value": "60 %",
      "label": "Kuiva-ainepitoisuus"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Tuo laasteihin ja tiivisteisiin joustavuutta ja tartuntaa"
    },
    "fr": {
     "subtitle": "DISPERSION ACRYLIQUE À L'EAU POUR PRIMAIRE ET MORTIERS",
@@ -4103,7 +4339,8 @@
      "value": "60 %",
      "label": "Extrait sec"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Apporte élasticité et adhérence aux mortiers et mastics"
    },
    "it": {
     "subtitle": "DISPERSIONE ACRILICA ALL'ACQUA PER PRIMER E MODIFICA DELLE MALTE",
@@ -4117,7 +4354,8 @@
      "value": "60 %",
      "label": "Contenuto di solidi"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Dà elasticità e adesione a malte e sigillanti"
    },
    "no": {
     "subtitle": "VANNBASERT AKRYLDISPERSJON FOR GRUNNING OG MODIFISERING AV MØRTLER",
@@ -4131,7 +4369,8 @@
      "value": "60 %",
      "label": "Tørrstoffinnhold"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Gir mørtler og tetningsmasser elastisitet og heft"
    },
    "pl": {
     "subtitle": "DYSPERSJA AKRYLOWA NA BAZIE WODY DO GRUNTOWANIA I MODYFIKACJI ZAPRAW",
@@ -4145,7 +4384,8 @@
      "value": "60 %",
      "label": "Zawartość części stałych"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Nadaje zaprawom i uszczelniaczom elastyczność i przyczepność"
    }
   },
   "zement-prime-tack": {
@@ -4161,7 +4401,8 @@
      "value": "60 %",
      "label": "Feststoffgehalt"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Acrylbindemittel für flexible Mörtel und Rissabdichtung"
    },
    "en": {
     "subtitle": "WATER-BASED ACRYLIC DISPERSION FOR PRIMING AND MORTAR MODIFICATION",
@@ -4175,7 +4416,8 @@
      "value": "60 %",
      "label": "Solids content"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Acrylic binder for flexible mortars and crack sealing"
    },
    "es": {
     "subtitle": "DISPERSIÓN ACRÍLICA AL AGUA PARA IMPRIMACIÓN Y MORTEROS",
@@ -4189,7 +4431,8 @@
      "value": "60 %",
      "label": "Contenido en sólidos"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ligante acrílico para morteros flexibles y sellado de grietas"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN AKRYYLIDISPERSIO POHJUSTEEKSI JA LAASTIEN MUUNTELUUN",
@@ -4203,7 +4446,8 @@
      "value": "60 %",
      "label": "Kuiva-ainepitoisuus"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Akryylisideaine joustaviin laasteihin ja halkeamien tiivistykseen"
    },
    "fr": {
     "subtitle": "DISPERSION ACRYLIQUE À L'EAU POUR PRIMAIRE ET MORTIERS",
@@ -4217,7 +4461,8 @@
      "value": "60 %",
      "label": "Extrait sec"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Liant acrylique pour mortiers souples et colmatage de fissures"
    },
    "it": {
     "subtitle": "DISPERSIONE ACRILICA ALL'ACQUA PER PRIMER E MODIFICA DELLE MALTE",
@@ -4231,7 +4476,8 @@
      "value": "60 %",
      "label": "Contenuto di solidi"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Legante acrilico per malte flessibili e sigillatura di crepe"
    },
    "no": {
     "subtitle": "VANNBASERT AKRYLDISPERSJON FOR GRUNNING OG MODIFISERING AV MØRTLER",
@@ -4245,7 +4491,8 @@
      "value": "60 %",
      "label": "Tørrstoffinnhold"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Akrylbindemiddel for fleksible mørtler og tetting av sprekker"
    },
    "pl": {
     "subtitle": "DYSPERSJA AKRYLOWA NA BAZIE WODY DO GRUNTOWANIA I MODYFIKACJI ZAPRAW",
@@ -4259,7 +4506,8 @@
      "value": "60 %",
      "label": "Zawartość części stałych"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Spoiwo akrylowe do elastycznych zapraw i uszczelniania pęknięć"
    }
   },
   "zement-prime": {
@@ -4275,7 +4523,8 @@
      "value": "1 Std.",
      "label": "Grifffest (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Versiegelt den Untergrund für eine gute Haftung des Mikrozements"
    },
    "en": {
     "subtitle": "WATER-BASED SEALING AND CONSOLIDATING PRIMER",
@@ -4289,7 +4538,8 @@
      "value": "1 h",
      "label": "Touch dry (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Seals the substrate so the microcement bonds well"
    },
    "es": {
     "subtitle": "IMPRIMACIÓN SELLADORA Y CONSOLIDANTE AL AGUA",
@@ -4303,7 +4553,8 @@
      "value": "1 h",
      "label": "Secado al tacto (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sella el soporte y lo prepara para que el microcemento agarre bien"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN TIIVISTÄVÄ JA LUJITTAVA POHJUSTE",
@@ -4317,7 +4568,8 @@
      "value": "1 h",
      "label": "Kosketuskuiva (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Tiivistää alustan, jotta mikrosementti tarttuu hyvin"
    },
    "fr": {
     "subtitle": "PRIMAIRE D'ACCROCHAGE ET CONSOLIDANT À L'EAU",
@@ -4331,7 +4583,8 @@
      "value": "1 h",
      "label": "Sec au toucher (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Scelle le support pour une bonne accroche du microciment"
    },
    "it": {
     "subtitle": "PRIMER SIGILLANTE E CONSOLIDANTE ALL'ACQUA",
@@ -4345,7 +4598,8 @@
      "value": "1 h",
      "label": "Asciutto al tatto (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sigilla il supporto perché il microcemento aderisca bene"
    },
    "no": {
     "subtitle": "FORSEGLENDE OG KONSOLIDERENDE PRIMER PÅ VANNBASIS",
@@ -4359,7 +4613,8 @@
      "value": "1 t",
      "label": "Berøringstørr (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Forsegler underlaget så mikrosementen fester godt"
    },
    "pl": {
     "subtitle": "GRUNT USZCZELNIAJĄCO-WZMACNIAJĄCY NA BAZIE WODY",
@@ -4373,7 +4628,8 @@
      "value": "1 h",
      "label": "Suchość na dotyk (20 °C)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Uszczelnia podłoże, by mikrocement dobrze się trzymał"
    }
   },
   "zement-quartz-sand": {
@@ -4389,7 +4645,8 @@
      "value": "> 99 %",
      "label": "SiO₂-Gehalt"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Quarzsand zum Einstreuen für rutschhemmende Oberflächen"
    },
    "en": {
     "subtitle": "PURE, DRY QUARTZ SAND, 0.6 MM GRAIN SIZE",
@@ -4403,7 +4660,8 @@
      "value": "> 99 %",
      "label": "Silica content (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Quartz sand to broadcast for anti-slip finishes"
    },
    "es": {
     "subtitle": "ARENA DE CUARZO PURA Y SECA, GRANULOMETRÍA 0,6 MM",
@@ -4417,7 +4675,8 @@
      "value": "> 99 %",
      "label": "Contenido en sílice (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Arena de cuarzo para espolvorear y lograr acabados antideslizantes"
    },
    "fi": {
     "subtitle": "PUHDAS, KUIVA KVARTSIHIEKKA, RAEKOKO 0,6 MM",
@@ -4431,7 +4690,8 @@
      "value": "> 99 %",
      "label": "Piidioksidipitoisuus (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Kvartsihiekka sirotteluun liukuesteisiin pintoihin"
    },
    "fr": {
     "subtitle": "SABLE DE QUARTZ PUR ET SEC, GRANULOMÉTRIE 0,6 MM",
@@ -4445,7 +4705,8 @@
      "value": "> 99 %",
      "label": "Teneur en silice (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sable de quartz à saupoudrer pour des finitions antidérapantes"
    },
    "it": {
     "subtitle": "SABBIA DI QUARZO PURA E SECCA, GRANULOMETRIA 0,6 MM",
@@ -4459,7 +4720,8 @@
      "value": "> 99 %",
      "label": "Contenuto di silice (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Sabbia di quarzo da spolverare per finiture antiscivolo"
    },
    "no": {
     "subtitle": "REN, TØRR KVARTSSAND, KORNSTØRRELSE 0,6 MM",
@@ -4473,7 +4735,8 @@
      "value": "> 99 %",
      "label": "Silikainnhold (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Kvartssand til avstrøing for sklisikre overflater"
    },
    "pl": {
     "subtitle": "CZYSTY, SUCHY PIASEK KWARCOWY, UZIARNIENIE 0,6 MM",
@@ -4487,7 +4750,8 @@
      "value": "> 99 %",
      "label": "Zawartość krzemionki (SiO₂)"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Piasek kwarcowy do posypki na powierzchnie antypoślizgowe"
    }
   },
   "zement-repair-10": {
@@ -4503,7 +4767,8 @@
      "value": "> 40 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repariert beschädigte Untergründe und gleicht Unebenheiten aus"
    },
    "en": {
     "subtitle": "COMPRESSIVE-STRENGTH REPAIR AND LEVELLING MORTAR",
@@ -4517,7 +4782,8 @@
      "value": "> 40 MPa",
      "label": "Compressive strength, 28 d"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repairs damaged substrates and corrects unevenness before microcement"
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN RESISTENTE A COMPRESIÓN",
@@ -4531,7 +4797,8 @@
      "value": "> 40 MPa",
      "label": "Compresión a 28 días"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repara soportes dañados y corrige desniveles antes del microcemento"
    },
    "fi": {
     "subtitle": "PURISTUSLUJUUDELTAAN LUJA KORJAUS- JA TASAUSLAASTI",
@@ -4545,7 +4812,8 @@
      "value": "> 40 MPa",
      "label": "Puristuslujuus 28 vrk"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Korjaa vaurioituneet alustat ja tasoittaa epätasaisuudet"
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ RÉSISTANT À LA COMPRESSION",
@@ -4559,7 +4827,8 @@
      "value": "> 40 MPa",
      "label": "Compression à 28 jours"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Répare les supports abîmés et corrige les irrégularités"
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO RESISTENTE A COMPRESSIONE",
@@ -4573,7 +4842,8 @@
      "value": "> 40 MPa",
      "label": "Compressione a 28 giorni"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ripara i supporti danneggiati e corregge i dislivelli"
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL, TRYKKFAST",
@@ -4587,7 +4857,8 @@
      "value": "> 40 MPa",
      "label": "Trykkfasthet etter 28 døgn"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Reparerer skadet underlag og retter opp ujevnheter"
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA ODPORNA NA ŚCISKANIE",
@@ -4601,7 +4872,8 @@
      "value": "> 40 MPa",
      "label": "Ściskanie po 28 dniach"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Naprawia uszkodzone podłoża i wyrównuje nierówności"
    }
   },
   "zement-repair-20": {
@@ -4617,7 +4889,8 @@
      "value": "> 50 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repariert und nivelliert Untergründe, die mehr Schichtdicke brauchen"
    },
    "en": {
     "subtitle": "HIGH-BUILD REPAIR AND LEVELLING MORTAR",
@@ -4631,7 +4904,8 @@
      "value": "> 50 MPa",
      "label": "Compressive strength, 28 d"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repairs and levels damaged substrates that need a thicker coat"
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN DE GRAN ESPESOR",
@@ -4645,7 +4919,8 @@
      "value": "> 50 MPa",
      "label": "Compresión a 28 días"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repara y nivela soportes dañados que piden más espesor"
    },
    "fi": {
     "subtitle": "PAKSUKERROKSINEN KORJAUS- JA TASAUSLAASTI",
@@ -4659,7 +4934,8 @@
      "value": "> 50 MPa",
      "label": "Puristuslujuus 28 vrk"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Korjaa ja tasoittaa alustat, jotka vaativat paksumman kerroksen"
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ DE FORTE ÉPAISSEUR",
@@ -4673,7 +4949,8 @@
      "value": "> 50 MPa",
      "label": "Compression à 28 jours"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Répare et nivelle les supports qui demandent plus d’épaisseur"
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO DI GRANDE SPESSORE",
@@ -4687,7 +4964,8 @@
      "value": "> 50 MPa",
      "label": "Compressione a 28 giorni"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ripara e livella supporti che richiedono più spessore"
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL FOR STORE TYKKELSER",
@@ -4701,7 +4979,8 @@
      "value": "> 50 MPa",
      "label": "Trykkfasthet etter 28 døgn"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Reparerer og avretter underlag som trenger tykkere lag"
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA DO GRUBYCH WARSTW",
@@ -4715,7 +4994,8 @@
      "value": "> 50 MPa",
      "label": "Ściskanie po 28 dniach"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Naprawia i wyrównuje podłoża wymagające grubszej warstwy"
    }
   },
   "zement-repair-40": {
@@ -4731,7 +5011,8 @@
      "value": "> 60 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repariert und nivelliert Untergründe mit sehr großen Unebenheiten"
    },
    "en": {
     "subtitle": "VERY HIGH-BUILD REPAIR AND LEVELLING MORTAR",
@@ -4745,7 +5026,8 @@
      "value": "> 60 MPa",
      "label": "Compressive strength, 28 d"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repairs and levels substrates with very large unevenness"
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN DE MUY GRAN ESPESOR",
@@ -4759,7 +5041,8 @@
      "value": "> 60 MPa",
      "label": "Compresión a 28 días"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Repara y nivela soportes con desniveles muy grandes"
    },
    "fi": {
     "subtitle": "ERITTÄIN PAKSUKERROKSINEN KORJAUS- JA TASAUSLAASTI",
@@ -4773,7 +5056,8 @@
      "value": "> 60 MPa",
      "label": "Puristuslujuus 28 vrk"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Korjaa ja tasoittaa hyvin epätasaiset alustat"
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ DE TRÈS FORTE ÉPAISSEUR",
@@ -4787,7 +5071,8 @@
      "value": "> 60 MPa",
      "label": "Compression à 28 jours"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Répare et nivelle les supports très irréguliers"
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO DI GRANDISSIMO SPESSORE",
@@ -4801,7 +5086,8 @@
      "value": "> 60 MPa",
      "label": "Compressione a 28 giorni"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Ripara e livella supporti con dislivelli molto grandi"
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL FOR SVÆRT STORE TYKKELSER",
@@ -4815,7 +5101,8 @@
      "value": "> 60 MPa",
      "label": "Trykkfasthet etter 28 døgn"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Reparerer og avretter underlag med svært store ujevnheter"
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA DO BARDZO GRUBYCH WARSTW",
@@ -4829,7 +5116,8 @@
      "value": "> 60 MPa",
      "label": "Ściskanie po 28 dniach"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Naprawia i wyrównuje podłoża z bardzo dużymi nierównościami"
    }
   },
   "zement-seal-pore": {
@@ -4845,7 +5133,8 @@
      "value": "1 Std.",
      "label": "Grifffest"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Porenfüller, der saugfähige Flächen versiegelt und festigt"
    },
    "en": {
     "subtitle": "WATER-BASED ALIPHATIC ACRYLIC SEALER FOR FLOORS",
@@ -4859,7 +5148,8 @@
      "value": "1 h",
      "label": "Touch-dry"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Pore sealer that seals and consolidates absorbent surfaces"
    },
    "es": {
     "subtitle": "SELLADOR ACRÍLICO ALIFÁTICO AL AGUA PARA PAVIMENTOS",
@@ -4873,7 +5163,8 @@
      "value": "1 h",
      "label": "Secado al tacto"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Tapaporos que sella y consolida superficies absorbentes"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN ALIFAATTINEN AKRYYLITIIVISTYSAINE LATTIOILLE",
@@ -4887,7 +5178,8 @@
      "value": "1 h",
      "label": "Kosketuskuiva"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Huokostiiviste, joka tiivistää ja lujittaa imukykyiset pinnat"
    },
    "fr": {
     "subtitle": "SCELLANT ACRYLIQUE ALIPHATIQUE À L'EAU POUR SOLS",
@@ -4901,7 +5193,8 @@
      "value": "1 h",
      "label": "Sec au toucher"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Bouche-pores qui scelle et consolide les surfaces absorbantes"
    },
    "it": {
     "subtitle": "SIGILLANTE ACRILICO ALIFATICO ALL'ACQUA PER PAVIMENTI",
@@ -4915,7 +5208,8 @@
      "value": "1 h",
      "label": "Secco al tatto"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Turapori che sigilla e consolida le superfici assorbenti"
    },
    "no": {
     "subtitle": "VANNBASERT ALIFATISK AKRYLFORSEGLER FOR GULV",
@@ -4929,7 +5223,8 @@
      "value": "1 t",
      "label": "Berøringstørr"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Poreforsegler som tetter og styrker sugende overflater"
    },
    "pl": {
     "subtitle": "WODNY ALIFATYCZNY USZCZELNIACZ AKRYLOWY DO POSADZEK",
@@ -4943,7 +5238,8 @@
      "value": "1 h",
      "label": "Sucha na dotyk"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Impregnat zamykający pory i wzmacniający chłonne powierzchnie"
    }
   },
   "zement-seal": {
@@ -4959,7 +5255,8 @@
      "value": "100 %",
      "label": "Feststoffe nach Gewicht, lösemittelfrei"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Epoxid-Dampfsperre für dauerhaft feuchte Untergründe"
    },
    "en": {
     "subtitle": "TWO-COMPONENT EPOXY PRIMER, 100 % SOLIDS, VAPOUR BARRIER",
@@ -4973,7 +5270,8 @@
      "value": "100 %",
      "label": "Solids by weight, solvent-free"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Epoxy vapour barrier for substrates with persistent damp"
    },
    "es": {
     "subtitle": "IMPRIMACIÓN EPOXI BICOMPONENTE 100 % SÓLIDOS, BARRERA DE VAPOR",
@@ -4987,7 +5285,8 @@
      "value": "100 %",
      "label": "Sólidos en peso, sin disolventes"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Barrera de vapor epoxi para soportes con humedad persistente"
    },
    "fi": {
     "subtitle": "2K-EPOKSIPOHJUSTE, 100 % KUIVA-AINE, HÖYRYNSULKU",
@@ -5001,7 +5300,8 @@
      "value": "100 %",
      "label": "Kuiva-ainepitoisuus painosta, liuottimeton"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Epoksihöyrynsulku jatkuvasti kosteille alustoille"
    },
    "fr": {
     "subtitle": "PRIMAIRE ÉPOXY BICOMPOSANT 100 % EXTRAIT SEC, PARE-VAPEUR",
@@ -5015,7 +5315,8 @@
      "value": "100 %",
      "label": "Extrait sec en poids, sans solvants"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Barrière vapeur époxy pour supports à humidité persistante"
    },
    "it": {
     "subtitle": "PRIMER EPOSSIDICO BICOMPONENTE 100 % SOLIDI, BARRIERA VAPORE",
@@ -5029,7 +5330,8 @@
      "value": "100 %",
      "label": "Solidi in peso, senza solventi"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Barriera al vapore epossidica per supporti con umidità persistente"
    },
    "no": {
     "subtitle": "TOKOMPONENT EPOKSYGRUNNING, 100 % TØRRSTOFF, DAMPSPERRE",
@@ -5043,7 +5345,8 @@
      "value": "100 %",
      "label": "Tørrstoff i vekt, uten løsemidler"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Epoksy-dampsperre for underlag med vedvarende fukt"
    },
    "pl": {
     "subtitle": "GRUNT EPOKSYDOWY 2K, 100 % CZĘŚCI STAŁYCH, PAROIZOLACJA",
@@ -5057,7 +5360,8 @@
      "value": "100 %",
      "label": "Części stałych wagowo, bez rozpuszczalników"
     },
-    "norms": []
+    "norms": [],
+    "pitch": "Epoksydowa paroizolacja do stale wilgotnych podłoży"
    }
   },
   "zement-prime-2k": {
@@ -5070,7 +5374,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": null,
@@ -5081,7 +5386,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "de": {
     "subtitle": null,
@@ -5092,7 +5398,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": null,
@@ -5103,7 +5410,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": null,
@@ -5114,7 +5422,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": null,
@@ -5125,7 +5434,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": null,
@@ -5136,7 +5446,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": null,
@@ -5147,7 +5458,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-prime-pu-2k": {
@@ -5160,7 +5472,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": null,
@@ -5171,7 +5484,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "de": {
     "subtitle": null,
@@ -5182,7 +5496,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": null,
@@ -5193,7 +5508,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": null,
@@ -5204,7 +5520,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": null,
@@ -5215,7 +5532,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": null,
@@ -5226,7 +5544,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": null,
@@ -5237,7 +5556,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-dune-3k": {
@@ -5250,7 +5570,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": null,
@@ -5261,7 +5582,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "de": {
     "subtitle": null,
@@ -5272,7 +5594,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": null,
@@ -5283,7 +5606,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": null,
@@ -5294,7 +5618,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": null,
@@ -5305,7 +5630,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": null,
@@ -5316,7 +5642,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": null,
@@ -5327,7 +5654,8 @@
     "thickness": null,
     "format": null,
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   },
   "metallic-direkt": {
@@ -5340,7 +5668,8 @@
     "thickness": null,
     "format": "Bote de 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "en": {
     "subtitle": null,
@@ -5351,7 +5680,8 @@
     "thickness": null,
     "format": "5 kg tin",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "de": {
     "subtitle": null,
@@ -5362,7 +5692,8 @@
     "thickness": null,
     "format": "Dose 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fr": {
     "subtitle": null,
@@ -5373,7 +5704,8 @@
     "thickness": null,
     "format": "Pot de 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "it": {
     "subtitle": null,
@@ -5384,7 +5716,8 @@
     "thickness": null,
     "format": "Barattolo da 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "pl": {
     "subtitle": null,
@@ -5395,7 +5728,8 @@
     "thickness": null,
     "format": "Puszka 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "no": {
     "subtitle": null,
@@ -5406,7 +5740,8 @@
     "thickness": null,
     "format": "Boks 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    },
    "fi": {
     "subtitle": null,
@@ -5417,7 +5752,8 @@
     "thickness": null,
     "format": "Purkki 5 kg",
     "stat": null,
-    "norms": []
+    "norms": [],
+    "pitch": null
    }
   }
  },

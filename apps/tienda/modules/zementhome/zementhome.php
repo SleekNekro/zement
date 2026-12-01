@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal, accesos a las
- * familias y, debajo, una fila de productos de cada familia (los productos, a la vista).
+ * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal, accesos con
+ * foto a las familias y, debajo, una fila de productos de cada familia (los productos, a la vista).
  *
  * Solo usa contenido que ya existe en los 8 idiomas (nombres de familia y de producto,
  * imágenes de las fichas y cadenas traducidas de PrestaShop): no añade textos de marca.
@@ -46,6 +46,31 @@ class ZementHome extends Module
             'proof' => ['Tekniske datablad på 8 språk', 'Standardene EN 13813 og EN 13501-1', 'Lagvis system Z.01–Z.04', 'Teknisk rådgivning']],
         'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'system' => 'Tutustu järjestelmään',
             'proof' => ['Tekniset tuotekortit 8 kielellä', 'Standardit EN 13813 ja EN 13501-1', 'Kerroksittainen järjestelmä Z.01–Z.04', 'Tekninen neuvonta']],
+    ];
+
+    /** Título del bloque de familias y número de productos de cada una, en los 8 idiomas. */
+    private const FAMILY_STRINGS = [
+        'es' => ['title' => 'Compra por familia', 'one' => '1 producto', 'many' => '%d productos'],
+        'en' => ['title' => 'Shop by family', 'one' => '1 product', 'many' => '%d products'],
+        'de' => ['title' => 'Nach Produktfamilie einkaufen', 'one' => '1 Produkt', 'many' => '%d Produkte'],
+        'fr' => ['title' => 'Acheter par famille', 'one' => '1 produit', 'many' => '%d produits'],
+        'it' => ['title' => 'Acquista per famiglia', 'one' => '1 prodotto', 'many' => '%d prodotti'],
+        'pl' => ['title' => 'Kupuj według rodziny', 'one' => '1 produkt', 'many' => 'Produkty: %d'],
+        'no' => ['title' => 'Handle etter familie', 'one' => '1 produkt', 'many' => '%d produkter'],
+        'fi' => ['title' => 'Osta tuoteperheittäin', 'one' => '1 tuote', 'many' => '%d tuotetta'],
+    ];
+
+    /**
+     * Foto de cada familia (por su clave del catálogo): las de obra del tema, en
+     * assets/img/proyectos/. Sin foto, la casilla de marca con el nombre (TODO: foto real).
+     */
+    private const FAMILY_PHOTOS = [
+        'morteros' => 'reparar',
+        'microcemento' => 'interior',
+        'proteccion' => 'proteger',
+        'metalicos' => 'metalico',
+        'corcho' => 'aislamiento',
+        'piscinas' => 'piscina',
     ];
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
@@ -105,7 +130,20 @@ class ZementHome extends Module
             $company = json_decode((string) Configuration::get('ZEMENT_COMPANY'), true) ?: [];
             $phone = (string) ($company['phone'] ?? '');
 
+            $familyStrings = self::FAMILY_STRINGS[$iso] ?? self::FAMILY_STRINGS['en'];
+            foreach ($families as &$family) {
+                $family['countLabel'] = $family['count'] === 1
+                    ? $familyStrings['one']
+                    : sprintf($familyStrings['many'], $family['count']);
+            }
+            unset($family);
+
             $this->context->smarty->assign([
+                'zementFamilyTiles' => [
+                    'title' => $familyStrings['title'],
+                    'items' => $families,
+                    'logo' => $this->context->link->getBaseLink() . 'themes/' . _THEME_NAME_ . '/assets/img/zement-logo-paper.svg',
+                ],
                 'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
@@ -167,6 +205,14 @@ class ZementHome extends Module
         return is_file(_PS_ROOT_DIR_ . '/' . $path) ? $this->context->link->getBaseLink() . $path : null;
     }
 
+    private function familyPhoto(string $key): ?string
+    {
+        $name = self::FAMILY_PHOTOS[$key] ?? null;
+        $path = 'themes/' . _THEME_NAME_ . '/assets/img/proyectos/' . $name . '.jpg';
+
+        return $name !== null && is_file(_PS_ROOT_DIR_ . '/' . $path) ? $this->context->link->getBaseLink() . $path : null;
+    }
+
     private function clearHomeCache(): void
     {
         $this->_clearCache(self::TEMPLATE);
@@ -178,6 +224,8 @@ class ZementHome extends Module
         $home = (int) Configuration::get('PS_HOME_CATEGORY');
         $link = $this->context->link;
         $families = [];
+        // Clave de cada familia (la guarda import-catalog.php): id_category => clave.
+        $keys = array_flip(json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: []);
 
         foreach (Category::getChildren($home, $idLang, true) as $row) {
             $category = new Category((int) $row['id_category'], $idLang);
@@ -196,8 +244,13 @@ class ZementHome extends Module
                 }
             }
 
+            if ($products === []) {
+                continue;
+            }
+
             $families[] = [
                 'id' => (int) $category->id,
+                'photo' => $this->familyPhoto($keys[(int) $category->id] ?? ''),
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),

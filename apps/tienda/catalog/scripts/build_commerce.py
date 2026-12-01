@@ -227,6 +227,15 @@ def main() -> None:
         if entry.get("sheet", True) is False:
             products[entry["key"]] = info_without_sheet(entry, format_names, catalog["languages"])
 
+    # Línea comercial de la tarjeta («para qué sirve»), por idioma; None si el producto no la tiene.
+    pitches = {k: v for k, v in commerce.get("pitch", {}).items() if not k.startswith("$")}
+    unknown_pitch = sorted(set(pitches) - set(products))
+    if unknown_pitch:
+        raise SystemExit(f"commerce.json da «pitch» a productos que no existen: {', '.join(unknown_pitch)}")
+    for key, languages in products.items():
+        for iso, info in languages.items():
+            info["pitch"] = pitches.get(key, {}).get(iso)
+
     related = {k: v for k, v in commerce["related"].items() if not k.startswith("$")}
     keys = set(products)
     referenced = (
