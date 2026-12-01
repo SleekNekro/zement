@@ -1367,6 +1367,95 @@ img[src*='/img/p/'][src*='-default-'] {
   background: var(--zm-color-navy);
 }
 
+/* Icono del menú: tres rayas dibujadas que, con el menú abierto, se cruzan en ✕. */
+.zm-burger {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 0.75rem;
+}
+
+.zm-burger > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0.125rem;
+  background: currentcolor;
+  transform-origin: center;
+}
+
+.zm-burger > span:nth-child(1) {
+  top: 0;
+}
+
+.zm-burger > span:nth-child(2) {
+  top: calc(50% - 0.0625rem);
+}
+
+.zm-burger > span:nth-child(3) {
+  bottom: 0;
+}
+
+.zm-shop-menu__details[open]:not(.is-closing) .zm-burger > span:nth-child(1) {
+  transform: translateY(0.3125rem) rotate(45deg);
+}
+
+.zm-shop-menu__details[open]:not(.is-closing) .zm-burger > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.zm-shop-menu__details[open]:not(.is-closing) .zm-burger > span:nth-child(3) {
+  transform: translateY(-0.3125rem) rotate(-45deg);
+}
+
+/*
+ * Menú: animación (solo con la clase `motion`; con «reducir movimiento» o sin JavaScript se abre
+ * y se cierra en el acto). El panel baja con un fundido y las familias entran escalonadas
+ * (--zm-menu-index, desde la plantilla); al cerrar, el panel sube y se desvanece antes de que el
+ * script cierre el <details>.
+ */
+.motion .zm-burger > span {
+  transition:
+    transform var(--zm-duration-fast) var(--zm-ease),
+    opacity var(--zm-duration-fast) var(--zm-ease);
+}
+
+.motion .zm-shop-menu__details[open] .zm-shop-menu__panel {
+  animation: zm-menu-in 320ms var(--zm-ease) both;
+}
+
+.motion .zm-shop-menu__details[open] .zm-shop-menu__list > li {
+  animation: zm-menu-item 420ms var(--zm-ease) both;
+  animation-delay: calc(60ms + var(--zm-menu-index, 0) * 35ms);
+}
+
+.motion .zm-shop-menu__details.is-closing .zm-shop-menu__panel {
+  animation: zm-menu-out 180ms var(--zm-ease-inout) both;
+}
+
+@keyframes zm-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes zm-menu-item {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes zm-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
 .zm-shop-menu__panel {
   position: absolute;
   top: 100%;
