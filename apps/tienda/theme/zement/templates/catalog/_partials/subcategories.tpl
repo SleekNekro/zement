@@ -4,11 +4,14 @@
  * zementcommerce, ZementSubfamilies). El servidor ya pinta la página filtrada (oculta las tarjetas
  * de las otras subfamilias), así que funciona sin JavaScript; con él (views/js/listing.js), el
  * filtro cambia sin recargar, junto a «Textura» y la vista en tabla, y actualiza la dirección.
+ * Con una sola gama visible no se muestra (no hay nada que elegir). El número de productos
+ * («4 de 11 productos») va en la barra del listado (products-top.tpl).
  * En el resto de categorías, la lista de subcategorías de Hummingbird.
  *}
 {$zmSubs = $modules.zementcommerce.subfamilyFilter|default:null}
 
 {if $zmSubs}
+  {if $zmSubs.items|count > 1}
   <div class="zm-subs" data-zm-subs data-zm-active="{$zmSubs.active|default:''}" data-zm-family="{$zmSubs.familyName}">
     <span class="zm-listing__label" id="zm-subs-label">{$zmSubs.label}</span>
     <ul class="zm-subs__list" aria-labelledby="zm-subs-label">
@@ -29,14 +32,14 @@
       {/if}
     {/foreach}
 
-    {if $zmSubs.active}
-      <p class="zm-subs__shown" data-zm-sub-shown>{$zmSubs.shown}</p>
-      {* Sin JavaScript: el servidor oculta las tarjetas de las otras subfamilias y el total de la familia. *}
+    {if $zmSubs.active && $zmSubs.hide}
+      {* Sin JavaScript: el servidor oculta las tarjetas de las otras subfamilias. *}
       <style data-zm-sub-style>
-        {foreach from=$zmSubs.hide item=id}#js-product-list .products > :has([data-id-product="{$id|intval}"]), {/foreach}.products__count { display: none; }
+        {foreach from=$zmSubs.hide item=id name=zmHide}#js-product-list .products > :has([data-id-product="{$id|intval}"]){if !$smarty.foreach.zmHide.last}, {/if}{/foreach} { display: none; }
       </style>
     {/if}
   </div>
+  {/if}
 {else}
   {include file='parent:catalog/_partials/subcategories.tpl'}
 {/if}

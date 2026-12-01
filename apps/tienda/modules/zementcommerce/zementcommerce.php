@@ -853,6 +853,9 @@ class ZementCommerce extends Module
                     JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
                 ),
                 'strings' => $strings,
+                // Contador y orden del tema (catalog/_partials/products-top.tpl): van en la misma
+                // barra que los filtros y la vista (una sola barra sobre los productos).
+                'top' => (string) ($params['top'] ?? ''),
             ],
         ]);
 

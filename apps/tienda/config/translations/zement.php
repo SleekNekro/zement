@@ -9,7 +9,7 @@
  *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
  *   inicio de sesión y registro
  *   (templates/customer)
- *   la etiqueta «Envase» de la ficha (Container), y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
+ *   la etiqueta «Envase» de la ficha (Container), el contador del listado («N productos») y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
  *
  * Mismo formato que missing.php (iso => dominio sin puntos => [original en inglés => traducción]).
  * Lo aplica setup-settings.php después de missing.php, así que estas mandan.
@@ -49,6 +49,8 @@ return [
             'Menu' => 'Menú',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 producto',
+            '%count% products' => '%count% productos',
             'Container' => 'Envase',
             'Back to %category%' => 'Volver a %category%',
             'Additional information' => 'Información adicional',
@@ -103,6 +105,8 @@ return [
             'Menu' => 'Menü',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 Produkt',
+            '%count% products' => '%count% Produkte',
             'Container' => 'Gebinde',
             'Back to %category%' => 'Zurück zu %category%',
             'Additional information' => 'Weitere Informationen',
@@ -139,6 +143,8 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 produit',
+            '%count% products' => '%count% produits',
             'Container' => 'Contenant',
             'Back to %category%' => 'Retour à %category%',
             'Additional information' => 'Informations complémentaires',
@@ -175,6 +181,8 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 prodotto',
+            '%count% products' => '%count% prodotti',
             'Container' => 'Confezione',
             'Back to %category%' => 'Torna a %category%',
             'Additional information' => 'Informazioni aggiuntive',
@@ -211,6 +219,8 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 produkt',
+            '%count% products' => 'Produkty: %count%',
             'Container' => 'Opakowanie',
             'Back to %category%' => 'Wróć do: %category%',
             'Additional information' => 'Informacje dodatkowe',
@@ -247,6 +257,8 @@ return [
             'Menu' => 'Meny',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 produkt',
+            '%count% products' => '%count% produkter',
             'Container' => 'Emballasje',
             'Back to %category%' => 'Tilbake til %category%',
             'Additional information' => 'Mer informasjon',
@@ -283,6 +295,8 @@ return [
             'Menu' => 'Valikko',
         ],
         'ShopThemeCatalog' => [
+            '1 product' => '1 tuote',
+            '%count% products' => '%count% tuotetta',
             'Container' => 'Pakkaus',
             'Back to %category%' => 'Takaisin: %category%',
             'Additional information' => 'Lisätietoja',
