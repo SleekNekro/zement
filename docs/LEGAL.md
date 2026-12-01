@@ -40,6 +40,30 @@ Razón social, CIF, domicilio social, inscripción registral, correo de privacid
 7. Condiciones profesionales: pedido mínimo, pago a plazo o transferencia, envíos en palé.
 8. Adhesión o no a la Junta Arbitral de Consumo.
 
+## Borrador pendiente: verificación de cuentas profesionales (01/12/2026)
+
+**Pendiente de revisión por la asesoría. No está publicado** en `privacidad.md` ni en la tienda.
+
+Párrafo propuesto para la política de privacidad, en «Qué datos tratamos y para qué»:
+
+> **Cuentas profesionales.** Si pides una cuenta profesional (distribuidor o aplicador), comprobamos tu número de identificación fiscal en VIES, el sistema de la Comisión Europea que confirma los números de IVA intracomunitario; de esa consulta guardamos el resultado, la fecha y el nombre y la dirección que devuelve. Si tu número no está en VIES, puedes enviarnos de forma voluntaria tu certificado de situación censal o tu modelo 036/037, y también, de forma voluntaria, la web o la red social de tu empresa. Usamos estos datos solo para comprobar que eres un profesional del sector y decidir si activamos tu tarifa (base jurídica: aplicación de medidas precontractuales a petición tuya). El documento lo borramos en cuanto aprobamos o rechazamos la solicitud, y como mucho a los 60 días si sigue pendiente; también si borras tu cuenta. El resultado de la verificación y tu web se conservan mientras tengas cuenta profesional.
+
+Puntos para la asesoría:
+
+- Base jurídica: medidas precontractuales (art. 6.1.b RGPD) o interés legítimo en prevenir el uso fraudulento de la tarifa (art. 6.1.f).
+- El certificado o el 036/037 de un autónomo contiene datos personales (DNI, domicilio fiscal): confirmar que basta con borrarlo al decidir.
+- Plazo de conservación del resultado de VIES y de la web.
+- Si hace falta mencionar a la Comisión Europea (VIES) como destinataria del número consultado.
+
+Párrafo propuesto para añadir a continuación (distribuidores y solicitudes para serlo):
+
+> **Distribuidores y solicitudes de distribución.** Si pides una cuenta de distribuidor, te pedimos además el tipo de negocio, la dirección de tu tienda o almacén y una persona de contacto con su teléfono, para comprobar que tu negocio existe antes de activar la tarifa. Si nos pides ser distribuidor de Zement, te pedimos una persona de contacto con su teléfono, la zona donde te gustaría vender y por qué te interesa, para estudiar tu solicitud y contestarte; esta solicitud no activa ninguna tarifa. Podemos añadir una nota interna sobre la respuesta. Base jurídica: medidas precontractuales a petición tuya. Conservamos estos datos mientras tengas cuenta profesional o, en una solicitud de distribución, mientras estudiamos y contestamos tu solicitud.
+
+Puntos para la asesoría (distribuidores):
+
+- La persona de contacto y su teléfono pueden ser de un empleado distinto del titular de la cuenta: confirmar el deber de informar (art. 14 RGPD) o si basta con que lo facilite la empresa.
+- Plazo de conservación de las solicitudes de distribución contestadas o descartadas y de la nota interna.
+
 ## Pendientes técnicos
 
 - **Cookie `PHPSESSID` de la tienda:** en el entorno local caduca en 2083. En IONOS debe ser de sesión (`session.cookie_lifetime = 0`).

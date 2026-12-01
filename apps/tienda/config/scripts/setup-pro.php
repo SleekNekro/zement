@@ -9,6 +9,11 @@
  *   IVA); aquí se deja su descuento general al 0 % (el de la tarifa va en cada producto: ver
  *   config/pro.php) y se guarda qué grupo corresponde a cada tipo en ZEMENT_PRO_GROUPS.
  *
+ * - Tablas del módulo (solicitudes y límite de consultas a VIES): crea las que falten y añade las
+ *   columnas nuevas sin perder datos (idempotente).
+ * - Modo prueba de VIES (servicio de pruebas de la Comisión: «100» válido, «200» no válido): solo
+ *   si se pasa ZEMENTPRO_VIES_TEST=1 (o =0 para quitarlo); por defecto, el VIES real.
+ *
  * Uso: pnpm tienda:pro   (después de pnpm tienda:commerce)
  */
 
@@ -33,6 +38,15 @@ if (!Module::isInstalled('zementpro')) {
     $module->install() || throw new RuntimeException('No se pudo instalar zementpro.');
     echo "+ zementpro instalado\n";
 }
+
+ZementProRequest::createTable() || throw new RuntimeException('No se pudieron crear o actualizar las tablas de zementpro.');
+echo "· tablas de solicitudes al día (verificación VIES, documento, web, distribuidor y candidatos)\n";
+
+$test = getenv('ZEMENTPRO_VIES_TEST');
+if ($test !== false) {
+    Configuration::updateValue('ZEMENTPRO_VIES_TEST', $test === '1' ? 1 : 0);
+}
+echo '· VIES: ' . (Configuration::get('ZEMENTPRO_VIES_TEST') ? 'servicio de pruebas' : 'real') . "\n";
 
 foreach (ZementPro::HOOKS as $hook) {
     if (!$module->isRegisteredInHook($hook)) {

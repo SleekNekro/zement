@@ -33,3 +33,67 @@
   font-weight: 500;
   text-decoration: none;
 }
+
+/* Resultado de VIES bajo el CIF / NIF-IVA: marino si está verificado, oro si hay que revisarlo. */
+.zm-pro-vat {
+  margin: 0.5rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--zm-color-gold, #b99a57);
+  color: var(--zm-color-ink, #1b2329);
+  font-size: 0.875rem;
+}
+
+.zm-pro-vat[data-state='valid'] {
+  border-left-color: var(--zm-color-navy, #172b3b);
+}
+
+.zm-pro-vat[data-state='error'] {
+  border-left-color: var(--zm-color-danger, #a8231a);
+  color: var(--zm-color-danger, #a8231a);
+}
+
+.zm-pro-vat[data-state='checking'] {
+  color: var(--zm-color-muted, #6b7075);
+}
+
+/*
+ * Bloques según el tipo (customer-form.tpl): tienda o almacén, contacto y solicitud para ser
+ * distribuidor. Un filete oro los separa de los datos comunes; la nota explica para quién son.
+ */
+.zm-pro-group {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--zm-color-line, rgb(23 43 59 / 16%));
+}
+
+.zm-pro-group[hidden] {
+  display: none;
+}
+
+.zm-pro-group__title {
+  margin: 0 0 0.25rem;
+  color: var(--zm-color-navy, #172b3b);
+  font-weight: 500;
+}
+
+.zm-pro-group__note {
+  margin: 0 0 1rem;
+  color: var(--zm-color-muted, #6b7075);
+  font-size: 0.875rem;
+}
+
+/*
+ * Ayudas de la cuenta profesional: un solo texto compacto bajo el campo. En los campos que
+ * dependen del tipo (y en la web, que ya dice «Opcional» en su ayuda) sobra el «Opcional» del
+ * núcleo: lo que es obligatorio lo marca el asterisco y la nota del bloque.
+ */
+.zm-form-section--pro .form-text {
+  display: block;
+  margin-top: 0.375rem;
+  line-height: 1.4;
+}
+
+.zm-pro-group .mb-3 > div.form-text:last-child,
+.mb-3:has([data-zm-own-optional]) > div.form-text:last-child {
+  display: none;
+}

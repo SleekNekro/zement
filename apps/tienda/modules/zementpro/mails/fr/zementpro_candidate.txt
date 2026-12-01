@@ -1,0 +1,11 @@
+Bonjour {firstname},
+
+Nous avons bien reçu votre demande pour devenir distributeur Zement. Nous la lisons attentivement et vous écrivons à cette adresse pour vous présenter notre façon de travailler avec les distributeurs.
+
+Votre compte fonctionne comme d’habitude : en attendant, vous pouvez acheter dans la boutique aux prix publics.
+
+Pour nous dire autre chose, écrivez-nous à {contact_email}.
+
+Aller à la boutique: {shop_url}
+
+Zement

@@ -92,9 +92,38 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 ## Cuentas profesionales
 
 - Módulo propio [`zementpro`](../modules/zementpro/). Se instala con `pnpm tienda:pro`, después de `pnpm tienda:commerce` (que crea los grupos Distribuidor y Aplicador con precio sin IVA).
-- **Alta:** en el registro, «Soy profesional» con el tipo, la razón social y el CIF / NIF-IVA (obligatorios si se marca). También desde «Información» de la cuenta.
-- **Solicitud:** queda en revisión y el cliente compra con precios públicos. La tienda recibe un aviso en su correo (`PS_SHOP_EMAIL`).
-- **Panel → Clientes → Solicitudes profesionales:** aprobar pasa al cliente a su grupo y le escribe en su idioma; rechazar también le avisa; retirar devuelve una cuenta aprobada a los precios públicos y le avisa (se puede volver a aprobar).
+- **Alta:** en el registro, «Soy profesional» con el tipo, la razón social y el CIF / NIF-IVA (obligatorios si se marca), y dos campos opcionales: web o red social de la empresa y documento. También desde «Información» de la cuenta.
+- **Tres tipos (01/12/2026):**
+  - **Aplicador:** lo de arriba.
+  - **Distribuidor** (−40 %): además, obligatorios, tipo de negocio (almacén de materiales, tienda de pinturas o decoración, distribuidor de materiales de construcción u otro, con texto), dirección de la tienda o almacén (calle y número, código postal, ciudad y país; el país se propone a partir del prefijo del NIF-IVA) y persona de contacto con teléfono directo. Sirven para comprobar que el negocio existe (en el panel, la dirección enlaza a Google Maps y el teléfono se puede pulsar).
+  - **«Quiero ser distribuidor de Zement»:** solicitud comercial aparte que **no activa ninguna tarifa ni grupo**. Pide razón social, CIF / NIF-IVA (VIES solo informa, nunca bloquea; sin documento), web opcional, persona de contacto con teléfono, zona donde querría vender y por qué le interesa (hasta 1000 caracteres). El cliente se registra normal y compra con precios públicos. La tienda recibe un aviso (`zementpro_candidate_request`) y el cliente, un correo en su idioma confirmando que la hemos recibido (`zementpro_candidate`).
+  - Con JavaScript, cada tipo enseña solo sus bloques (`data-zm-pro-for` en `customer-form.tpl`) y marca sus campos como obligatorios; sin JavaScript se ven todos con una nota que dice para quién son, y el servidor solo exige los del tipo elegido.
+- **Verificación del NIF-IVA (01/12/2026)**, para que nadie se aproveche de la tarifa: se consulta en VIES (API REST de la Comisión Europea) al enviar. Siempre la aprueba Zement a mano.
+
+  | Caso                                          | Qué pasa                                                                                                                    | Verificación en el panel     |
+  | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+  | VIES lo da por válido (cualquier país)        | Se envía. Se guardan el nombre y la dirección que da VIES, la fecha y el identificador de consulta. El documento se ignora. | Verificada en VIES           |
+  | España, VIES no lo encuentra o no responde    | Se envía igual. El documento (certificado de situación censal o modelo 036/037) es opcional: ayuda a aprobar antes.         | Manual · documento, o Manual |
+  | Otro país, VIES dice que no es válido         | No se puede enviar hasta corregir el número.                                                                                | —                            |
+  | Otro país, VIES no responde (~6 s)            | Se envía para revisar a mano.                                                                                               | Manual                       |
+  | País fuera de VIES (Noruega, Suiza, R. Unido) | Se envía para revisar a mano.                                                                                               | Manual                       |
+  - Sin prefijo, el número se toma como español; GR se convierte en EL (Grecia en VIES).
+  - En las de revisión manual, la web o red social que indique ayuda a comprobar la empresa.
+  - Con JavaScript, al salir del campo CIF / NIF-IVA el formulario avisa del resultado y enseña el documento solo si sirve (controlador `zementpro/vat`, con el token de la tienda y un límite de 10 consultas por IP cada 10 minutos; la IP se guarda como hash y se borra al día). Manda la comprobación del servidor al enviar.
+
+- **Documento:** PDF, JPG o PNG de 5 MB como máximo (tipo comprobado por su contenido con `finfo`). Se guarda con nombre aleatorio en `var/modules/zementpro/documents/` (la web no sirve `var/`: responde 403; la carpeta lleva además su `.htaccess`). Se descarga solo desde el panel. Se borra:
+  - al aprobar, rechazar o retirar la solicitud;
+  - al borrar el cliente (gancho `actionObjectCustomerDeleteAfter`);
+  - si la solicitud lleva más de 60 días en revisión (se comprueba al abrir Solicitudes profesionales en el panel).
+
+  Queda anotado en la solicitud: quién decidió, cuándo, el método de verificación y que el documento se borró.
+
+- Si el formulario devuelve algún error (por ejemplo, la contraseña), hay que volver a elegir el documento: el navegador no lo conserva.
+- **Solicitud:** queda en revisión y el cliente compra con precios públicos. La tienda recibe un aviso en su correo (`PS_SHOP_EMAIL`) con la verificación y la web.
+- **Panel → Clientes → Solicitudes profesionales:** columnas Verificación (VIES con el nombre que da, web como enlace y documento para descargar), Datos (distribuidor: negocio, dirección y contacto; candidato: contacto, zona y por qué, resumido), Decidida y Por. «Ver» abre la ficha completa. Las de «Quiere ser distribuidor» no se aprueban ni se rechazan: desde «Ver» se marcan como contestadas o descartadas, con una nota interna opcional (solo la ve el equipo; el cliente no recibe correo de esa decisión). Aprobar pasa al cliente a su grupo y le escribe en su idioma; rechazar también le avisa; retirar devuelve una cuenta aprobada a los precios públicos y le avisa (se puede volver a aprobar).
+- **Datos:** `pnpm tienda:pro` crea o amplía las tablas sin perder solicitudes (también los scripts de actualización del módulo, 0.2.0 y 0.3.0).
+- **Cómo probar** sin consultar números reales: `ZEMENTPRO_VIES_TEST=1` activa el servicio de pruebas de VIES (número `100` válido, `200` no válido), por ejemplo con `docker exec -e ZEMENTPRO_VIES_TEST=1 zement-prestashop-1 php /tmp/zement-config/scripts/setup-pro.php` tras copiar `config/` como hace `pnpm tienda:pro`. `ZEMENTPRO_VIES_TEST=0` lo quita. Por defecto, VIES real.
+- **Pendiente de revisión legal:** texto de privacidad sobre el documento, la consulta a VIES, la web, los datos del distribuidor y las solicitudes de distribución (borrador en [`docs/LEGAL.md`](../../../docs/LEGAL.md)).
 - **Mi cuenta:** el estado sale del grupo real del cliente; si se cambia el grupo a mano en la ficha, también cuadra.
 - **Descuento de cada grupo:** el de la tarifa (`catalog.json` → `discounts`), en el precio de cada producto. El descuento general del grupo se deja al 0 % para que no se sume al de palé (ver [`pro.php`](pro.php)).
 

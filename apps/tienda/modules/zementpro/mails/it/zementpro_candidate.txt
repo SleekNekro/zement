@@ -1,0 +1,11 @@
+Gentile {firstname},
+
+abbiamo ricevuto la sua richiesta per diventare distributore Zement. La leggiamo con attenzione e le scriviamo a questo indirizzo per parlare di come lavoriamo con i distributori.
+
+Il suo account funziona come sempre: nel frattempo può acquistare nel negozio ai prezzi pubblici.
+
+Se desidera aggiungere qualcosa, ci scriva a {contact_email}.
+
+Vai al negozio: {shop_url}
+
+Zement

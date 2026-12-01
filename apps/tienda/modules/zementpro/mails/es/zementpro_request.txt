@@ -6,5 +6,8 @@ Tipo: {type}
 Contacto: {firstname} {lastname}
 Correo: {email}
 Idioma: {language}
+Web o redes: {website}
+Verificación: {verification}
+{details}
 
 Revísala en el panel: Clientes → Solicitudes profesionales.

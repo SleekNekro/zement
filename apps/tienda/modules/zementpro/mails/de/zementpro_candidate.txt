@@ -1,0 +1,11 @@
+Hallo {firstname},
+
+wir haben Ihre Anfrage als Zement-Händler erhalten. Wir lesen sie in Ruhe und schreiben Ihnen an diese Adresse, um über die Zusammenarbeit mit Händlern zu sprechen.
+
+Ihr Konto funktioniert wie gewohnt: In der Zwischenzeit können Sie im Shop zu öffentlichen Preisen einkaufen.
+
+Wenn Sie uns noch etwas mitteilen möchten, schreiben Sie an {contact_email}.
+
+Zum Shop: {shop_url}
+
+Zement

@@ -1,0 +1,11 @@
+Hola {firstname}:
+
+Hemos recibido tu solicitud para ser distribuidor de Zement. La leemos con calma y te escribimos a este correo para hablar de cómo trabajamos con distribuidores.
+
+Tu cuenta funciona como siempre: mientras tanto, puedes comprar en la tienda con precios públicos.
+
+Si quieres contarnos algo más, escríbenos a {contact_email}.
+
+Ir a la tienda: {shop_url}
+
+Zement
