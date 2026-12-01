@@ -22,6 +22,13 @@
       {/foreach}
     </ul>
 
+    {* Descripción de cada gama (la genera la importación del catálogo, escapada): se ve la activa. *}
+    {foreach from=$zmSubs.items item=item}
+      {if $item.description}
+        <div class="zm-subs__desc rich-text" data-zm-sub-desc="{$item.key}"{if !$item.active} hidden{/if}>{$item.description nofilter}</div>
+      {/if}
+    {/foreach}
+
     {if $zmSubs.active}
       <p class="zm-subs__shown" data-zm-sub-shown>{$zmSubs.shown}</p>
       {* Sin JavaScript: el servidor oculta las tarjetas de las otras subfamilias y el total de la familia. *}

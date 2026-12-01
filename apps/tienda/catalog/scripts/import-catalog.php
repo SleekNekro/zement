@@ -161,6 +161,33 @@ final class ZementCatalogImporter
     }
 
     /**
+     * Descripción de familia o subfamilia como HTML seguro. Formato de catalog.json:
+     * { "lead": {idioma: texto}, "points": [ {idioma: texto}, … ] } → <p>lead</p><ul><li>…</li></ul>.
+     * También admite el formato antiguo (texto plano por idioma) → <p>texto</p>. Todo se escapa:
+     * el JSON nunca lleva HTML.
+     *
+     * @param array<string, mixed>|null $description
+     */
+    private function categoryDescription(?array $description, string $iso): string
+    {
+        if ($description === null) {
+            return '';
+        }
+        $text = static fn (array $byLanguage): string => htmlspecialchars(
+            (string) ($byLanguage[$iso] ?? $byLanguage['es'] ?? ''),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
+        if (!isset($description['lead'])) {
+            return '<p>' . $text($description) . '</p>';
+        }
+        $html = '<p>' . $text($description['lead']) . '</p>';
+        $points = array_map(fn (array $point): string => '<li>' . $text($point) . '</li>', $description['points'] ?? []);
+
+        return $points === [] ? $html : $html . '<ul>' . implode('', $points) . '</ul>';
+    }
+
+    /**
      * @param array<string, mixed> $data
      * @param int $knownId id guardado para su clave (0 = se busca por nombre o se crea)
      */
@@ -186,11 +213,7 @@ final class ZementCatalogImporter
             $name = $data['name'][$iso] ?? $data['name']['es'];
             $category->name[$idLang] = $name;
             $category->link_rewrite[$idLang] = Tools::str2url($name);
-            // Texto de la familia (opcional): explica los nombres de los productos para elegir.
-            $description = $data['description'][$iso] ?? $data['description']['es'] ?? null;
-            $category->description[$idLang] = $description === null
-                ? ''
-                : '<p>' . htmlspecialchars($description, ENT_QUOTES | ENT_HTML5, 'UTF-8') . '</p>';
+            $category->description[$idLang] = $this->categoryDescription($data['description'] ?? null, $iso);
         }
 
         $category->save();
