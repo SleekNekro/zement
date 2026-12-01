@@ -1,13 +1,27 @@
 {
  "categories": {
-  "microcemento": "Microcemento",
-  "corcho": "Revestimientos con corcho",
-  "imprimaciones": "Imprimaciones y selladores",
-  "proteccion": "Barnices y protección",
-  "metalicos": "Efectos metálicos",
-  "morteros": "Morteros de reparación e impermeabilización",
-  "piscinas": "Piscinas",
-  "complementos": "Aditivos y complementos"
+  "morteros": "Correctores y reparadores de soporte",
+  "correctores": "Correctores",
+  "niveladores": "Niveladores de soporte",
+  "imprimaciones": "Imprimaciones",
+  "imprimaciones-acrilicas": "Imprimaciones acrílicas",
+  "imprimaciones-epoxidicas": "Imprimaciones epoxídicas",
+  "imprimaciones-poliuretanicas": "Imprimaciones poliuretánicas",
+  "microcemento": "Texturas de microcemento",
+  "aqua-mix": "En polvo (Aqua Mix)",
+  "direkt-1k": "Listo al uso (Direkt 1K)",
+  "direkt-2k": "Listo al uso 2K (Direkt 2K)",
+  "direkt-level-2k": "2K Level floor (Direkt Level 2K)",
+  "proteccion": "Barnices y tapaporos",
+  "metalicos": "Metálicos",
+  "veladuras": "Veladuras",
+  "metal-puro": "Metal puro",
+  "metal-sintetico": "Metal sintético",
+  "corcho": "Aislamiento térmico y acústico",
+  "corcho-pavimentos": "Corcho para revestimientos y pavimentos",
+  "corcho-termico": "Revestimiento térmico y acústico",
+  "piscinas": "Playa de arena",
+  "complementos": "Pigmentos"
  },
  "products": {
   "basis-0-4-aqua-mix": {
@@ -3222,348 +3236,6 @@
     "norms": []
    }
   },
-  "protect-solvent-2k": {
-   "de": {
-    "subtitle": "LÖSEMITTELBASIERTER ZWEIKOMPONENTEN-ACRYL-PU-LACK",
-    "formats": "Set 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Set 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Mischungsverhältnis nach Gewicht (A:B)"
-    },
-    "norms": []
-   },
-   "en": {
-    "subtitle": "TWO-COMPONENT SOLVENT-BASED ACRYLIC POLYURETHANE VARNISH",
-    "formats": "3+1 kg kit",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "3+1 kg kit",
-    "stat": {
-     "value": "3:1",
-     "label": "Mixing ratio by weight (A:B)"
-    },
-    "norms": []
-   },
-   "es": {
-    "subtitle": "BARNIZ DE POLIURETANO ACRÍLICO BICOMPONENTE AL DISOLVENTE",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Proporción de mezcla en peso (A:B)"
-    },
-    "norms": []
-   },
-   "fi": {
-    "subtitle": "LIUOTINPOHJAINEN KAKSIKOMPONENTTINEN AKRYYLIPOLYURETAANILAKKA",
-    "formats": "Sarja 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sarja 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Sekoitussuhde painosta (A:B)"
-    },
-    "norms": []
-   },
-   "fr": {
-    "subtitle": "VERNIS POLYURÉTHANE ACRYLIQUE BICOMPOSANT AU SOLVANT",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Rapport de mélange en poids (A:B)"
-    },
-    "norms": []
-   },
-   "it": {
-    "subtitle": "VERNICE POLIURETANICA ACRILICA BICOMPONENTE A SOLVENTE",
-    "formats": "Kit da 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit da 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Rapporto di miscelazione in peso (A:B)"
-    },
-    "norms": []
-   },
-   "no": {
-    "subtitle": "TOKOMPONENTS AKRYLPOLYURETANLAKK PÅ LØSEMIDDELBASIS",
-    "formats": "Sett 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sett 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Blandingsforhold etter vekt (A:B)"
-    },
-    "norms": []
-   },
-   "pl": {
-    "subtitle": "ROZPUSZCZALNIKOWY LAKIER AKRYLOWO-POLIURETANOWY 2K",
-    "formats": "Zestaw 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Zestaw 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Proporcja mieszania wagowo (A:B)"
-    },
-    "norms": []
-   }
-  },
-  "protect-solvent-grip-2k": {
-   "de": {
-    "subtitle": "RUTSCHHEMMENDER ZWEIKOMPONENTEN-ACRYL-PU-LACK",
-    "formats": "Set 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Set 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Mischungsverhältnis nach Gewicht (A:B)"
-    },
-    "norms": []
-   },
-   "en": {
-    "subtitle": "TWO-COMPONENT ACRYLIC POLYURETHANE ANTI-SLIP VARNISH",
-    "formats": "3+1 kg kit",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "3+1 kg kit",
-    "stat": {
-     "value": "3:1",
-     "label": "Mixing ratio by weight (A:B)"
-    },
-    "norms": []
-   },
-   "es": {
-    "subtitle": "BARNIZ ANTIDESLIZANTE DE POLIURETANO ACRÍLICO BICOMPONENTE",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Proporción de mezcla en peso (A:B)"
-    },
-    "norms": []
-   },
-   "fi": {
-    "subtitle": "LIUKUMATON KAKSIKOMPONENTTINEN AKRYYLIPOLYURETAANILAKKA",
-    "formats": "Sarja 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sarja 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Sekoitussuhde painosta (A:B)"
-    },
-    "norms": []
-   },
-   "fr": {
-    "subtitle": "VERNIS ANTIDÉRAPANT POLYURÉTHANE ACRYLIQUE BICOMPOSANT",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Rapport de mélange en poids (A:B)"
-    },
-    "norms": []
-   },
-   "it": {
-    "subtitle": "VERNICE ANTISCIVOLO POLIURETANICA ACRILICA BICOMPONENTE",
-    "formats": "Kit da 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit da 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Rapporto di miscelazione in peso (A:B)"
-    },
-    "norms": []
-   },
-   "no": {
-    "subtitle": "SKLISIKKER TOKOMPONENTS AKRYLPOLYURETANLAKK",
-    "formats": "Sett 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sett 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Blandingsforhold etter vekt (A:B)"
-    },
-    "norms": []
-   },
-   "pl": {
-    "subtitle": "ANTYPOŚLIZGOWY LAKIER AKRYLOWO-POLIURETANOWY 2K",
-    "formats": "Zestaw 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Zestaw 3+1 kg",
-    "stat": {
-     "value": "3:1",
-     "label": "Proporcja mieszania wagowo (A:B)"
-    },
-    "norms": []
-   }
-  },
-  "protect-solvent-metallic-2k": {
-   "de": {
-    "subtitle": "TRANSPARENTER ACRYL-PU-KLARLACK FÜR METALLEFFEKTE",
-    "formats": "Set 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Set 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Mischungsverhältnis nach Gewicht (A:B)"
-    },
-    "norms": []
-   },
-   "en": {
-    "subtitle": "CLEAR ACRYLIC POLYURETHANE VARNISH FOR METALLIC EFFECTS",
-    "formats": "3+1 kg kit",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "3+1 kg kit",
-    "stat": {
-     "value": "2.5:1",
-     "label": "Mixing ratio by weight (A:B)"
-    },
-    "norms": []
-   },
-   "es": {
-    "subtitle": "BARNIZ TRANSPARENTE DE POLIURETANO ACRÍLICO PARA EFECTOS METÁLICOS",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Proporción de mezcla en peso (A:B)"
-    },
-    "norms": []
-   },
-   "fi": {
-    "subtitle": "KIRKAS AKRYYLIPOLYURETAANILAKKA METALLITEHOSTEILLE",
-    "formats": "Sarja 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sarja 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Sekoitussuhde painosta (A:B)"
-    },
-    "norms": []
-   },
-   "fr": {
-    "subtitle": "VERNIS TRANSPARENT POLYURÉTHANE ACRYLIQUE POUR EFFETS MÉTALLIQUES",
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Rapport de mélange en poids (A:B)"
-    },
-    "norms": []
-   },
-   "it": {
-    "subtitle": "VERNICE TRASPARENTE POLIURETANICA PER EFFETTI METALLICI",
-    "formats": "Kit da 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit da 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Rapporto di miscelazione in peso (A:B)"
-    },
-    "norms": []
-   },
-   "no": {
-    "subtitle": "TRANSPARENT AKRYLPOLYURETANLAKK FOR METALLISKE EFFEKTER",
-    "formats": "Sett 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sett 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Blandingsforhold etter vekt (A:B)"
-    },
-    "norms": []
-   },
-   "pl": {
-    "subtitle": "PRZEZROCZYSTY LAKIER AKRYLOWO-PU DO EFEKTÓW METALICZNYCH",
-    "formats": "Zestaw 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Zestaw 3+1 kg",
-    "stat": {
-     "value": "2,5:1",
-     "label": "Proporcja mieszania wagowo (A:B)"
-    },
-    "norms": []
-   }
-  },
   "zement-color-lab": {
    "de": {
     "subtitle": "PIGMENTPASTEN FÜR MÖRTEL UND MIKROZEMENTE",
@@ -5388,6 +5060,276 @@
     "norms": []
    }
   },
+  "zement-prime-2k": {
+   "es": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "en": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "de": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fr": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "it": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "pl": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "no": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fi": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   }
+  },
+  "zement-prime-pu-2k": {
+   "es": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "en": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "de": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fr": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "it": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "pl": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "no": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fi": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   }
+  },
+  "zement-dune-3k": {
+   "es": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "en": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "de": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fr": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "it": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "pl": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "no": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   },
+   "fi": {
+    "subtitle": null,
+    "formats": null,
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": null,
+    "stat": null,
+    "norms": []
+   }
+  },
   "metallic-direkt": {
    "es": {
     "subtitle": null,
@@ -5940,30 +5882,6 @@
      "product": "zement-dune-fix"
     }
    ]
-  },
-  {
-   "key": "efecto-metalico",
-   "source": "Ficha de Protect Solvent Metallic 2K: acabado protector de los acabados con efecto metálico (Zement Metallic)",
-   "name": {
-    "es": "Efecto metálico",
-    "en": "Metallic effect",
-    "de": "Metalleffekt",
-    "fr": "Effet métallique",
-    "it": "Effetto metallico",
-    "pl": "Efekt metaliczny",
-    "no": "Metallisk effekt",
-    "fi": "Metallitehoste"
-   },
-   "steps": [
-    {
-     "code": "1",
-     "product": "zement-metallic"
-    },
-    {
-     "code": "2",
-     "product": "protect-solvent-metallic-2k"
-    }
-   ]
   }
  ],
  "related": {
@@ -5985,22 +5903,6 @@
   ],
   "zement-flex-sanitary": [
    "malla-80g"
-  ],
-  "protect-solvent-2k": [
-   "protect-diluent"
-  ],
-  "protect-solvent-grip-2k": [
-   "protect-diluent"
-  ],
-  "protect-solvent-metallic-2k": [
-   "protect-diluent",
-   "zement-metallic"
-  ],
-  "zement-metallic": [
-   "protect-solvent-metallic-2k"
-  ],
-  "metallic-lasur": [
-   "protect-solvent-metallic-2k"
   ],
   "zement-dune": [
    "zement-dune-fix",

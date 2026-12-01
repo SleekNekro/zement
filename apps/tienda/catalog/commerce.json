@@ -410,30 +410,6 @@
           "product": "zement-dune-fix"
         }
       ]
-    },
-    {
-      "key": "efecto-metalico",
-      "source": "Ficha de Protect Solvent Metallic 2K: acabado protector de los acabados con efecto metálico (Zement Metallic)",
-      "name": {
-        "es": "Efecto metálico",
-        "en": "Metallic effect",
-        "de": "Metalleffekt",
-        "fr": "Effet métallique",
-        "it": "Effetto metallico",
-        "pl": "Efekt metaliczny",
-        "no": "Metallisk effekt",
-        "fi": "Metallitehoste"
-      },
-      "steps": [
-        {
-          "code": "1",
-          "product": "zement-metallic"
-        },
-        {
-          "code": "2",
-          "product": "protect-solvent-metallic-2k"
-        }
-      ]
     }
   ],
   "related": {
@@ -442,11 +418,6 @@
     "zement-repair-20": ["malla-80g", "zement-prime", "zement-prime-tack"],
     "zement-repair-40": ["malla-80g", "zement-prime", "zement-prime-tack", "zement-latex-flex"],
     "zement-flex-sanitary": ["malla-80g"],
-    "protect-solvent-2k": ["protect-diluent"],
-    "protect-solvent-grip-2k": ["protect-diluent"],
-    "protect-solvent-metallic-2k": ["protect-diluent", "zement-metallic"],
-    "zement-metallic": ["protect-solvent-metallic-2k"],
-    "metallic-lasur": ["protect-solvent-metallic-2k"],
     "zement-dune": ["zement-dune-fix", "zement-seal", "zement-quartz-sand"],
     "zement-dune-fix": ["zement-dune", "zement-seal", "zement-quartz-sand", "zement-repair-40"],
     "zement-latex-flex": ["zement-latex"],

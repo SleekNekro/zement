@@ -11,9 +11,21 @@
  *                        (generate-packaging.mjs; no hay de los kits)
  *   pdfs/<key>-<iso>.pdf ficha técnica original de cada idioma
  *
+ * Familias (categories): las que llevan «parent» son subfamilias de esa familia; el producto va
+ * a su subfamilia (categoría por defecto) y también a la familia, para que la familia liste todos
+ * sus productos. «hidden» desactiva la subfamilia. Cada familia se reconoce por su clave
+ * (configuración ZEMENT_CATEGORIES, clave => id_category), así que se puede renombrar; el menú
+ * principal (ps_mainmenu) lleva las familias y despliega sus subfamilias activas.
+ *
  * Formatos («formats» en catalog.json): el primero da el precio del producto; con varios, se
  * crean como combinaciones del atributo «Formato», con el nombre del envase en cada idioma
  * (formatNames). Sin formatos no hay precio: se ve la ficha sin compra («Solicitar presupuesto»).
+ * «variants» añade un segundo atributo (color o acabado, variantGroups): una combinación por
+ * formato y valor, con el precio del formato. Los grupos de atributos se guardan en
+ * ZEMENT_ATTRIBUTE_GROUPS (format, color, finish => id_attribute_group).
+ *
+ * Productos con «active»: false: se importan desactivados y sin visibilidad (no se venden de
+ * momento; no se borran). «name» en un producto con ficha sustituye al nombre de la ficha.
  *
  * Descuentos (discounts): precios específicos por producto, porque no se suman. PrestaShop aplica
  * un solo precio específico por línea (primero el del formato, luego el de mayor cantidad, luego
@@ -51,7 +63,20 @@ final class ZementCatalogImporter
         'it' => 'Formato', 'pl' => 'Opakowanie', 'no' => 'Pakning', 'fi' => 'Pakkaus',
     ];
 
-    private ?int $formatGroup = null;
+    /** @var array<string, array<string, string>> grupo => iso => nombre (formato + variantGroups) */
+    private array $groupNames = [];
+
+    /** @var array<string, int> grupo («format», «color», «finish») => id_attribute_group */
+    private array $attributeGroups = [];
+
+    /** @var array<string, string|null> clave de familia => clave de su familia padre */
+    private array $parents = [];
+
+    /** @var array<int, list<int>> id_category => productos en el orden de catalog.json */
+    private array $categoryProducts = [];
+
+    /** @var array<string, true> grupos de atributos ya guardados en esta importación */
+    private array $savedGroups = [];
 
     /** @var array<string, array<string, string>> envase => iso => «Cubo de {size}» */
     private array $formatNames = [];
@@ -92,12 +117,22 @@ final class ZementCatalogImporter
             $this->languages[$iso] = $id;
         }
 
-        foreach ($catalog['categories'] as $position => $category) {
-            $this->categories[$category['key']] = $this->saveCategory($category, $position);
+        $known = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
+        foreach ($catalog['categories'] as $category) {
+            $parent = $category['parent'] ?? null;
+            if ($parent !== null && !isset($this->categories[$parent])) {
+                throw new RuntimeException("La familia {$parent} tiene que ir antes que su subfamilia {$category['key']}");
+            }
+            $this->parents[$category['key']] = $parent;
+            $this->categories[$category['key']] = $this->saveCategory($category, (int) ($known[$category['key']] ?? 0));
         }
+        Configuration::updateValue('ZEMENT_CATEGORIES', json_encode($this->categories));
 
         $this->orderCategories();
 
+        $this->groupNames = ['format' => self::FORMAT_GROUP]
+            + array_filter($catalog['variantGroups'] ?? [], 'is_array');
+        $this->attributeGroups = json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [];
         $this->formatNames = array_filter($catalog['formatNames'], 'is_array');
         $this->discounts = $catalog['discounts'];
         foreach (array_keys($this->discounts['groups']) as $name) {
@@ -113,6 +148,9 @@ final class ZementCatalogImporter
             $this->importedProducts[] = $this->saveProduct($entry, $sheet);
         }
 
+        $this->orderProducts();
+        Configuration::updateValue('ZEMENT_ATTRIBUTE_GROUPS', json_encode($this->attributeGroups));
+
         if ($this->deactivateOthers) {
             $this->deactivateOthers();
         }
@@ -121,16 +159,27 @@ final class ZementCatalogImporter
         echo count($this->importedProducts) . " productos importados.\n";
     }
 
-    /** @param array<string, mixed> $data */
-    private function saveCategory(array $data, int $position): int
+    /**
+     * @param array<string, mixed> $data
+     * @param int $knownId id guardado para su clave (0 = se busca por nombre o se crea)
+     */
+    private function saveCategory(array $data, int $knownId): int
     {
         $idEs = $this->languages['es'];
-        $existing = Category::searchByNameAndParentCategoryId($idEs, $data['name']['es'], $this->homeCategory);
-        $category = new Category($existing ? (int) $existing['id_category'] : null);
+        $parentId = isset($data['parent']) ? $this->categories[$data['parent']] : $this->homeCategory;
+        if ($knownId && !Validate::isLoadedObject(new Category($knownId))) {
+            $knownId = 0;
+        }
+        if (!$knownId) {
+            $row = Category::searchByNameAndParentCategoryId($idEs, $data['name']['es'], $parentId);
+            $knownId = $row ? (int) $row['id_category'] : 0;
+        }
+        $existing = $knownId > 0;
+        $category = new Category($existing ? $knownId : null);
 
-        $category->id_parent = $this->homeCategory;
-        $category->active = true;
-        $category->position = $position;
+        $category->id_parent = $parentId;
+        // Subfamilia sin productos a la venta todavía («hidden»): creada, pero desactivada.
+        $category->active = empty($data['hidden']);
 
         foreach ($this->languages as $iso => $idLang) {
             $name = $data['name'][$iso] ?? $data['name']['es'];
@@ -144,25 +193,69 @@ final class ZementCatalogImporter
         }
 
         $category->save();
-        echo ($existing ? '= ' : '+ ') . "familia {$data['key']} (id {$category->id})\n";
+        echo ($existing ? '= ' : '+ ') . (isset($data['parent']) ? '  subfamilia ' : 'familia ')
+            . "{$data['key']} (id {$category->id})" . (empty($data['hidden']) ? '' : ' · oculta') . "\n";
 
         return (int) $category->id;
     }
 
-    /** Orden de catalog.json en el árbol de categorías y en el menú principal (ps_mainmenu). */
+    /**
+     * Orden de catalog.json en el árbol de categorías (posición entre hermanas) y en el menú
+     * principal (ps_mainmenu): las familias; sus subfamilias salen como desplegable.
+     */
     private function orderCategories(): void
     {
         $db = Db::getInstance();
-        $position = 0;
+        $positions = [];
 
-        foreach ($this->categories as $id) {
+        foreach ($this->categories as $key => $id) {
+            $parent = $this->parents[$key] ?? '';
+            $position = $positions[$parent] ?? 0;
+            $positions[$parent] = $position + 1;
             $db->update('category', ['position' => $position], 'id_category = ' . (int) $id);
             $db->update('category_shop', ['position' => $position], 'id_category = ' . (int) $id);
-            ++$position;
+        }
+        Category::regenerateEntireNtree();
+
+        $families = array_filter(
+            $this->categories,
+            fn (string $key): bool => $this->parents[$key] === null,
+            ARRAY_FILTER_USE_KEY
+        );
+        $items = implode(',', array_map(static fn (int $id): string => 'CAT' . $id, $families));
+        Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', $items);
+    }
+
+    /**
+     * Ids de la familia del producto y de sus familias padre, de la más concreta a la general.
+     *
+     * @return list<int>
+     */
+    private function categoryPath(string $key): array
+    {
+        $path = [];
+        for ($current = $key; $current !== null; $current = $this->parents[$current] ?? null) {
+            $path[] = $this->categories[$current]
+                ?? throw new RuntimeException("Familia desconocida: {$current}");
         }
 
-        $items = implode(',', array_map(static fn (int $id): string => 'CAT' . $id, $this->categories));
-        Configuration::updateValue('MOD_BLOCKTOPMENU_ITEMS', $items);
+        return $path;
+    }
+
+    /** Posición de los productos en cada familia y subfamilia: el orden de catalog.json. */
+    private function orderProducts(): void
+    {
+        $db = Db::getInstance();
+
+        foreach ($this->categoryProducts as $categoryId => $products) {
+            foreach ($products as $position => $productId) {
+                $db->update(
+                    'category_product',
+                    ['position' => $position],
+                    'id_category = ' . (int) $categoryId . ' AND id_product = ' . (int) $productId
+                );
+            }
+        }
     }
 
     /**
@@ -178,9 +271,13 @@ final class ZementCatalogImporter
             WHERE id_lang = ' . $idEs . " AND link_rewrite = '" . pSQL($key) . "'"
         );
         $product = new Product($existingId ?: null, false);
-        $categoryId = $this->categories[$entry['category']];
+        $categoryIds = $this->categoryPath($entry['category']);
+        $categoryId = $categoryIds[0];
         $formats = $entry['formats'] ?? [];
         $hasPrice = $formats !== [];
+        $isActive = ($entry['active'] ?? true) !== false;
+        // Nombre comercial que sustituye al de la ficha (igual en los 8 idiomas).
+        $rename = $sheet !== null ? ($entry['name'] ?? null) : null;
 
         foreach ($this->languages as $iso => $idLang) {
             if ($sheet === null) {
@@ -197,17 +294,18 @@ final class ZementCatalogImporter
             $content = $sheet['languages'][$iso] ?? $sheet['languages']['es'];
             $html = new ZementSheetHtml($content);
 
-            $product->name[$idLang] = $content['name'];
-            $product->link_rewrite[$idLang] = $iso === 'es' ? $key : Tools::str2url($content['name']);
+            $name = $rename ?? $content['name'];
+            $product->name[$idLang] = $name;
+            $product->link_rewrite[$idLang] = $iso === 'es' ? $key : Tools::str2url($name);
             $product->description_short[$idLang] = $html->summary();
             $product->description[$idLang] = $html->body();
-            $product->meta_title[$idLang] = $content['name'];
+            $product->meta_title[$idLang] = $name;
             $product->meta_description[$idLang] = $html->metaDescription();
         }
 
         $product->id_category_default = $categoryId;
         $product->state = Product::STATE_SAVED;
-        $product->visibility = 'both';
+        $product->visibility = $isActive ? 'both' : 'none';
         $product->condition = 'new';
         // Sin precio (TODO) no se enseña «0,00 €» ni el botón de compra: solo la ficha.
         $product->available_for_order = $hasPrice;
@@ -220,13 +318,20 @@ final class ZementCatalogImporter
             $product->reference = (string) $entry['reference'];
         }
         $product->id_tax_rules_group = $this->taxGroup;
-        if (!$existingId || $hasPrice) {
+        if (!$isActive) {
+            // No se vende de momento: desactivado, no borrado.
+            $product->active = false;
+        } elseif (!$existingId || $hasPrice) {
             // Con precio se publica; uno nuevo sin precio también (se ve la ficha, sin compra).
             $product->active = true;
         }
 
         $product->save();
-        $product->updateCategories([$categoryId]);
+        $product->deleteCategories();
+        $product->addToCategories($categoryIds);
+        foreach ($categoryIds as $id) {
+            $this->categoryProducts[$id][] = (int) $product->id;
+        }
         // Fotos: primero el envase de cada formato (la del principal es la portada), después la
         // muestra del acabado de la ficha.
         $packaging = array_map(fn (array $format): ?string => $this->packagingFile($key, $format), $formats);
@@ -240,51 +345,58 @@ final class ZementCatalogImporter
         } else {
             echo "  · {$key}: sin ficha técnica (TODO: ficha, textos e imagen)\n";
         }
-        $main = $this->replaceFormats($product, $formats, $packaging, $imageIds);
+        $main = $this->replaceFormats($product, $formats, $packaging, $imageIds, $entry['variants'] ?? null);
         $this->replaceSpecificPrices($product, $hasPrice, $entry['pallet'] ?? null, $main);
         Search::indexation(false, (int) $product->id);
 
         echo ($existingId ? '= ' : '+ ') . "{$key} (id {$product->id})"
-            . ($hasPrice ? ' · ' . number_format((float) $formats[0]['price'], 2, ',', '') . ' € sin IVA' : ' · sin precio: se ve la ficha con «Solicitar presupuesto»') . "\n";
+            . match (true) {
+                !$isActive => ' · desactivado (no se vende de momento)',
+                $hasPrice => ' · ' . number_format((float) $formats[0]['price'], 2, ',', '') . ' € sin IVA',
+                default => ' · sin precio: se ve la ficha con «Solicitar presupuesto»',
+            } . "\n";
 
         return (int) $product->id;
     }
 
     /**
-     * Formatos de venta como combinaciones (atributo «Formato»), si hay más de uno. El nombre
-     * sale de formatNames (envase + tamaño) en cada idioma; el precio de cada combinación es la
-     * diferencia con el del formato principal.
+     * Formatos de venta como combinaciones (atributo «Formato»), si hay más de uno o si el
+     * producto tiene variantes. El nombre sale de formatNames (envase + tamaño) en cada idioma; el
+     * precio de cada combinación es la diferencia con el del formato principal. Con «variants»
+     * (color, acabado), una combinación por formato y valor, con el precio del formato.
      *
      * @param list<array<string, mixed>> $formats
+     * @param array{group: string, values: list<string>}|null $variants
      *
-     * @return int combinación del formato principal (0 si el producto no tiene combinaciones)
+     * @return int primera combinación del formato principal (0 si el producto no tiene combinaciones)
      */
-    private function replaceFormats(Product $product, array $formats, array $packaging = [], array $imageIds = []): int
-    {
+    private function replaceFormats(
+        Product $product,
+        array $formats,
+        array $packaging = [],
+        array $imageIds = [],
+        ?array $variants = null
+    ): int {
         $product->deleteProductAttributes();
 
-        if (count($formats) < 2) {
+        if ($variants !== null && $formats === []) {
+            echo "  ! variantes sin formatos: no se crean (hace falta un precio)\n";
+            $variants = null;
+        }
+        if (count($formats) < 2 && $variants === null) {
             return 0;
         }
 
         $base = (float) $product->price;
         $main = 0;
+        $values = $variants['values'] ?? [null];
+        $withFormat = count($formats) > 1;
 
         foreach ($formats as $position => $format) {
             $names = [];
             foreach ($this->languages as $iso => $idLang) {
                 $names[$idLang] = $this->formatName($format, $iso);
             }
-
-            $combination = new Combination();
-            $combination->id_product = (int) $product->id;
-            $combination->reference = (string) ($format['reference'] ?? '');
-            $combination->price = (float) $format['price'] - $base;
-            $combination->minimal_quantity = 1;
-            $combination->default_on = $position === 0;
-            $combination->add();
-            $combination->setAttributes([$this->formatAttribute($names)]);
-            StockAvailable::setQuantity((int) $product->id, (int) $combination->id, 0);
             // Cada formato enseña la foto de su envase y la muestra del acabado (no los otros envases).
             $own = $packaging[$position] ?? null;
             $others = array_filter($packaging);
@@ -293,14 +405,35 @@ final class ZementCatalogImporter
                 static fn (string $file): bool => $file === $own || !in_array($file, $others, true),
                 ARRAY_FILTER_USE_KEY
             ));
-            if ($own !== null) {
-                $combination->setImages($images);
+
+            foreach ($values as $index => $value) {
+                $attributes = $withFormat ? [$this->attributeId('format', $names)] : [];
+                if ($value !== null) {
+                    $attributes[] = $this->attributeId(
+                        $variants['group'],
+                        array_fill_keys(array_values($this->languages), $value)
+                    );
+                }
+
+                $combination = new Combination();
+                $combination->id_product = (int) $product->id;
+                $combination->reference = (string) ($format['reference'] ?? '');
+                $combination->price = (float) $format['price'] - $base;
+                $combination->minimal_quantity = 1;
+                $combination->default_on = $position === 0 && $index === 0;
+                $combination->add();
+                $combination->setAttributes($attributes);
+                StockAvailable::setQuantity((int) $product->id, (int) $combination->id, 0);
+                if ($own !== null) {
+                    $combination->setImages($images);
+                }
+                $main = $main ?: (int) $combination->id;
             }
-            $main = $main ?: (int) $combination->id;
         }
 
         Product::updateDefaultAttribute((int) $product->id);
-        echo '  · ' . count($formats) . " formatos\n";
+        echo '  · ' . count($formats) . ' formatos'
+            . ($variants === null ? '' : ' × ' . count($values) . " variantes ({$variants['group']})") . "\n";
 
         return $main;
     }
@@ -314,30 +447,47 @@ final class ZementCatalogImporter
         return str_replace('{size}', (string) $format['size'], $names[$iso] ?? $names['es']);
     }
 
-    /** @param array<int, string> $names id_lang => nombre del formato */
-    private function formatAttribute(array $names): int
+    /**
+     * Valor de un atributo (formato, color, acabado) en su grupo; crea el grupo y el valor si no
+     * existen. Los grupos de Zement se reconocen por ZEMENT_ATTRIBUTE_GROUPS, no por el nombre
+     * (la instalación trae un «Color» de demostración).
+     *
+     * @param array<int, string> $names id_lang => nombre del valor
+     */
+    private function attributeId(string $groupKey, array $names): int
     {
         $db = Db::getInstance();
         $idEs = $this->languages['es'];
+        $groupNames = $this->groupNames[$groupKey]
+            ?? throw new RuntimeException("Grupo de variantes sin nombre en variantGroups: {$groupKey}");
+        $groupId = (int) ($this->attributeGroups[$groupKey] ?? 0);
 
-        if ($this->formatGroup === null) {
-            $id = (int) $db->getValue('SELECT id_attribute_group FROM `' . _DB_PREFIX_ . "attribute_group_lang`
-                WHERE id_lang = {$idEs} AND name = '" . pSQL(self::FORMAT_GROUP['es']) . "'");
-            $group = new AttributeGroup($id ?: null);
+        if (!isset($this->savedGroups[$groupKey])) {
+            if ($groupId && !Validate::isLoadedObject(new AttributeGroup($groupId))) {
+                $groupId = 0;
+            }
+            if (!$groupId && $groupKey === 'format') {
+                // Instalaciones anteriores: el grupo «Formato» se reconocía por su nombre.
+                $groupId = (int) $db->getValue('SELECT id_attribute_group FROM `' . _DB_PREFIX_ . "attribute_group_lang`
+                    WHERE id_lang = {$idEs} AND name = '" . pSQL(self::FORMAT_GROUP['es']) . "'");
+            }
+            $group = new AttributeGroup($groupId ?: null);
             foreach ($this->languages as $iso => $idLang) {
-                $group->name[$idLang] = self::FORMAT_GROUP[$iso];
-                $group->public_name[$idLang] = self::FORMAT_GROUP[$iso];
+                $group->name[$idLang] = $groupNames[$iso] ?? $groupNames['es'];
+                $group->public_name[$idLang] = $groupNames[$iso] ?? $groupNames['es'];
             }
             $group->group_type = 'radio';
             $group->save();
-            $this->formatGroup = (int) $group->id;
+            $groupId = (int) $group->id;
+            $this->attributeGroups[$groupKey] = $groupId;
+            $this->savedGroups[$groupKey] = true;
         }
 
         $id = (int) $db->getValue('SELECT a.id_attribute FROM `' . _DB_PREFIX_ . 'attribute` a
             JOIN `' . _DB_PREFIX_ . "attribute_lang` al ON al.id_attribute = a.id_attribute AND al.id_lang = {$idEs}
-            WHERE a.id_attribute_group = {$this->formatGroup} AND al.name = '" . pSQL($names[$idEs]) . "'");
+            WHERE a.id_attribute_group = {$groupId} AND al.name = '" . pSQL($names[$idEs]) . "'");
         $attribute = new ProductAttribute($id ?: null);
-        $attribute->id_attribute_group = $this->formatGroup;
+        $attribute->id_attribute_group = $groupId;
         foreach ($names as $idLang => $name) {
             $attribute->name[$idLang] = mb_substr($name, 0, 128);
         }

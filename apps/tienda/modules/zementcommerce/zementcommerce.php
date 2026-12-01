@@ -592,11 +592,16 @@ class ZementCommerce extends Module
             return $calculator;
         }
 
-        $attributes = array_column(Db::getInstance()->executeS(
+        // Valores del atributo «Formato» en el orden de las combinaciones (con variantes de color o
+        // acabado, cada formato se repite: se toma una vez).
+        $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
+        $attributes = array_values(array_unique(array_column(Db::getInstance()->executeS(
             'SELECT pac.id_attribute FROM `' . _DB_PREFIX_ . 'product_attribute` pa
             JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
-            WHERE pa.id_product = ' . $productId . ' ORDER BY pa.id_product_attribute'
-        ) ?: [], 'id_attribute');
+            JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute
+            WHERE pa.id_product = ' . $productId . ($formatGroup ? ' AND a.id_attribute_group = ' . $formatGroup : '') . '
+            ORDER BY pa.id_product_attribute'
+        ) ?: [], 'id_attribute')));
 
         foreach ($calculator['packs'] as $index => &$pack) {
             $pack['attribute'] = isset($attributes[$index]) ? (int) $attributes[$index] : null;
@@ -666,9 +671,13 @@ class ZementCommerce extends Module
     private function productKeys(): array
     {
         if (self::$productKeys === null) {
+            // Solo los productos activos: los que no se venden de momento no salen en sistemas,
+            // asesor ni enlaces estables.
+            $shop = (int) $this->context->shop->id;
             $rows = Db::getInstance()->executeS(
-                'SELECT id_product, link_rewrite FROM `' . _DB_PREFIX_ . 'product_lang`
-                WHERE id_lang = ' . (int) Language::getIdByIso('es') . ' AND id_shop = ' . (int) $this->context->shop->id
+                'SELECT pl.id_product, pl.link_rewrite FROM `' . _DB_PREFIX_ . 'product_lang` pl
+                INNER JOIN `' . _DB_PREFIX_ . 'product_shop` ps ON ps.id_product = pl.id_product AND ps.id_shop = ' . $shop . '
+                WHERE ps.active = 1 AND pl.id_lang = ' . (int) Language::getIdByIso('es') . ' AND pl.id_shop = ' . $shop
             ) ?: [];
             self::$productKeys = array_column($rows, 'link_rewrite', 'id_product');
         }
@@ -692,6 +701,14 @@ class ZementCommerce extends Module
 
     private function categoryId(string $key): ?int
     {
+        // Familias y subfamilias por su clave (las guarda import-catalog.php); antes, por el nombre.
+        $known = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
+        if (isset($known[$key])) {
+            $category = new Category((int) $known[$key]);
+
+            return Validate::isLoadedObject($category) && $category->active ? (int) $category->id : null;
+        }
+
         $name = $this->data()['categories'][$key] ?? null;
 
         if ($name === null) {
