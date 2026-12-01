@@ -91,7 +91,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 
 ## Descuentos y cupones
 
-Norma de Zement (01/12/2026): **un solo descuento por compra, nunca acumulable**.
+Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**.
 
 - **Tarifa** (palé y grupos profesionales): en `catalog.json` → `discounts`, aplicada con `pnpm tienda:catalog`. No se toca desde el panel. Entre ellos no se suman: cada cliente paga el mejor que le corresponde.
 - **Cupones a medida** (para un cliente, una obra o una feria): los crea Zement en el panel, en **Catálogo → Descuentos → Añadir nueva regla del carrito**.
@@ -101,12 +101,16 @@ Norma de Zement (01/12/2026): **un solo descuento por compra, nunca acumulable**
     - cliente concreto si es para uno solo;
     - fechas;
     - cantidad total y por cliente.
-  - **Condiciones:** importe mínimo si lo hay. En «Restricciones», marcar **«Compatibilidad con otras reglas del carrito»** desactivada (no acumulable con otros cupones). Si el cupón es solo para el público, restringirlo al grupo «Cliente».
-  - **Acciones:** porcentaje o importe, y marcar **«Excluir productos rebajados»**. Así el cupón no se suma a la tarifa profesional ni al descuento de palé.
+  - **Condiciones:** importe mínimo si lo hay. En «Restricciones», dejar **«Compatibilidad con otras reglas del carrito»** desactivada (no acumulable con otros cupones).
+  - **Acciones:** un **porcentaje** sobre el pedido, sobre un producto o sobre productos seleccionados. No hace falta marcar «Excluir productos rebajados».
+- **El mayor descuento, automático** (módulo `zementcommerce`, [`ZementBestDiscount.php`](../modules/zementcommerce/ZementBestDiscount.php)): un cupón de porcentaje solo completa cada línea hasta su porcentaje, contado sobre el precio sin rebajas; nunca se suma a la tarifa.
+  - Aplicador (−12 %) con cupón −15 % → paga −15 %.
+  - Palé (−22 %) con cupón −15 % → paga −22 % (el cupón sale a 0,00 €).
+  - Palé (−22 %) con cupón −30 % → paga −30 %.
+  - Cupones de **importe fijo, envío gratuito o regalo**, y «el producto más barato»: siguen el cálculo normal de PrestaShop y se suman a la tarifa. Para que no se sumen, marcar en ellos «Excluir productos rebajados».
 - **Cómo se ve:** el campo «Código promocional» aparece en el carrito en cuanto existe al menos un cupón activo; sin cupones, no se muestra.
-- **Límite conocido:** con «Excluir productos rebajados», en un producto que ya tiene descuento de tarifa se queda el de la tarifa aunque el cupón sea mayor. Por ejemplo, un aplicador (−12 %) con un cupón del −15 % paga el −12 %. Para cupones mayores que la tarifa, crear el cupón para ese cliente sin marcar la exclusión y con el porcentaje que resulte del total que se quiere dar.
 - **Envío gratuito:** no se ofrece de momento (`freeShippingFrom` en [`company.php`](company.php) vacío).
-- Comprobado el 01/12/2026 con un cupón de prueba del −15 % (borrado después): se aplica a un cubo suelto y deja de aplicarse cuando la línea llega al palé (−22 %).
+- Comprobado el 01/12/2026 en la tienda local con cupones de prueba del −15 % y −30 % (borrados después), como cliente sin cuenta: los tres casos de arriba con el palé de Mittel 0,2 Aqua Mix. El caso profesional usa el mismo mecanismo (precio específico) y no se ha probado con una cuenta real.
 
 ## Herramientas de venta (fase 1 de la auditoría comercial)
 

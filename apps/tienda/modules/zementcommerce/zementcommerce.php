@@ -16,6 +16,8 @@
  *   de contacto con el producto, el formato y las cantidades calculadas ya escritos.
  * - Productos sin foto: placa de marca con el nombre y el envase en lugar de la imagen vacía.
  * - Listados de familia: filtros rápidos por capa y tipo, y vista en tabla para comparar.
+ * - Descuentos: un solo descuento por línea, el mayor entre la tarifa y el cupón
+ *   (ZementBestDiscount).
  * - Fase 3: aviso de cookies (packages/consent, copiado en views/consent con pnpm consent:sync).
  *   Google Analytics 4 (ZEMENT_GA4_ID) solo se carga si el visitante acepta la analítica.
  *
@@ -31,6 +33,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once __DIR__ . '/ZementCommerceStrings.php';
+require_once __DIR__ . '/ZementBestDiscount.php';
 
 class ZementCommerce extends Module
 {
@@ -49,6 +52,8 @@ class ZementCommerce extends Module
         'displayZementNoPhoto',
         'displayZementListingTools',
         'displayZementCardBuy',
+        'actionApplyCartRule',
+        'actionGetCartRuleContextualValue',
     ];
 
     /** Sube al añadir finalidades nuevas al aviso de cookies: se vuelve a pedir el consentimiento. */
@@ -79,6 +84,18 @@ class ZementCommerce extends Module
     public function install(): bool
     {
         return parent::install() && $this->registerHook(self::HOOKS);
+    }
+
+    /** Cupones de porcentaje: completan la línea hasta su porcentaje, sin sumarse a la tarifa. */
+    public function hookActionApplyCartRule(array $params): void
+    {
+        ZementBestDiscount::apply($params);
+    }
+
+    /** Importe del cupón que se muestra: el mismo cálculo que en el carrito. */
+    public function hookActionGetCartRuleContextualValue(array $params): void
+    {
+        ZementBestDiscount::contextualValue($params);
     }
 
     /** Enlaces estables: /z/p/<clave-de-producto> y /z/c/<clave-de-familia>. */
