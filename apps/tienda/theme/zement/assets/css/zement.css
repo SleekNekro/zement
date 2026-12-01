@@ -1392,9 +1392,13 @@ img[src*='/img/p/'][src*='-default-'] {
   }
 }
 
+/*
+ * Tres columnas como mucho: así el nombre de familia más largo de los 8 idiomas («Isolation
+ * thermique et acoustique») cabe en una línea en cualquier ancho.
+ */
 @media (width >= 1200px) {
   .zm-shop-menu__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1415,44 +1419,58 @@ img[src*='/img/p/'][src*='-default-'] {
   }
 }
 
+/*
+ * Familia: encabezado (display, navy, filete navy) con el nombre en una sola línea y el número
+ * de productos debajo, para que los títulos de una fila queden rectos. Subfamilias: sangradas
+ * tras un filete oro vertical, más pequeñas y en tinta más suave.
+ */
 .zm-shop-menu__family,
 .zm-shop-menu__sub {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
   color: var(--zm-color-navy);
   text-decoration: none;
 }
 
 .zm-shop-menu__family {
-  padding-bottom: 0.5rem;
-  border-bottom: var(--zm-hairline) solid var(--zm-color-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--zm-color-navy);
+}
+
+.zm-shop-menu__name {
   font-family: var(--zm-font-display);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .zm-shop-menu__subs {
-  margin: 0.5rem 0 0;
-  padding: 0;
+  margin: 0.75rem 0 0;
+  padding: 0 0 0 0.875rem;
+  border-left: var(--zm-hairline) solid var(--zm-color-gold);
   list-style: none;
 }
 
 .zm-shop-menu__sub {
-  min-height: 2.25rem;
+  display: flex;
   align-items: center;
-  font-size: 0.9375rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.25rem;
+  color: var(--zm-color-ink);
+  font-size: 0.875rem;
 }
 
 .zm-shop-menu__count {
   flex-shrink: 0;
   color: var(--zm-color-muted);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: var(--zm-weight-ui);
   letter-spacing: var(--zm-tracking-label);
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 

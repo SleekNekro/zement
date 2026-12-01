@@ -19,8 +19,9 @@
                 <ul class="zm-shop-menu__list">
                     {foreach from=$zementFamilyMenu.items item=family}
                         <li>
+                            {* Familia: nombre en una línea y, debajo, su número de productos. *}
                             <a class="zm-shop-menu__family" href="{$family.url}">
-                                <span>{$family.name}</span>
+                                <span class="zm-shop-menu__name">{$family.name}</span>
                                 <span class="zm-shop-menu__count">{$family.countLabel}</span>
                             </a>
                             {if $family.subfamilies}
