@@ -2,8 +2,7 @@
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
  *    debajo, una franja de pruebas (fichas, normas, sistema por capas y asesoramiento);
- * 2. asesor «¿Qué va a hacer?» (módulo zementcommerce; las familias ya están en el menú);
- * 3. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
+ * 2. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
  *    todos los productos de la familia y se desliza en horizontal (flechas en la cabecera, que
  *    se desactivan en los extremos; sin JavaScript, la barra de desplazamiento).
@@ -44,9 +43,6 @@
 {/if}
 
 {if $zementFamilies}
-    {* Asesor «¿Qué va a hacer?» (módulo zementcommerce): un acceso por proyecto. *}
-    {hook h='displayZementHomeProjects'}
-
     {foreach from=$zementFamilies item=family}
         {if $family.products}
             <section class="zm-home-row container" aria-labelledby="zm-home-row-{$family.id}">
