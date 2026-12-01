@@ -89,6 +89,25 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - **Mi cuenta:** el estado sale del grupo real del cliente; si se cambia el grupo a mano en la ficha, también cuadra.
 - **Descuento de cada grupo:** el de la tarifa (`catalog.json` → `discounts`), en el precio de cada producto. El descuento general del grupo se deja al 0 % para que no se sume al de palé (ver [`pro.php`](pro.php)).
 
+## Descuentos y cupones
+
+Norma de Zement (01/12/2026): **un solo descuento por compra, nunca acumulable**.
+
+- **Tarifa** (palé y grupos profesionales): en `catalog.json` → `discounts`, aplicada con `pnpm tienda:catalog`. No se toca desde el panel. Entre ellos no se suman: cada cliente paga el mejor que le corresponde.
+- **Cupones a medida** (para un cliente, una obra o una feria): los crea Zement en el panel, en **Catálogo → Descuentos → Añadir nueva regla del carrito**.
+  - **Información:**
+    - nombre (lo ve el cliente en el carrito);
+    - **código** (sin código, la regla se aplica sola a todos los carritos);
+    - cliente concreto si es para uno solo;
+    - fechas;
+    - cantidad total y por cliente.
+  - **Condiciones:** importe mínimo si lo hay. En «Restricciones», marcar **«Compatibilidad con otras reglas del carrito»** desactivada (no acumulable con otros cupones). Si el cupón es solo para el público, restringirlo al grupo «Cliente».
+  - **Acciones:** porcentaje o importe, y marcar **«Excluir productos rebajados»**. Así el cupón no se suma a la tarifa profesional ni al descuento de palé.
+- **Cómo se ve:** el campo «Código promocional» aparece en el carrito en cuanto existe al menos un cupón activo; sin cupones, no se muestra.
+- **Límite conocido:** con «Excluir productos rebajados», en un producto que ya tiene descuento de tarifa se queda el de la tarifa aunque el cupón sea mayor. Por ejemplo, un aplicador (−12 %) con un cupón del −15 % paga el −12 %. Para cupones mayores que la tarifa, crear el cupón para ese cliente sin marcar la exclusión y con el porcentaje que resulte del total que se quiere dar.
+- **Envío gratuito:** no se ofrece de momento (`freeShippingFrom` en [`company.php`](company.php) vacío).
+- Comprobado el 01/12/2026 con un cupón de prueba del −15 % (borrado después): se aplica a un cubo suelto y deja de aplicarse cuando la línea llega al palé (−22 %).
+
 ## Herramientas de venta (fase 1 de la auditoría comercial)
 
 - Módulo propio [`zementcommerce`](../modules/zementcommerce/). Se instala con `pnpm tienda:commerce`, que primero genera `modules/zementcommerce/data/commerce.json` con `catalog/scripts/build_commerce.py`. Incluye:
