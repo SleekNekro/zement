@@ -244,8 +244,7 @@
         "pl": "Metal syntetyczny",
         "no": "Syntetisk metall",
         "fi": "Synteettinen metalli"
-      },
-      "hidden": true
+      }
     },
     {
       "key": "corcho",
@@ -879,8 +878,7 @@
           "reference": null
         }
       ],
-      "pallet": null,
-      "active": false
+      "pallet": null
     }
   ],
   "formatNames": {
