@@ -1,7 +1,7 @@
 Hola {firstname}:
 
-Su cuenta profesional ya no está activa. A partir de ahora verá en la tienda los precios públicos.
+Tu cuenta profesional ya no está activa. A partir de ahora verás en la tienda los precios públicos.
 
-Si cree que es un error o quiere volver a solicitarla, responda a este correo o escríbanos a {contact_email}.
+Si crees que es un error o quieres volver a solicitarla, responde a este correo o escríbenos a {contact_email}.
 
 Zement

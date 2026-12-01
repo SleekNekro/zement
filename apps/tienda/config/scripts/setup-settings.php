@@ -19,7 +19,7 @@
  *   NO y FI se quedaron en inglés. En español, «Fecha de registro» → «Crear una cuenta».
  *
  * - Contacto real de la tienda y envío gratis (config/company.php, copia de la web).
- * - Español de usted y cadenas del tema que faltan en los idiomas (config/translations/).
+ * - Español de tú y cadenas del tema que faltan en los idiomas (config/translations/).
  * - Países: Europa (UE y resto de Europa salvo Rusia y Bielorrusia).
  * - Tienda «Zement» con su logotipo; módulos de terceros sin uso desactivados; alta sin fecha de
  *   nacimiento y boletín con doble confirmación; contacto «Webmaster» de demostración quitado;
@@ -53,7 +53,7 @@ $webPage = static function (string $iso, string $page) use ($webUrl, $webRoutes)
 };
 
 const ZEMENT_TERMS = [
-    'es' => ['Condiciones de venta', 'Consulte las condiciones de venta de la tienda de Zement.'],
+    'es' => ['Condiciones de venta', 'Consulta las condiciones de venta de la tienda de Zement.'],
     'en' => ['Terms of sale', 'Read the terms of sale of the Zement shop.'],
     'de' => ['AGB', 'Lesen Sie die Allgemeinen Geschäftsbedingungen des Zement-Shops.'],
     'fr' => ['Conditions de vente', 'Consultez les conditions de vente de la boutique Zement.'],
@@ -173,6 +173,26 @@ if ($registration) {
     $db->update('meta_lang', ['title' => pSQL('Crear una cuenta')], 'id_lang = ' . $idEs . ' AND id_meta = ' . (int) $registration['id_meta']);
 }
 
+// Español de tú también en los títulos de página y en el aviso del boletín (no son traducciones).
+const ZEMENT_ES_META = [
+    'contact' => ['Contacta con nosotros', 'Escríbenos o llámanos: te ayudamos a elegir.'],
+    'password' => ['¿Has olvidado tu contraseña?', 'Introduce el correo con el que inicias sesión y te enviaremos una nueva contraseña.'],
+    'sitemap' => ['Mapa del sitio', '¿Te has perdido? Encuentra lo que buscas.'],
+];
+foreach (ZEMENT_ES_META as $page => [$title, $description]) {
+    $meta = Meta::getMetaByPage($page, $idEs);
+    if ($meta) {
+        $db->update(
+            'meta_lang',
+            ['title' => pSQL($title), 'description' => pSQL($description)],
+            'id_lang = ' . $idEs . ' AND id_meta = ' . (int) $meta['id_meta']
+        );
+    }
+}
+$conditions = Configuration::getConfigInMultipleLangs('NW_CONDITIONS');
+$conditions[$idEs] = 'Puedes darte de baja cuando quieras. Encontrarás cómo contactarnos en el aviso legal.';
+Configuration::updateValue('NW_CONDITIONS', $conditions, true);
+
 // Nombre y logotipo: la tabla de tiendas también guarda el nombre (datos estructurados, correos).
 $db->update('shop', ['name' => pSQL('Zement')]);
 $db->update('shop_group', ['name' => pSQL('Zement')]);
@@ -204,7 +224,7 @@ foreach (ZEMENT_UNUSED_MODULES as $name) {
 }
 
 // Traducciones propias (tabla `translation`, para el núcleo y para el tema):
-// - es-usted.php: cadenas del escaparate que en el paquete de idioma tutean, pasadas a usted.
+// - es-tu.php: cadenas del escaparate que en el paquete de idioma tratan de usted, pasadas a tú.
 // - missing.php: cadenas del tema que faltan en los paquetes de idioma (salían en inglés).
 // - zement.php: textos propios del tema Zement y la redacción del IVA en los precios.
 $translate = static function (string $iso, string $domain, string $source, string $target) use ($db): void {
@@ -229,13 +249,13 @@ $translate = static function (string $iso, string $domain, string $source, strin
 
 $idEs = (int) Language::getIdByIso('es');
 $count = 0;
-foreach (require __DIR__ . '/../translations/es-usted.php' as $domain => $strings) {
+foreach (require __DIR__ . '/../translations/es-tu.php' as $domain => $strings) {
     foreach ($strings as $source => $target) {
         $translate('es', $domain, $source, $target);
         ++$count;
     }
 }
-echo "· {$count} cadenas en español pasadas a usted\n";
+echo "· {$count} cadenas en español pasadas a tú\n";
 
 $count = 0;
 foreach (require __DIR__ . '/../translations/missing.php' as $iso => $domains) {

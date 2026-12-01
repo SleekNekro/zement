@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Textos de interfaz del módulo en los 8 idiomas de la tienda (español de usted).
+ * Textos de interfaz del módulo en los 8 idiomas de la tienda (español de tú).
  * Fuera de los catálogos de PrestaShop para no depender de la importación de traducciones.
  */
 
@@ -11,20 +11,20 @@ final class ZementCommerceStrings
 {
     private const STRINGS = [
         'es' => [
-            'calculator' => 'Calcule la cantidad',
+            'calculator' => 'Calcula cuánto necesitas',
             'area' => 'Superficie (m²)',
             'coats' => 'Capas',
             'thickness' => 'Espesor (mm)',
             'margin' => 'Añadir un 10 % de margen',
-            'needed' => 'Necesita aprox.',
+            'needed' => 'Necesitas aprox.',
             'useQuantity' => 'Usar esta cantidad',
-            'note' => 'Cálculo orientativo con el consumo de la ficha técnica; el consumo real depende del soporte.',
-            'invalidRange' => 'Introduzca un número entre %1$s y %2$s. Se calcula con %3$s.',
-            'invalidMin' => 'Introduzca un número a partir de %1$s. Se calcula con %2$s.',
-            'system' => 'Complete su sistema',
-            'systemArea' => 'Cantidades para su superficie',
+            'note' => 'Cálculo orientativo con el consumo de la ficha técnica; el consumo real depende de tu soporte.',
+            'invalidRange' => 'Introduce un número entre %1$s y %2$s. Se calcula con %3$s.',
+            'invalidMin' => 'Introduce un número a partir de %1$s. Se calcula con %2$s.',
+            'system' => 'Completa tu sistema',
+            'systemArea' => 'Cantidades para tu superficie',
             'current' => 'Este producto',
-            'projects' => '¿Qué va a hacer?',
+            'projects' => '¿Qué vas a hacer?',
             'professionals' => 'Profesionales',
             'backToWeb' => 'Volver a la web',
             'trustAdvice' => 'Asesoramiento técnico',
@@ -32,11 +32,11 @@ final class ZementCommerceStrings
             'trustArea' => 'Envíos a',
             'trustDelivery' => 'Entrega',
             'trustReturns' => 'Devoluciones',
-            'freeShippingFrom' => 'Envío gratuito a partir de %s',
-            'freeShippingLeft' => 'Le faltan %s para el envío gratuito',
-            'freeShippingDone' => 'Su pedido tiene envío gratuito',
-            'trustTitle' => 'Sus garantías de compra',
-            'quote' => 'Solicitar presupuesto',
+            'freeShippingFrom' => 'Envío gratis a partir de %s',
+            'freeShippingLeft' => 'Te faltan %s para el envío gratis',
+            'freeShippingDone' => 'Tu pedido tiene envío gratis',
+            'trustTitle' => 'Compra con tranquilidad',
+            'quote' => 'Pídenos presupuesto',
             'quoteRequest' => 'Solicitud de presupuesto',
             'quoteProduct' => 'Producto',
             'quoteFormat' => 'Formato',

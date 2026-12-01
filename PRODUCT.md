@@ -23,7 +23,7 @@ A new brand with no track record to show: the argument is **verifiable quality**
 
 ## Operating Context
 
-- Shop languages: ES (default), EN, DE, FR, IT, PL, NO, FI. Customers addressed formally («usted») in Spanish.
+- Shop languages: ES (default), EN, DE, FR, IT, PL, NO, FI. Customers addressed informally («tú») in Spanish, warmer the closer they get to buying (product page, cart, checkout); the brand website stays more impersonal. Decided 01/12/2026.
 - Sales area: European countries for now (EU and the rest of Europe except Russia and Belarus).
 - Products are heavy (5–25 kg buckets, bags, pallets of 36–144 units); shipping cost matters to the buyer.
 - Each product has an official technical data sheet (PDF) per language; product pages are built from those sheets.

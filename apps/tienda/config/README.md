@@ -70,8 +70,8 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   - **Contacto:** quitado el contacto «Webmaster» (lo único que se borra).
   - **Portada:** descripción con las familias.
   - **Listados:** a todo el ancho.
-- **Tratamiento de usted** en español: [`translations/es-usted.php`](translations/es-usted.php), que guarda las cadenas que tutean como traducciones propias.
-  - Para buscar si quedan cadenas que tutean tras actualizar PrestaShop o un módulo, buscar en `translations/es-ES/{Shop,Modules}*.xlf` del contenedor «tu», «tus», «te» e imperativos como «Introduce» o «Envíanos».
+- **Tratamiento de tú** en español, con un tono cercano que se acentúa al acercarse a la compra (ficha, carrito, pago y confirmación); la web de marca es más impersonal: [`translations/es-tu.php`](translations/es-tu.php), que guarda en tú las cadenas del escaparate que el paquete de idioma trata de usted.
+  - Para buscar si quedan cadenas de usted tras actualizar PrestaShop o un módulo, buscar en `translations/es-ES/{Shop,Modules}*.xlf` del contenedor «su», «sus», «usted», «le» e imperativos como «Introduzca» o «Envíenos». Solo hace falta en los dominios del escaparate (Shop* y Modules*Shop).
 - **Países:** de momento, Europa (UE y resto de Europa salvo Rusia y Bielorrusia).
 - **Búsqueda:** exacta (`PS_SEARCH_FUZZY = 0`).
 - `pnpm tienda:settings` copia toda la carpeta `apps/tienda/config` al contenedor (el script lee `translations/`).
