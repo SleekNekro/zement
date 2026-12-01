@@ -6,8 +6,8 @@
  * etiquetas para lectores de pantalla (aria-label y textos ocultos); otras, textos visibles.
  *
  * Formato: iso => dominio (sin puntos, como en la tabla `translation`) => [original en inglés =>
- * traducción]. Lo aplica setup-settings.php (pnpm tienda:settings), igual que es-usted.php.
- * El español va de usted. «Place Order» es el botón final de compra: lleva el texto de pedido
+ * traducción]. Lo aplica setup-settings.php (pnpm tienda:settings), igual que es-tu.php.
+ * El español va de tú. «Place Order» es el botón final de compra: lleva el texto de pedido
  * con obligación de pago (Directiva 2011/83/UE, art. 8.2).
  *
  * Para sacar la lista: recorrer las plantillas .tpl de themes/hummingbird en el contenedor,
@@ -27,9 +27,9 @@ return [
         'ShopThemeCatalog' => [
             '%price% tax excluded' => '%price% sin impuestos',
             'Back to home' => 'Volver al inicio',
-            'Check the spelling of your search term.' => 'Compruebe la ortografía del término de búsqueda.',
+            'Check the spelling of your search term.' => 'Comprueba la ortografía de la búsqueda.',
             'Subcategories for %s' => 'Subcategorías de %s',
-            'Try a more general or different keyword.' => 'Pruebe con una palabra clave más general o distinta.',
+            'Try a more general or different keyword.' => 'Prueba con una palabra más general o distinta.',
             'We couldn\'t find any matching products.' => 'No hemos encontrado productos que coincidan.',
         ],
         'ShopThemeCheckout' => [

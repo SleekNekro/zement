@@ -65,11 +65,18 @@ export interface HomeContent {
     title: string[];
     text: string;
     /**
-     * Fase previa sobre el soporte (grietas, fisuras, desniveles). Su producto y código están por
-     * definir: se muestran como TODO en el corte.
+     * Fase previa sobre el soporte (grietas, desniveles), con los datos de su mortero (mismo orden
+     * que los datos destacados del sistema). Es condicional: si el soporte está sano no hace falta.
+     * `condition` sustituye a «Antes del sistema» en su ficha y `conditionShort`, en su pista.
      */
-    /** Fase previa sobre el soporte, con los datos de su mortero (mismo orden que los datos destacados del sistema). */
-    repair: { code: string; name: string; text: string; specValues: string[] };
+    repair: {
+      code: string;
+      name: string;
+      condition: string;
+      conditionShort: string;
+      text: string;
+      specValues: string[];
+    };
     steps: { code: string; name: string; text: string }[];
     layersLabel: string;
     /** Indicación de uso de la muestra y textos de sus controles (reproducir, pausar, volver a ver). */
@@ -160,7 +167,7 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
     },
-    shopStrip: { label: 'Todo el sistema, en la tienda online', cta: 'Comprar en la tienda' },
+    shopStrip: { label: 'Todo el sistema, en nuestra tienda online', cta: 'Comprar en la tienda' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -188,7 +195,9 @@ export const home: Record<Locale, HomeContent> = {
       repair: {
         code: '',
         name: 'Reparación',
-        text: 'Zement Repair: mortero que cierra grietas y corrige desniveles del soporte; con malla de fibra de vidrio si está muy deteriorado.',
+        condition: 'Solo si hace falta',
+        conditionShort: 'Si hace falta',
+        text: 'Si el soporte tiene grietas o desniveles, Zement Repair los corrige, con malla de fibra de vidrio si está muy deteriorado. Si está sano, se pasa directamente a la preparación.',
         specValues: ['1,4 por mm de espesor', '4 h'],
       },
       steps: [
@@ -227,8 +236,9 @@ export const home: Record<Locale, HomeContent> = {
       beforeLabel: 'Antes del sistema',
       beforeShort: 'Previo',
       supportText:
-        'Se aplica sobre la superficie que ya tienes, sea cual sea: sin levantar suelos ni paredes y sin obra de derribo.',
-      supportNote: 'Hormigón, morteros, revocos, yeso y cerámica, firmes y con mordiente.',
+        'Vale cualquier soporte firme: se aplica sobre la superficie que ya tienes, sin levantar suelos ni paredes y sin obra de derribo.',
+      supportNote:
+        'Hormigón, morteros, revocos, yeso o cerámica, en suelo o en pared. Basta con que esté firme y tenga mordiente.',
       thicknessNote:
         'Espesor por capa: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm mín.',
       fullSystemText:
@@ -251,12 +261,12 @@ export const home: Record<Locale, HomeContent> = {
     },
     shop: {
       title: ['Los materiales', 'de cada capa.'],
-      text: 'Descubre una selección de productos para preparar, aplicar y proteger superficies de microcemento.',
+      text: 'Elige lo que necesitas para cada capa y te lo enviamos a España y al resto de Europa. Si tienes dudas, te ayudamos a elegir.',
       categories: [
         {
           name: 'Reparación',
           codes: [],
-          text: 'Morteros para reparar y nivelar el soporte antes del sistema.',
+          text: 'Solo si tu soporte lo necesita: morteros para cerrar grietas y nivelar antes del sistema.',
           shopPath: 'z/c/morteros',
         },
         {
@@ -345,7 +355,7 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
     },
-    shopStrip: { label: 'The whole system, in the online shop', cta: 'Buy in the shop' },
+    shopStrip: { label: 'The whole system, in our online shop', cta: 'Buy in the shop' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -373,7 +383,9 @@ export const home: Record<Locale, HomeContent> = {
       repair: {
         code: '',
         name: 'Repair',
-        text: 'Zement Repair: mortar that closes cracks and corrects uneven substrates; with glass-fibre mesh if badly deteriorated.',
+        condition: 'Only if needed',
+        conditionShort: 'If needed',
+        text: 'If the substrate has cracks or uneven areas, Zement Repair corrects them, with glass-fibre mesh if badly deteriorated. If it is sound, go straight to preparation.',
         specValues: ['1.4 per mm of thickness', '4 h'],
       },
       steps: [
@@ -412,9 +424,9 @@ export const home: Record<Locale, HomeContent> = {
       beforeLabel: 'Before the system',
       beforeShort: 'Before',
       supportText:
-        'It goes on the surface you already have, whatever it is: no lifting floors or walls, no demolition.',
+        'Any firm substrate will do: it goes on the surface you already have, with no lifting floors or walls and no demolition.',
       supportNote:
-        'Concrete, mortars, renders, plaster and ceramic tiles, firm and with a good key.',
+        'Concrete, mortars, renders, plaster or ceramic tiles, on floors or walls. It just needs to be firm with a good key.',
       thicknessNote:
         'Thickness per coat: Zement Prime 50 µm · Basis 0.5–1 mm · Fein 0.1–0.5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
@@ -437,12 +449,12 @@ export const home: Record<Locale, HomeContent> = {
     },
     shop: {
       title: ['The materials', 'for every layer.'],
-      text: 'Discover a selection of products to prepare, apply and protect microcement surfaces.',
+      text: 'Choose what you need for each layer and we ship it to Spain and the rest of Europe. Not sure? We help you choose.',
       categories: [
         {
           name: 'Repair',
           codes: [],
-          text: 'Mortars to repair and level the substrate before the system.',
+          text: 'Only if your substrate needs it: mortars to close cracks and level before the system.',
           shopPath: 'z/c/morteros',
         },
         {

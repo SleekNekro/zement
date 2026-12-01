@@ -1,7 +1,104 @@
 {
-  "$comment": "Familias de la tienda y datos comerciales de cada producto. Los textos técnicos salen de products/*.json (extraídos de las fichas PDF). Lo que vale null está pendiente de Zement (TODO: contenido real). Precios: tarifa online de Zement por formato (PVP web en euros, sin IVA, franco fábrica Castellón; porte aparte). «formats»: formatos de venta (envase de formatNames + tamaño + PVP web); el primero es el formato principal. Con varios formatos se importan como combinaciones. Sin formatos, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto». «pallet»: unidades del formato principal en un palé (dato de la ficha); con él se aplica el descuento de palé. «sheet»: false = producto sin ficha técnica todavía (TODO: ficha); se importa con el nombre y los formatos.",
+  "$comment": "Familias de la tienda y datos comerciales de cada producto. Los textos técnicos salen de products/*.json (extraídos de las fichas PDF). Lo que vale null está pendiente de Zement (TODO: contenido real). Precios: tarifa online de Zement por formato (PVP web en euros, sin IVA, franco fábrica Castellón; porte aparte). «formats»: formatos de venta (envase de formatNames + tamaño + PVP web); el primero es el formato principal. Con varios formatos se importan como combinaciones. Sin formatos, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto». «pallet»: unidades del formato principal en un palé (dato de la ficha); con él se aplica el descuento de palé. «sheet»: false = producto sin ficha técnica todavía (TODO: ficha); se importa con el nombre y los formatos. Familias: «parent» = subfamilia de esa familia (el producto se asigna a su subfamilia y también a la familia); «hidden»: true = subfamilia desactivada (aún sin productos a la venta). «name» en un producto con ficha = nombre comercial que sustituye al de la ficha en los 8 idiomas. «variants»: color o acabado (variantGroups) cruzado con los formatos en combinaciones, con el precio del formato. «active»: false = producto que no se vende de momento: se importa desactivado y no sale en listados, búsqueda ni enlaces.",
   "languages": ["es", "en", "de", "fr", "it", "pl", "no", "fi"],
   "categories": [
+    {
+      "key": "morteros",
+      "name": {
+        "es": "Correctores y reparadores de soporte",
+        "en": "Substrate correctors and repairers",
+        "de": "Untergrundkorrektur und -reparatur",
+        "fr": "Correcteurs et réparateurs de support",
+        "it": "Correttori e riparatori del supporto",
+        "pl": "Korekta i naprawa podłoża",
+        "no": "Korrigering og reparasjon av underlag",
+        "fi": "Alustan korjaus ja oikaisu"
+      }
+    },
+    {
+      "key": "correctores",
+      "parent": "morteros",
+      "name": {
+        "es": "Correctores",
+        "en": "Correctors",
+        "de": "Korrekturprodukte",
+        "fr": "Correcteurs",
+        "it": "Correttori",
+        "pl": "Produkty korygujące",
+        "no": "Korrigeringsprodukter",
+        "fi": "Korjaustuotteet"
+      }
+    },
+    {
+      "key": "niveladores",
+      "parent": "morteros",
+      "name": {
+        "es": "Niveladores de soporte",
+        "en": "Substrate levellers",
+        "de": "Untergrund-Nivelliermassen",
+        "fr": "Ragréages de support",
+        "it": "Livellanti per supporto",
+        "pl": "Masy wyrównujące podłoże",
+        "no": "Avrettingsmasser for underlag",
+        "fi": "Alustan tasoitteet"
+      },
+      "hidden": true
+    },
+    {
+      "key": "imprimaciones",
+      "name": {
+        "es": "Imprimaciones",
+        "en": "Primers",
+        "de": "Grundierungen",
+        "fr": "Primaires",
+        "it": "Primer",
+        "pl": "Grunty",
+        "no": "Primere",
+        "fi": "Pohjusteet"
+      }
+    },
+    {
+      "key": "imprimaciones-acrilicas",
+      "parent": "imprimaciones",
+      "name": {
+        "es": "Imprimaciones acrílicas",
+        "en": "Acrylic primers",
+        "de": "Acrylgrundierungen",
+        "fr": "Primaires acryliques",
+        "it": "Primer acrilici",
+        "pl": "Grunty akrylowe",
+        "no": "Akrylprimere",
+        "fi": "Akryylipohjusteet"
+      }
+    },
+    {
+      "key": "imprimaciones-epoxidicas",
+      "parent": "imprimaciones",
+      "name": {
+        "es": "Imprimaciones epoxídicas",
+        "en": "Epoxy primers",
+        "de": "Epoxidgrundierungen",
+        "fr": "Primaires époxy",
+        "it": "Primer epossidici",
+        "pl": "Grunty epoksydowe",
+        "no": "Epoksyprimere",
+        "fi": "Epoksipohjusteet"
+      }
+    },
+    {
+      "key": "imprimaciones-poliuretanicas",
+      "parent": "imprimaciones",
+      "name": {
+        "es": "Imprimaciones poliuretánicas",
+        "en": "Polyurethane primers",
+        "de": "Polyurethangrundierungen",
+        "fr": "Primaires polyuréthane",
+        "it": "Primer poliuretanici",
+        "pl": "Grunty poliuretanowe",
+        "no": "Polyuretanprimere",
+        "fi": "Polyuretaanipohjusteet"
+      }
+    },
     {
       "key": "microcemento",
       "name": {
@@ -26,16 +123,141 @@
       }
     },
     {
+      "key": "aqua-mix",
+      "parent": "microcemento",
+      "name": {
+        "es": "En polvo (Aqua Mix)",
+        "en": "Powder (Aqua Mix)",
+        "de": "Pulver (Aqua Mix)",
+        "fr": "En poudre (Aqua Mix)",
+        "it": "In polvere (Aqua Mix)",
+        "pl": "W proszku (Aqua Mix)",
+        "no": "Pulver (Aqua Mix)",
+        "fi": "Jauhe (Aqua Mix)"
+      }
+    },
+    {
+      "key": "direkt-1k",
+      "parent": "microcemento",
+      "name": {
+        "es": "Listo al uso (Direkt 1K)",
+        "en": "Ready to use (Direkt 1K)",
+        "de": "Gebrauchsfertig (Direkt 1K)",
+        "fr": "Prêt à l’emploi (Direkt 1K)",
+        "it": "Pronto all’uso (Direkt 1K)",
+        "pl": "Gotowy do użycia (Direkt 1K)",
+        "no": "Bruksklar (Direkt 1K)",
+        "fi": "Käyttövalmis (Direkt 1K)"
+      }
+    },
+    {
+      "key": "direkt-2k",
+      "parent": "microcemento",
+      "name": {
+        "es": "Listo al uso 2K (Direkt 2K)",
+        "en": "Ready to use 2K (Direkt 2K)",
+        "de": "Gebrauchsfertig 2K (Direkt 2K)",
+        "fr": "Prêt à l’emploi 2K (Direkt 2K)",
+        "it": "Pronto all’uso 2K (Direkt 2K)",
+        "pl": "Gotowy do użycia 2K (Direkt 2K)",
+        "no": "Bruksklar 2K (Direkt 2K)",
+        "fi": "Käyttövalmis 2K (Direkt 2K)"
+      }
+    },
+    {
+      "key": "direkt-level-2k",
+      "parent": "microcemento",
+      "name": {
+        "es": "2K Level floor (Direkt Level 2K)",
+        "en": "Self-levelling floor 2K (Direkt Level 2K)",
+        "de": "Selbstnivellierender Boden 2K (Direkt Level 2K)",
+        "fr": "Sol autonivelant 2K (Direkt Level 2K)",
+        "it": "Pavimento autolivellante 2K (Direkt Level 2K)",
+        "pl": "Posadzka samopoziomująca 2K (Direkt Level 2K)",
+        "no": "Selvutjevnende gulv 2K (Direkt Level 2K)",
+        "fi": "Itsestään tasoittuva lattia 2K (Direkt Level 2K)"
+      }
+    },
+    {
+      "key": "proteccion",
+      "name": {
+        "es": "Barnices y tapaporos",
+        "en": "Varnishes and pore sealers",
+        "de": "Lacke und Porenfüller",
+        "fr": "Vernis et bouche-pores",
+        "it": "Vernici e turapori",
+        "pl": "Lakiery i wypełniacze porów",
+        "no": "Lakk og poretettere",
+        "fi": "Lakat ja huokostiivisteet"
+      }
+    },
+    {
+      "key": "metalicos",
+      "name": {
+        "es": "Metálicos",
+        "en": "Metallics",
+        "de": "Metalleffekte",
+        "fr": "Métalliques",
+        "it": "Metallici",
+        "pl": "Metaliczne",
+        "no": "Metalliske",
+        "fi": "Metalliset"
+      }
+    },
+    {
+      "key": "veladuras",
+      "parent": "metalicos",
+      "name": {
+        "es": "Veladuras",
+        "en": "Glazes",
+        "de": "Lasuren",
+        "fr": "Glacis",
+        "it": "Velature",
+        "pl": "Laserunki",
+        "no": "Lasurer",
+        "fi": "Lasuurit"
+      }
+    },
+    {
+      "key": "metal-puro",
+      "parent": "metalicos",
+      "name": {
+        "es": "Metal puro",
+        "en": "Pure metal",
+        "de": "Echtmetall",
+        "fr": "Métal pur",
+        "it": "Metallo puro",
+        "pl": "Czysty metal",
+        "no": "Rent metall",
+        "fi": "Puhdas metalli"
+      }
+    },
+    {
+      "key": "metal-sintetico",
+      "parent": "metalicos",
+      "name": {
+        "es": "Metal sintético",
+        "en": "Synthetic metal",
+        "de": "Synthetisches Metall",
+        "fr": "Métal synthétique",
+        "it": "Metallo sintetico",
+        "pl": "Metal syntetyczny",
+        "no": "Syntetisk metall",
+        "fi": "Synteettinen metalli"
+      },
+      "hidden": true
+    },
+    {
       "key": "corcho",
       "name": {
-        "es": "Revestimientos con corcho",
-        "en": "Cork coatings",
-        "de": "Korkbeschichtungen",
-        "fr": "Revêtements au liège",
-        "it": "Rivestimenti con sughero",
-        "pl": "Powłoki z korkiem",
-        "no": "Belegg med kork",
-        "fi": "Korkkipinnoitteet"
+        "es": "Aislamiento térmico y acústico",
+        "en": "Thermal and acoustic insulation",
+        "de": "Wärme- und Schalldämmung",
+        "fr": "Isolation thermique et acoustique",
+        "it": "Isolamento termico e acustico",
+        "pl": "Izolacja termiczna i akustyczna",
+        "no": "Varme- og lydisolering",
+        "fi": "Lämpö- ja ääneneristys"
       },
       "description": {
         "es": "Revestimientos de corcho natural listos al uso. Grob, Mittel y Fein indican la granulometría del corcho: de 3 a 4 mm, 0,2 mm y de 0,02 a 0,06 mm. A mayor granulometría y espesor, mayor protección térmica y acústica.",
@@ -49,102 +271,191 @@
       }
     },
     {
-      "key": "imprimaciones",
+      "key": "corcho-pavimentos",
+      "parent": "corcho",
       "name": {
-        "es": "Imprimaciones y selladores",
-        "en": "Primers and sealers",
-        "de": "Grundierungen und Versiegelungen",
-        "fr": "Primaires et bouche-pores",
-        "it": "Primer e sigillanti",
-        "pl": "Grunty i uszczelniacze",
-        "no": "Primere og forseglere",
-        "fi": "Pohjusteet ja tiivisteet"
+        "es": "Corcho para revestimientos y pavimentos",
+        "en": "Cork for wall coverings and floors",
+        "de": "Kork für Wandbeläge und Böden",
+        "fr": "Liège pour revêtements et sols",
+        "it": "Sughero per rivestimenti e pavimenti",
+        "pl": "Korek na ściany i podłogi",
+        "no": "Kork for vegger og gulv",
+        "fi": "Korkki seinille ja lattioille"
       }
     },
     {
-      "key": "proteccion",
+      "key": "corcho-termico",
+      "parent": "corcho",
       "name": {
-        "es": "Barnices y protección",
-        "en": "Varnishes and protection",
-        "de": "Lacke und Schutz",
-        "fr": "Vernis et protection",
-        "it": "Vernici e protezione",
-        "pl": "Lakiery i ochrona",
-        "no": "Lakk og beskyttelse",
-        "fi": "Lakat ja suojaus"
-      }
-    },
-    {
-      "key": "metalicos",
-      "name": {
-        "es": "Efectos metálicos",
-        "en": "Metallic effects",
-        "de": "Metalleffekte",
-        "fr": "Effets métalliques",
-        "it": "Effetti metallici",
-        "pl": "Efekty metaliczne",
-        "no": "Metalliske effekter",
-        "fi": "Metalliefektit"
-      }
-    },
-    {
-      "key": "morteros",
-      "name": {
-        "es": "Morteros de reparación e impermeabilización",
-        "en": "Repair and waterproofing mortars",
-        "de": "Reparatur- und Abdichtungsmörtel",
-        "fr": "Mortiers de réparation et d'étanchéité",
-        "it": "Malte da riparazione e impermeabilizzazione",
-        "pl": "Zaprawy naprawcze i hydroizolacyjne",
-        "no": "Reparasjons- og tetningsmørtler",
-        "fi": "Korjaus- ja vedeneristyslaastit"
+        "es": "Revestimiento térmico y acústico",
+        "en": "Thermal and acoustic coating",
+        "de": "Wärme- und Schallschutzbeschichtung",
+        "fr": "Revêtement thermique et acoustique",
+        "it": "Rivestimento termico e acustico",
+        "pl": "Powłoka termiczna i akustyczna",
+        "no": "Varme- og lydbelegg",
+        "fi": "Lämpö- ja äänieristepinnoite"
       }
     },
     {
       "key": "piscinas",
       "name": {
-        "es": "Piscinas",
-        "en": "Swimming pools",
-        "de": "Schwimmbecken",
-        "fr": "Piscines",
-        "it": "Piscine",
-        "pl": "Baseny",
-        "no": "Svømmebasseng",
-        "fi": "Uima-altaat"
+        "es": "Playa de arena",
+        "en": "Pool sand finish",
+        "de": "Sandstrand",
+        "fr": "Plage de sable",
+        "it": "Spiaggia di sabbia",
+        "pl": "Plaża piaskowa",
+        "no": "Sandstrand",
+        "fi": "Hiekkaranta"
       }
     },
     {
       "key": "complementos",
       "name": {
-        "es": "Aditivos y complementos",
-        "en": "Additives and accessories",
-        "de": "Zusatzmittel und Zubehör",
-        "fr": "Additifs et accessoires",
-        "it": "Additivi e accessori",
-        "pl": "Dodatki i akcesoria",
-        "no": "Tilsetninger og tilbehør",
-        "fi": "Lisäaineet ja tarvikkeet"
+        "es": "Pigmentos",
+        "en": "Pigments",
+        "de": "Pigmente",
+        "fr": "Pigments",
+        "it": "Pigmenti",
+        "pl": "Pigmenty",
+        "no": "Pigmenter",
+        "fi": "Pigmentit"
       }
     }
   ],
   "products": [
     {
-      "key": "basis-0-4-aqua-mix",
-      "category": "microcemento",
+      "key": "zement-repair-10",
+      "category": "correctores",
+      "reference": null,
+      "pallet": 48
+    },
+    {
+      "key": "zement-repair-20",
+      "category": "correctores",
+      "reference": null,
+      "pallet": 48
+    },
+    {
+      "key": "zement-repair-40",
+      "category": "correctores",
+      "reference": null,
+      "pallet": 48
+    },
+    {
+      "key": "zement-flex-sanitary",
+      "category": "correctores",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "zement-latex-flex",
+      "category": "correctores",
+      "reference": null,
+      "pallet": 144
+    },
+    {
+      "key": "malla-160g",
+      "category": "correctores",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "malla-80g",
+      "category": "correctores",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "zement-prime",
+      "category": "imprimaciones-acrilicas",
+      "reference": null,
+      "formats": [
+        {
+          "container": "garrafa",
+          "size": "5 kg",
+          "price": 44.85,
+          "reference": null
+        },
+        {
+          "container": "bote",
+          "size": "1 kg",
+          "price": 12.35,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
+      "key": "zement-prime-tack",
+      "category": "imprimaciones-acrilicas",
+      "reference": null,
+      "formats": [
+        {
+          "container": "garrafa",
+          "size": "5 kg",
+          "price": 46.7,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
+      "key": "zement-prime-grip",
+      "category": "imprimaciones-acrilicas",
       "reference": null,
       "formats": [
         {
           "container": "cubo",
-          "size": "20 kg",
-          "price": 91.85,
+          "size": "5 kg",
+          "price": 52.4,
           "reference": null
         }
       ],
-      "pallet": 36
+      "pallet": null
+    },
+    {
+      "key": "zement-seal",
+      "category": "imprimaciones-epoxidicas",
+      "reference": null,
+      "formats": [
+        {
+          "container": "garrafa",
+          "size": "5 L",
+          "price": 44.2,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
+      "key": "zement-prime-2k",
+      "category": "imprimaciones-epoxidicas",
+      "reference": null,
+      "sheet": false,
+      "name": "Zement Prime 2K",
+      "pallet": null
+    },
+    {
+      "key": "zement-quartz-sand",
+      "category": "imprimaciones-epoxidicas",
+      "name": "Zement Quartz Dune",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "zement-prime-pu-2k",
+      "category": "imprimaciones-poliuretanicas",
+      "reference": null,
+      "sheet": false,
+      "name": "Zement Prime PU 2K",
+      "pallet": null
     },
     {
       "key": "basis-grob-0-6-aqua-mix",
-      "category": "microcemento",
+      "category": "aqua-mix",
       "reference": null,
       "formats": [
         {
@@ -157,36 +468,22 @@
       "pallet": 36
     },
     {
-      "key": "basis-direkt-1k",
-      "category": "microcemento",
+      "key": "basis-0-4-aqua-mix",
+      "category": "aqua-mix",
       "reference": null,
       "formats": [
         {
           "container": "cubo",
           "size": "20 kg",
-          "price": 114.6,
+          "price": 91.85,
           "reference": null
         }
       ],
       "pallet": 36
     },
     {
-      "key": "basis-direkt-2k",
-      "category": "microcemento",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "20 kg",
-          "price": 132.85,
-          "reference": null
-        }
-      ],
-      "pallet": 44
-    },
-    {
       "key": "mittel-0-2-aqua-mix",
-      "category": "microcemento",
+      "category": "aqua-mix",
       "reference": null,
       "formats": [
         {
@@ -205,62 +502,8 @@
       "pallet": 36
     },
     {
-      "key": "mittel-direkt-1k",
-      "category": "microcemento",
-      "reference": null,
-      "formats": [
-        {
-          "container": "cubo",
-          "size": "20 kg",
-          "price": 114.6,
-          "reference": null
-        },
-        {
-          "container": "cubo",
-          "size": "5 kg",
-          "price": 38.7,
-          "reference": null
-        }
-      ],
-      "pallet": 36
-    },
-    {
-      "key": "mittel-direkt-2k",
-      "category": "microcemento",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "20 kg",
-          "price": 132.85,
-          "reference": null
-        },
-        {
-          "container": "kit",
-          "size": "5 kg",
-          "price": 44.85,
-          "reference": null
-        }
-      ],
-      "pallet": 44
-    },
-    {
-      "key": "mittel-direkt-level-2k",
-      "category": "microcemento",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "14+1 kg",
-          "price": 159.85,
-          "reference": null
-        }
-      ],
-      "pallet": 44
-    },
-    {
       "key": "fein-0-02-0-06-aqua-mix",
-      "category": "microcemento",
+      "category": "aqua-mix",
       "reference": null,
       "formats": [
         {
@@ -279,8 +522,42 @@
       "pallet": 36
     },
     {
+      "key": "basis-direkt-1k",
+      "category": "direkt-1k",
+      "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 114.6,
+          "reference": null
+        }
+      ],
+      "pallet": 36
+    },
+    {
+      "key": "mittel-direkt-1k",
+      "category": "direkt-1k",
+      "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 114.6,
+          "reference": null
+        },
+        {
+          "container": "cubo",
+          "size": "5 kg",
+          "price": 38.7,
+          "reference": null
+        }
+      ],
+      "pallet": 36
+    },
+    {
       "key": "fein-direkt-1k",
-      "category": "microcemento",
+      "category": "direkt-1k",
       "reference": null,
       "formats": [
         {
@@ -299,8 +576,42 @@
       "pallet": 36
     },
     {
+      "key": "basis-direkt-2k",
+      "category": "direkt-2k",
+      "reference": null,
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg",
+          "price": 132.85,
+          "reference": null
+        }
+      ],
+      "pallet": 44
+    },
+    {
+      "key": "mittel-direkt-2k",
+      "category": "direkt-2k",
+      "reference": null,
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg",
+          "price": 132.85,
+          "reference": null
+        },
+        {
+          "container": "kit",
+          "size": "5 kg",
+          "price": 44.85,
+          "reference": null
+        }
+      ],
+      "pallet": 44
+    },
+    {
       "key": "fein-direkt-2k",
-      "category": "microcemento",
+      "category": "direkt-2k",
       "reference": null,
       "formats": [
         {
@@ -320,7 +631,7 @@
     },
     {
       "key": "fein-direkt-level-2k",
-      "category": "microcemento",
+      "category": "direkt-level-2k",
       "reference": null,
       "formats": [
         {
@@ -333,112 +644,56 @@
       "pallet": 44
     },
     {
-      "key": "grob-3-4-mm-kork",
-      "category": "corcho",
+      "key": "metallic-lasur",
+      "category": "veladuras",
       "reference": null,
       "formats": [
         {
-          "container": "cubo",
-          "size": "12 kg",
-          "price": 83.85,
-          "reference": null
-        }
-      ],
-      "pallet": 36
-    },
-    {
-      "key": "mittel-0-2-kork",
-      "category": "corcho",
-      "reference": null,
-      "formats": [
-        {
-          "container": "cubo",
-          "size": "12 kg",
-          "price": 105.95,
-          "reference": null
-        }
-      ],
-      "pallet": 36
-    },
-    {
-      "key": "fein-0-02-0-06-kork",
-      "category": "corcho",
-      "reference": null,
-      "formats": [
-        {
-          "container": "cubo",
-          "size": "12 kg",
-          "price": 147.85,
-          "reference": null
-        }
-      ],
-      "pallet": 36
-    },
-    {
-      "key": "zement-prime",
-      "category": "imprimaciones",
-      "reference": null,
-      "formats": [
-        {
-          "container": "garrafa",
+          "container": "bote",
           "size": "5 kg",
-          "price": 44.85,
+          "price": 99.85,
           "reference": null
         },
         {
           "container": "bote",
-          "size": "1 kg",
-          "price": 12.35,
+          "size": "2 kg",
+          "price": 47.85,
           "reference": null
         }
       ],
+      "variants": {
+        "group": "color",
+        "values": ["Gold", "Silver", "Copper", "Bronze"]
+      },
       "pallet": null
     },
     {
-      "key": "zement-prime-grip",
-      "category": "imprimaciones",
+      "key": "zement-metallic",
+      "category": "metal-puro",
       "reference": null,
       "formats": [
         {
-          "container": "cubo",
+          "container": "bote",
           "size": "5 kg",
-          "price": 52.4,
+          "price": 174.65,
           "reference": null
-        }
-      ],
-      "pallet": null
-    },
-    {
-      "key": "zement-prime-tack",
-      "category": "imprimaciones",
-      "reference": null,
-      "formats": [
+        },
         {
-          "container": "garrafa",
-          "size": "5 kg",
-          "price": 46.7,
+          "container": "bote",
+          "size": "2 kg",
+          "price": 83.85,
           "reference": null
         }
       ],
-      "pallet": null
-    },
-    {
-      "key": "zement-seal",
-      "category": "imprimaciones",
-      "reference": null,
-      "formats": [
-        {
-          "container": "garrafa",
-          "size": "5 L",
-          "price": 44.2,
-          "reference": null
-        }
-      ],
+      "variants": {
+        "group": "color",
+        "values": ["Brass", "Bronze", "Copper", "Aluminium", "Oxide"]
+      },
       "pallet": null
     },
     {
       "key": "zement-seal-pore",
-      "category": "imprimaciones",
+      "category": "proteccion",
       "reference": null,
       "formats": [
         {
@@ -462,48 +717,10 @@
           "reference": null
         }
       ],
-      "pallet": null
-    },
-    {
-      "key": "protect-solvent-2k",
-      "category": "proteccion",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "3+1 kg",
-          "price": 148.35,
-          "reference": null
-        }
-      ],
-      "pallet": null
-    },
-    {
-      "key": "protect-solvent-grip-2k",
-      "category": "proteccion",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "3+1 kg",
-          "price": 162.95,
-          "reference": null
-        }
-      ],
-      "pallet": null
-    },
-    {
-      "key": "protect-sanitary-2k",
-      "category": "proteccion",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "3+1 kg",
-          "price": 158.75,
-          "reference": null
-        }
-      ],
+      "variants": {
+        "group": "finish",
+        "values": ["Matt", "Satin", "Gloss"]
+      },
       "pallet": null
     },
     {
@@ -521,6 +738,84 @@
       "pallet": null
     },
     {
+      "key": "fein-0-02-0-06-kork",
+      "category": "corcho-pavimentos",
+      "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "12 kg",
+          "price": 147.85,
+          "reference": null
+        }
+      ],
+      "pallet": 36
+    },
+    {
+      "key": "mittel-0-2-kork",
+      "category": "corcho-pavimentos",
+      "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "12 kg",
+          "price": 105.95,
+          "reference": null
+        }
+      ],
+      "pallet": 36
+    },
+    {
+      "key": "grob-3-4-mm-kork",
+      "category": "corcho-termico",
+      "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "12 kg",
+          "price": 83.85,
+          "reference": null
+        }
+      ],
+      "pallet": 36
+    },
+    {
+      "key": "zement-dune",
+      "category": "piscinas",
+      "name": "Zement Dune 2K",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "zement-dune-3k",
+      "category": "piscinas",
+      "reference": null,
+      "sheet": false,
+      "name": "Zement Dune 3K",
+      "pallet": null
+    },
+    {
+      "key": "zement-color-lab",
+      "category": "complementos",
+      "reference": null,
+      "pallet": null
+    },
+    {
+      "key": "protect-sanitary-2k",
+      "category": "proteccion",
+      "reference": null,
+      "formats": [
+        {
+          "container": "kit",
+          "size": "3+1 kg",
+          "price": 158.75,
+          "reference": null
+        }
+      ],
+      "pallet": null,
+      "active": false
+    },
+    {
       "key": "protect-diluent",
       "category": "proteccion",
       "reference": null,
@@ -532,51 +827,41 @@
           "reference": null
         }
       ],
-      "pallet": null
+      "pallet": null,
+      "active": false
     },
     {
-      "key": "zement-metallic",
-      "category": "metalicos",
+      "key": "zement-latex",
+      "category": "correctores",
+      "reference": null,
+      "pallet": null,
+      "active": false
+    },
+    {
+      "key": "mittel-direkt-level-2k",
+      "category": "direkt-level-2k",
       "reference": null,
       "formats": [
         {
-          "container": "bote",
-          "size": "5 kg",
-          "price": 174.65,
-          "reference": null
-        },
-        {
-          "container": "bote",
-          "size": "2 kg",
-          "price": 83.85,
+          "container": "kit",
+          "size": "14+1 kg",
+          "price": 159.85,
           "reference": null
         }
       ],
-      "pallet": null
+      "pallet": 44,
+      "active": false
     },
     {
-      "key": "metallic-lasur",
-      "category": "metalicos",
+      "key": "zement-dune-fix",
+      "category": "piscinas",
       "reference": null,
-      "formats": [
-        {
-          "container": "bote",
-          "size": "5 kg",
-          "price": 99.85,
-          "reference": null
-        },
-        {
-          "container": "bote",
-          "size": "2 kg",
-          "price": 47.85,
-          "reference": null
-        }
-      ],
-      "pallet": null
+      "pallet": null,
+      "active": false
     },
     {
       "key": "metallic-direkt",
-      "category": "metalicos",
+      "category": "metal-sintetico",
       "reference": null,
       "sheet": false,
       "name": "Metallic Direkt",
@@ -594,93 +879,8 @@
           "reference": null
         }
       ],
-      "pallet": null
-    },
-    {
-      "key": "protect-solvent-metallic-2k",
-      "category": "metalicos",
-      "reference": null,
-      "formats": [
-        {
-          "container": "kit",
-          "size": "3+1 kg",
-          "price": 169.85,
-          "reference": null
-        }
-      ],
-      "pallet": null
-    },
-    {
-      "key": "zement-repair-10",
-      "category": "morteros",
-      "reference": null,
-      "pallet": 48
-    },
-    {
-      "key": "zement-repair-20",
-      "category": "morteros",
-      "reference": null,
-      "pallet": 48
-    },
-    {
-      "key": "zement-repair-40",
-      "category": "morteros",
-      "reference": null,
-      "pallet": 48
-    },
-    {
-      "key": "zement-flex-sanitary",
-      "category": "morteros",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "zement-dune",
-      "category": "piscinas",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "zement-dune-fix",
-      "category": "piscinas",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "zement-latex",
-      "category": "complementos",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "zement-latex-flex",
-      "category": "complementos",
-      "reference": null,
-      "pallet": 144
-    },
-    {
-      "key": "zement-color-lab",
-      "category": "complementos",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "zement-quartz-sand",
-      "category": "complementos",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "malla-80g",
-      "category": "complementos",
-      "reference": null,
-      "pallet": null
-    },
-    {
-      "key": "malla-160g",
-      "category": "complementos",
-      "reference": null,
-      "pallet": null
+      "pallet": null,
+      "active": false
     }
   ],
   "formatNames": {
@@ -724,6 +924,29 @@
       "pl": "Kanister {size}",
       "no": "Kanne {size}",
       "fi": "Kanisteri {size}"
+    }
+  },
+  "variantGroups": {
+    "$comment": "Segundo atributo de las combinaciones («variants» de cada producto), en los 8 idiomas. Los valores son los nombres comerciales, iguales en todos los idiomas.",
+    "color": {
+      "es": "Color",
+      "en": "Colour",
+      "de": "Farbe",
+      "fr": "Couleur",
+      "it": "Colore",
+      "pl": "Kolor",
+      "no": "Farge",
+      "fi": "Väri"
+    },
+    "finish": {
+      "es": "Acabado",
+      "en": "Finish",
+      "de": "Glanzgrad",
+      "fr": "Finition",
+      "it": "Finitura",
+      "pl": "Wykończenie",
+      "no": "Glansgrad",
+      "fi": "Kiiltoaste"
     }
   },
   "discounts": {

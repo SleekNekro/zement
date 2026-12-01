@@ -96,7 +96,10 @@ const it: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Tutto il sistema, nel negozio online', cta: 'Acquista nel negozio' },
+    shopStrip: {
+      label: 'Tutto il sistema, nel nostro negozio online',
+      cta: 'Acquista nel negozio',
+    },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -124,7 +127,9 @@ const it: Translation = {
       repair: {
         code: '',
         name: 'Riparazione',
-        text: 'Zement Repair: malta che chiude le crepe e corregge i dislivelli del supporto; con rete in fibra di vetro se molto deteriorato.',
+        condition: 'Solo se serve',
+        conditionShort: 'Se serve',
+        text: 'Se il supporto presenta crepe o dislivelli, Zement Repair li corregge, con rete in fibra di vetro se molto deteriorato. Se è sano, si passa direttamente alla preparazione.',
         specValues: ['1,4 per mm di spessore', '4 h'],
       },
       steps: [
@@ -163,8 +168,9 @@ const it: Translation = {
       beforeLabel: 'Prima del sistema',
       beforeShort: 'Prima',
       supportText:
-        'Si applica sulla superficie che hai già, qualunque essa sia: senza rimuovere pavimenti o pareti e senza demolizioni.',
-      supportNote: 'Calcestruzzo, malte, intonaci, gesso e ceramica, solidi e con buona presa.',
+        'Va bene qualsiasi supporto solido: si applica sulla superficie che hai già, senza rimuovere pavimenti o pareti e senza demolizioni.',
+      supportNote:
+        'Calcestruzzo, malte, intonaci, gesso o ceramica, a pavimento o a parete. Basta che sia solido e con buona presa.',
       thicknessNote:
         'Spessore per strato: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
@@ -187,12 +193,12 @@ const it: Translation = {
     },
     shop: {
       title: ['I materiali', 'di ogni strato.'],
-      text: 'Scopri una selezione di prodotti per preparare, applicare e proteggere le superfici in microcemento.',
+      text: 'Scegli quello che ti serve per ogni strato e te lo spediamo in Spagna e nel resto d’Europa. Hai dubbi? Ti aiutiamo a scegliere.',
       categories: [
         {
           name: 'Riparazione',
           codes: [],
-          text: 'Malte per riparare e livellare il supporto prima del sistema.',
+          text: 'Solo se il tuo supporto ne ha bisogno: malte per chiudere le crepe e livellare prima del sistema.',
           shopPath: 'z/c/morteros',
         },
         {

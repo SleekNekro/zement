@@ -70,8 +70,8 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   - **Contacto:** quitado el contacto «Webmaster» (lo único que se borra).
   - **Portada:** descripción con las familias.
   - **Listados:** a todo el ancho.
-- **Tratamiento de usted** en español: [`translations/es-usted.php`](translations/es-usted.php), que guarda las cadenas que tutean como traducciones propias.
-  - Para buscar si quedan cadenas que tutean tras actualizar PrestaShop o un módulo, buscar en `translations/es-ES/{Shop,Modules}*.xlf` del contenedor «tu», «tus», «te» e imperativos como «Introduce» o «Envíanos».
+- **Tratamiento de tú** en español, con un tono cercano que se acentúa al acercarse a la compra (ficha, carrito, pago y confirmación); la web de marca es más impersonal: [`translations/es-tu.php`](translations/es-tu.php), que guarda en tú las cadenas del escaparate que el paquete de idioma trata de usted.
+  - Para buscar si quedan cadenas de usted tras actualizar PrestaShop o un módulo, buscar en `translations/es-ES/{Shop,Modules}*.xlf` del contenedor «su», «sus», «usted», «le» e imperativos como «Introduzca» o «Envíenos». Solo hace falta en los dominios del escaparate (Shop* y Modules*Shop).
 - **Países:** de momento, Europa (UE y resto de Europa salvo Rusia y Bielorrusia).
 - **Búsqueda:** exacta (`PS_SEARCH_FUZZY = 0`).
 - `pnpm tienda:settings` copia toda la carpeta `apps/tienda/config` al contenedor (el script lee `translations/`).
@@ -88,6 +88,29 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - **Panel → Clientes → Solicitudes profesionales:** aprobar pasa al cliente a su grupo y le escribe en su idioma; rechazar también le avisa; retirar devuelve una cuenta aprobada a los precios públicos y le avisa (se puede volver a aprobar).
 - **Mi cuenta:** el estado sale del grupo real del cliente; si se cambia el grupo a mano en la ficha, también cuadra.
 - **Descuento de cada grupo:** el de la tarifa (`catalog.json` → `discounts`), en el precio de cada producto. El descuento general del grupo se deja al 0 % para que no se sume al de palé (ver [`pro.php`](pro.php)).
+
+## Descuentos y cupones
+
+Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**.
+
+- **Tarifa** (palé y grupos profesionales): en `catalog.json` → `discounts`, aplicada con `pnpm tienda:catalog`. No se toca desde el panel. Entre ellos no se suman: cada cliente paga el mejor que le corresponde.
+- **Cupones a medida** (para un cliente, una obra o una feria): los crea Zement en el panel, en **Catálogo → Descuentos → Añadir nueva regla del carrito**.
+  - **Información:**
+    - nombre (lo ve el cliente en el carrito);
+    - **código** (sin código, la regla se aplica sola a todos los carritos);
+    - cliente concreto si es para uno solo;
+    - fechas;
+    - cantidad total y por cliente.
+  - **Condiciones:** importe mínimo si lo hay. En «Restricciones», dejar **«Compatibilidad con otras reglas del carrito»** desactivada (no acumulable con otros cupones).
+  - **Acciones:** un **porcentaje** sobre el pedido, sobre un producto o sobre productos seleccionados. No hace falta marcar «Excluir productos rebajados».
+- **El mayor descuento, automático** (módulo `zementcommerce`, [`ZementBestDiscount.php`](../modules/zementcommerce/ZementBestDiscount.php)): un cupón de porcentaje solo completa cada línea hasta su porcentaje, contado sobre el precio sin rebajas; nunca se suma a la tarifa.
+  - Aplicador (−12 %) con cupón −15 % → paga −15 %.
+  - Palé (−22 %) con cupón −15 % → paga −22 % (el cupón sale a 0,00 €).
+  - Palé (−22 %) con cupón −30 % → paga −30 %.
+  - Cupones de **importe fijo, envío gratuito o regalo**, y «el producto más barato»: siguen el cálculo normal de PrestaShop y se suman a la tarifa. Para que no se sumen, marcar en ellos «Excluir productos rebajados».
+- **Cómo se ve:** el campo «Código promocional» aparece en el carrito en cuanto existe al menos un cupón activo; sin cupones, no se muestra.
+- **Envío gratuito:** no se ofrece de momento (`freeShippingFrom` en [`company.php`](company.php) vacío).
+- Comprobado el 01/12/2026 en la tienda local con cupones de prueba del −15 % y −30 % (borrados después), como cliente sin cuenta: los tres casos de arriba con el palé de Mittel 0,2 Aqua Mix. El caso profesional usa el mismo mecanismo (precio específico) y no se ha probado con una cuenta real.
 
 ## Herramientas de venta (fase 1 de la auditoría comercial)
 

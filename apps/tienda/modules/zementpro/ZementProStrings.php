@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Textos del alta profesional en los 8 idiomas de la tienda (español de usted). Fuera de los
+ * Textos del alta profesional en los 8 idiomas de la tienda (español de tú). Fuera de los
  * catálogos de PrestaShop, como en zementcommerce, para no depender de importar traducciones.
  * `%s` en `help` es el plazo de respuesta (config/company.php → responseTime).
  */
@@ -18,18 +18,18 @@ final class ZementProStrings
             'applicator' => 'Aplicador',
             'company' => 'Razón social',
             'vat' => 'CIF / NIF-IVA',
-            'help' => 'Revisamos su solicitud y activamos su tarifa en %s. Mientras tanto puede comprar con precios públicos.',
-            'errorType' => 'Elija si es distribuidor o aplicador.',
-            'errorCompany' => 'Indique la razón social de su empresa.',
-            'errorVat' => 'Indique el CIF o NIF-IVA de su empresa.',
-            'statusPending' => 'Cuenta profesional: estamos revisando su solicitud.',
-            'statusApproved' => 'Cuenta profesional activa: %s. Los precios que ve son su tarifa, sin IVA.',
-            'statusRejected' => 'No hemos podido activar su cuenta profesional. Escríbanos si necesita más información.',
-            'statusNone' => '¿Es profesional? Solicite su tarifa',
-            'statusRevoked' => 'Su cuenta profesional ya no está activa y ve los precios públicos. Escríbanos si necesita más información.',
-            'mailApproved' => 'Su cuenta profesional de Zement está activa',
-            'mailRejected' => 'Su solicitud de cuenta profesional en Zement',
-            'mailRevoked' => 'Su cuenta profesional de Zement ya no está activa',
+            'help' => 'Revisamos tu solicitud y activamos tu tarifa en %s. Mientras tanto, puedes comprar con precios públicos.',
+            'errorType' => 'Elige si eres distribuidor o aplicador.',
+            'errorCompany' => 'Indica la razón social de tu empresa.',
+            'errorVat' => 'Indica el CIF o NIF-IVA de tu empresa.',
+            'statusPending' => 'Cuenta profesional: estamos revisando tu solicitud.',
+            'statusApproved' => 'Cuenta profesional activa: %s. Los precios que ves son tu tarifa, sin IVA.',
+            'statusRejected' => 'No hemos podido activar tu cuenta profesional. Escríbenos si necesitas más información.',
+            'statusNone' => '¿Eres profesional? Pide tu tarifa',
+            'statusRevoked' => 'Tu cuenta profesional ya no está activa y ves los precios públicos. Escríbenos si necesitas más información.',
+            'mailApproved' => 'Tu cuenta profesional de Zement está activa',
+            'mailRejected' => 'Tu solicitud de cuenta profesional en Zement',
+            'mailRevoked' => 'Tu cuenta profesional de Zement ya no está activa',
         ],
         'en' => [
             'pro' => "I'm a professional: show me my trade prices excluding VAT",

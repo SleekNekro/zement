@@ -93,11 +93,12 @@
     if (!data.packs?.length) {
       return data.pack;
     }
-    const choice = document.querySelector(
+    // Con variantes de color o acabado hay varios grupos: vale el que coincide con un envase.
+    const choices = document.querySelectorAll(
       '.product__variants input[type="radio"]:checked, .product-variants input[type="radio"]:checked, .product__variants select, .product-variants select',
     );
-    const value = Number(choice?.value);
-    return data.packs.find((pack) => pack.attribute === value) ?? data.pack;
+    const values = [...choices].map((choice) => Number(choice.value));
+    return data.packs.find((pack) => values.includes(pack.attribute)) ?? data.pack;
   };
 
   /**

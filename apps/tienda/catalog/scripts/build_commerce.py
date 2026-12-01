@@ -193,13 +193,25 @@ def main() -> None:
     catalog = json.loads((CATALOG / "catalog.json").read_text(encoding="utf-8"))
     products = {}
     # Capa (base / acabado) solo en los microcementos: en corcho, Mittel y Fein son el grano.
-    categories_by_product = {entry["key"]: entry["category"] for entry in catalog["products"]}
+    # Se mira la familia raíz: el producto está en una subfamilia («parent»).
+    parents = {category["key"]: category.get("parent") for category in catalog["categories"]}
+
+    def family_of(key: str) -> str:
+        while parents.get(key):
+            key = parents[key]
+        return key
+
+    categories_by_product = {
+        entry["key"]: family_of(entry["category"]) for entry in catalog["products"]
+    }
     formats_by_product = {entry["key"]: entry.get("formats", []) for entry in catalog["products"]}
     format_names = {k: v for k, v in catalog["formatNames"].items() if not k.startswith("$")}
     layers = {key: value for key, value in commerce["layers"].items() if not key.startswith("$")}
 
     for path in sorted((CATALOG / "products").glob("*.json")):
         sheet = json.loads(path.read_text(encoding="utf-8"))
+        if sheet["key"] not in categories_by_product:
+            continue  # ficha sin producto en la tarifa (no se vende)
         layer = None
         if categories_by_product.get(sheet["key"]) == "microcemento":
             layer = layers.get(sheet["key"].split("-")[0])
@@ -214,6 +226,15 @@ def main() -> None:
     for entry in catalog["products"]:
         if entry.get("sheet", True) is False:
             products[entry["key"]] = info_without_sheet(entry, format_names, catalog["languages"])
+
+    # Línea comercial de la tarjeta («para qué sirve»), por idioma; None si el producto no la tiene.
+    pitches = {k: v for k, v in commerce.get("pitch", {}).items() if not k.startswith("$")}
+    unknown_pitch = sorted(set(pitches) - set(products))
+    if unknown_pitch:
+        raise SystemExit(f"commerce.json da «pitch» a productos que no existen: {', '.join(unknown_pitch)}")
+    for key, languages in products.items():
+        for iso, info in languages.items():
+            info["pitch"] = pitches.get(key, {}).get(iso)
 
     related = {k: v for k, v in commerce["related"].items() if not k.startswith("$")}
     keys = set(products)

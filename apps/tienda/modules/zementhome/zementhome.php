@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal, accesos a las
- * familias y, debajo, una fila de productos de cada familia (los productos, a la vista).
+ * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal, accesos con
+ * foto a las familias y, debajo, una fila de productos de cada familia (los productos, a la vista).
  *
  * Solo usa contenido que ya existe en los 8 idiomas (nombres de familia y de producto,
  * imágenes de las fichas y cadenas traducidas de PrestaShop): no añade textos de marca.
@@ -46,6 +46,21 @@ class ZementHome extends Module
             'proof' => ['Tekniske datablad på 8 språk', 'Standardene EN 13813 og EN 13501-1', 'Lagvis system Z.01–Z.04', 'Teknisk rådgivning']],
         'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'system' => 'Tutustu järjestelmään',
             'proof' => ['Tekniset tuotekortit 8 kielellä', 'Standardit EN 13813 ja EN 13501-1', 'Kerroksittainen järjestelmä Z.01–Z.04', 'Tekninen neuvonta']],
+    ];
+
+    /**
+     * «Compra por familia» (desplegable de la portada) y número de productos de cada familia y
+     * subfamilia, en los 8 idiomas.
+     */
+    private const FAMILY_STRINGS = [
+        'es' => ['title' => 'Compra por familia', 'one' => '1 producto', 'many' => '%d productos'],
+        'en' => ['title' => 'Shop by family', 'one' => '1 product', 'many' => '%d products'],
+        'de' => ['title' => 'Nach Produktfamilie einkaufen', 'one' => '1 Produkt', 'many' => '%d Produkte'],
+        'fr' => ['title' => 'Acheter par famille', 'one' => '1 produit', 'many' => '%d produits'],
+        'it' => ['title' => 'Acquista per famiglia', 'one' => '1 prodotto', 'many' => '%d prodotti'],
+        'pl' => ['title' => 'Kupuj według rodziny', 'one' => '1 produkt', 'many' => 'Produkty: %d'],
+        'no' => ['title' => 'Handle etter familie', 'one' => '1 produkt', 'many' => '%d produkter'],
+        'fi' => ['title' => 'Osta tuoteperheittäin', 'one' => '1 tuote', 'many' => '%d tuotetta'],
     ];
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
@@ -105,7 +120,24 @@ class ZementHome extends Module
             $company = json_decode((string) Configuration::get('ZEMENT_COMPANY'), true) ?: [];
             $phone = (string) ($company['phone'] ?? '');
 
+            $familyStrings = self::FAMILY_STRINGS[$iso] ?? self::FAMILY_STRINGS['en'];
+            $countLabel = fn (int $count): string => $count === 1
+                ? $familyStrings['one']
+                : sprintf($familyStrings['many'], $count);
+            foreach ($families as &$family) {
+                $family['countLabel'] = $countLabel($family['count']);
+                foreach ($family['subfamilies'] as &$subfamily) {
+                    $subfamily['countLabel'] = $countLabel($subfamily['count']);
+                }
+                unset($subfamily);
+            }
+            unset($family);
+
             $this->context->smarty->assign([
+                'zementFamilyMenu' => [
+                    'title' => $familyStrings['title'],
+                    'items' => $families,
+                ],
                 'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
@@ -196,8 +228,13 @@ class ZementHome extends Module
                 }
             }
 
+            if ($products === []) {
+                continue;
+            }
+
             $families[] = [
                 'id' => (int) $category->id,
+                'subfamilies' => $this->getSubfamilies($category, $idLang),
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),
@@ -207,6 +244,32 @@ class ZementHome extends Module
         }
 
         return $families;
+    }
+
+    /**
+     * Subfamilias visibles de una familia (las ocultas están desactivadas y no salen), con su
+     * número de productos, para el desplegable «Compra por familia».
+     *
+     * @return list<array{name: string, url: string, count: int}>
+     */
+    private function getSubfamilies(Category $family, int $idLang): array
+    {
+        $subfamilies = [];
+
+        foreach (Category::getChildren((int) $family->id, $idLang, true) as $row) {
+            $subfamily = new Category((int) $row['id_category'], $idLang);
+            $count = (int) $subfamily->getProducts($idLang, 1, 1, null, null, true);
+
+            if ($count > 0) {
+                $subfamilies[] = [
+                    'name' => $subfamily->name,
+                    'url' => $this->context->link->getCategoryLink($subfamily),
+                    'count' => $count,
+                ];
+            }
+        }
+
+        return $subfamilies;
     }
 
     /**

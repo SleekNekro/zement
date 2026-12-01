@@ -97,7 +97,7 @@ const no: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Hele systemet, i nettbutikken', cta: 'Kjøp i butikken' },
+    shopStrip: { label: 'Hele systemet, i nettbutikken vår', cta: 'Kjøp i butikken' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -125,7 +125,9 @@ const no: Translation = {
       repair: {
         code: '',
         name: 'Reparasjon',
-        text: 'Zement Repair: mørtel som lukker sprekker og retter opp ujevnt underlag; med glassfiberduk ved sterkt skadet underlag.',
+        condition: 'Bare ved behov',
+        conditionShort: 'Ved behov',
+        text: 'Har underlaget sprekker eller ujevnheter, retter Zement Repair dem opp, med glassfiberduk ved sterkt skadet underlag. Er det fast og helt, går man rett til forarbeidet.',
         specValues: ['1,4 per mm tykkelse', '4 h'],
       },
       steps: [
@@ -164,8 +166,9 @@ const no: Translation = {
       beforeLabel: 'Før systemet',
       beforeShort: 'Før',
       supportText:
-        'Det påføres på overflaten du allerede har, uansett hva den er: uten å fjerne gulv eller vegger, uten riving.',
-      supportNote: 'Betong, mørtel, puss, gips og keramiske fliser, faste og med god heft.',
+        'Alle faste underlag fungerer: det påføres på overflaten du allerede har, uten å fjerne gulv eller vegger, uten riving.',
+      supportNote:
+        'Betong, mørtel, puss, gips eller keramiske fliser, på gulv eller vegg. Det holder at underlaget er fast og har god heft.',
       thicknessNote:
         'Tykkelse per strøk: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
       fullSystemText:
@@ -188,12 +191,12 @@ const no: Translation = {
     },
     shop: {
       title: ['Materialene', 'for hvert lag.'],
-      text: 'Oppdag et utvalg produkter for å forberede, påføre og beskytte mikrosementoverflater.',
+      text: 'Velg det du trenger til hvert lag, så sender vi det til Spania og resten av Europa. Usikker? Vi hjelper deg å velge.',
       categories: [
         {
           name: 'Reparasjon',
           codes: [],
-          text: 'Mørtler for å reparere og avrette underlaget før systemet.',
+          text: 'Bare hvis underlaget ditt trenger det: mørtler for å lukke sprekker og avrette før systemet.',
           shopPath: 'z/c/morteros',
         },
         {

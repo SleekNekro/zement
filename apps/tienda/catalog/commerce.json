@@ -410,30 +410,6 @@
           "product": "zement-dune-fix"
         }
       ]
-    },
-    {
-      "key": "efecto-metalico",
-      "source": "Ficha de Protect Solvent Metallic 2K: acabado protector de los acabados con efecto metálico (Zement Metallic)",
-      "name": {
-        "es": "Efecto metálico",
-        "en": "Metallic effect",
-        "de": "Metalleffekt",
-        "fr": "Effet métallique",
-        "it": "Effetto metallico",
-        "pl": "Efekt metaliczny",
-        "no": "Metallisk effekt",
-        "fi": "Metallitehoste"
-      },
-      "steps": [
-        {
-          "code": "1",
-          "product": "zement-metallic"
-        },
-        {
-          "code": "2",
-          "product": "protect-solvent-metallic-2k"
-        }
-      ]
     }
   ],
   "related": {
@@ -442,11 +418,6 @@
     "zement-repair-20": ["malla-80g", "zement-prime", "zement-prime-tack"],
     "zement-repair-40": ["malla-80g", "zement-prime", "zement-prime-tack", "zement-latex-flex"],
     "zement-flex-sanitary": ["malla-80g"],
-    "protect-solvent-2k": ["protect-diluent"],
-    "protect-solvent-grip-2k": ["protect-diluent"],
-    "protect-solvent-metallic-2k": ["protect-diluent", "zement-metallic"],
-    "zement-metallic": ["protect-solvent-metallic-2k"],
-    "metallic-lasur": ["protect-solvent-metallic-2k"],
     "zement-dune": ["zement-dune-fix", "zement-seal", "zement-quartz-sand"],
     "zement-dune-fix": ["zement-dune", "zement-seal", "zement-quartz-sand", "zement-repair-40"],
     "zement-latex-flex": ["zement-latex"],
@@ -563,36 +534,36 @@
     }
   ],
   "layers": {
-    "$source": "Papel de cada microcemento según su ficha: Basis «se aplica antes de cualquier material micronizado» (capa base); Mittel «acabado medio»; Fein «capa final de acabado fino». Clave = prefijo del producto.",
+    "$source": "Textura de cada microcemento según su ficha: Basis «se aplica antes de cualquier material micronizado» (base); Mittel «acabado medio» (media); Fein «capa final de acabado fino» (fina). Clave = prefijo del producto.",
     "basis": {
-      "es": "Capa base",
-      "en": "Base coat",
-      "de": "Grundschicht",
-      "fr": "Couche de base",
-      "it": "Strato di base",
-      "pl": "Warstwa bazowa",
-      "no": "Grunnstrøk",
-      "fi": "Pohjakerros"
+      "es": "Base",
+      "en": "Base",
+      "de": "Basis",
+      "fr": "Base",
+      "it": "Base",
+      "pl": "Bazowa",
+      "no": "Grunn",
+      "fi": "Pohja"
     },
     "mittel": {
-      "es": "Acabado medio",
-      "en": "Medium finish",
-      "de": "Mittlere Deckschicht",
-      "fr": "Finition moyenne",
-      "it": "Finitura media",
-      "pl": "Wykończenie średnie",
-      "no": "Middels finish",
-      "fi": "Keskikarkea pinta"
+      "es": "Media",
+      "en": "Medium",
+      "de": "Mittel",
+      "fr": "Moyenne",
+      "it": "Media",
+      "pl": "Średnia",
+      "no": "Middels",
+      "fi": "Keskikarkea"
     },
     "fein": {
-      "es": "Acabado fino",
-      "en": "Fine finish",
-      "de": "Feine Deckschicht",
-      "fr": "Finition fine",
-      "it": "Finitura fine",
-      "pl": "Wykończenie drobne",
-      "no": "Fin finish",
-      "fi": "Hieno pinta"
+      "es": "Fina",
+      "en": "Fine",
+      "de": "Fein",
+      "fr": "Fine",
+      "it": "Fine",
+      "pl": "Drobna",
+      "no": "Fin",
+      "fi": "Hieno"
     }
   },
   "aggregateLabel": {
@@ -604,5 +575,338 @@
     "pl": "Kruszywo",
     "no": "Tilslag",
     "fi": "Raekoko"
+  },
+  "pitch": {
+    "$source": "Línea comercial de la tarjeta («para qué sirve»), escrita a partir de USOS, PRODUCTO y VENTAJAS de cada ficha; sin cifras. En español, de tú. Los productos sin ficha o que no se venden no llevan.",
+    "zement-repair-10": {
+      "es": "Repara soportes dañados y corrige desniveles antes del microcemento",
+      "en": "Repairs damaged substrates and corrects unevenness before microcement",
+      "de": "Repariert beschädigte Untergründe und gleicht Unebenheiten aus",
+      "fr": "Répare les supports abîmés et corrige les irrégularités",
+      "it": "Ripara i supporti danneggiati e corregge i dislivelli",
+      "pl": "Naprawia uszkodzone podłoża i wyrównuje nierówności",
+      "no": "Reparerer skadet underlag og retter opp ujevnheter",
+      "fi": "Korjaa vaurioituneet alustat ja tasoittaa epätasaisuudet"
+    },
+    "zement-repair-20": {
+      "es": "Repara y nivela soportes dañados que piden más espesor",
+      "en": "Repairs and levels damaged substrates that need a thicker coat",
+      "de": "Repariert und nivelliert Untergründe, die mehr Schichtdicke brauchen",
+      "fr": "Répare et nivelle les supports qui demandent plus d’épaisseur",
+      "it": "Ripara e livella supporti che richiedono più spessore",
+      "pl": "Naprawia i wyrównuje podłoża wymagające grubszej warstwy",
+      "no": "Reparerer og avretter underlag som trenger tykkere lag",
+      "fi": "Korjaa ja tasoittaa alustat, jotka vaativat paksumman kerroksen"
+    },
+    "zement-repair-40": {
+      "es": "Repara y nivela soportes con desniveles muy grandes",
+      "en": "Repairs and levels substrates with very large unevenness",
+      "de": "Repariert und nivelliert Untergründe mit sehr großen Unebenheiten",
+      "fr": "Répare et nivelle les supports très irréguliers",
+      "it": "Ripara e livella supporti con dislivelli molto grandi",
+      "pl": "Naprawia i wyrównuje podłoża z bardzo dużymi nierównościami",
+      "no": "Reparerer og avretter underlag med svært store ujevnheter",
+      "fi": "Korjaa ja tasoittaa hyvin epätasaiset alustat"
+    },
+    "zement-flex-sanitary": {
+      "es": "Impermeabiliza duchas, baños y piscinas antes del revestimiento",
+      "en": "Waterproofs showers, bathrooms and pools before the finish",
+      "de": "Dichtet Duschen, Bäder und Pools vor dem Belag ab",
+      "fr": "Imperméabilise douches, salles de bains et piscines",
+      "it": "Impermeabilizza docce, bagni e piscine prima del rivestimento",
+      "pl": "Uszczelnia prysznice, łazienki i baseny przed okładziną",
+      "no": "Tetter dusjer, bad og basseng før belegget",
+      "fi": "Vedeneristää suihkut, kylpyhuoneet ja altaat ennen pinnoitetta"
+    },
+    "zement-latex-flex": {
+      "es": "Consolida el soporte y mejora el anclaje de tus morteros",
+      "en": "Consolidates the substrate and improves mortar bonding",
+      "de": "Festigt den Untergrund und verbessert die Haftung des Mörtels",
+      "fr": "Consolide le support et améliore l’accroche des mortiers",
+      "it": "Consolida il supporto e migliora l’aggrappo delle malte",
+      "pl": "Wzmacnia podłoże i poprawia przyczepność zapraw",
+      "no": "Konsoliderer underlaget og gir mørtelen bedre heft",
+      "fi": "Lujittaa alustaa ja parantaa laastin tartuntaa"
+    },
+    "malla-160g": {
+      "es": "Refuerza el microcemento en paredes y reduce el riesgo de fisuras",
+      "en": "Reinforces microcement on walls and reduces the risk of cracks",
+      "de": "Verstärkt Mikrozement an Wänden und mindert das Rissrisiko",
+      "fr": "Renforce le microciment au mur et limite le risque de fissures",
+      "it": "Rinforza il microcemento a parete e riduce il rischio di crepe",
+      "pl": "Wzmacnia mikrocement na ścianach i ogranicza ryzyko pęknięć",
+      "no": "Forsterker mikrosement på vegg og reduserer faren for sprekker",
+      "fi": "Vahvistaa seinien mikrosementtiä ja vähentää halkeiluriskiä"
+    },
+    "malla-80g": {
+      "es": "Refuerzo entre capas para reducir el riesgo de fisuras",
+      "en": "Reinforcement between coats to reduce the risk of cracks",
+      "de": "Armierung zwischen den Schichten gegen Rissbildung",
+      "fr": "Armature entre les couches contre le risque de fissures",
+      "it": "Rinforzo tra gli strati per ridurre il rischio di crepe",
+      "pl": "Zbrojenie między warstwami ograniczające ryzyko pęknięć",
+      "no": "Armering mellom lagene mot fare for sprekker",
+      "fi": "Vahvike kerrosten väliin halkeiluriskin vähentämiseksi"
+    },
+    "zement-prime": {
+      "es": "Sella el soporte y lo prepara para que el microcemento agarre bien",
+      "en": "Seals the substrate so the microcement bonds well",
+      "de": "Versiegelt den Untergrund für eine gute Haftung des Mikrozements",
+      "fr": "Scelle le support pour une bonne accroche du microciment",
+      "it": "Sigilla il supporto perché il microcemento aderisca bene",
+      "pl": "Uszczelnia podłoże, by mikrocement dobrze się trzymał",
+      "no": "Forsegler underlaget så mikrosementen fester godt",
+      "fi": "Tiivistää alustan, jotta mikrosementti tarttuu hyvin"
+    },
+    "zement-prime-tack": {
+      "es": "Ligante acrílico para morteros flexibles y sellado de grietas",
+      "en": "Acrylic binder for flexible mortars and crack sealing",
+      "de": "Acrylbindemittel für flexible Mörtel und Rissabdichtung",
+      "fr": "Liant acrylique pour mortiers souples et colmatage de fissures",
+      "it": "Legante acrilico per malte flessibili e sigillatura di crepe",
+      "pl": "Spoiwo akrylowe do elastycznych zapraw i uszczelniania pęknięć",
+      "no": "Akrylbindemiddel for fleksible mørtler og tetting av sprekker",
+      "fi": "Akryylisideaine joustaviin laasteihin ja halkeamien tiivistykseen"
+    },
+    "zement-prime-grip": {
+      "es": "Aporta elasticidad y adherencia a morteros y sellantes",
+      "en": "Adds elasticity and adhesion to mortars and sealants",
+      "de": "Verleiht Mörteln und Dichtstoffen Elastizität und Haftung",
+      "fr": "Apporte élasticité et adhérence aux mortiers et mastics",
+      "it": "Dà elasticità e adesione a malte e sigillanti",
+      "pl": "Nadaje zaprawom i uszczelniaczom elastyczność i przyczepność",
+      "no": "Gir mørtler og tetningsmasser elastisitet og heft",
+      "fi": "Tuo laasteihin ja tiivisteisiin joustavuutta ja tartuntaa"
+    },
+    "zement-seal": {
+      "es": "Barrera de vapor epoxi para soportes con humedad persistente",
+      "en": "Epoxy vapour barrier for substrates with persistent damp",
+      "de": "Epoxid-Dampfsperre für dauerhaft feuchte Untergründe",
+      "fr": "Barrière vapeur époxy pour supports à humidité persistante",
+      "it": "Barriera al vapore epossidica per supporti con umidità persistente",
+      "pl": "Epoksydowa paroizolacja do stale wilgotnych podłoży",
+      "no": "Epoksy-dampsperre for underlag med vedvarende fukt",
+      "fi": "Epoksihöyrynsulku jatkuvasti kosteille alustoille"
+    },
+    "zement-quartz-sand": {
+      "es": "Arena de cuarzo para espolvorear y lograr acabados antideslizantes",
+      "en": "Quartz sand to broadcast for anti-slip finishes",
+      "de": "Quarzsand zum Einstreuen für rutschhemmende Oberflächen",
+      "fr": "Sable de quartz à saupoudrer pour des finitions antidérapantes",
+      "it": "Sabbia di quarzo da spolverare per finiture antiscivolo",
+      "pl": "Piasek kwarcowy do posypki na powierzchnie antypoślizgowe",
+      "no": "Kvartssand til avstrøing for sklisikre overflater",
+      "fi": "Kvartsihiekka sirotteluun liukuesteisiin pintoihin"
+    },
+    "basis-grob-0-6-aqua-mix": {
+      "es": "Capa base de grano grueso para suelos y paredes; se mezcla con agua",
+      "en": "Coarse-grain base coat for floors and walls; mixed with water",
+      "de": "Grobkörnige Grundschicht für Böden und Wände, mit Wasser angemischt",
+      "fr": "Couche de base à gros grain pour sols et murs, à mélanger à l’eau",
+      "it": "Strato di base a grana grossa per pavimenti e pareti, con acqua",
+      "pl": "Gruboziarnista warstwa bazowa na podłogi i ściany, z wodą",
+      "no": "Grovkornet grunnstrøk for gulv og vegger, blandes med vann",
+      "fi": "Karkea pohjakerros lattioille ja seinille, sekoitetaan veteen"
+    },
+    "basis-0-4-aqua-mix": {
+      "es": "Capa base para suelos y paredes; la preparas mezclándola con agua",
+      "en": "Base coat for floors and walls; just mix it with water",
+      "de": "Grundschicht für Böden und Wände, einfach mit Wasser anmischen",
+      "fr": "Couche de base pour sols et murs, à mélanger simplement à l’eau",
+      "it": "Strato di base per pavimenti e pareti, si miscela con acqua",
+      "pl": "Warstwa bazowa na podłogi i ściany, wystarczy wymieszać z wodą",
+      "no": "Grunnstrøk for gulv og vegger, blandes enkelt med vann",
+      "fi": "Pohjakerros lattioille ja seinille, sekoitetaan veteen"
+    },
+    "mittel-0-2-aqua-mix": {
+      "es": "Acabado medio estucado a una mano para suelos y paredes",
+      "en": "Medium stucco-style finish in one coat for floors and walls",
+      "de": "Mittlere Deckschicht im Stuckstil, einlagig für Böden und Wände",
+      "fr": "Finition moyenne façon stuc, en une couche, pour sols et murs",
+      "it": "Finitura media effetto stucco, a una mano, per pavimenti e pareti",
+      "pl": "Średnie wykończenie w stylu stiuku, jedna warstwa",
+      "no": "Middels finish i stukkstil, ett strøk, for gulv og vegger",
+      "fi": "Keskikarkea stukkopinta yhdellä kerralla lattioille ja seinille"
+    },
+    "fein-0-02-0-06-aqua-mix": {
+      "es": "Acabado fino con efecto aguas para suelos y paredes",
+      "en": "Fine finish with a cloudy effect for floors and walls",
+      "de": "Feine Deckschicht mit Wolkeneffekt für Böden und Wände",
+      "fr": "Finition fine à effet nuancé pour sols et murs",
+      "it": "Finitura fine con effetto nuvolato per pavimenti e pareti",
+      "pl": "Drobne wykończenie z efektem chmurek na podłogi i ściany",
+      "no": "Fin finish med skyet effekt for gulv og vegger",
+      "fi": "Hieno pinta pilvikuvioinnilla lattioille ja seinille"
+    },
+    "basis-direkt-1k": {
+      "es": "Capa base lista al uso: abres el cubo y aplicas",
+      "en": "Ready-to-use base coat: open the tub and apply",
+      "de": "Gebrauchsfertige Grundschicht: Eimer öffnen und auftragen",
+      "fr": "Couche de base prête à l’emploi : ouvrir le seau et appliquer",
+      "it": "Strato di base pronto all’uso: apri il secchio e applica",
+      "pl": "Gotowa do użycia warstwa bazowa: otwórz wiadro i nakładaj",
+      "no": "Bruksklart grunnstrøk: åpne spannet og påfør",
+      "fi": "Käyttövalmis pohjakerros: avaa astia ja levitä"
+    },
+    "mittel-direkt-1k": {
+      "es": "Acabado medio listo al uso para suelos y paredes",
+      "en": "Ready-to-use medium finish for floors and walls",
+      "de": "Gebrauchsfertige mittlere Deckschicht für Böden und Wände",
+      "fr": "Finition moyenne prête à l’emploi pour sols et murs",
+      "it": "Finitura media pronta all’uso per pavimenti e pareti",
+      "pl": "Gotowe do użycia średnie wykończenie na podłogi i ściany",
+      "no": "Bruksklar middels finish for gulv og vegger",
+      "fi": "Käyttövalmis keskikarkea pinta lattioille ja seinille"
+    },
+    "fein-direkt-1k": {
+      "es": "Acabado fino listo al uso para suelos y paredes",
+      "en": "Ready-to-use fine finish for floors and walls",
+      "de": "Gebrauchsfertige feine Deckschicht für Böden und Wände",
+      "fr": "Finition fine prête à l’emploi pour sols et murs",
+      "it": "Finitura fine pronta all’uso per pavimenti e pareti",
+      "pl": "Gotowe do użycia drobne wykończenie na podłogi i ściany",
+      "no": "Bruksklar fin finish for gulv og vegger",
+      "fi": "Käyttövalmis hieno pinta lattioille ja seinille"
+    },
+    "basis-direkt-2k": {
+      "es": "Capa base bicomponente con endurecedor para suelos y paredes",
+      "en": "Two-component base coat with hardener for floors and walls",
+      "de": "Zweikomponentige Grundschicht mit Härter für Böden und Wände",
+      "fr": "Couche de base bicomposant avec durcisseur pour sols et murs",
+      "it": "Strato di base bicomponente con indurente per pavimenti e pareti",
+      "pl": "Dwuskładnikowa warstwa bazowa z utwardzaczem",
+      "no": "Tokomponent grunnstrøk med herder for gulv og vegger",
+      "fi": "Kaksikomponenttinen pohjakerros kovettimella"
+    },
+    "mittel-direkt-2k": {
+      "es": "Acabado medio bicomponente con endurecedor para suelos y paredes",
+      "en": "Two-component medium finish with hardener for floors and walls",
+      "de": "Zweikomponentige mittlere Deckschicht mit Härter",
+      "fr": "Finition moyenne bicomposant avec durcisseur pour sols et murs",
+      "it": "Finitura media bicomponente con indurente",
+      "pl": "Dwuskładnikowe średnie wykończenie z utwardzaczem",
+      "no": "Tokomponent middels finish med herder for gulv og vegger",
+      "fi": "Kaksikomponenttinen keskikarkea pinta kovettimella"
+    },
+    "fein-direkt-2k": {
+      "es": "Acabado fino bicomponente con endurecedor para suelos y paredes",
+      "en": "Two-component fine finish with hardener for floors and walls",
+      "de": "Zweikomponentige feine Deckschicht mit Härter",
+      "fr": "Finition fine bicomposant avec durcisseur pour sols et murs",
+      "it": "Finitura fine bicomponente con indurente",
+      "pl": "Dwuskładnikowe drobne wykończenie z utwardzaczem",
+      "no": "Tokomponent fin finish med herder for gulv og vegger",
+      "fi": "Kaksikomponenttinen hieno pinta kovettimella"
+    },
+    "fein-direkt-level-2k": {
+      "es": "Microcemento autonivelante: se extiende solo y deja el suelo continuo",
+      "en": "Self-levelling microcement: it spreads itself for a seamless floor",
+      "de": "Selbstnivellierender Mikrozement für fugenlose Böden",
+      "fr": "Microciment autonivelant pour un sol continu",
+      "it": "Microcemento autolivellante per un pavimento continuo",
+      "pl": "Samopoziomujący mikrocement na podłogi bez fug",
+      "no": "Selvutjevnende mikrosement for sømløse gulv",
+      "fi": "Itsestään tasoittuva mikrosementti saumattomiin lattioihin"
+    },
+    "metallic-lasur": {
+      "es": "Veladura de efecto metálico que sella superficies porosas",
+      "en": "Metallic-effect glaze that seals porous surfaces",
+      "de": "Metallic-Lasur, die poröse Oberflächen versiegelt",
+      "fr": "Glacis à effet métallique qui scelle les surfaces poreuses",
+      "it": "Velatura effetto metallico che sigilla le superfici porose",
+      "pl": "Laserunek z efektem metalicznym uszczelniający porowate powierzchnie",
+      "no": "Metallisk lasur som forsegler porøse overflater",
+      "fi": "Metallivaikutteinen lasuuri, joka tiivistää huokoiset pinnat"
+    },
+    "zement-metallic": {
+      "es": "Acabado metálico que protege del agua y de las manchas de aceite",
+      "en": "Metallic finish that protects against water and oil stains",
+      "de": "Metallic-Finish, der vor Wasser und Ölflecken schützt",
+      "fr": "Finition métallique qui protège de l’eau et des taches d’huile",
+      "it": "Finitura metallica che protegge da acqua e macchie d’olio",
+      "pl": "Metaliczne wykończenie chroniące przed wodą i plamami oleju",
+      "no": "Metallisk finish som beskytter mot vann og oljeflekker",
+      "fi": "Metallipinta, joka suojaa vedeltä ja öljytahroilta"
+    },
+    "zement-seal-pore": {
+      "es": "Tapaporos que sella y consolida superficies absorbentes",
+      "en": "Pore sealer that seals and consolidates absorbent surfaces",
+      "de": "Porenfüller, der saugfähige Flächen versiegelt und festigt",
+      "fr": "Bouche-pores qui scelle et consolide les surfaces absorbantes",
+      "it": "Turapori che sigilla e consolida le superfici assorbenti",
+      "pl": "Impregnat zamykający pory i wzmacniający chłonne powierzchnie",
+      "no": "Poreforsegler som tetter og styrker sugende overflater",
+      "fi": "Huokostiiviste, joka tiivistää ja lujittaa imukykyiset pinnat"
+    },
+    "protect-aqua-2k": {
+      "es": "Barniz al agua para proteger suelos y paredes de microcemento",
+      "en": "Water-based varnish to protect microcement floors and walls",
+      "de": "Wasserbasierter Lack zum Schutz von Mikrozementflächen",
+      "fr": "Vernis à l’eau pour protéger sols et murs en microciment",
+      "it": "Vernice all’acqua per proteggere pavimenti e pareti in microcemento",
+      "pl": "Lakier wodny chroniący podłogi i ściany z mikrocementu",
+      "no": "Vannbasert lakk som beskytter mikrosementgulv og -vegger",
+      "fi": "Vesiohenteinen lakka mikrosementtilattioiden ja -seinien suojaksi"
+    },
+    "protect-repel": {
+      "es": "Repele el agua y el aceite en piedra, mortero y ladrillo",
+      "en": "Repels water and oil on stone, mortar and brick",
+      "de": "Wasser- und ölabweisend für Stein, Mörtel und Ziegel",
+      "fr": "Hydrofuge et oléofuge pour pierre, mortier et brique",
+      "it": "Idro-oleorepellente per pietra, malta e mattone",
+      "pl": "Odpycha wodę i olej z kamienia, zaprawy i cegły",
+      "no": "Avviser vann og olje på stein, mørtel og tegl",
+      "fi": "Hylkii vettä ja öljyä kivessä, laastissa ja tiilessä"
+    },
+    "fein-0-02-0-06-kork": {
+      "es": "Corcho fino listo al uso para suelos y paredes de acabado liso",
+      "en": "Ready-to-use fine cork for smooth floors and walls",
+      "de": "Gebrauchsfertiger feiner Kork für glatte Böden und Wände",
+      "fr": "Liège fin prêt à l’emploi pour sols et murs lisses",
+      "it": "Sughero fine pronto all’uso per pavimenti e pareti lisci",
+      "pl": "Drobny korek gotowy do użycia na gładkie podłogi i ściany",
+      "no": "Bruksklar fin kork for glatte gulv og vegger",
+      "fi": "Käyttövalmis hieno korkki sileille lattioille ja seinille"
+    },
+    "mittel-0-2-kork": {
+      "es": "Corcho de grano medio listo al uso para suelos y paredes",
+      "en": "Ready-to-use medium-grain cork for floors and walls",
+      "de": "Gebrauchsfertiger mittelkörniger Kork für Böden und Wände",
+      "fr": "Liège à grain moyen prêt à l’emploi pour sols et murs",
+      "it": "Sughero a grana media pronto all’uso per pavimenti e pareti",
+      "pl": "Korek średnioziarnisty gotowy do użycia na podłogi i ściany",
+      "no": "Bruksklar middels kornet kork for gulv og vegger",
+      "fi": "Käyttövalmis keskikarkea korkki lattioille ja seinille"
+    },
+    "grob-3-4-mm-kork": {
+      "es": "Corcho grueso para el máximo aislamiento térmico y acústico",
+      "en": "Coarse cork for maximum thermal and acoustic insulation",
+      "de": "Grober Kork für maximale Wärme- und Schalldämmung",
+      "fr": "Liège épais pour une isolation thermique et acoustique maximale",
+      "it": "Sughero grosso per il massimo isolamento termico e acustico",
+      "pl": "Gruby korek dla maksymalnej izolacji cieplnej i akustycznej",
+      "no": "Grov kork for best mulig varme- og lydisolasjon",
+      "fi": "Karkea korkki parhaaseen lämpö- ja ääneneristykseen"
+    },
+    "zement-dune": {
+      "es": "Arena para piscinas tipo playa, resistente a la intemperie",
+      "en": "Sand finish for beach-style pools, weather resistant",
+      "de": "Sandbelag für Strandbecken, witterungsbeständig",
+      "fr": "Revêtement de sable pour piscines plage, résistant aux intempéries",
+      "it": "Rivestimento in sabbia per piscine a spiaggia, resistente",
+      "pl": "Piaskowa okładzina do basenów plażowych, odporna na pogodę",
+      "no": "Sandbelegg for strandbasseng, værbestandig",
+      "fi": "Hiekkapinnoite rantamallisiin altaisiin, säänkestävä"
+    },
+    "zement-color-lab": {
+      "es": "Pigmentos para dar color a tu microcemento y morteros Zement",
+      "en": "Pigments to colour your Zement microcement and mortars",
+      "de": "Pigmente zum Einfärben von Zement-Mikrozement und -Mörteln",
+      "fr": "Pigments pour colorer le microciment et les mortiers Zement",
+      "it": "Pigmenti per colorare microcemento e malte Zement",
+      "pl": "Pigmenty do barwienia mikrocementu i zapraw Zement",
+      "no": "Pigmenter for å farge Zement-mikrosement og -mørtler",
+      "fi": "Pigmentit Zement-mikrosementin ja -laastien sävyttämiseen"
+    }
   }
 }
