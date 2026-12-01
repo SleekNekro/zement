@@ -1,7 +1,10 @@
 {**
  * Ficha de producto de Zement: igual que Hummingbird salvo la compra y las descargas.
  *
- * - Junto al resumen, la ficha técnica en PDF del idioma de la página.
+ * - Bloque de compra (Zement): título, subtítulo y normas, precio (product-prices.tpl), envase
+ *   (product-variants.tpl), aviso de palé con «+ 1 palé» (product-discounts.tpl), cantidad y compra;
+ *   debajo, enlace discreto a la ficha técnica en PDF del idioma de la página. En móvil, barra fija
+ *   de compra (zementcommerce, views/js/product-bar.js).
  * - Mientras el producto no se vende (sin precio: TODO en el catálogo) no hay cantidad ni
  *   «Añadir al carrito» desactivado: en su lugar, «Solicitar presupuesto» (zementcommerce), que
  *   abre el formulario de contacto con el producto y las cantidades calculadas ya escritos.
@@ -97,7 +100,8 @@
         {* Sin precio todavía: «Solicitar presupuesto» con el pedido escrito (módulo zementcommerce). *}
         {hook h='displayZementQuote' product=$product}
     {/if}
-    {include file='catalog/_partials/zement-sheet.tpl' buttonClass='btn-outline-primary'}
+    {* Una sola acción de descarga destacada: aquí, un enlace discreto; los 8 idiomas, en «Ficha técnica». *}
+    {include file='catalog/_partials/zement-sheet.tpl' variant='link'}
     {hook h='displayZementProductTools' product=$product}
 {/block}
 

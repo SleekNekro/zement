@@ -56,6 +56,7 @@ class ZementCommerce extends Module
         'displayZementListingTools',
         'displayZementCardBuy',
         'displayProductActions',
+        'displayZementPallet',
         'displayCartExtraProductInfo',
         'actionFrontControllerInitBefore',
         'actionFrontControllerSetVariables',
@@ -101,21 +102,45 @@ class ZementCommerce extends Module
      * último descuento por cantidad). Va dentro del bloque de compra, que PrestaShop vuelve a
      * pintar al cambiar de envase. Lo maneja views/js/pallet.js.
      */
+    /** El botón «+ 1 palé» de la ficha va ahora en el aviso de palé (displayZementPallet). */
     public function hookDisplayProductActions(array $params): string
     {
+        return '';
+    }
+
+    /**
+     * Ficha: aviso de palé en una línea («Palé de 36 uds.: 86,69 € cada uno · ahorras 880,20 €»)
+     * con el botón «+ 1 palé», solo si el envase elegido tiene tramo. Precios de PrestaShop con
+     * el descuento real y el IVA de la cuenta. Va en el bloque de descuentos, que PrestaShop vuelve
+     * a pintar al cambiar de envase. El botón lo maneja views/js/pallet.js.
+     */
+    public function hookDisplayZementPallet(array $params): string
+    {
         $product = $params['product'] ?? null;
-        $discounts = $product['quantity_discounts'] ?? [];
-        $pallet = 0;
-        foreach ($discounts as $discount) {
-            $pallet = max($pallet, (int) ($discount['quantity'] ?? $discount['from_quantity'] ?? 0));
-        }
-        if ($pallet < 2) {
+        if (!$product || empty($product['show_price'])) {
             return '';
         }
-        $label = sprintf(ZementCommerceStrings::forLanguage($this->context->language->iso_code)['dialogPallet'], $pallet);
+        $productId = (int) $product['id_product'];
+        $attributeId = (int) ($product['id_product_attribute'] ?? 0);
+        $taxIncluded = (int) Product::getTaxCalculationMethod((int) $this->context->cookie->id_customer) !== PS_TAX_EXC;
+        $base = (float) Product::getPriceStatic($productId, $taxIncluded, $attributeId ?: null, 6, null, false, true, 1);
+        $tiers = $this->priceTiers($productId, $attributeId, $base, $taxIncluded);
+        if (count($tiers) < 2) {
+            return '';
+        }
+        $pallet = end($tiers);
+        $saving = round(($tiers[0]['price'] - $pallet['price']) * $pallet['qty'], 2);
 
-        return '<button type="button" class="zm-qty__pallet zm-pallet" data-zm-pallet="' . $pallet . '">'
-            . htmlspecialchars($label, ENT_QUOTES) . '</button>';
+        $this->context->smarty->assign([
+            'zementPallet' => [
+                'qty' => $pallet['qty'],
+                'price' => $this->formatPrice($pallet['price']),
+                'saving' => $saving > 0 ? $this->formatPrice($saving) : null,
+            ],
+            'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/pallet.tpl');
     }
 
     /** Las URL antiguas de subfamilia llevan (301) a su familia con el filtro aplicado. */
@@ -166,7 +191,10 @@ class ZementCommerce extends Module
             $params['templateVars']['page']['meta']['title'] = $filter['familyName'] . ' · ' . $filter['activeName'];
         }
 
-        return ['subfamilyUrls' => $urls, 'subfamilyFilter' => $filter];
+        // Grupo de atributos «Formato» (import-catalog.php): la ficha lo rotula «Envase».
+        $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
+
+        return ['subfamilyUrls' => $urls, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
     }
 
     /**
@@ -285,6 +313,11 @@ class ZementCommerce extends Module
                 'zementcommerce-pallet',
                 'modules/' . $this->name . '/views/js/pallet.js',
                 ['position' => 'bottom', 'priority' => 200]
+            );
+            $this->context->controller->registerJavascript(
+                'zementcommerce-product-bar',
+                'modules/' . $this->name . '/views/js/product-bar.js',
+                ['position' => 'bottom', 'priority' => 210]
             );
         }
     }
