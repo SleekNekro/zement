@@ -33,6 +33,13 @@ class ZementHome extends Module
     private const HOME_FAMILIES = 4;
 
     /**
+     * Familias que abren la portada, por su clave del catálogo (ZEMENT_CATEGORIES): primero el
+     * microcemento, que tiene fotos y precios, y después las capas que lo acompañan. Las demás
+     * siguen en el orden del catálogo. El menú «Compra por familia» no cambia de orden.
+     */
+    private const HOME_FIRST = ['microcemento', 'imprimaciones', 'proteccion'];
+
+    /**
      * Textos de la portada en los 8 idiomas. El titular y la acción profesional son los de la web
      * de marca (apps/web: data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla.
      */
@@ -143,7 +150,7 @@ class ZementHome extends Module
         $cacheId = $this->getCacheId('zementhome|' . ($isPro ? 'pro' : 'public'));
 
         if (!$this->isCached(self::TEMPLATE, $cacheId)) {
-            $families = $this->getFamilies((int) $this->context->language->id);
+            $families = $this->homeOrder($this->getFamilies((int) $this->context->language->id));
             $iso = $this->context->language->iso_code;
             $strings = self::STRINGS[$iso] ?? self::STRINGS['en'];
             $company = json_decode((string) Configuration::get('ZEMENT_COMPANY'), true) ?: [];
@@ -290,6 +297,30 @@ class ZementHome extends Module
     {
         $this->_clearCache(self::TEMPLATE);
         $this->_clearCache(self::MENU_TEMPLATE);
+    }
+
+    /**
+     * Ordena las familias para la portada: las de self::HOME_FIRST delante, en ese orden; el resto
+     * conserva el orden del catálogo.
+     *
+     * @param list<array<string, mixed>> $families
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function homeOrder(array $families): array
+    {
+        $ids = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
+        $rank = [];
+        foreach (self::HOME_FIRST as $position => $key) {
+            if (isset($ids[$key])) {
+                $rank[(int) $ids[$key]] = $position;
+            }
+        }
+        $first = array_filter($families, fn (array $family): bool => isset($rank[$family['id']]));
+        usort($first, fn (array $a, array $b): int => $rank[$a['id']] <=> $rank[$b['id']]);
+        $rest = array_filter($families, fn (array $family): bool => !isset($rank[$family['id']]));
+
+        return [...$first, ...array_values($rest)];
     }
 
     /** @return list<array<string, mixed>> */
