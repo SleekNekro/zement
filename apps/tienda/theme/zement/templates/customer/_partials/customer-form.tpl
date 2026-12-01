@@ -60,7 +60,7 @@
     {$zmProGroups = [
         'distributor' => ['zm_pro_business', 'zm_pro_business_other', 'zm_pro_street', 'zm_pro_postcode', 'zm_pro_city', 'zm_pro_country'],
         'contact' => ['zm_pro_contact', 'zm_pro_phone'],
-        'candidate' => ['zm_pro_area', 'zm_pro_reason']
+        'candidate' => ['zm_pro_reason']
     ]}
     {$zmProGroupFor = ['distributor' => 'distributor', 'contact' => 'distributor candidate', 'candidate' => 'candidate']}
     {$zmProExtra = array_merge($zmProGroups.distributor, $zmProGroups.contact, $zmProGroups.candidate)}
