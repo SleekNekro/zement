@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import room from '../../../assets/fotos/acabados/sala-sin-crucifijo.jpg';
+import zoneMap from '../../../assets/fotos/acabados/zonas/mapa.json';
+import leftWall from '../../../assets/fotos/acabados/zonas/pared-izquierda.png';
+import stoneWall from '../../../assets/fotos/acabados/zonas/pared-piedra.png';
+import rightWall from '../../../assets/fotos/acabados/zonas/pared-derecha.png';
+import floor from '../../../assets/fotos/acabados/zonas/suelo.png';
+import leftWallClean from '../../../assets/fotos/acabados/zonas/pared-izquierda-limpia.jpg';
+import stoneWallClean from '../../../assets/fotos/acabados/zonas/pared-piedra-limpia.jpg';
+import rightWallClean from '../../../assets/fotos/acabados/zonas/pared-derecha-limpia.jpg';
+import floorClean from '../../../assets/fotos/acabados/zonas/suelo-limpia.jpg';
+
+interface Props {
+  /** Clases del contenedor (columna de la rejilla, sangrado…). */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+/** Máscara exacta de cada superficie (blanco con alfa), en el mismo orden que zoneMap.zones. */
+const masks: Record<string, string> = {
+  'pared-izquierda': leftWall.src,
+  'pared-piedra': stoneWall.src,
+  'pared-derecha': rightWall.src,
+  suelo: floor.src,
+};
+
+/**
+ * Foto de cada superficie «limpia»: lo que queda fuera de ella (objetos delante, otras superficies)
+ * está rellenado con su propio color, para que al ampliarla dentro de la máscara no entren trozos de
+ * otra cosa por los bordes.
+ */
+const cleanPhotos = {
+  'pared-izquierda': leftWallClean,
+  'pared-piedra': stoneWallClean,
+  'pared-derecha': rightWallClean,
+  suelo: floorClean,
+} as const;
+
+/**
+ * Centro de cada superficie (en % de la foto): al encenderse, la imagen se amplía desde ahí dentro de su
+ * máscara, que no se mueve; así el recorte sigue encajando con lo que hay delante.
+ */
+const origins: Record<string, string> = {
+  'pared-izquierda': '19% 48%',
+  'pared-piedra': '51% 52%',
+  'pared-derecha': '88% 51%',
+  suelo: '50% 86%',
+};
+
+const imageProps = {
+  src: room,
+  alt: '',
+  widths: [640, 1024, 1600, 2000, 2400],
+  sizes: '(min-width: 1024px) 60vw, 100vw',
+};
+---
+
+<!--
+  Foto de «Tu espacio»: casi en blanco y negro (color tenue) con filtro de gasa encima. Al pasar el
+  ratón por una superficie (las dos paredes de microcemento, la de piedra y el suelo), esa superficie
+  recupera la foto original, sin efectos, y la imagen se amplía un poco dentro de la superficie (el
+  recorte y el resto de la foto no se mueven). Cada superficie es una copia de
+  la imagen con su máscara exacta (zonas/*.png: la superficie menos lo que tiene delante); zonas/mapa.json
+  dice qué superficie hay bajo el ratón (tuEspacioZones.ts). Solo con ratón; en táctil, con sus efectos.
+  Máscaras y mapa generados a partir de sala-sin-crucifijo.jpg: si cambia la foto, hay que regenerarlos.
+-->
+<div
+  class:list={['bg-night relative overflow-hidden', className]}
+  data-room
+  data-zone-map={JSON.stringify(zoneMap)}
+>
+  <div
+    class="size-full"
+    data-room-zoom
+  >
+    <Image
+      {...imageProps}
+      class="hero-media size-full object-cover grayscale-75"
+    />
+    <div
+      class="bg-paper/55 absolute inset-0 backdrop-blur-[1.5px]"
+      aria-hidden="true"
+    />
+
+    {zoneMap.zones.map((id) => (
+      <div
+        class="group absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-(--zm-duration) [mask-size:100%_100%] data-active:opacity-100"
+        style={`mask-image: url(${masks[id]}); -webkit-mask-image: url(${masks[id]}); -webkit-mask-size: 100% 100%;`}
+        data-zone={id}
+        aria-hidden="true"
+      >
+        <Image
+          src={cleanPhotos[id as keyof typeof cleanPhotos]}
+          alt=""
+          widths={[800, 1200, 1600]}
+          sizes={imageProps.sizes}
+          class="size-full object-cover transition-transform duration-(--zm-duration-slow) motion-safe:group-data-active:scale-105"
+          style={`transform-origin: ${origins[id]}`}
+        />
+      </div>
+    ))}
+  </div>
+</div>
+
+<script src="../../../scripts/tuEspacioZones.ts"></script>
