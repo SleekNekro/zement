@@ -92,7 +92,7 @@
     </fieldset>
 
     {if $zmHasPro}
-        <fieldset class="zm-form-section zm-form-section--pro">
+        <fieldset class="zm-form-section zm-form-section--pro" id="zm-pro">
             <legend class="zm-form-section__title">{l s='Professional account' d='Shop.Theme.Customeraccount'}</legend>
             <p class="zm-form-section__intro">{l s='Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' d='Shop.Theme.Customeraccount'}</p>
             {foreach from=$formFields item="field"}
