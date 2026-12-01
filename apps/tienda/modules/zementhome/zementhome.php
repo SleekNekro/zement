@@ -48,7 +48,10 @@ class ZementHome extends Module
             'proof' => ['Tekniset tuotekortit 8 kielellä', 'Standardit EN 13813 ja EN 13501-1', 'Kerroksittainen järjestelmä Z.01–Z.04', 'Tekninen neuvonta']],
     ];
 
-    /** Título del bloque de familias y número de productos de cada una, en los 8 idiomas. */
+    /**
+     * «Compra por familia» (desplegable de la portada) y número de productos de cada familia y
+     * subfamilia, en los 8 idiomas.
+     */
     private const FAMILY_STRINGS = [
         'es' => ['title' => 'Compra por familia', 'one' => '1 producto', 'many' => '%d productos'],
         'en' => ['title' => 'Shop by family', 'one' => '1 product', 'many' => '%d products'],
@@ -58,19 +61,6 @@ class ZementHome extends Module
         'pl' => ['title' => 'Kupuj według rodziny', 'one' => '1 produkt', 'many' => 'Produkty: %d'],
         'no' => ['title' => 'Handle etter familie', 'one' => '1 produkt', 'many' => '%d produkter'],
         'fi' => ['title' => 'Osta tuoteperheittäin', 'one' => '1 tuote', 'many' => '%d tuotetta'],
-    ];
-
-    /**
-     * Foto de cada familia (por su clave del catálogo): las de obra del tema, en
-     * assets/img/proyectos/. Sin foto, la casilla de marca con el nombre (TODO: foto real).
-     */
-    private const FAMILY_PHOTOS = [
-        'morteros' => 'reparar',
-        'microcemento' => 'interior',
-        'proteccion' => 'proteger',
-        'metalicos' => 'metalico',
-        'corcho' => 'aislamiento',
-        'piscinas' => 'piscina',
     ];
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
@@ -131,18 +121,22 @@ class ZementHome extends Module
             $phone = (string) ($company['phone'] ?? '');
 
             $familyStrings = self::FAMILY_STRINGS[$iso] ?? self::FAMILY_STRINGS['en'];
+            $countLabel = fn (int $count): string => $count === 1
+                ? $familyStrings['one']
+                : sprintf($familyStrings['many'], $count);
             foreach ($families as &$family) {
-                $family['countLabel'] = $family['count'] === 1
-                    ? $familyStrings['one']
-                    : sprintf($familyStrings['many'], $family['count']);
+                $family['countLabel'] = $countLabel($family['count']);
+                foreach ($family['subfamilies'] as &$subfamily) {
+                    $subfamily['countLabel'] = $countLabel($subfamily['count']);
+                }
+                unset($subfamily);
             }
             unset($family);
 
             $this->context->smarty->assign([
-                'zementFamilyTiles' => [
+                'zementFamilyMenu' => [
                     'title' => $familyStrings['title'],
                     'items' => $families,
-                    'logo' => $this->context->link->getBaseLink() . 'themes/' . _THEME_NAME_ . '/assets/img/zement-logo-paper.svg',
                 ],
                 'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
                 'zementHero' => [
@@ -205,14 +199,6 @@ class ZementHome extends Module
         return is_file(_PS_ROOT_DIR_ . '/' . $path) ? $this->context->link->getBaseLink() . $path : null;
     }
 
-    private function familyPhoto(string $key): ?string
-    {
-        $name = self::FAMILY_PHOTOS[$key] ?? null;
-        $path = 'themes/' . _THEME_NAME_ . '/assets/img/proyectos/' . $name . '.jpg';
-
-        return $name !== null && is_file(_PS_ROOT_DIR_ . '/' . $path) ? $this->context->link->getBaseLink() . $path : null;
-    }
-
     private function clearHomeCache(): void
     {
         $this->_clearCache(self::TEMPLATE);
@@ -224,8 +210,6 @@ class ZementHome extends Module
         $home = (int) Configuration::get('PS_HOME_CATEGORY');
         $link = $this->context->link;
         $families = [];
-        // Clave de cada familia (la guarda import-catalog.php): id_category => clave.
-        $keys = array_flip(json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: []);
 
         foreach (Category::getChildren($home, $idLang, true) as $row) {
             $category = new Category((int) $row['id_category'], $idLang);
@@ -250,7 +234,7 @@ class ZementHome extends Module
 
             $families[] = [
                 'id' => (int) $category->id,
-                'photo' => $this->familyPhoto($keys[(int) $category->id] ?? ''),
+                'subfamilies' => $this->getSubfamilies($category, $idLang),
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),
@@ -260,6 +244,32 @@ class ZementHome extends Module
         }
 
         return $families;
+    }
+
+    /**
+     * Subfamilias visibles de una familia (las ocultas están desactivadas y no salen), con su
+     * número de productos, para el desplegable «Compra por familia».
+     *
+     * @return list<array{name: string, url: string, count: int}>
+     */
+    private function getSubfamilies(Category $family, int $idLang): array
+    {
+        $subfamilies = [];
+
+        foreach (Category::getChildren((int) $family->id, $idLang, true) as $row) {
+            $subfamily = new Category((int) $row['id_category'], $idLang);
+            $count = (int) $subfamily->getProducts($idLang, 1, 1, null, null, true);
+
+            if ($count > 0) {
+                $subfamilies[] = [
+                    'name' => $subfamily->name,
+                    'url' => $this->context->link->getCategoryLink($subfamily),
+                    'count' => $count,
+                ];
+            }
+        }
+
+        return $subfamilies;
     }
 
     /**

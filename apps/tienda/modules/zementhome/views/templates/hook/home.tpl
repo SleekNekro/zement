@@ -2,7 +2,7 @@
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
  *    debajo, una franja de pruebas (fichas, normas, sistema por capas y asesoramiento);
- * 2. accesos con foto a todas las familias (nombre y número de productos);
+ * 2. «Compra por familia»: desplegable con las familias y sus subfamilias;
  * 3. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
  *    todos los productos de la familia y se desliza en horizontal (flechas en la cabecera, que
@@ -43,27 +43,59 @@
     </div>
 {/if}
 
-{if $zementFamilyTiles.items}
-    <section class="zm-families container" aria-labelledby="zm-families-title">
-        <h2 class="zm-families__title" id="zm-families-title">{$zementFamilyTiles.title}</h2>
-        <ul class="zm-families__list">
-            {foreach from=$zementFamilyTiles.items item=family}
-                <li>
-                    <a class="zm-family" href="{$family.url}">
-                        <span class="zm-family__media{if !$family.photo} zm-family__media--empty{/if}">
-                            {if $family.photo}
-                                <img src="{$family.photo}" alt="" loading="lazy" width="600" height="450">
-                            {else}
-                                <img class="zm-family__logo" src="{$zementFamilyTiles.logo}" alt="" width="2034" height="438" loading="lazy">
+{if $zementFamilyMenu.items}
+    {* «Compra por familia»: desplegable con las familias y sus subfamilias (sin JS, <details>). *}
+    <nav class="zm-shop-menu container" aria-label="{$zementFamilyMenu.title}">
+        <details class="zm-shop-menu__details" data-zm-shop-menu>
+            <summary class="zm-shop-menu__toggle">
+                <i class="material-icons" aria-hidden="true">&#xE5D2;</i>
+                <span>{$zementFamilyMenu.title}</span>
+                <i class="material-icons zm-shop-menu__chevron" aria-hidden="true">&#xE5CF;</i>
+            </summary>
+            <div class="zm-shop-menu__panel">
+                <ul class="zm-shop-menu__list">
+                    {foreach from=$zementFamilyMenu.items item=family}
+                        <li>
+                            <a class="zm-shop-menu__family" href="{$family.url}">
+                                <span>{$family.name}</span>
+                                <span class="zm-shop-menu__count">{$family.countLabel}</span>
+                            </a>
+                            {if $family.subfamilies}
+                                <ul class="zm-shop-menu__subs">
+                                    {foreach from=$family.subfamilies item=subfamily}
+                                        <li>
+                                            <a class="zm-shop-menu__sub" href="{$subfamily.url}">
+                                                <span>{$subfamily.name}</span>
+                                                <span class="zm-shop-menu__count">{$subfamily.countLabel}</span>
+                                            </a>
+                                        </li>
+                                    {/foreach}
+                                </ul>
                             {/if}
-                        </span>
-                        <span class="zm-family__name">{$family.name}</span>
-                        <span class="zm-family__count">{$family.countLabel}</span>
-                    </a>
-                </li>
-            {/foreach}
-        </ul>
-    </section>
+                        </li>
+                    {/foreach}
+                </ul>
+            </div>
+        </details>
+    </nav>
+
+    <script>
+        {* Desplegable: se cierra con Escape (vuelve el foco al botón) y al pulsar fuera. *}
+        document.querySelectorAll('[data-zm-shop-menu]').forEach(function (menu) {
+            var toggle = menu.querySelector('summary');
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && menu.open) {
+                    menu.open = false;
+                    toggle.focus();
+                }
+            });
+            document.addEventListener('click', function (event) {
+                if (menu.open && !menu.contains(event.target)) {
+                    menu.open = false;
+                }
+            });
+        });
+    </script>
 {/if}
 
 {if $zementFamilies}

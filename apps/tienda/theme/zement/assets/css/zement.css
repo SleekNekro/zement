@@ -1373,98 +1373,143 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * Portada: accesos con foto a las familias (zementhome). Rejilla de 4 en escritorio y de 2 en
- * móvil; la foto se recorta en 4:3 y el nombre va debajo, en titular, con el número de productos.
+ * Portada: «Compra por familia» como desplegable (zementhome). Un <details> con icono de menú:
+ * funciona sin JavaScript; con él, se cierra con Escape y al pulsar fuera. Dentro, las familias
+ * con sus subfamilias: varias columnas en escritorio y una en móvil.
  */
-.zm-families {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+.zm-shop-menu {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-.zm-families__title {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
+.zm-shop-menu__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+  list-style: none;
+  cursor: pointer;
 }
 
-.zm-families__list {
+.zm-shop-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.zm-shop-menu__toggle:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+.zm-shop-menu__chevron {
+  margin-left: auto;
+  transition: transform var(--zm-duration) var(--zm-ease);
+}
+
+.zm-shop-menu__details[open] .zm-shop-menu__toggle {
+  color: var(--zm-color-paper);
+  background: var(--zm-color-navy);
+}
+
+.zm-shop-menu__details[open] .zm-shop-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.zm-shop-menu__panel {
+  padding: 1.25rem 1rem 1.5rem;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  border-top: 0;
+}
+
+.zm-shop-menu__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@media (width >= 992px) {
-  .zm-families__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
+@media (width >= 768px) {
+  .zm-shop-menu__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 2rem;
   }
 }
 
-.zm-family {
+@media (width >= 1200px) {
+  .zm-shop-menu__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.zm-shop-menu__family,
+.zm-shop-menu__sub {
   display: flex;
-  flex-direction: column;
-  height: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   color: var(--zm-color-navy);
   text-decoration: none;
 }
 
-.zm-family__media {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--zm-color-stone);
-}
-
-.zm-family__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--zm-duration-slow) var(--zm-ease);
-}
-
-/* Sin foto todavía: superficie de marca con la firma (TODO: foto real de la familia). */
-.zm-family__media--empty {
-  background: linear-gradient(160deg, var(--zm-color-navy) 0%, var(--zm-color-night) 80%);
-}
-
-.zm-family__media--empty .zm-family__logo {
-  width: 38%;
-  height: auto;
-  opacity: 0.7;
-  object-fit: contain;
-}
-
-.zm-family__name {
-  margin-top: 0.75rem;
+.zm-shop-menu__family {
+  padding-bottom: 0.5rem;
+  border-bottom: var(--zm-hairline) solid var(--zm-color-line);
   font-family: var(--zm-font-display);
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-size: 1.05rem;
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
-.zm-family__count {
-  margin-top: 0.25rem;
+.zm-shop-menu__subs {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zm-shop-menu__sub {
+  padding: 0.3rem 0;
+  font-size: 0.9375rem;
+}
+
+.zm-shop-menu__count {
+  flex-shrink: 0;
   color: var(--zm-color-muted);
   font-size: 0.75rem;
   font-weight: var(--zm-weight-ui);
   letter-spacing: var(--zm-tracking-label);
-  text-transform: uppercase;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .zm-family:hover .zm-family__media img:not(.zm-family__logo) {
-    transform: scale(1.04);
-  }
+  font-variant-numeric: tabular-nums;
 }
 
 @media (hover: hover) {
-  .zm-family:hover .zm-family__name {
+  .zm-shop-menu__toggle:hover {
+    color: var(--zm-color-paper);
+    background: var(--zm-color-navy);
+  }
+
+  .zm-shop-menu__family:hover span:first-child,
+  .zm-shop-menu__sub:hover span:first-child {
     text-decoration: underline;
     text-decoration-thickness: var(--zm-hairline);
     text-underline-offset: 0.2em;
+  }
+}
+
+.zm-shop-menu__family:focus-visible,
+.zm-shop-menu__sub:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zm-shop-menu__chevron {
+    transition: none;
   }
 }
 
@@ -2905,5 +2950,215 @@ button.zm-buy__format {
 @media (prefers-reduced-motion: reduce) {
   .zm-added {
     transition: none;
+  }
+}
+
+/*
+ * Ventana de cantidad al añadir desde una tarjeta (zementcommerce, views/js/card-dialog.js):
+ * envase, cantidad, precio por unidad con sus descuentos y total. Centrada en escritorio; en
+ * móvil, hoja inferior a todo el ancho.
+ */
+.zm-qty {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  color: var(--zm-color-navy);
+  background: var(--zm-color-paper);
+}
+
+.zm-qty::backdrop {
+  background: color-mix(in srgb, var(--zm-color-night) 60%, transparent);
+}
+
+.zm-qty__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.zm-qty__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.zm-qty__title {
+  margin: 0;
+  font-family: var(--zm-font-display);
+  font-size: 1.35rem;
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+  line-height: 1.15;
+}
+
+.zm-qty__close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.5rem 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--zm-color-navy);
+  background: transparent;
+}
+
+.zm-qty__formats {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zm-qty__label {
+  display: block;
+  margin: 0 0 0.5rem;
+  color: var(--zm-color-muted);
+  font-size: 0.75rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: var(--zm-tracking-label);
+  text-transform: uppercase;
+}
+
+.zm-qty__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.zm-qty__stepper {
+  display: flex;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+}
+
+.zm-qty__step {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  color: var(--zm-color-navy);
+  background: transparent;
+}
+
+.zm-qty__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-inline: var(--zm-hairline) solid var(--zm-color-navy);
+  color: var(--zm-color-navy);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: transparent;
+  appearance: textfield;
+}
+
+.zm-qty__input::-webkit-inner-spin-button,
+.zm-qty__input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.zm-qty__step:focus-visible,
+.zm-qty__input:focus-visible,
+.zm-qty__close:focus-visible,
+.zm-qty__calc:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+.zm-qty__tier-list {
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.zm-qty__tier-list li {
+  padding: 0.25rem 0;
+  color: var(--zm-color-muted);
+}
+
+.zm-qty__tier-list li[data-active] {
+  color: var(--zm-color-navy);
+  font-weight: var(--zm-weight-ui);
+}
+
+.zm-qty__sum {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: var(--zm-hairline) solid var(--zm-color-line);
+}
+
+.zm-qty__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.zm-qty__line dt {
+  font-weight: inherit;
+}
+
+.zm-qty__line dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.zm-qty__line--total {
+  margin-top: 0.5rem;
+  font-family: var(--zm-font-display);
+  font-size: 1.5rem;
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+}
+
+.zm-qty__tax {
+  color: var(--zm-color-muted);
+  font-family: var(--zm-font-body);
+  font-size: 0.75rem;
+  font-weight: var(--zm-weight-body);
+}
+
+.zm-qty__calc {
+  align-self: flex-start;
+  color: var(--zm-color-navy);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-thickness: var(--zm-hairline);
+  text-underline-offset: 0.2em;
+}
+
+.zm-qty__add {
+  width: 100%;
+}
+
+@media (width < 576px) {
+  .zm-qty {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    margin: auto 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zm-qty[open] {
+    animation: zm-qty-in var(--zm-duration) var(--zm-ease);
+  }
+}
+
+@keyframes zm-qty-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
   }
 }

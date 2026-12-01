@@ -112,10 +112,16 @@ class ZementCommerce extends Module
             ['position' => 'bottom', 'priority' => 10]
         );
 
-        // Tarjetas de producto (portada, familias, búsqueda, relacionados): elegir envase.
+        // Tarjetas de producto (portada, familias, búsqueda, relacionados): elegir envase y
+        // ventana de cantidad al añadir.
         $this->context->controller->registerJavascript(
             'zementcommerce-card',
             'modules/' . $this->name . '/views/js/card.js',
+            ['position' => 'bottom', 'priority' => 200]
+        );
+        $this->context->controller->registerJavascript(
+            'zementcommerce-card-dialog',
+            'modules/' . $this->name . '/views/js/card-dialog.js',
             ['position' => 'bottom', 'priority' => 200]
         );
 
@@ -463,6 +469,9 @@ class ZementCommerce extends Module
         $distinctPrices = count(array_unique(array_column($formats, 'amount')));
 
         $quoteLines = [$strings['quoteRequest'], $strings['quoteProduct'] . ': ' . $name, $strings['quoteDelivery'] . ': '];
+        $minimal = max(1, (int) ($product['minimal_quantity'] ?? 1));
+        $key = $this->keyOf($productId);
+        $hasCalculator = $key !== null && isset($this->data()['calculator'][$key]);
 
         $this->context->smarty->assign([
             'zementBuy' => [
@@ -478,7 +487,30 @@ class ZementCommerce extends Module
                 'selectable' => $orderable && $variant === null && count($formats) > 1,
                 'variant' => $variant === null ? null : $strings[$variant === 'color' ? 'cardChooseColor' : 'cardChooseFinish'],
                 'tax' => $params['tax'] ?? '',
-                'minimal' => max(1, (int) ($product['minimal_quantity'] ?? 1)),
+                'minimal' => $minimal,
+                // Ventana de cantidad (views/js/card.js): envases con su precio por tramo de cantidad.
+                'dialog' => $orderable && $variant === null && $selected !== null ? [
+                    'name' => $name,
+                    'min' => $minimal,
+                    'calculator' => $hasCalculator ? $product['url'] . '#zm-calc-title' : null,
+                    'strings' => [
+                        'formats' => $strings['cardFormats'],
+                        'qty' => $strings['dialogQty'],
+                        'less' => $strings['dialogLess'],
+                        'more' => $strings['dialogMore'],
+                        'unit' => $strings['dialogUnit'],
+                        'total' => $strings['dialogTotal'],
+                        'close' => $strings['dialogClose'],
+                        'tiers' => $strings['dialogTiers'],
+                        'tier' => $strings['dialogTier'],
+                        'calculator' => $strings['calculator'],
+                    ],
+                    'formats' => array_map(fn (array $format): array => [
+                        'id' => $format['id'],
+                        'label' => $format['label'],
+                        'tiers' => $this->priceTiers($productId, $format['id'], $format['amount'], $taxIncluded),
+                    ], $formats),
+                ] : null,
                 'quote' => $this->context->link->getPageLink('contact') . '?id_product=' . $productId
                     . '&message=' . rawurlencode(implode(' | ', $quoteLines)),
             ],
@@ -486,6 +518,41 @@ class ZementCommerce extends Module
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/card-buy.tpl');
+    }
+
+    /**
+     * Precio por unidad de un envase según la cantidad: el normal desde 1 y, por cada descuento
+     * por cantidad (p. ej. palé), el precio desde esa cantidad. Los mismos tramos que la ficha.
+     *
+     * @return list<array{qty: int, price: float}>
+     */
+    private function priceTiers(int $productId, int $attributeId, float $basePrice, bool $taxIncluded): array
+    {
+        $context = $this->context;
+        $groupId = (int) ($context->customer->id_default_group ?? Configuration::get('PS_UNIDENTIFIED_GROUP'));
+        $countryId = (int) ($context->country->id ?? Configuration::get('PS_COUNTRY_DEFAULT'));
+        $discounts = SpecificPrice::getQuantityDiscounts(
+            $productId,
+            (int) $context->shop->id,
+            (int) $context->currency->id,
+            $countryId,
+            $groupId,
+            $attributeId ?: null,
+            false,
+            (int) ($context->customer->id ?? 0)
+        ) ?: [];
+
+        $tiers = [['qty' => 1, 'price' => round($basePrice, 2)]];
+        $quantities = array_unique(array_map(fn (array $row): int => (int) $row['from_quantity'], $discounts));
+        sort($quantities);
+        foreach ($quantities as $quantity) {
+            if ($quantity > 1) {
+                $price = Product::getPriceStatic($productId, $taxIncluded, $attributeId ?: null, 6, null, false, true, $quantity);
+                $tiers[] = ['qty' => $quantity, 'price' => round($price, 2)];
+            }
+        }
+
+        return $tiers;
     }
 
     /**

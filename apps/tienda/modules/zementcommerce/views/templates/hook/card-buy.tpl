@@ -1,7 +1,8 @@
 {**
  * Tarjeta de producto: precio, envases y botón de compra (hookDisplayZementCardBuy).
  * Sin JavaScript, los envases son etiquetas y el botón añade el marcado (el más barato).
- * Con views/js/card.js se eligen en la tarjeta: cambian el precio y la combinación.
+ * Con views/js/card.js se eligen en la tarjeta: cambian el precio y la combinación, y el botón
+ * abre una ventana para elegir envase y cantidad antes de añadir.
  *}
 <div class="zm-buy" data-zm-buy>
     {if $zementBuy.showPrice}
@@ -28,12 +29,15 @@
 
     <div class="zm-buy__actions">
         {if $zementBuy.orderable && !$zementBuy.variant}
-            <form class="zm-buy__form" action="{$urls.pages.cart}" method="post">
+            {* Con JS, el botón abre la ventana de cantidad (card.js); sin JS, añade 1 envase. *}
+            <form class="zm-buy__form" action="{$urls.pages.cart}" method="post"
+                {if $zementBuy.dialog}data-zm-buy-dialog="{$zementBuy.dialog|json_encode|escape:'html':'UTF-8'}"
+                    data-zm-buy-tax="{$zementBuy.tax|escape:'html':'UTF-8'}"{/if}>
                 <input type="hidden" name="id_product" value="{$zementBuy.productId}">
                 {if $zementBuy.selected}
                     <input type="hidden" name="id_product_attribute" value="{$zementBuy.selected}" data-zm-buy-attribute>
                 {/if}
-                <input type="hidden" name="qty" value="{$zementBuy.minimal}">
+                <input type="hidden" name="qty" value="{$zementBuy.minimal}" data-zm-buy-qty>
                 <input type="hidden" name="token" value="{$static_token}">
                 <input type="hidden" name="add" value="1">
                 <input type="hidden" name="action" value="update">
