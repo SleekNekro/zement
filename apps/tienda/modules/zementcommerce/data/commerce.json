@@ -7,7 +7,7 @@
   "imprimaciones-acrilicas": "Imprimaciones acrílicas",
   "imprimaciones-epoxidicas": "Imprimaciones epoxídicas",
   "imprimaciones-poliuretanicas": "Imprimaciones poliuretánicas",
-  "microcemento": "Texturas de microcemento",
+  "microcemento": "Microcemento",
   "aqua-mix": "En polvo (Aqua Mix)",
   "direkt-1k": "Listo al uso (Direkt 1K)",
   "direkt-2k": "Listo al uso 2K (Direkt 2K)",
@@ -28,7 +28,7 @@
    "de": {
     "subtitle": "EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 20 kg",
-    "layer": "Grundschicht",
+    "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 bis 1 mm",
@@ -51,7 +51,7 @@
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
     "formats": "20 kg bucket",
-    "layer": "Base coat",
+    "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
     "thickness": "0.5 to 1 mm",
@@ -74,7 +74,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Cubo de 20 kg",
-    "layer": "Capa base",
+    "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 a 1 mm",
@@ -97,7 +97,7 @@
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 20 kg",
-    "layer": "Pohjakerros",
+    "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5–1 mm",
@@ -120,7 +120,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
     "formats": "Seau de 20 kg",
-    "layer": "Couche de base",
+    "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 à 1 mm",
@@ -143,7 +143,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Secchio da 20 kg",
-    "layer": "Strato di base",
+    "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "da 0,5 a 1 mm",
@@ -166,7 +166,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
     "formats": "Spann 20 kg",
-    "layer": "Grunnstrøk",
+    "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 til 1 mm",
@@ -189,7 +189,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
     "formats": "Wiadro 20 kg",
-    "layer": "Warstwa bazowa",
+    "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "od 0,5 do 1 mm",
@@ -214,7 +214,7 @@
    "de": {
     "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 20 kg",
-    "layer": "Grundschicht",
+    "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 bis 1 mm",
@@ -237,7 +237,7 @@
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
     "formats": "20 kg bucket",
-    "layer": "Base coat",
+    "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
     "thickness": "0.5 to 1 mm",
@@ -260,7 +260,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
     "formats": "Cubo de 20 kg",
-    "layer": "Capa base",
+    "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 a 1 mm",
@@ -283,7 +283,7 @@
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 20 kg",
-    "layer": "Pohjakerros",
+    "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5–1 mm",
@@ -306,7 +306,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
     "formats": "Seau de 20 kg",
-    "layer": "Couche de base",
+    "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 à 1 mm",
@@ -329,7 +329,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
     "formats": "Secchio da 20 kg",
-    "layer": "Strato di base",
+    "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "da 0,5 a 1 mm",
@@ -352,7 +352,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
     "formats": "Spann 20 kg",
-    "layer": "Grunnstrøk",
+    "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 til 1 mm",
@@ -375,7 +375,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
     "formats": "Wiadro 20 kg",
-    "layer": "Warstwa bazowa",
+    "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "od 0,5 do 1 mm",
@@ -400,7 +400,7 @@
    "de": {
     "subtitle": "ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 20 kg",
-    "layer": "Grundschicht",
+    "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 bis 1 mm",
@@ -419,7 +419,7 @@
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
     "formats": "20 kg kit",
-    "layer": "Base coat",
+    "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
     "thickness": "0.5 to 1 mm",
@@ -438,7 +438,7 @@
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit de 20 kg",
-    "layer": "Capa base",
+    "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 a 1 mm",
@@ -457,7 +457,7 @@
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sarja 20 kg",
-    "layer": "Pohjakerros",
+    "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5–1 mm",
@@ -476,7 +476,7 @@
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
     "formats": "Kit de 20 kg",
-    "layer": "Couche de base",
+    "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 à 1 mm",
@@ -495,7 +495,7 @@
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit da 20 kg",
-    "layer": "Strato di base",
+    "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "da 0,5 a 1 mm",
@@ -514,7 +514,7 @@
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
     "formats": "Sett 20 kg",
-    "layer": "Grunnstrøk",
+    "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "0,5 til 1 mm",
@@ -533,7 +533,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
     "formats": "Zestaw 20 kg",
-    "layer": "Warstwa bazowa",
+    "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
     "thickness": "od 0,5 do 1 mm",
@@ -554,7 +554,7 @@
    "de": {
     "subtitle": "EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 20 kg",
-    "layer": "Grundschicht",
+    "layer": "Basis",
     "aggregate": "Körnung 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,5 bis 1 mm",
@@ -577,7 +577,7 @@
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
     "formats": "20 kg bucket",
-    "layer": "Base coat",
+    "layer": "Base",
     "aggregate": "Aggregate 0.6 mm",
     "aggregateValue": "0.6 mm",
     "thickness": "0.5 to 1 mm",
@@ -600,7 +600,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Cubo de 20 kg",
-    "layer": "Capa base",
+    "layer": "Base",
     "aggregate": "Árido 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,5 a 1 mm",
@@ -623,7 +623,7 @@
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 20 kg",
-    "layer": "Pohjakerros",
+    "layer": "Pohja",
     "aggregate": "Raekoko 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,5–1 mm",
@@ -646,7 +646,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
     "formats": "Seau de 20 kg",
-    "layer": "Couche de base",
+    "layer": "Base",
     "aggregate": "Granulat 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,5 à 1 mm",
@@ -669,7 +669,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Secchio da 20 kg",
-    "layer": "Strato di base",
+    "layer": "Base",
     "aggregate": "Granulometria 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "da 0,5 a 1 mm",
@@ -692,7 +692,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
     "formats": "Spann 20 kg",
-    "layer": "Grunnstrøk",
+    "layer": "Grunn",
     "aggregate": "Tilslag 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,5 til 1 mm",
@@ -715,7 +715,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
     "formats": "Wiadro 20 kg",
-    "layer": "Warstwa bazowa",
+    "layer": "Bazowa",
     "aggregate": "Kruszywo 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "od 0,5 do 1 mm",
@@ -740,7 +740,7 @@
    "de": {
     "subtitle": "EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 15 kg · Eimer 5 kg",
-    "layer": "Feine Deckschicht",
+    "layer": "Fein",
     "aggregate": "Körnung 0,02 bis 0,06 mm",
     "aggregateValue": "0,02 bis 0,06 mm",
     "thickness": "0,1 bis 0,5 mm",
@@ -763,7 +763,7 @@
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
     "formats": "15 kg bucket · 5 kg bucket",
-    "layer": "Fine finish",
+    "layer": "Fine",
     "aggregate": "Aggregate 0.02 to 0.06 mm",
     "aggregateValue": "0.02 to 0.06 mm",
     "thickness": "0.1 to 0.5 mm",
@@ -786,7 +786,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Cubo de 15 kg · Cubo de 5 kg",
-    "layer": "Acabado fino",
+    "layer": "Fina",
     "aggregate": "Árido 0,02 a 0,06 mm",
     "aggregateValue": "0,02 a 0,06 mm",
     "thickness": "0,1 a 0,5 mm",
@@ -809,7 +809,7 @@
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 15 kg · Sanko 5 kg",
-    "layer": "Hieno pinta",
+    "layer": "Hieno",
     "aggregate": "Raekoko 0,02–0,06 mm",
     "aggregateValue": "0,02–0,06 mm",
     "thickness": "0,1–0,5 mm",
@@ -832,7 +832,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
     "formats": "Seau de 15 kg · Seau de 5 kg",
-    "layer": "Finition fine",
+    "layer": "Fine",
     "aggregate": "Granulat 0,02 à 0,06 mm",
     "aggregateValue": "0,02 à 0,06 mm",
     "thickness": "0,1 à 0,5 mm",
@@ -855,7 +855,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Secchio da 15 kg · Secchio da 5 kg",
-    "layer": "Finitura fine",
+    "layer": "Fine",
     "aggregate": "Granulometria da 0,02 a 0,06 mm",
     "aggregateValue": "da 0,02 a 0,06 mm",
     "thickness": "da 0,1 a 0,5 mm",
@@ -878,7 +878,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
     "formats": "Spann 15 kg · Spann 5 kg",
-    "layer": "Fin finish",
+    "layer": "Fin",
     "aggregate": "Tilslag 0,02 til 0,06 mm",
     "aggregateValue": "0,02 til 0,06 mm",
     "thickness": "0,1 til 0,5 mm",
@@ -901,7 +901,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
     "formats": "Wiadro 15 kg · Wiadro 5 kg",
-    "layer": "Wykończenie drobne",
+    "layer": "Drobna",
     "aggregate": "Kruszywo 0,02 do 0,06 mm",
     "aggregateValue": "0,02 do 0,06 mm",
     "thickness": "od 0,1 do 0,5 mm",
@@ -1040,7 +1040,7 @@
    "de": {
     "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 15 kg · Eimer 5 kg",
-    "layer": "Feine Deckschicht",
+    "layer": "Fein",
     "aggregate": "Körnung 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 bis 0,5 mm",
@@ -1063,7 +1063,7 @@
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
     "formats": "15 kg bucket · 5 kg bucket",
-    "layer": "Fine finish",
+    "layer": "Fine",
     "aggregate": "Aggregate 0.08 mm",
     "aggregateValue": "0.08 mm",
     "thickness": "0.1 to 0.5 mm",
@@ -1086,7 +1086,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
     "formats": "Cubo de 15 kg · Cubo de 5 kg",
-    "layer": "Acabado fino",
+    "layer": "Fina",
     "aggregate": "Árido 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 a 0,5 mm",
@@ -1109,7 +1109,7 @@
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 15 kg · Sanko 5 kg",
-    "layer": "Hieno pinta",
+    "layer": "Hieno",
     "aggregate": "Raekoko 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1–0,5 mm",
@@ -1132,7 +1132,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
     "formats": "Seau de 15 kg · Seau de 5 kg",
-    "layer": "Finition fine",
+    "layer": "Fine",
     "aggregate": "Granulat 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 à 0,5 mm",
@@ -1155,7 +1155,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
     "formats": "Secchio da 15 kg · Secchio da 5 kg",
-    "layer": "Finitura fine",
+    "layer": "Fine",
     "aggregate": "Granulometria 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "da 0,1 a 0,5 mm",
@@ -1178,7 +1178,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
     "formats": "Spann 15 kg · Spann 5 kg",
-    "layer": "Fin finish",
+    "layer": "Fin",
     "aggregate": "Tilslag 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 til 0,5 mm",
@@ -1201,7 +1201,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
     "formats": "Wiadro 15 kg · Wiadro 5 kg",
-    "layer": "Wykończenie drobne",
+    "layer": "Drobna",
     "aggregate": "Kruszywo 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "od 0,1 do 0,5 mm",
@@ -1226,7 +1226,7 @@
    "de": {
     "subtitle": "ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg · Set 5 kg",
-    "layer": "Feine Deckschicht",
+    "layer": "Fein",
     "aggregate": "Körnung 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 bis 0,5 mm",
@@ -1245,7 +1245,7 @@
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
     "formats": "14+1 kg kit · 5 kg kit",
-    "layer": "Fine finish",
+    "layer": "Fine",
     "aggregate": "Aggregate 0.08 mm",
     "aggregateValue": "0.08 mm",
     "thickness": "0.1 to 0.5 mm",
@@ -1264,7 +1264,7 @@
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit de 14+1 kg · Kit de 5 kg",
-    "layer": "Acabado fino",
+    "layer": "Fina",
     "aggregate": "Árido 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 a 0,5 mm",
@@ -1283,7 +1283,7 @@
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sarja 14+1 kg · Sarja 5 kg",
-    "layer": "Hieno pinta",
+    "layer": "Hieno",
     "aggregate": "Raekoko 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1–0,5 mm",
@@ -1302,7 +1302,7 @@
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
     "formats": "Kit de 14+1 kg · Kit de 5 kg",
-    "layer": "Finition fine",
+    "layer": "Fine",
     "aggregate": "Granulat 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 à 0,5 mm",
@@ -1321,7 +1321,7 @@
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit da 14+1 kg · Kit da 5 kg",
-    "layer": "Finitura fine",
+    "layer": "Fine",
     "aggregate": "Granulometria 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "da 0,1 a 0,5 mm",
@@ -1340,7 +1340,7 @@
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
     "formats": "Sett 14+1 kg · Sett 5 kg",
-    "layer": "Fin finish",
+    "layer": "Fin",
     "aggregate": "Tilslag 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "0,1 til 0,5 mm",
@@ -1359,7 +1359,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
     "formats": "Zestaw 14+1 kg · Zestaw 5 kg",
-    "layer": "Wykończenie drobne",
+    "layer": "Drobna",
     "aggregate": "Kruszywo 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "od 0,1 do 0,5 mm",
@@ -1380,7 +1380,7 @@
    "de": {
     "subtitle": "SELBSTNIVELLIERENDER ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg",
-    "layer": "Feine Deckschicht",
+    "layer": "Fein",
     "aggregate": "Körnung 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "1 bis 3 mm",
@@ -1399,7 +1399,7 @@
    "en": {
     "subtitle": "TWO-COMPONENT SELF-LEVELING MICROCEMENT",
     "formats": "14+1 kg kit",
-    "layer": "Fine finish",
+    "layer": "Fine",
     "aggregate": "Aggregate 0.08 mm",
     "aggregateValue": "0.08 mm",
     "thickness": "1 to 3 mm",
@@ -1418,7 +1418,7 @@
    "es": {
     "subtitle": "MICROCEMENTO AUTONIVELANTE BICOMPONENTE",
     "formats": "Kit de 14+1 kg",
-    "layer": "Acabado fino",
+    "layer": "Fina",
     "aggregate": "Árido 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "1 a 3 mm",
@@ -1437,7 +1437,7 @@
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN ITSETASOITTUVA MIKROSEMENTTI",
     "formats": "Sarja 14+1 kg",
-    "layer": "Hieno pinta",
+    "layer": "Hieno",
     "aggregate": "Raekoko 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "1–3 mm",
@@ -1456,7 +1456,7 @@
    "fr": {
     "subtitle": "MICROCIMENT AUTOLISSANT BICOMPOSANT",
     "formats": "Kit de 14+1 kg",
-    "layer": "Finition fine",
+    "layer": "Fine",
     "aggregate": "Granulat 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "1 à 3 mm",
@@ -1475,7 +1475,7 @@
    "it": {
     "subtitle": "MICROCEMENTO AUTOLIVELLANTE BICOMPONENTE",
     "formats": "Kit da 14+1 kg",
-    "layer": "Finitura fine",
+    "layer": "Fine",
     "aggregate": "Granulometria 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "da 1 a 3 mm",
@@ -1494,7 +1494,7 @@
    "no": {
     "subtitle": "TOKOMPONENTS SELVUTJEVNENDE MIKROSEMENT",
     "formats": "Sett 14+1 kg",
-    "layer": "Fin finish",
+    "layer": "Fin",
     "aggregate": "Tilslag 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "1 til 3 mm",
@@ -1513,7 +1513,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT SAMOPOZIOMUJĄCY DWUSKŁADNIKOWY",
     "formats": "Zestaw 14+1 kg",
-    "layer": "Wykończenie drobne",
+    "layer": "Drobna",
     "aggregate": "Kruszywo 0,08 mm",
     "aggregateValue": "0,08 mm",
     "thickness": "od 1 do 3 mm",
@@ -1990,7 +1990,7 @@
    "de": {
     "subtitle": "EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 20 kg · Eimer 5 kg",
-    "layer": "Mittlere Deckschicht",
+    "layer": "Mittel",
     "aggregate": "Körnung 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 bis 0,5 mm",
@@ -2013,7 +2013,7 @@
    "en": {
     "subtitle": "MONOCOMPONENT MICROCEMENT",
     "formats": "20 kg bucket · 5 kg bucket",
-    "layer": "Medium finish",
+    "layer": "Medium",
     "aggregate": "Aggregate 0.2 mm",
     "aggregateValue": "0.2 mm",
     "thickness": "0.2 to 0.5 mm",
@@ -2036,7 +2036,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Cubo de 20 kg · Cubo de 5 kg",
-    "layer": "Acabado medio",
+    "layer": "Media",
     "aggregate": "Árido 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 a 0,5 mm",
@@ -2059,7 +2059,7 @@
    "fi": {
     "subtitle": "YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 20 kg · Sanko 5 kg",
-    "layer": "Keskikarkea pinta",
+    "layer": "Keskikarkea",
     "aggregate": "Raekoko 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2–0,5 mm",
@@ -2082,7 +2082,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT",
     "formats": "Seau de 20 kg · Seau de 5 kg",
-    "layer": "Finition moyenne",
+    "layer": "Moyenne",
     "aggregate": "Granulat 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 à 0,5 mm",
@@ -2105,7 +2105,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE",
     "formats": "Secchio da 20 kg · Secchio da 5 kg",
-    "layer": "Finitura media",
+    "layer": "Media",
     "aggregate": "Granulometria 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "da 0,2 a 0,5 mm",
@@ -2128,7 +2128,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT",
     "formats": "Spann 20 kg · Spann 5 kg",
-    "layer": "Middels finish",
+    "layer": "Middels",
     "aggregate": "Tilslag 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 til 0,5 mm",
@@ -2151,7 +2151,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY",
     "formats": "Wiadro 20 kg · Wiadro 5 kg",
-    "layer": "Wykończenie średnie",
+    "layer": "Średnia",
     "aggregate": "Kruszywo 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "od 0,2 do 0,5 mm",
@@ -2290,7 +2290,7 @@
    "de": {
     "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 20 kg · Eimer 5 kg",
-    "layer": "Mittlere Deckschicht",
+    "layer": "Mittel",
     "aggregate": "Körnung 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 bis 0,5 mm",
@@ -2313,7 +2313,7 @@
    "en": {
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
     "formats": "20 kg bucket · 5 kg bucket",
-    "layer": "Medium finish",
+    "layer": "Medium",
     "aggregate": "Aggregate 0.2 mm",
     "aggregateValue": "0.2 mm",
     "thickness": "0.2 to 0.5 mm",
@@ -2336,7 +2336,7 @@
    "es": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
     "formats": "Cubo de 20 kg · Cubo de 5 kg",
-    "layer": "Acabado medio",
+    "layer": "Media",
     "aggregate": "Árido 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 a 0,5 mm",
@@ -2359,7 +2359,7 @@
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 20 kg · Sanko 5 kg",
-    "layer": "Keskikarkea pinta",
+    "layer": "Keskikarkea",
     "aggregate": "Raekoko 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2–0,5 mm",
@@ -2382,7 +2382,7 @@
    "fr": {
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
     "formats": "Seau de 20 kg · Seau de 5 kg",
-    "layer": "Finition moyenne",
+    "layer": "Moyenne",
     "aggregate": "Granulat 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 à 0,5 mm",
@@ -2405,7 +2405,7 @@
    "it": {
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
     "formats": "Secchio da 20 kg · Secchio da 5 kg",
-    "layer": "Finitura media",
+    "layer": "Media",
     "aggregate": "Granulometria 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "da 0,2 a 0,5 mm",
@@ -2428,7 +2428,7 @@
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
     "formats": "Spann 20 kg · Spann 5 kg",
-    "layer": "Middels finish",
+    "layer": "Middels",
     "aggregate": "Tilslag 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,2 til 0,5 mm",
@@ -2451,7 +2451,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
     "formats": "Wiadro 20 kg · Wiadro 5 kg",
-    "layer": "Wykończenie średnie",
+    "layer": "Średnia",
     "aggregate": "Kruszywo 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "od 0,2 do 0,5 mm",
@@ -2476,7 +2476,7 @@
    "de": {
     "subtitle": "ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 20 kg · Set 5 kg",
-    "layer": "Mittlere Deckschicht",
+    "layer": "Mittel",
     "aggregate": "Körnung 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,5 bis 1 mm",
@@ -2495,7 +2495,7 @@
    "en": {
     "subtitle": "TWO-COMPONENT MICROCEMENT",
     "formats": "20 kg kit · 5 kg kit",
-    "layer": "Medium finish",
+    "layer": "Medium",
     "aggregate": "Aggregate 0.2 mm",
     "aggregateValue": "0.2 mm",
     "thickness": "0.5 to 1 mm",
@@ -2514,7 +2514,7 @@
    "es": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit de 20 kg · Kit de 5 kg",
-    "layer": "Acabado medio",
+    "layer": "Media",
     "aggregate": "Árido 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,5 a 1 mm",
@@ -2533,7 +2533,7 @@
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sarja 20 kg · Sarja 5 kg",
-    "layer": "Keskikarkea pinta",
+    "layer": "Keskikarkea",
     "aggregate": "Raekoko 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,5–1 mm",
@@ -2552,7 +2552,7 @@
    "fr": {
     "subtitle": "MICROCIMENT BICOMPOSANT",
     "formats": "Kit de 20 kg · Kit de 5 kg",
-    "layer": "Finition moyenne",
+    "layer": "Moyenne",
     "aggregate": "Granulat 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,5 à 1 mm",
@@ -2571,7 +2571,7 @@
    "it": {
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit da 20 kg · Kit da 5 kg",
-    "layer": "Finitura media",
+    "layer": "Media",
     "aggregate": "Granulometria 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "da 0,5 a 1 mm",
@@ -2590,7 +2590,7 @@
    "no": {
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
     "formats": "Sett 20 kg · Sett 5 kg",
-    "layer": "Middels finish",
+    "layer": "Middels",
     "aggregate": "Tilslag 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "0,5 til 1 mm",
@@ -2609,7 +2609,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
     "formats": "Zestaw 20 kg · Zestaw 5 kg",
-    "layer": "Wykończenie średnie",
+    "layer": "Średnia",
     "aggregate": "Kruszywo 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "od 0,5 do 1 mm",
@@ -2630,7 +2630,7 @@
    "de": {
     "subtitle": "SELBSTNIVELLIERENDER ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg",
-    "layer": "Mittlere Deckschicht",
+    "layer": "Mittel",
     "aggregate": "Körnung 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "2 bis 5 mm",
@@ -2649,7 +2649,7 @@
    "en": {
     "subtitle": "TWO-COMPONENT SELF-LEVELING MICROCEMENT",
     "formats": "14+1 kg kit",
-    "layer": "Medium finish",
+    "layer": "Medium",
     "aggregate": "Aggregate 0.2 mm",
     "aggregateValue": "0.2 mm",
     "thickness": "2 to 5 mm",
@@ -2668,7 +2668,7 @@
    "es": {
     "subtitle": "MICROCEMENTO AUTONIVELANTE BICOMPONENTE",
     "formats": "Kit de 14+1 kg",
-    "layer": "Acabado medio",
+    "layer": "Media",
     "aggregate": "Árido 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "2 a 5 mm",
@@ -2687,7 +2687,7 @@
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN ITSETASOITTUVA MIKROSEMENTTI",
     "formats": "Sarja 14+1 kg",
-    "layer": "Keskikarkea pinta",
+    "layer": "Keskikarkea",
     "aggregate": "Raekoko 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "2–5 mm",
@@ -2706,7 +2706,7 @@
    "fr": {
     "subtitle": "MICROCIMENT AUTOLISSANT BICOMPOSANT",
     "formats": "Kit de 14+1 kg",
-    "layer": "Finition moyenne",
+    "layer": "Moyenne",
     "aggregate": "Granulat 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "2 à 5 mm",
@@ -2725,7 +2725,7 @@
    "it": {
     "subtitle": "MICROCEMENTO AUTOLIVELLANTE BICOMPONENTE",
     "formats": "Kit da 14+1 kg",
-    "layer": "Finitura media",
+    "layer": "Media",
     "aggregate": "Granulometria 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "da 2 a 5 mm",
@@ -2744,7 +2744,7 @@
    "no": {
     "subtitle": "TOKOMPONENTS SELVUTJEVNENDE MIKROSEMENT",
     "formats": "Sett 14+1 kg",
-    "layer": "Middels finish",
+    "layer": "Middels",
     "aggregate": "Tilslag 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "2 til 5 mm",
@@ -2763,7 +2763,7 @@
    "pl": {
     "subtitle": "MIKROCEMENT SAMOPOZIOMUJĄCY DWUSKŁADNIKOWY",
     "formats": "Zestaw 14+1 kg",
-    "layer": "Wykończenie średnie",
+    "layer": "Średnia",
     "aggregate": "Kruszywo 0,2 mm",
     "aggregateValue": "0,2 mm",
     "thickness": "od 2 do 5 mm",

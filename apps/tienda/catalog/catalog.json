@@ -102,14 +102,14 @@
     {
       "key": "microcemento",
       "name": {
-        "es": "Texturas de microcemento",
-        "en": "Microcement textures",
-        "de": "Mikrozement-Strukturen",
-        "fr": "Textures de microciment",
-        "it": "Texture di microcemento",
-        "pl": "Tekstury mikrocementu",
-        "no": "Mikrosementteksturer",
-        "fi": "Mikrosementtitekstuurit"
+        "es": "Microcemento",
+        "en": "Microcement",
+        "de": "Mikrozement",
+        "fr": "Microciment",
+        "it": "Microcemento",
+        "pl": "Mikrocement",
+        "no": "Mikrosement",
+        "fi": "Mikrosementti"
       },
       "description": {
         "es": "Basis es la capa base (árido de 0,4 mm; Basis Grob, 0,6 mm). Mittel y Fein son las capas de acabado: medio (0,2 mm) y fino (de 0,02 a 0,08 mm). Aqua Mix se mezcla con agua; Direkt 1K viene listo al uso; Direkt 2K es bicomponente, y Level, autonivelante.",

@@ -534,36 +534,36 @@
     }
   ],
   "layers": {
-    "$source": "Papel de cada microcemento según su ficha: Basis «se aplica antes de cualquier material micronizado» (capa base); Mittel «acabado medio»; Fein «capa final de acabado fino». Clave = prefijo del producto.",
+    "$source": "Textura de cada microcemento según su ficha: Basis «se aplica antes de cualquier material micronizado» (base); Mittel «acabado medio» (media); Fein «capa final de acabado fino» (fina). Clave = prefijo del producto.",
     "basis": {
-      "es": "Capa base",
-      "en": "Base coat",
-      "de": "Grundschicht",
-      "fr": "Couche de base",
-      "it": "Strato di base",
-      "pl": "Warstwa bazowa",
-      "no": "Grunnstrøk",
-      "fi": "Pohjakerros"
+      "es": "Base",
+      "en": "Base",
+      "de": "Basis",
+      "fr": "Base",
+      "it": "Base",
+      "pl": "Bazowa",
+      "no": "Grunn",
+      "fi": "Pohja"
     },
     "mittel": {
-      "es": "Acabado medio",
-      "en": "Medium finish",
-      "de": "Mittlere Deckschicht",
-      "fr": "Finition moyenne",
-      "it": "Finitura media",
-      "pl": "Wykończenie średnie",
-      "no": "Middels finish",
-      "fi": "Keskikarkea pinta"
+      "es": "Media",
+      "en": "Medium",
+      "de": "Mittel",
+      "fr": "Moyenne",
+      "it": "Media",
+      "pl": "Średnia",
+      "no": "Middels",
+      "fi": "Keskikarkea"
     },
     "fein": {
-      "es": "Acabado fino",
-      "en": "Fine finish",
-      "de": "Feine Deckschicht",
-      "fr": "Finition fine",
-      "it": "Finitura fine",
-      "pl": "Wykończenie drobne",
-      "no": "Fin finish",
-      "fi": "Hieno pinta"
+      "es": "Fina",
+      "en": "Fine",
+      "de": "Fein",
+      "fr": "Fine",
+      "it": "Fine",
+      "pl": "Drobna",
+      "no": "Fin",
+      "fi": "Hieno"
     }
   },
   "aggregateLabel": {
