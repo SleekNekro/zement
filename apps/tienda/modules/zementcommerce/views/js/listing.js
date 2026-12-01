@@ -1,6 +1,9 @@
 /**
  * Listado de una familia (módulo zementcommerce, plantilla listing.tpl): filtros rápidos por capa
  * y tipo, contador «4 de 12 productos» y cambio entre tarjetas y tabla, sin recargar la página.
+ * La gama (subfamilia) es otro filtro: sus enlaces (`data-zm-sub`, plantilla subcategories.tpl del
+ * tema) llevan a `?sub=<clave>`, que el servidor ya pinta filtrado; aquí se filtra sin recargar y
+ * se actualizan la dirección (para compartirla) y el título.
  * Las tarjetas del tema se reconocen por data-id-product; la tabla, por data-zm-row.
  * La vista elegida se recuerda en la sesión del navegador.
  */
@@ -25,6 +28,8 @@
   const table = root.querySelector('[data-zm-table]');
   const filterButtons = [...root.querySelectorAll('[data-zm-filter]')];
   const viewButtons = [...root.querySelectorAll('[data-zm-view]')];
+  const subs = document.querySelector('[data-zm-subs]');
+  const subLinks = subs ? [...subs.querySelectorAll('[data-zm-sub]')] : [];
   const cardList = () => document.getElementById('js-product-list');
 
   /** Entrada escalonada de lo que vuelve a verse (estilo .zm-enter del tema, solo con movimiento). */
@@ -73,6 +78,11 @@
           .replace('%2$s', String(index.length))
       : '';
     empty.hidden = visible.size > 0;
+    // Con un filtro activo manda «N de M productos»: se oculta el «Hay M productos» del tema.
+    const total = document.querySelector('.products__count');
+    if (total) {
+      total.hidden = active;
+    }
   };
 
   const setView = (view, animate = false) => {
@@ -99,8 +109,29 @@
     }
   };
 
+  /** Gama elegida: enlace marcado, dirección (sin recargar) y título «Familia · Gama». */
+  const showSub = (value) => {
+    const current = subLinks.find((link) => link.getAttribute('data-zm-sub') === value);
+    for (const link of subLinks) {
+      if (link === current) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+    if (current) {
+      history.replaceState(history.state, '', current.href);
+      const family = subs.getAttribute('data-zm-family');
+      const name = current.getAttribute('data-zm-sub-name');
+      document.title = name ? `${family} · ${name}` : family;
+    }
+  };
+
   const setFilter = (field, value) => {
     filters[field] = value;
+    if (field === 'sub') {
+      showSub(value);
+    }
     for (const button of filterButtons) {
       if (button.getAttribute('data-zm-filter') === field) {
         button.setAttribute('aria-pressed', String(button.getAttribute('data-zm-value') === value));
@@ -122,6 +153,24 @@
       setFilter(field, '');
     }
   });
+
+  for (const link of subLinks) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
+        return;
+      }
+      event.preventDefault();
+      setFilter('sub', link.getAttribute('data-zm-sub'));
+    });
+  }
+
+  // La página llega ya filtrada por el servidor (sin JavaScript): a partir de aquí filtra este script.
+  if (subs) {
+    filters.sub = subs.getAttribute('data-zm-active') ?? '';
+    subs.querySelector('[data-zm-sub-style]')?.remove();
+    subs.querySelector('[data-zm-sub-shown]')?.remove();
+    apply();
+  }
 
   for (const element of root.querySelectorAll('[data-zm-js]')) {
     element.hidden = false;

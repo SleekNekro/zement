@@ -210,7 +210,9 @@ h5,
   color: var(--zm-color-navy);
 }
 
+/* Relativa: de ella cuelga el panel de «Compra por familia». */
 .header-bottom {
+  position: relative;
   background: var(--zm-color-paper);
   border-bottom: 1px solid var(--zm-color-line);
 }
@@ -316,9 +318,9 @@ textarea:focus-visible {
 .header-top select:focus-visible,
 .footer__main a:focus-visible,
 .footer__main button:focus-visible,
-.ps-mainmenu--mobile a:focus-visible,
-.ps-mainmenu--mobile button:focus-visible,
-.ps-mainmenu--mobile select:focus-visible {
+.zm-shop-menu__extra a:focus-visible,
+.zm-shop-menu__extra button:focus-visible,
+.zm-shop-menu__extra select:focus-visible {
   outline-color: var(--zm-color-gold);
 }
 
@@ -541,31 +543,11 @@ textarea:focus-visible {
   padding-block: 1rem;
 }
 
-/* Familias en el menú lateral (hamburguesa) en todos los tamaños, también en escritorio. */
-.header-bottom .ps-mainmenu--desktop {
+/* «Compra por familia» (zementhome) a la izquierda del logotipo; su panel cuelga de la cabecera. */
+.header-bottom .zm-shop-menu--header {
   order: -1;
   display: flex;
-}
-
-.header-bottom .zm-menu-toggle {
-  display: flex;
   align-items: center;
-}
-
-.zm-menu-toggle .menu-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0 0.375rem;
-  color: var(--zm-color-navy);
-  text-decoration: none;
-}
-
-.zm-menu-toggle__label {
-  font-size: 0.6875rem;
-  font-weight: var(--zm-weight-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 /* Búsqueda: solo filete inferior (mismo gris que el resto de campos). */
@@ -1101,40 +1083,13 @@ img[src*='/img/p/'][src*='-default-'] {
   }
 }
 
-/* Menú móvil como el de la web: fondo intenso, familias en titular con filetes. */
-.ps-mainmenu--mobile.offcanvas {
-  --bs-offcanvas-bg: var(--zm-color-night);
-  --bs-offcanvas-color: var(--zm-color-paper);
-
-  color: var(--zm-color-paper);
-}
-
-.ps-mainmenu--mobile .btn-close {
-  filter: invert(1);
-}
-
-.ps-mainmenu--mobile .menu__list > li {
-  border-top: var(--zm-hairline) solid var(--zm-color-line-dark);
-}
-
-.ps-mainmenu--mobile .menu__link {
-  display: block;
-  padding-block: 1rem;
-  color: var(--zm-color-paper);
-  font-family: var(--zm-font-display);
-  font-size: 1.375rem;
-  font-weight: var(--zm-weight-display);
-  font-stretch: var(--zm-stretch-display);
-  line-height: 1.15;
-  text-decoration: none;
-}
-
-.ps-mainmenu--mobile a,
-.ps-mainmenu--mobile .form-select {
+/* Panel de «Compra por familia» en móvil: idioma, contacto y enlaces a la web, sobre fondo intenso. */
+.zm-shop-menu__extra a,
+.zm-shop-menu__extra .form-select {
   color: var(--zm-color-sand);
 }
 
-.ps-mainmenu--mobile .form-select option {
+.zm-shop-menu__extra .form-select option {
   color: var(--zm-color-navy);
 }
 
@@ -1373,25 +1328,22 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * Portada: «Compra por familia» como desplegable (zementhome). Un <details> con icono de menú:
- * funciona sin JavaScript; con él, se cierra con Escape y al pulsar fuera. Dentro, las familias
- * con sus subfamilias: varias columnas en escritorio y una en móvil.
+ * «Compra por familia» en la cabecera (zementhome, sustituye al menú lateral de ps_mainmenu). Un
+ * <details> con icono de menú: funciona sin JavaScript; con él, se cierra con Escape y al pulsar
+ * fuera. El panel cuelga de la cabecera a todo el ancho: familias con sus subfamilias en varias
+ * columnas en escritorio y una en móvil, donde además lleva idioma, contacto y enlaces a la web.
  */
-.zm-shop-menu {
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
 .zm-shop-menu__toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  border: var(--zm-hairline) solid var(--zm-color-navy);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem 0.5rem;
   color: var(--zm-color-navy);
-  font-family: var(--zm-font-display);
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
-  font-weight: var(--zm-weight-display);
-  font-stretch: var(--zm-stretch-display);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   list-style: none;
   cursor: pointer;
 }
@@ -1405,24 +1357,23 @@ img[src*='/img/p/'][src*='-default-'] {
   outline-offset: 2px;
 }
 
-.zm-shop-menu__chevron {
-  margin-left: auto;
-  transition: transform var(--zm-duration) var(--zm-ease);
-}
-
 .zm-shop-menu__details[open] .zm-shop-menu__toggle {
   color: var(--zm-color-paper);
   background: var(--zm-color-navy);
 }
 
-.zm-shop-menu__details[open] .zm-shop-menu__chevron {
-  transform: rotate(180deg);
-}
-
 .zm-shop-menu__panel {
-  padding: 1.25rem 1rem 1.5rem;
-  border: var(--zm-hairline) solid var(--zm-color-navy);
-  border-top: 0;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1040;
+  max-height: calc(100dvh - 6rem);
+  padding-block: 1.5rem 2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: var(--zm-hairline) solid var(--zm-color-navy);
+  background: var(--zm-color-paper);
 }
 
 .zm-shop-menu__list {
@@ -1444,6 +1395,23 @@ img[src*='/img/p/'][src*='-default-'] {
 @media (width >= 1200px) {
   .zm-shop-menu__list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* En móvil, solo el icono: el nombre queda para lectores de pantalla. */
+@media (width < 768px) {
+  .zm-shop-menu__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .zm-shop-menu__panel {
+    padding-top: 1rem;
+    padding-bottom: 0;
   }
 }
 
@@ -1474,7 +1442,8 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 .zm-shop-menu__sub {
-  padding: 0.3rem 0;
+  min-height: 2.25rem;
+  align-items: center;
   font-size: 0.9375rem;
 }
 
@@ -1485,6 +1454,27 @@ img[src*='/img/p/'][src*='-default-'] {
   font-weight: var(--zm-weight-ui);
   letter-spacing: var(--zm-tracking-label);
   font-variant-numeric: tabular-nums;
+}
+
+/* Móvil: lo que llevaba el menú lateral (idioma, contacto, Profesionales, volver a la web). */
+.zm-shop-menu__extra {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem 0.75rem 1.5rem;
+  color: var(--zm-color-paper);
+  background: var(--zm-color-night);
+}
+
+.zm-shop-menu__selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.zm-shop-menu__extra .zm-nav-mobile {
+  display: grid;
+  gap: 0.5rem;
 }
 
 @media (hover: hover) {
@@ -1505,12 +1495,6 @@ img[src*='/img/p/'][src*='-default-'] {
 .zm-shop-menu__sub:focus-visible {
   outline: 2px solid var(--zm-color-navy);
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .zm-shop-menu__chevron {
-    transition: none;
-  }
 }
 
 /* Filas de productos por familia, con las miniaturas del tema. */
@@ -2143,6 +2127,52 @@ button.zm-buy__format {
   color: var(--zm-color-paper);
 }
 
+/*
+ * Gama (subfamilias) en la cabecera de la familia: enlaces a la familia filtrada (?sub=<clave>)
+ * con aspecto de filtro; con JavaScript, filtran sin recargar (listing.js).
+ */
+.zm-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.zm-subs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a.zm-chip {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.zm-chip[aria-current='true'] {
+  border-color: var(--zm-color-navy);
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+.zm-subs__shown {
+  flex-basis: 100%;
+  margin: 0.25rem 0 0;
+  color: var(--zm-color-muted);
+  font-size: 0.875rem;
+}
+
+/* Sin JavaScript, con una gama filtrada manda «N de M productos»: fuera el «Hay M productos». */
+body:has(.zm-subs__shown) .products__count,
+.products__count[hidden] {
+  display: none;
+}
+
 .zm-listing__status:not(:empty) {
   margin: 0.75rem 0 0;
   color: var(--zm-color-muted);
@@ -2516,17 +2546,17 @@ button.zm-buy__format {
 }
 
 .header-top .zm-lang__toggle:focus-visible,
-.ps-mainmenu--mobile .zm-lang__toggle:focus-visible {
+.zm-shop-menu__extra .zm-lang__toggle:focus-visible {
   outline: 2px solid var(--zm-color-gold);
   outline-offset: 3px;
 }
 
-.ps-mainmenu--mobile .zm-lang__toggle {
+.zm-shop-menu__extra .zm-lang__toggle {
   min-height: 2.75rem;
   color: var(--zm-color-sand);
 }
 
-.ps-mainmenu--mobile .zm-lang__list {
+.zm-shop-menu__extra .zm-lang__list {
   position: static;
   width: auto;
   margin-top: 0.5rem;
@@ -2535,12 +2565,12 @@ button.zm-buy__format {
   color: var(--zm-color-sand);
 }
 
-.ps-mainmenu--mobile .zm-lang__link {
+.zm-shop-menu__extra .zm-lang__link {
   min-height: 2.75rem;
 }
 
-.ps-mainmenu--mobile .zm-lang__link:hover,
-.ps-mainmenu--mobile .zm-lang__link[aria-current] {
+.zm-shop-menu__extra .zm-lang__link:hover,
+.zm-shop-menu__extra .zm-lang__link[aria-current] {
   background: rgb(246 245 241 / 8%);
   color: var(--zm-color-paper);
 }
@@ -2640,18 +2670,6 @@ button.zm-buy__format {
 
 .product__description .zm-section > :not(summary) {
   margin-bottom: 1rem;
-}
-
-/* Menú lateral en tableta y escritorio: más aire a los lados. */
-@media (width >= 768px) {
-  .ps-mainmenu--mobile .menu--mobile,
-  .ps-mainmenu--mobile .ps-mainmenu__additionnals {
-    padding-inline: 2rem;
-  }
-
-  .ps-mainmenu--mobile .offcanvas-header {
-    padding-left: 2rem;
-  }
 }
 
 /* Con los apartados plegados, la rejilla de la ficha no deja hueco entre ellos. */

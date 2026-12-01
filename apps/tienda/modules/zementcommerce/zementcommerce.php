@@ -16,6 +16,8 @@
  *   de contacto con el producto, el formato y las cantidades calculadas ya escritos.
  * - Productos sin foto: placa de marca con el nombre y el envase en lugar de la imagen vacía.
  * - Listados de familia: filtros rápidos por capa y tipo, y vista en tabla para comparar.
+ * - Subfamilias como filtro de su familia (?sub=<clave>, ZementSubfamilies): las URL antiguas de
+ *   subfamilia redirigen (301), y migas de pan, «Volver a…» y enlaces estables llevan al filtro.
  * - Descuentos: un solo descuento por línea, el mayor entre la tarifa y el cupón
  *   (ZementBestDiscount).
  * - Fase 3: aviso de cookies (packages/consent, copiado en views/consent con pnpm consent:sync).
@@ -34,6 +36,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once __DIR__ . '/ZementCommerceStrings.php';
 require_once __DIR__ . '/ZementBestDiscount.php';
+require_once __DIR__ . '/ZementSubfamilies.php';
 
 class ZementCommerce extends Module
 {
@@ -53,6 +56,8 @@ class ZementCommerce extends Module
         'displayZementListingTools',
         'displayZementCardBuy',
         'displayProductActions',
+        'actionFrontControllerInitBefore',
+        'actionFrontControllerSetVariables',
         'actionApplyCartRule',
         'actionGetCartRuleContextualValue',
     ];
@@ -65,6 +70,9 @@ class ZementCommerce extends Module
 
     /** @var array<int, string>|null id_product => clave */
     private static ?array $productKeys = null;
+
+    /** @var array<string, mixed>|false|null filtro de subfamilia de la página (false: no hay) */
+    private array|false|null $subfamilyFilter = null;
 
     public function __construct()
     {
@@ -107,6 +115,57 @@ class ZementCommerce extends Module
 
         return '<button type="button" class="zm-qty__pallet zm-pallet" data-zm-pallet="' . $pallet . '">'
             . htmlspecialchars($label, ENT_QUOTES) . '</button>';
+    }
+
+    /** Las URL antiguas de subfamilia llevan (301) a su familia con el filtro aplicado. */
+    public function hookActionFrontControllerInitBefore(array $params): void
+    {
+        $controller = $params['controller'] ?? null;
+        $id = (int) Tools::getValue('id_category');
+        if (!$controller instanceof CategoryController || Tools::getValue('ajax') || !ZementSubfamilies::isSubfamily($id)) {
+            return;
+        }
+        // El idioma aún no está en el contexto: el de la URL (lo deja el Dispatcher en id_lang).
+        $idLang = (int) Tools::getValue('id_lang') ?: null;
+        $url = ZementSubfamilies::url($this->context->link, $id, $idLang);
+        if ($url !== null) {
+            Tools::redirect($url, __PS_BASE_URI__, null, ['HTTP/1.1 301 Moved Permanently']);
+        }
+    }
+
+    /**
+     * Subfamilias en todas las páginas: las migas de pan (ficha de producto) llevan a la familia
+     * filtrada; las plantillas reciben la dirección de cada subfamilia por su id
+     * (`subfamilyUrls`, para «Volver a…») y, en una familia, su filtro (`subfamilyFilter`). Con una subfamilia
+     * elegida, el título de la página es «Familia · Subfamilia».
+     *
+     * @return array<string, mixed> en las plantillas, $modules.zementcommerce
+     */
+    public function hookActionFrontControllerSetVariables(array $params): array
+    {
+        $link = $this->context->link;
+        $links = [];
+        $urls = [];
+        foreach (ZementSubfamilies::all() as $id => $sub) {
+            if ($sub['active']) {
+                $urls[$id] = ZementSubfamilies::url($link, $id);
+                $links[$link->getCategoryLink($id)] = $urls[$id];
+            }
+        }
+
+        if (isset($params['templateVars']['breadcrumb']['links'])) {
+            foreach ($params['templateVars']['breadcrumb']['links'] as &$crumb) {
+                $crumb['url'] = $links[$crumb['url']] ?? $crumb['url'];
+            }
+            unset($crumb);
+        }
+
+        $filter = $this->subfamilyFilter();
+        if ($filter !== null && $filter['activeName'] !== null) {
+            $params['templateVars']['page']['meta']['title'] = $filter['familyName'] . ' · ' . $filter['activeName'];
+        }
+
+        return ['subfamilyUrls' => $urls, 'subfamilyFilter' => $filter];
     }
 
     /** Cupones de porcentaje: completan la línea hasta su porcentaje, sin sumarse a la tarifa. */
@@ -651,17 +710,16 @@ class ZementCommerce extends Module
         }
 
         $idLang = (int) $this->context->language->id;
-        $rows = Db::getInstance()->executeS(
-            'SELECT cp.id_product FROM `' . _DB_PREFIX_ . 'category_product` cp
-            INNER JOIN `' . _DB_PREFIX_ . 'product_shop` ps
-                ON ps.id_product = cp.id_product AND ps.id_shop = ' . (int) $this->context->shop->id . '
-            WHERE cp.id_category = ' . $categoryId . ' AND ps.active = 1 AND ps.visibility IN ("both", "catalog")
-            ORDER BY cp.position'
-        ) ?: [];
+        // Subfamilia de cada producto (filtro «Gama»), si la familia tiene subfamilias.
+        $subOf = [];
+        foreach ($this->subfamilyFilter()['items'] ?? [] as $item) {
+            foreach ($item['ids'] as $id) {
+                $subOf[$id] = $item['key'];
+            }
+        }
 
         $products = [];
-        foreach (array_column($rows, 'id_product') as $id) {
-            $id = (int) $id;
+        foreach ($this->activeProductIds($categoryId) as $id) {
             $info = $this->productInfo($id);
             if ($info === null) {
                 continue;
@@ -675,6 +733,7 @@ class ZementCommerce extends Module
                 'aggregate' => $info['aggregateValue'] ?? null,
                 'thickness' => $info['thickness'] ?? null,
                 'formats' => $info['formats'] ?? $info['format'] ?? null,
+                'sub' => $subOf[$id] ?? null,
             ];
         }
 
@@ -714,7 +773,7 @@ class ZementCommerce extends Module
                 'products' => $products,
                 // Para filtrar las tarjetas del tema (data-id-product) sin tocar su plantilla.
                 'index' => json_encode(
-                    array_map(fn ($p) => ['id' => $p['id'], 'layer' => $p['layer'], 'type' => $p['type']], $products),
+                    array_map(fn ($p) => ['id' => $p['id'], 'layer' => $p['layer'], 'type' => $p['type'], 'sub' => $p['sub']], $products),
                     JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE
                 ),
                 'strings' => $strings,
@@ -855,8 +914,95 @@ class ZementCommerce extends Module
         }
 
         $id = $this->categoryId($key);
+        if ($id !== null && ZementSubfamilies::isSubfamily($id)) {
+            return ZementSubfamilies::url($this->context->link, $id);
+        }
 
         return $id ? $this->context->link->getCategoryLink($id) : null;
+    }
+
+    /**
+     * Filtro de subfamilias de la familia que se está viendo (página de categoría con
+     * subfamilias), o null. `hide`: productos que no se ven con la subfamilia elegida (los oculta
+     * ya el servidor, para que funcione sin JavaScript).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function subfamilyFilter(): ?array
+    {
+        if ($this->subfamilyFilter !== null) {
+            return $this->subfamilyFilter ?: null;
+        }
+        $this->subfamilyFilter = false;
+
+        $controller = $this->context->controller;
+        if (!$controller instanceof CategoryController) {
+            return null;
+        }
+        $family = $controller->getCategory();
+        if (!Validate::isLoadedObject($family)) {
+            return null;
+        }
+
+        $idLang = (int) $this->context->language->id;
+        $wanted = (string) Tools::getValue(ZementSubfamilies::PARAM);
+        $items = [];
+        $active = null;
+        foreach (ZementSubfamilies::ofFamily((int) $family->id) as $id) {
+            $ids = $this->activeProductIds($id);
+            if ($ids === []) {
+                continue;
+            }
+            $key = ZementSubfamilies::all()[$id]['key'];
+            $item = [
+                'key' => $key,
+                'name' => (string) (new Category($id, $idLang))->name,
+                'url' => ZementSubfamilies::url($this->context->link, $id),
+                'ids' => $ids,
+                'active' => $key === $wanted,
+            ];
+            $items[] = $item;
+            if ($item['active']) {
+                $active = $item;
+            }
+        }
+        if ($items === []) {
+            return null;
+        }
+
+        $all = $this->activeProductIds((int) $family->id);
+        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
+        $this->subfamilyFilter = [
+            'label' => $strings['filterSub'],
+            'allLabel' => $strings['filterAll'],
+            'familyName' => (string) (is_array($family->name) ? ($family->name[$idLang] ?? '') : $family->name),
+            'allUrl' => $this->context->link->getCategoryLink($family),
+            'active' => $active['key'] ?? null,
+            'activeName' => $active['name'] ?? null,
+            'items' => $items,
+            'hide' => $active === null ? [] : array_values(array_diff($all, $active['ids'])),
+            'shown' => $active === null ? '' : sprintf(str_replace(['%1$s', '%2$s'], ['%1$d', '%2$d'], $strings['shown']), count($active['ids']), count($all)),
+        ];
+
+        return $this->subfamilyFilter;
+    }
+
+    /**
+     * Productos activos y visibles en el catálogo de una categoría, en su orden.
+     *
+     * @return list<int>
+     */
+    private function activeProductIds(int $categoryId): array
+    {
+        $rows = Db::getInstance()->executeS(
+            'SELECT cp.id_product FROM `' . _DB_PREFIX_ . 'category_product` cp
+            INNER JOIN `' . _DB_PREFIX_ . 'product_shop` ps
+                ON ps.id_product = cp.id_product AND ps.id_shop = ' . (int) $this->context->shop->id . '
+            WHERE cp.id_category = ' . $categoryId . ' AND ps.active = 1 AND ps.visibility IN ("both", "catalog")
+            ORDER BY cp.position'
+        ) ?: [];
+
+        return array_map('intval', array_column($rows, 'id_product'));
     }
 
     /** @return array<string, mixed> Datos de empresa (config/company.php vía setup-commerce). */
