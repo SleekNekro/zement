@@ -57,11 +57,15 @@ const layers = [system.repair, ...system.steps].map((layer, index) => ({
   note: '',
 }));
 /*
- * Numeración única para pistas y fichas: soporte y reparación son «Antes del sistema»; las cuatro
- * capas del sistema son «Capa 1–4», igual que Z.01–Z.04 en el resto de la portada.
+ * Numeración única para pistas y fichas: el soporte es «Antes del sistema»; la reparación, que solo
+ * se hace si el soporte está dañado, «Solo si hace falta»; las cuatro capas del sistema son
+ * «Capa 1–4», igual que Z.01–Z.04 en el resto de la portada.
  */
-const stageLabel = (index: number, before: string): string =>
-  index < 2 ? before : `${system.stepLabel} ${index - 1}`;
+const stageLabel = (index: number, before: string, condition: string): string => {
+  if (index === 0) return before;
+  if (index === 1) return condition;
+  return `${system.stepLabel} ${index - 1}`;
+};
 let bottom = 0;
 // La reparación se funde con el soporte (rellena sus grietas): no suma altura a la pila.
 const phases = [support, ...layers].map((phase, index) => {
@@ -69,8 +73,8 @@ const phases = [support, ...layers].map((phase, index) => {
     ...phase,
     index,
     bottom,
-    stage: stageLabel(index, system.beforeLabel),
-    stageShort: stageLabel(index, system.beforeShort),
+    stage: stageLabel(index, system.beforeLabel, system.repair.condition),
+    stageShort: stageLabel(index, system.beforeShort, system.repair.conditionShort),
   };
   if (index !== 1) bottom += phase.height;
   return slab;

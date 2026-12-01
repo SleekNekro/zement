@@ -99,7 +99,10 @@ const fr: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Tout le système, dans la boutique en ligne', cta: 'Acheter en boutique' },
+    shopStrip: {
+      label: 'Tout le système, dans notre boutique en ligne',
+      cta: 'Acheter en boutique',
+    },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -127,7 +130,9 @@ const fr: Translation = {
       repair: {
         code: '',
         name: 'Réparation',
-        text: 'Zement Repair : mortier qui referme les fissures et corrige les irrégularités du support ; avec treillis en fibre de verre si le support est très dégradé.',
+        condition: 'Seulement si nécessaire',
+        conditionShort: 'Si nécessaire',
+        text: 'Si le support présente des fissures ou des irrégularités, Zement Repair les corrige, avec un treillis en fibre de verre s’il est très dégradé. S’il est sain, on passe directement à la préparation.',
         specValues: ['1,4 par mm d’épaisseur', '4 h'],
       },
       steps: [
@@ -166,9 +171,9 @@ const fr: Translation = {
       beforeLabel: 'Avant le système',
       beforeShort: 'Préalable',
       supportText:
-        'Il s’applique sur la surface existante, quelle qu’elle soit : sans déposer sols ni murs, sans démolition.',
+        'Tout support solide convient : il s’applique sur la surface existante, sans déposer sols ni murs, sans démolition.',
       supportNote:
-        'Béton, mortiers, enduits, plâtre et carrelage, sains et avec une bonne accroche.',
+        'Béton, mortiers, enduits, plâtre ou carrelage, au sol comme au mur. Il suffit qu’il soit solide et offre une bonne accroche.',
       thicknessNote:
         'Épaisseur par couche : Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
@@ -191,12 +196,12 @@ const fr: Translation = {
     },
     shop: {
       title: ['Les matériaux', 'de chaque couche.'],
-      text: 'Découvrez une sélection de produits pour préparer, appliquer et protéger les surfaces en microciment.',
+      text: 'Choisissez ce dont vous avez besoin pour chaque couche : nous livrons en Espagne et dans le reste de l’Europe. Un doute ? Nous vous aidons à choisir.',
       categories: [
         {
           name: 'Réparation',
           codes: [],
-          text: 'Mortiers pour réparer et niveler le support avant le système.',
+          text: 'Seulement si votre support en a besoin : mortiers pour refermer les fissures et niveler avant le système.',
           shopPath: 'z/c/morteros',
         },
         {

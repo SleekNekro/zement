@@ -96,7 +96,7 @@ const pl: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Cały system w sklepie internetowym', cta: 'Kup w sklepie' },
+    shopStrip: { label: 'Cały system w naszym sklepie internetowym', cta: 'Kup w sklepie' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -124,7 +124,9 @@ const pl: Translation = {
       repair: {
         code: '',
         name: 'Naprawa',
-        text: 'Zement Repair: zaprawa, która zamyka pęknięcia i wyrównuje nierówne podłoża; przy mocno zniszczonym podłożu z siatką z włókna szklanego.',
+        condition: 'Tylko w razie potrzeby',
+        conditionShort: 'W razie potrzeby',
+        text: 'Jeśli podłoże ma pęknięcia lub nierówności, Zement Repair je naprawia, przy mocno zniszczonym podłożu z siatką z włókna szklanego. Jeśli jest w dobrym stanie, przechodzi się od razu do przygotowania.',
         specValues: ['1,4 na mm grubości', '4 h'],
       },
       steps: [
@@ -163,9 +165,9 @@ const pl: Translation = {
       beforeLabel: 'Przed systemem',
       beforeShort: 'Przed',
       supportText:
-        'Nakładasz go na powierzchnię, którą już masz, jakakolwiek by była: bez zrywania podłóg i ścian, bez wyburzeń.',
+        'Nadaje się każde stabilne podłoże: nakładasz go na powierzchnię, którą już masz, bez zrywania podłóg i ścian, bez wyburzeń.',
       supportNote:
-        'Beton, zaprawy, tynki, gips i płytki ceramiczne, stabilne i o dobrej przyczepności.',
+        'Beton, zaprawy, tynki, gips lub płytki ceramiczne, na podłodze lub ścianie. Wystarczy, że podłoże jest stabilne i ma dobrą przyczepność.',
       thicknessNote:
         'Grubość warstwy: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
       fullSystemText:
@@ -188,12 +190,12 @@ const pl: Translation = {
     },
     shop: {
       title: ['Materiały', 'do każdej warstwy.'],
-      text: 'Poznaj wybór produktów do przygotowania, aplikacji i ochrony powierzchni z mikrocementu.',
+      text: 'Wybierz, czego potrzebujesz do każdej warstwy, a wyślemy to do Hiszpanii i reszty Europy. Masz wątpliwości? Pomożemy ci wybrać.',
       categories: [
         {
           name: 'Naprawa',
           codes: [],
-          text: 'Zaprawy do naprawy i wyrównania podłoża przed nałożeniem systemu.',
+          text: 'Tylko jeśli twoje podłoże tego wymaga: zaprawy do zamknięcia pęknięć i wyrównania przed nałożeniem systemu.',
           shopPath: 'z/c/morteros',
         },
         {

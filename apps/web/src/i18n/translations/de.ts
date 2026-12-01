@@ -98,7 +98,7 @@ const de: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Das ganze System im Onlineshop', cta: 'Im Shop kaufen' },
+    shopStrip: { label: 'Das ganze System in unserem Onlineshop', cta: 'Im Shop kaufen' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -126,7 +126,9 @@ const de: Translation = {
       repair: {
         code: '',
         name: 'Reparatur',
-        text: 'Zement Repair: Mörtel, der Risse schließt und Unebenheiten des Untergrunds ausgleicht; bei stark beschädigtem Untergrund mit Glasfasergewebe.',
+        condition: 'Nur bei Bedarf',
+        conditionShort: 'Bei Bedarf',
+        text: 'Hat der Untergrund Risse oder Unebenheiten, gleicht Zement Repair sie aus, bei stark beschädigtem Untergrund mit Glasfasergewebe. Ist er intakt, geht es direkt mit der Vorbereitung weiter.',
         specValues: ['1,4 pro mm Schichtdicke', '4 h'],
       },
       steps: [
@@ -165,8 +167,9 @@ const de: Translation = {
       beforeLabel: 'Vor dem System',
       beforeShort: 'Vorab',
       supportText:
-        'Es wird auf die vorhandene Oberfläche aufgetragen, gleich welcher Art: ohne Böden oder Wände zu entfernen, ohne Abbrucharbeiten.',
-      supportNote: 'Beton, Mörtel, Putze, Gips und Fliesen, fest und tragfähig.',
+        'Jeder feste Untergrund eignet sich: Es wird auf die vorhandene Oberfläche aufgetragen, ohne Böden oder Wände zu entfernen, ohne Abbrucharbeiten.',
+      supportNote:
+        'Beton, Mörtel, Putze, Gips oder Fliesen, an Boden oder Wand. Er muss nur fest und tragfähig sein.',
       thicknessNote:
         'Schichtdicke: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K mind. 120 µm',
       fullSystemText:
@@ -189,12 +192,12 @@ const de: Translation = {
     },
     shop: {
       title: ['Die Materialien', 'für jede Schicht.'],
-      text: 'Entdecken Sie eine Auswahl an Produkten, um Mikrozementflächen vorzubereiten, zu verarbeiten und zu schützen.',
+      text: 'Wählen Sie, was Sie für jede Schicht brauchen, und wir liefern es nach Spanien und in das übrige Europa. Bei Fragen helfen wir Ihnen bei der Auswahl.',
       categories: [
         {
           name: 'Reparatur',
           codes: [],
-          text: 'Mörtel, um den Untergrund vor dem System auszubessern und zu nivellieren.',
+          text: 'Nur wenn Ihr Untergrund es braucht: Mörtel, um vor dem System Risse zu schließen und zu nivellieren.',
           shopPath: 'z/c/morteros',
         },
         {

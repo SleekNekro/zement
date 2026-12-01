@@ -97,7 +97,7 @@ const fi: Translation = {
         },
       ],
     },
-    shopStrip: { label: 'Koko järjestelmä verkkokaupassa', cta: 'Osta kaupasta' },
+    shopStrip: { label: 'Koko järjestelmä verkkokaupassamme', cta: 'Osta kaupasta' },
     chapters: {
       pro: {
         id: 'profesionales',
@@ -125,7 +125,9 @@ const fi: Translation = {
       repair: {
         code: '',
         name: 'Korjaus',
-        text: 'Zement Repair: laasti, joka sulkee halkeamat ja tasoittaa alustan epätasaisuudet; pahasti vaurioituneella alustalla lasikuituverkon kanssa.',
+        condition: 'Vain tarvittaessa',
+        conditionShort: 'Tarvittaessa',
+        text: 'Jos alustassa on halkeamia tai epätasaisuuksia, Zement Repair korjaa ne, pahasti vaurioituneella alustalla lasikuituverkon kanssa. Jos alusta on ehjä, siirrytään suoraan esikäsittelyyn.',
         specValues: ['1,4 / mm kerrospaksuutta', '4 h'],
       },
       steps: [
@@ -164,9 +166,9 @@ const fi: Translation = {
       beforeLabel: 'Ennen järjestelmää',
       beforeShort: 'Ennen',
       supportText:
-        'Se levitetään olemassa olevalle pinnalle, oli se mikä tahansa: lattioita tai seiniä ei tarvitse purkaa.',
+        'Mikä tahansa luja alusta käy: se levitetään olemassa olevalle pinnalle, eikä lattioita tai seiniä tarvitse purkaa.',
       supportNote:
-        'Betoni, laastit, rappaukset, kipsi ja keraamiset laatat, lujat ja hyvin tartuntaa antavat.',
+        'Betoni, laastit, rappaukset, kipsi tai keraamiset laatat, lattiassa tai seinässä. Riittää, että alusta on luja ja antaa hyvän tartunnan.',
       thicknessNote:
         'Kerrospaksuus: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K väh. 120 µm.',
       fullSystemText:
@@ -189,12 +191,12 @@ const fi: Translation = {
     },
     shop: {
       title: ['Materiaalit', 'jokaiseen kerrokseen.'],
-      text: 'Tutustu tuotevalikoimaan mikrosementtipintojen esikäsittelyyn, levitykseen ja suojaukseen.',
+      text: 'Valitse, mitä tarvitset kuhunkin kerrokseen, niin lähetämme sen Espanjaan ja muualle Eurooppaan. Epävarma? Autamme valitsemaan.',
       categories: [
         {
           name: 'Korjaus',
           codes: [],
-          text: 'Laastit alustan korjaamiseen ja tasoittamiseen ennen järjestelmää.',
+          text: 'Vain jos alustasi sitä tarvitsee: laastit halkeamien sulkemiseen ja tasoittamiseen ennen järjestelmää.',
           shopPath: 'z/c/morteros',
         },
         {
