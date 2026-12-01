@@ -13,6 +13,50 @@
         "pl": "Produkty naprawcze",
         "no": "Reparasjonsprodukter",
         "fi": "Korjaustuotteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Para dejar el soporte sano antes del microcemento: reparan grietas, corrigen desniveles, impermeabilizan y refuerzan.",
+          "en": "To leave the substrate sound before the microcement: they repair cracks, correct unevenness, waterproof and reinforce.",
+          "de": "Damit der Untergrund vor dem Mikrozement intakt ist: Sie reparieren Risse, gleichen Unebenheiten aus, dichten ab und verstärken.",
+          "fr": "Pour obtenir un support sain avant le microciment : ils réparent les fissures, corrigent les irrégularités, imperméabilisent et renforcent.",
+          "it": "Per lasciare il supporto sano prima del microcemento: riparano le crepe, correggono i dislivelli, impermeabilizzano e rinforzano.",
+          "pl": "Aby podłoże było w dobrym stanie przed mikrocementem: naprawiają pęknięcia, wyrównują nierówności, uszczelniają i wzmacniają.",
+          "no": "For et friskt underlag før mikrosementen: de reparerer sprekker, retter opp ujevnheter, tetter og forsterker.",
+          "fi": "Jotta alusta on kunnossa ennen mikrosementtiä: ne korjaavat halkeamat, tasoittavat epätasaisuudet, vedeneristävät ja vahvistavat."
+        },
+        "points": [
+          {
+            "es": "Zement Repair 10, 20 y 40: morteros de reparación y nivelación, de menor a mayor espesor.",
+            "en": "Zement Repair 10, 20 and 40: repair and levelling mortars, from thinner to thicker layers.",
+            "de": "Zement Repair 10, 20 und 40: Reparatur- und Ausgleichsmörtel, von geringer bis sehr großer Schichtdicke.",
+            "fr": "Zement Repair 10, 20 et 40 : mortiers de réparation et de ragréage, de la plus faible à la plus forte épaisseur.",
+            "it": "Zement Repair 10, 20 e 40: malte da riparazione e livellamento, da spessori ridotti a molto elevati.",
+            "pl": "Zement Repair 10, 20 i 40: zaprawy naprawcze i wyrównujące, od cieńszych do bardzo grubych warstw.",
+            "no": "Zement Repair 10, 20 og 40: reparasjons- og avrettingsmørtler, fra tynne til svært tykke lag.",
+            "fi": "Zement Repair 10, 20 ja 40: korjaus- ja tasoituslaastit ohuista erittäin paksuihin kerroksiin."
+          },
+          {
+            "es": "Zement Flex Sanitary: mortero flexible que impermeabiliza duchas, baños y piscinas.",
+            "en": "Zement Flex Sanitary: flexible mortar that waterproofs showers, bathrooms and pools.",
+            "de": "Zement Flex Sanitary: flexibler Mörtel, der Duschen, Bäder und Schwimmbecken abdichtet.",
+            "fr": "Zement Flex Sanitary : mortier souple qui imperméabilise douches, salles de bains et piscines.",
+            "it": "Zement Flex Sanitary: malta flessibile che impermeabilizza docce, bagni e piscine.",
+            "pl": "Zement Flex Sanitary: elastyczna zaprawa, która uszczelnia prysznice, łazienki i baseny.",
+            "no": "Zement Flex Sanitary: fleksibel mørtel som tetter dusjer, bad og svømmebasseng.",
+            "fi": "Zement Flex Sanitary: joustava laasti suihkujen, kylpyhuoneiden ja uima-altaiden vedeneristykseen."
+          },
+          {
+            "es": "Mallas de fibra de vidrio de 80 y 160 g: refuerzan el sistema y reducen el riesgo de fisuras.",
+            "en": "80 g and 160 g glass-fibre mesh: reinforces the system and reduces the risk of cracking.",
+            "de": "Glasfasergewebe mit 80 und 160 g: verstärkt das System und verringert das Rissrisiko.",
+            "fr": "Treillis en fibre de verre de 80 et 160 g : renforcent le système et réduisent le risque de fissures.",
+            "it": "Reti in fibra di vetro da 80 e 160 g: rinforzano il sistema e riducono il rischio di crepe.",
+            "pl": "Siatki z włókna szklanego 80 i 160 g: wzmacniają system i ograniczają ryzyko pęknięć.",
+            "no": "Glassfiberduk på 80 og 160 g: forsterker systemet og reduserer faren for sprekker.",
+            "fi": "Lasikuituverkot 80 ja 160 g: vahvistavat järjestelmää ja vähentävät halkeamien riskiä."
+          }
+        ]
       }
     },
     {
@@ -27,6 +71,18 @@
         "pl": "Produkty korygujące",
         "no": "Korrigeringsprodukter",
         "fi": "Korjaustuotteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Morteros, ligantes y mallas para reparar, nivelar, impermeabilizar y reforzar el soporte.",
+          "en": "Mortars, binders and mesh to repair, level, waterproof and reinforce the substrate.",
+          "de": "Mörtel, Bindemittel und Gewebe, um den Untergrund zu reparieren, auszugleichen, abzudichten und zu verstärken.",
+          "fr": "Mortiers, liants et treillis pour réparer, ragréer, imperméabiliser et renforcer le support.",
+          "it": "Malte, leganti e reti per riparare, livellare, impermeabilizzare e rinforzare il supporto.",
+          "pl": "Zaprawy, spoiwa i siatki do naprawy, wyrównania, uszczelnienia i wzmocnienia podłoża.",
+          "no": "Mørtler, bindemidler og duk for å reparere, avrette, tette og forsterke underlaget.",
+          "fi": "Laastit, sideaineet ja verkot alustan korjaamiseen, tasoittamiseen, vedeneristämiseen ja vahvistamiseen."
+        }
       }
     },
     {
@@ -55,6 +111,40 @@
         "pl": "Grunty",
         "no": "Primere",
         "fi": "Pohjusteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Preparan el soporte antes del microcemento: regulan la absorción, lo consolidan y mejoran el anclaje de las capas siguientes.",
+          "en": "They prepare the substrate before the microcement: they regulate absorption, consolidate it and improve the bond of the next coats.",
+          "de": "Sie bereiten den Untergrund vor dem Mikrozement vor: Sie regulieren die Saugfähigkeit, festigen ihn und verbessern die Haftung der folgenden Schichten.",
+          "fr": "Ils préparent le support avant le microciment : ils régulent l’absorption, le consolident et améliorent l’accroche des couches suivantes.",
+          "it": "Preparano il supporto prima del microcemento: regolano l’assorbimento, lo consolidano e migliorano l’adesione degli strati successivi.",
+          "pl": "Przygotowują podłoże przed mikrocementem: regulują chłonność, wzmacniają je i poprawiają przyczepność kolejnych warstw.",
+          "no": "De forbereder underlaget før mikrosementen: regulerer sugeevnen, konsoliderer det og gir bedre heft for de neste lagene.",
+          "fi": "Ne valmistelevat alustan ennen mikrosementtiä: säätelevät imukykyä, lujittavat alustaa ja parantavat seuraavien kerrosten tartuntaa."
+        },
+        "points": [
+          {
+            "es": "Acrílicas, al agua: para soportes absorbentes como hormigón, morteros o yeso.",
+            "en": "Acrylic, water-based: for absorbent substrates such as concrete, mortars or plaster.",
+            "de": "Acryl, wasserbasiert: für saugfähige Untergründe wie Beton, Mörtel oder Gips.",
+            "fr": "Acryliques, en phase aqueuse : pour les supports absorbants comme le béton, les mortiers ou le plâtre.",
+            "it": "Acrilici, all’acqua: per supporti assorbenti come calcestruzzo, malte o gesso.",
+            "pl": "Akrylowe, na bazie wody: do chłonnych podłoży, takich jak beton, zaprawy czy gips.",
+            "no": "Akryl, vannbasert: for sugende underlag som betong, mørtel eller gips.",
+            "fi": "Akryylipohjusteet, vesiohenteiset: imukykyisille alustoille, kuten betonille, laasteille tai kipsille."
+          },
+          {
+            "es": "Epoxídicas: para soportes húmedos; Zement Seal crea una barrera de vapor y funciona incluso bajo el agua.",
+            "en": "Epoxy: for damp substrates; Zement Seal creates a vapour barrier and works even underwater.",
+            "de": "Epoxid: für feuchte Untergründe; Zement Seal bildet eine Dampfsperre und wirkt sogar unter Wasser.",
+            "fr": "Époxy : pour les supports humides ; Zement Seal crée une barrière de vapeur et agit même sous l’eau.",
+            "it": "Epossidici: per supporti umidi; Zement Seal crea una barriera al vapore e funziona anche sott’acqua.",
+            "pl": "Epoksydowe: do wilgotnych podłoży; Zement Seal tworzy barierę paroszczelną i działa nawet pod wodą.",
+            "no": "Epoksy: for fuktige underlag; Zement Seal danner en dampsperre og virker til og med under vann.",
+            "fi": "Epoksipohjusteet: kosteille alustoille; Zement Seal muodostaa höyrynsulun ja toimii jopa veden alla."
+          }
+        ]
       }
     },
     {
@@ -69,6 +159,18 @@
         "pl": "Grunty akrylowe",
         "no": "Akrylprimere",
         "fi": "Akryylipohjusteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Al agua: Zement Prime sella y consolida el soporte; Prime Tack y Prime Grip, además, dan elasticidad y adherencia a los morteros.",
+          "en": "Water-based: Zement Prime seals and consolidates the substrate; Prime Tack and Prime Grip also add elasticity and adhesion to mortars.",
+          "de": "Wasserbasiert: Zement Prime versiegelt und festigt den Untergrund; Prime Tack und Prime Grip verleihen Mörteln zudem Elastizität und Haftung.",
+          "fr": "En phase aqueuse : Zement Prime bouche les pores et consolide le support ; Prime Tack et Prime Grip apportent en plus élasticité et adhérence aux mortiers.",
+          "it": "All’acqua: Zement Prime sigilla e consolida il supporto; Prime Tack e Prime Grip danno inoltre elasticità e adesione alle malte.",
+          "pl": "Na bazie wody: Zement Prime uszczelnia i wzmacnia podłoże; Prime Tack i Prime Grip dodatkowo nadają zaprawom elastyczność i przyczepność.",
+          "no": "Vannbasert: Zement Prime forsegler og konsoliderer underlaget; Prime Tack og Prime Grip gir i tillegg mørtler elastisitet og heft.",
+          "fi": "Vesiohenteiset: Zement Prime tiivistää ja lujittaa alustan; Prime Tack ja Prime Grip antavat lisäksi laasteille joustavuutta ja tartuntaa."
+        }
       }
     },
     {
@@ -83,6 +185,18 @@
         "pl": "Grunty epoksydowe",
         "no": "Epoksyprimere",
         "fi": "Epoksipohjusteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Para soportes húmedos o en inmersión: Zement Seal hace de barrera de vapor, y la arena de cuarzo Quartz Dune refuerza el anclaje.",
+          "en": "For damp or submerged substrates: Zement Seal acts as a vapour barrier, and Quartz Dune quartz sand reinforces the bond.",
+          "de": "Für feuchte oder ständig unter Wasser stehende Untergründe: Zement Seal wirkt als Dampfsperre, und der Quarzsand Quartz Dune verstärkt die Haftung.",
+          "fr": "Pour les supports humides ou immergés : Zement Seal fait office de barrière de vapeur, et le sable de quartz Quartz Dune renforce l’accroche.",
+          "it": "Per supporti umidi o in immersione: Zement Seal fa da barriera al vapore e la sabbia di quarzo Quartz Dune rinforza l’adesione.",
+          "pl": "Do podłoży wilgotnych lub zanurzonych: Zement Seal działa jak bariera paroszczelna, a piasek kwarcowy Quartz Dune wzmacnia przyczepność.",
+          "no": "For fuktige eller neddykkede underlag: Zement Seal fungerer som dampsperre, og kvartssanden Quartz Dune forsterker heften.",
+          "fi": "Kosteille tai veden alla oleville alustoille: Zement Seal toimii höyrynsulkuna, ja Quartz Dune -kvartsihiekka vahvistaa tartuntaa."
+        }
       }
     },
     {
@@ -97,6 +211,18 @@
         "pl": "Grunty poliuretanowe",
         "no": "Polyuretanprimere",
         "fi": "Polyuretaanipohjusteet"
+      },
+      "description": {
+        "lead": {
+          "es": "Zement Prime PU 2K, imprimación de poliuretano bicomponente. Su ficha técnica está en preparación: pregúntanos si la necesitas.",
+          "en": "Zement Prime PU 2K, a two-component polyurethane primer. Its technical data sheet is in preparation: ask us if you need it.",
+          "de": "Zement Prime PU 2K, eine zweikomponentige Polyurethan-Grundierung. Das technische Datenblatt ist in Vorbereitung: Fragen Sie uns, wenn Sie es benötigen.",
+          "fr": "Zement Prime PU 2K, primaire polyuréthane bicomposant. Sa fiche technique est en préparation : demandez-nous-la si vous en avez besoin.",
+          "it": "Zement Prime PU 2K, primer poliuretanico bicomponente. La scheda tecnica è in preparazione: chiedicela se ti serve.",
+          "pl": "Zement Prime PU 2K, dwuskładnikowy grunt poliuretanowy. Karta techniczna jest w przygotowaniu: zapytaj nas, jeśli jej potrzebujesz.",
+          "no": "Zement Prime PU 2K, en tokomponent polyuretanprimer. Det tekniske databladet er under arbeid: spør oss om du trenger det.",
+          "fi": "Zement Prime PU 2K, kaksikomponenttinen polyuretaanipohjuste. Tekninen tuotekortti on valmisteilla: kysy meiltä, jos tarvitset sen."
+        }
       }
     },
     {
@@ -112,14 +238,48 @@
         "fi": "Mikrosementti"
       },
       "description": {
-        "es": "Basis es la capa base (árido de 0,4 mm; Basis Grob, 0,6 mm). Mittel y Fein son las capas de acabado: medio (0,2 mm) y fino (de 0,02 a 0,08 mm). Aqua Mix se mezcla con agua; Direkt 1K viene listo al uso; Direkt 2K es bicomponente, y Level, autonivelante.",
-        "en": "Basis is the base coat (0.4 mm aggregate; Basis Grob, 0.6 mm). Mittel and Fein are the finishing coats: medium (0.2 mm) and fine (0.02 to 0.08 mm). Aqua Mix is mixed with water; Direkt 1K comes ready to use; Direkt 2K is two-component, and Level is self-levelling.",
-        "de": "Basis ist die Grundschicht (Körnung 0,4 mm; Basis Grob, 0,6 mm). Mittel und Fein sind die Deckschichten: mittel (0,2 mm) und fein (0,02 bis 0,08 mm). Aqua Mix wird mit Wasser angemischt; Direkt 1K ist gebrauchsfertig; Direkt 2K ist zweikomponentig und Level selbstnivellierend.",
-        "fr": "Basis est la couche de base (granulat de 0,4 mm ; Basis Grob, 0,6 mm). Mittel et Fein sont les couches de finition : moyenne (0,2 mm) et fine (de 0,02 à 0,08 mm). Aqua Mix se mélange à l’eau ; Direkt 1K est prêt à l’emploi ; Direkt 2K est bicomposant et Level, autonivelant.",
-        "it": "Basis è lo strato di base (inerte da 0,4 mm; Basis Grob, 0,6 mm). Mittel e Fein sono gli strati di finitura: media (0,2 mm) e fine (da 0,02 a 0,08 mm). Aqua Mix si miscela con acqua; Direkt 1K è pronto all’uso; Direkt 2K è bicomponente e Level autolivellante.",
-        "pl": "Basis to warstwa bazowa (kruszywo 0,4 mm; Basis Grob – 0,6 mm). Mittel i Fein to warstwy wykończeniowe: średnia (0,2 mm) i drobna (od 0,02 do 0,08 mm). Aqua Mix miesza się z wodą; Direkt 1K jest gotowy do użycia; Direkt 2K jest dwuskładnikowy, a Level – samopoziomujący.",
-        "no": "Basis er grunnstrøket (tilslag 0,4 mm; Basis Grob, 0,6 mm). Mittel og Fein er sluttstrøkene: middels (0,2 mm) og fin (0,02 til 0,08 mm). Aqua Mix blandes med vann; Direkt 1K er bruksklar; Direkt 2K er tokomponent, og Level er selvutjevnende.",
-        "fi": "Basis on pohjakerros (raekoko 0,4 mm; Basis Grob 0,6 mm). Mittel ja Fein ovat pintakerroksia: keskikarkea (0,2 mm) ja hieno (0,02–0,08 mm). Aqua Mix sekoitetaan veteen; Direkt 1K on käyttövalmis; Direkt 2K on kaksikomponenttinen ja Level itsestään tasoittuva."
+        "lead": {
+          "es": "Superficies continuas, sin juntas, para suelos y paredes, en interior y exterior. Elige cómo prefieres trabajarlo:",
+          "en": "Seamless surfaces for floors and walls, indoors and outdoors. Choose how you prefer to work with it:",
+          "de": "Fugenlose Oberflächen für Böden und Wände, innen und außen. Wählen Sie, wie Sie arbeiten möchten:",
+          "fr": "Des surfaces continues, sans joints, pour sols et murs, en intérieur comme en extérieur. Choisissez votre façon de travailler :",
+          "it": "Superfici continue, senza fughe, per pavimenti e pareti, in interni ed esterni. Scegli come preferisci lavorarlo:",
+          "pl": "Powierzchnie bez fug na podłogi i ściany, wewnątrz i na zewnątrz. Wybierz, jak wolisz pracować:",
+          "no": "Sømløse overflater for gulv og vegger, innendørs og utendørs. Velg hvordan du vil jobbe:",
+          "fi": "Saumattomat pinnat lattioihin ja seiniin, sisälle ja ulos. Valitse, miten haluat työskennellä:"
+        },
+        "points": [
+          {
+            "es": "En polvo (Aqua Mix): lo mezclas con agua en obra.",
+            "en": "Powder (Aqua Mix): you mix it with water on site.",
+            "de": "Pulver (Aqua Mix): wird auf der Baustelle mit Wasser angemischt.",
+            "fr": "En poudre (Aqua Mix) : à mélanger avec de l’eau sur le chantier.",
+            "it": "In polvere (Aqua Mix): lo misceli con acqua in cantiere.",
+            "pl": "W proszku (Aqua Mix): mieszasz go z wodą na budowie.",
+            "no": "Pulver (Aqua Mix): blandes med vann på stedet.",
+            "fi": "Jauhe (Aqua Mix): sekoitetaan veteen työmaalla."
+          },
+          {
+            "es": "Listo al uso (Direkt 1K): abres el cubo y aplicas.",
+            "en": "Ready to use (Direkt 1K): open the tub and apply.",
+            "de": "Gebrauchsfertig (Direkt 1K): Eimer öffnen und auftragen.",
+            "fr": "Prêt à l’emploi (Direkt 1K) : ouvrez le seau et appliquez.",
+            "it": "Pronto all’uso (Direkt 1K): apri il secchio e applichi.",
+            "pl": "Gotowy do użycia (Direkt 1K): otwierasz wiadro i nakładasz.",
+            "no": "Bruksklar (Direkt 1K): åpne spannet og påfør.",
+            "fi": "Käyttövalmis (Direkt 1K): avaa ämpäri ja levitä."
+          },
+          {
+            "es": "2K (Direkt 2K y Level): bicomponente, de gran dureza; Level se autonivela en suelos.",
+            "en": "2K (Direkt 2K and Level): two-component and very hard; Level self-levels on floors.",
+            "de": "2K (Direkt 2K und Level): zweikomponentig und sehr hart; Level verläuft auf Böden von selbst.",
+            "fr": "2K (Direkt 2K et Level) : bicomposant et très dur ; Level est autonivelant pour les sols.",
+            "it": "2K (Direkt 2K e Level): bicomponente e molto duro; Level si autolivella sui pavimenti.",
+            "pl": "2K (Direkt 2K i Level): dwuskładnikowy i bardzo twardy; Level sam się poziomuje na podłogach.",
+            "no": "2K (Direkt 2K og Level): tokomponent og svært hard; Level er selvutjevnende på gulv.",
+            "fi": "2K (Direkt 2K ja Level): kaksikomponenttinen ja erittäin kova; Level tasoittuu itsestään lattioilla."
+          }
+        ]
       }
     },
     {
@@ -134,6 +294,18 @@
         "pl": "W proszku (Aqua Mix)",
         "no": "Pulver (Aqua Mix)",
         "fi": "Jauhe (Aqua Mix)"
+      },
+      "description": {
+        "lead": {
+          "es": "Lo mezclas con agua: base (Basis y Basis Grob) y acabados medio (Mittel) y fino (Fein).",
+          "en": "You mix it with water: base coat (Basis and Basis Grob) and medium (Mittel) and fine (Fein) finishes.",
+          "de": "Wird mit Wasser angemischt: Grundschicht (Basis und Basis Grob) sowie mittlere (Mittel) und feine (Fein) Deckschicht.",
+          "fr": "À mélanger avec de l’eau : couche de base (Basis et Basis Grob) et finitions moyenne (Mittel) et fine (Fein).",
+          "it": "Lo misceli con acqua: base (Basis e Basis Grob) e finiture media (Mittel) e fine (Fein).",
+          "pl": "Mieszasz go z wodą: warstwa bazowa (Basis i Basis Grob) oraz wykończenie średnie (Mittel) i drobne (Fein).",
+          "no": "Blandes med vann: grunnstrøk (Basis og Basis Grob) og middels (Mittel) og fin (Fein) finish.",
+          "fi": "Sekoitetaan veteen: pohjakerros (Basis ja Basis Grob) sekä keskikarkea (Mittel) ja hieno (Fein) pinta."
+        }
       }
     },
     {
@@ -148,6 +320,18 @@
         "pl": "Gotowy do użycia (Direkt 1K)",
         "no": "Bruksklar (Direkt 1K)",
         "fi": "Käyttövalmis (Direkt 1K)"
+      },
+      "description": {
+        "lead": {
+          "es": "Listo al uso: abres el cubo y aplicas, en base (Basis) o en acabado medio (Mittel) y fino (Fein).",
+          "en": "Ready to use: open the tub and apply, as a base coat (Basis) or a medium (Mittel) or fine (Fein) finish.",
+          "de": "Gebrauchsfertig: Eimer öffnen und auftragen, als Grundschicht (Basis) oder als mittlere (Mittel) bzw. feine (Fein) Deckschicht.",
+          "fr": "Prêt à l’emploi : ouvrez le seau et appliquez, en couche de base (Basis) ou en finition moyenne (Mittel) ou fine (Fein).",
+          "it": "Pronto all’uso: apri il secchio e applichi, come base (Basis) o finitura media (Mittel) o fine (Fein).",
+          "pl": "Gotowy do użycia: otwierasz wiadro i nakładasz jako warstwę bazową (Basis) albo wykończenie średnie (Mittel) lub drobne (Fein).",
+          "no": "Bruksklar: åpne spannet og påfør, som grunnstrøk (Basis) eller som middels (Mittel) eller fin (Fein) finish.",
+          "fi": "Käyttövalmis: avaa ämpäri ja levitä pohjakerrokseksi (Basis) tai keskikarkeaksi (Mittel) tai hienoksi (Fein) pinnaksi."
+        }
       }
     },
     {
@@ -162,6 +346,18 @@
         "pl": "Gotowy do użycia 2K (Direkt 2K)",
         "no": "Bruksklar 2K (Direkt 2K)",
         "fi": "Käyttövalmis 2K (Direkt 2K)"
+      },
+      "description": {
+        "lead": {
+          "es": "Bicomponente, con endurecedor: gran dureza y resistencia para suelos y paredes, en base y acabados medio y fino.",
+          "en": "Two-component, with hardener: high hardness and resistance for floors and walls, as a base coat and medium and fine finishes.",
+          "de": "Zweikomponentig, mit Härter: hohe Härte und Widerstandsfähigkeit für Böden und Wände, als Grundschicht sowie mittlere und feine Deckschicht.",
+          "fr": "Bicomposant, avec durcisseur : grande dureté et résistance pour sols et murs, en couche de base et finitions moyenne et fine.",
+          "it": "Bicomponente, con indurente: grande durezza e resistenza per pavimenti e pareti, come base e finiture media e fine.",
+          "pl": "Dwuskładnikowy, z utwardzaczem: duża twardość i odporność na podłogach i ścianach, jako warstwa bazowa oraz wykończenie średnie i drobne.",
+          "no": "Tokomponent, med herder: høy hardhet og motstandsevne for gulv og vegger, som grunnstrøk og middels og fin finish.",
+          "fi": "Kaksikomponenttinen, kovettimella: suuri kovuus ja kestävyys lattioihin ja seiniin, pohjakerrokseksi sekä keskikarkeaksi ja hienoksi pinnaksi."
+        }
       }
     },
     {
@@ -176,6 +372,18 @@
         "pl": "Posadzka samopoziomująca 2K (Direkt Level 2K)",
         "no": "Selvutjevnende gulv 2K (Direkt Level 2K)",
         "fi": "Itsestään tasoittuva lattia 2K (Direkt Level 2K)"
+      },
+      "description": {
+        "lead": {
+          "es": "Autonivelante para suelos: se extiende solo y deja una superficie continua y uniforme, de 1 a 3 mm por capa.",
+          "en": "Self-levelling for floors: it spreads on its own for a continuous, even surface, 1 to 3 mm per coat.",
+          "de": "Selbstnivellierend für Böden: verläuft von selbst zu einer durchgehenden, gleichmäßigen Oberfläche, 1 bis 3 mm pro Schicht.",
+          "fr": "Autonivelant pour les sols : il s’étale seul et laisse une surface continue et uniforme, de 1 à 3 mm par couche.",
+          "it": "Autolivellante per pavimenti: si stende da solo e lascia una superficie continua e uniforme, da 1 a 3 mm per strato.",
+          "pl": "Samopoziomujący do podłóg: rozpływa się sam i tworzy ciągłą, równą powierzchnię, od 1 do 3 mm na warstwę.",
+          "no": "Selvutjevnende for gulv: flyter ut av seg selv og gir en sammenhengende, jevn overflate, 1 til 3 mm per lag.",
+          "fi": "Itsestään tasoittuva lattioille: levittyy itsestään tasaiseksi, yhtenäiseksi pinnaksi, 1–3 mm kerrosta kohden."
+        }
       }
     },
     {
@@ -189,6 +397,50 @@
         "pl": "Lakiery i wypełniacze porów",
         "no": "Lakk og poretettere",
         "fi": "Lakat ja huokostiivisteet"
+      },
+      "description": {
+        "lead": {
+          "es": "La última capa: protegen el microcemento y otros pavimentos del agua, las manchas y el tránsito.",
+          "en": "The final coat: they protect microcement and other floors from water, stains and foot traffic.",
+          "de": "Die letzte Schicht: Sie schützen Mikrozement und andere Böden vor Wasser, Flecken und Begehung.",
+          "fr": "La dernière couche : ils protègent le microciment et d’autres sols de l’eau, des taches et du passage.",
+          "it": "L’ultimo strato: proteggono il microcemento e altri pavimenti da acqua, macchie e calpestio.",
+          "pl": "Ostatnia warstwa: chronią mikrocement i inne posadzki przed wodą, plamami i ruchem pieszym.",
+          "no": "Det siste laget: beskytter mikrosement og andre gulv mot vann, flekker og gangtrafikk.",
+          "fi": "Viimeinen kerros: suojaa mikrosementtiä ja muita lattioita vedeltä, tahroilta ja kulutukselta."
+        },
+        "points": [
+          {
+            "es": "Zement Seal Pore: tapaporos que sella sin dejar película; se aplica antes del barniz.",
+            "en": "Zement Seal Pore: pore sealer that seals without leaving a film; applied before the varnish.",
+            "de": "Zement Seal Pore: Porenversiegelung ohne Filmbildung; wird vor dem Lack aufgetragen.",
+            "fr": "Zement Seal Pore : bouche-pores qui scelle sans laisser de film ; s’applique avant le vernis.",
+            "it": "Zement Seal Pore: turapori che sigilla senza lasciare pellicola; si applica prima della vernice.",
+            "pl": "Zement Seal Pore: środek uszczelniający pory bez tworzenia powłoki; nakłada się go przed lakierem.",
+            "no": "Zement Seal Pore: poretetting som forsegler uten å legge en film; påføres før lakken.",
+            "fi": "Zement Seal Pore: huokostäyte, joka tiivistää jättämättä kalvoa; levitetään ennen lakkaa."
+          },
+          {
+            "es": "Protect Aqua 2K: barniz al agua, mate, satinado o brillo, que no amarillea y aguanta el alto tránsito.",
+            "en": "Protect Aqua 2K: water-based varnish, matt, satin or gloss, that doesn’t yellow and withstands heavy traffic.",
+            "de": "Protect Aqua 2K: wasserbasierter Lack, matt, seidenmatt oder glänzend, der nicht vergilbt und hoher Beanspruchung standhält.",
+            "fr": "Protect Aqua 2K : vernis en phase aqueuse, mat, satiné ou brillant, qui ne jaunit pas et résiste au trafic intense.",
+            "it": "Protect Aqua 2K: vernice all’acqua, opaca, satinata o lucida, che non ingiallisce e regge il traffico intenso.",
+            "pl": "Protect Aqua 2K: lakier wodny, matowy, satynowy lub z połyskiem, który nie żółknie i wytrzymuje duży ruch.",
+            "no": "Protect Aqua 2K: vannbasert lakk, matt, silkematt eller blank, som ikke gulner og tåler høy trafikk.",
+            "fi": "Protect Aqua 2K: vesiohenteinen lakka, matta, satiini tai kiiltävä, joka ei kellastu ja kestää kovaa kulutusta."
+          },
+          {
+            "es": "Protect Repel: repele el agua y el aceite sin cambiar el color de la piedra o el mortero.",
+            "en": "Protect Repel: repels water and oil without changing the colour of stone or mortar.",
+            "de": "Protect Repel: wirkt wasser- und ölabweisend, ohne die Farbe von Stein oder Mörtel zu verändern.",
+            "fr": "Protect Repel : repousse l’eau et l’huile sans changer la couleur de la pierre ou du mortier.",
+            "it": "Protect Repel: respinge acqua e olio senza cambiare il colore della pietra o della malta.",
+            "pl": "Protect Repel: odpycha wodę i olej, nie zmieniając koloru kamienia ani zaprawy.",
+            "no": "Protect Repel: avviser vann og olje uten å endre fargen på stein eller mørtel.",
+            "fi": "Protect Repel: hylkii vettä ja öljyä muuttamatta kiven tai laastin väriä."
+          }
+        ]
       }
     },
     {
@@ -202,6 +454,18 @@
         "pl": "Metaliczne",
         "no": "Metalliske",
         "fi": "Metalliset"
+      },
+      "description": {
+        "lead": {
+          "es": "Veladuras al agua con efecto metal: dan reflejo a morteros, hormigón, piedra o cerámica y los protegen del agua.",
+          "en": "Water-based metallic glazes: they add sheen to mortar, concrete, stone or ceramics and protect them from water.",
+          "de": "Wasserbasierte Lasuren mit Metalleffekt: Sie verleihen Mörtel, Beton, Stein oder Keramik Glanz und schützen vor Wasser.",
+          "fr": "Des glacis métalliques en phase aqueuse : ils donnent des reflets au mortier, au béton, à la pierre ou à la céramique et les protègent de l’eau.",
+          "it": "Velature all’acqua effetto metallo: danno riflessi a malte, calcestruzzo, pietra o ceramica e li proteggono dall’acqua.",
+          "pl": "Wodne laserunki z efektem metalu: nadają połysk zaprawom, betonowi, kamieniowi i ceramice oraz chronią je przed wodą.",
+          "no": "Vannbaserte metalliske laseringer: gir glans til mørtel, betong, stein eller keramikk og beskytter mot vann.",
+          "fi": "Vesiohenteiset metalliefektilasuurit: antavat kiiltoa laastille, betonille, kivelle tai keramiikalle ja suojaavat niitä vedeltä."
+        }
       }
     },
     {
@@ -216,6 +480,18 @@
         "pl": "Laserunki",
         "no": "Lasurer",
         "fi": "Lasuurit"
+      },
+      "description": {
+        "lead": {
+          "es": "Metallic Lasur: veladura en Gold, Silver, Copper o Bronze que sella la superficie frente al agua.",
+          "en": "Metallic Lasur: a glaze in Gold, Silver, Copper or Bronze that seals the surface against water.",
+          "de": "Metallic Lasur: Lasur in Gold, Silver, Copper oder Bronze, die die Oberfläche gegen Wasser versiegelt.",
+          "fr": "Metallic Lasur : glacis Gold, Silver, Copper ou Bronze qui protège la surface de l’eau.",
+          "it": "Metallic Lasur: velatura Gold, Silver, Copper o Bronze che sigilla la superficie contro l’acqua.",
+          "pl": "Metallic Lasur: laserunek w kolorach Gold, Silver, Copper lub Bronze, który uszczelnia powierzchnię przed wodą.",
+          "no": "Metallic Lasur: lasering i Gold, Silver, Copper eller Bronze som forsegler overflaten mot vann.",
+          "fi": "Metallic Lasur: lasuuri sävyissä Gold, Silver, Copper tai Bronze, joka tiivistää pinnan vettä vastaan."
+        }
       }
     },
     {
@@ -230,6 +506,18 @@
         "pl": "Czysty metal",
         "no": "Rent metall",
         "fi": "Puhdas metalli"
+      },
+      "description": {
+        "lead": {
+          "es": "Zement Metallic: efecto de metal en latón, bronce, cobre, aluminio u óxido.",
+          "en": "Zement Metallic: a metal effect in brass, bronze, copper, aluminium or oxide.",
+          "de": "Zement Metallic: Metalleffekt in Messing, Bronze, Kupfer, Aluminium oder Oxid.",
+          "fr": "Zement Metallic : effet métal en laiton, bronze, cuivre, aluminium ou oxyde.",
+          "it": "Zement Metallic: effetto metallo in ottone, bronzo, rame, alluminio od ossido.",
+          "pl": "Zement Metallic: efekt metalu – mosiądz, brąz, miedź, aluminium lub rdza.",
+          "no": "Zement Metallic: metalleffekt i messing, bronse, kobber, aluminium eller oksid.",
+          "fi": "Zement Metallic: metalliefekti messinkinä, pronssina, kuparina, alumiinina tai oksidina."
+        }
       }
     },
     {
@@ -244,6 +532,18 @@
         "pl": "Metal syntetyczny",
         "no": "Syntetisk metall",
         "fi": "Synteettinen metalli"
+      },
+      "description": {
+        "lead": {
+          "es": "Metallic Direkt, acabado de metal sintético. Su ficha técnica está en preparación: pregúntanos si la necesitas.",
+          "en": "Metallic Direkt, a synthetic metal finish. Its technical data sheet is in preparation: ask us if you need it.",
+          "de": "Metallic Direkt, eine Oberfläche in synthetischem Metall. Das technische Datenblatt ist in Vorbereitung: Fragen Sie uns, wenn Sie es benötigen.",
+          "fr": "Metallic Direkt, finition métal synthétique. Sa fiche technique est en préparation : demandez-nous-la si vous en avez besoin.",
+          "it": "Metallic Direkt, finitura in metallo sintetico. La scheda tecnica è in preparazione: chiedicela se ti serve.",
+          "pl": "Metallic Direkt, wykończenie z syntetycznego metalu. Karta techniczna jest w przygotowaniu: zapytaj nas, jeśli jej potrzebujesz.",
+          "no": "Metallic Direkt, en finish i syntetisk metall. Det tekniske databladet er under arbeid: spør oss om du trenger det.",
+          "fi": "Metallic Direkt, synteettinen metallipinta. Tekninen tuotekortti on valmisteilla: kysy meiltä, jos tarvitset sen."
+        }
       }
     },
     {
@@ -259,14 +559,38 @@
         "fi": "Lämpö- ja ääneneristys"
       },
       "description": {
-        "es": "Revestimientos de corcho natural listos al uso. Grob, Mittel y Fein indican la granulometría del corcho: de 3 a 4 mm, 0,2 mm y de 0,02 a 0,06 mm. A mayor granulometría y espesor, mayor protección térmica y acústica.",
-        "en": "Ready-to-use natural cork coatings. Grob, Mittel and Fein indicate the cork grain size: 3 to 4 mm, 0.2 mm and 0.02 to 0.06 mm. The coarser the grain and the thicker the coat, the greater the thermal and acoustic protection.",
-        "de": "Gebrauchsfertige Beschichtungen mit Naturkork. Grob, Mittel und Fein bezeichnen die Korngröße des Korks: 3 bis 4 mm, 0,2 mm und 0,02 bis 0,06 mm. Je gröber die Körnung und je dicker die Schicht, desto größer der Wärme- und Schallschutz.",
-        "fr": "Revêtements en liège naturel prêts à l’emploi. Grob, Mittel et Fein indiquent la granulométrie du liège : de 3 à 4 mm, 0,2 mm et de 0,02 à 0,06 mm. Plus le grain et l’épaisseur sont importants, plus la protection thermique et acoustique est grande.",
-        "it": "Rivestimenti in sughero naturale pronti all’uso. Grob, Mittel e Fein indicano la granulometria del sughero: da 3 a 4 mm, 0,2 mm e da 0,02 a 0,06 mm. Maggiori sono la granulometria e lo spessore, maggiore è la protezione termica e acustica.",
-        "pl": "Gotowe do użycia powłoki z naturalnego korka. Grob, Mittel i Fein oznaczają granulację korka: od 3 do 4 mm, 0,2 mm i od 0,02 do 0,06 mm. Im grubsza granulacja i warstwa, tym lepsza ochrona termiczna i akustyczna.",
-        "no": "Bruksklare belegg med naturkork. Grob, Mittel og Fein angir korkens kornstørrelse: 3 til 4 mm, 0,2 mm og 0,02 til 0,06 mm. Jo grovere korn og tykkere lag, desto bedre varme- og lydbeskyttelse.",
-        "fi": "Käyttövalmiit luonnonkorkkipinnoitteet. Grob, Mittel ja Fein kertovat korkin raekoon: 3–4 mm, 0,2 mm ja 0,02–0,06 mm. Mitä karkeampi rae ja paksumpi kerros, sitä parempi lämpö- ja ääneneristys."
+        "lead": {
+          "es": "Revestimientos de corcho natural, listos al uso: un acabado continuo e impermeable que aísla del frío y del ruido.",
+          "en": "Ready-to-use natural cork coatings: a continuous, waterproof finish that insulates against cold and noise.",
+          "de": "Gebrauchsfertige Beschichtungen mit Naturkork: eine fugenlose, wasserdichte Oberfläche, die gegen Kälte und Lärm dämmt.",
+          "fr": "Revêtements en liège naturel prêts à l’emploi : une finition continue et imperméable qui isole du froid et du bruit.",
+          "it": "Rivestimenti in sughero naturale pronti all’uso: una finitura continua e impermeabile che isola dal freddo e dal rumore.",
+          "pl": "Gotowe do użycia powłoki z naturalnego korka: ciągłe, wodoodporne wykończenie, które izoluje od zimna i hałasu.",
+          "no": "Bruksklare belegg med naturkork: en sømløs, vanntett finish som isolerer mot kulde og støy.",
+          "fi": "Käyttövalmiit luonnonkorkkipinnoitteet: yhtenäinen, vedenpitävä pinta, joka eristää kylmältä ja melulta."
+        },
+        "points": [
+          {
+            "es": "Fein y Mittel Kork: liso, tipo microcemento, para suelos y paredes de interior; pisable.",
+            "en": "Fein and Mittel Kork: smooth, microcement-style, for indoor floors and walls; walkable.",
+            "de": "Fein und Mittel Kork: glatt, wie Mikrozement, für Böden und Wände innen; begehbar.",
+            "fr": "Fein et Mittel Kork : lisse, façon microciment, pour sols et murs intérieurs ; praticable.",
+            "it": "Fein e Mittel Kork: liscio, tipo microcemento, per pavimenti e pareti interni; calpestabile.",
+            "pl": "Fein i Mittel Kork: gładkie, jak mikrocement, na podłogi i ściany wewnątrz; można po nich chodzić.",
+            "no": "Fein og Mittel Kork: glatt, som mikrosement, for gulv og vegger innendørs; gangbar.",
+            "fi": "Fein ja Mittel Kork: sileä, mikrosementin kaltainen, sisätilojen lattioihin ja seiniin; kävelynkestävä."
+          },
+          {
+            "es": "Grob 3/4 mm Kork: rugoso, para paredes, con la máxima protección térmica y acústica.",
+            "en": "Grob 3/4 mm Kork: textured, for walls, with maximum thermal and acoustic protection.",
+            "de": "Grob 3/4 mm Kork: rau, für Wände, mit maximalem Wärme- und Schallschutz.",
+            "fr": "Grob 3/4 mm Kork : rugueux, pour les murs, avec une protection thermique et acoustique maximale.",
+            "it": "Grob 3/4 mm Kork: ruvido, per pareti, con la massima protezione termica e acustica.",
+            "pl": "Grob 3/4 mm Kork: chropowate, na ściany, z maksymalną ochroną termiczną i akustyczną.",
+            "no": "Grob 3/4 mm Kork: grov, for vegger, med maksimal varme- og lydbeskyttelse.",
+            "fi": "Grob 3/4 mm Kork: karhea, seiniin, paras lämpö- ja ääneneristys."
+          }
+        ]
       }
     },
     {
@@ -281,6 +605,18 @@
         "pl": "Korek na ściany i podłogi",
         "no": "Kork for vegger og gulv",
         "fi": "Korkki seinille ja lattioille"
+      },
+      "description": {
+        "lead": {
+          "es": "Fein y Mittel Kork: acabado liso tipo microcemento, cálido al tacto, para suelos y paredes de interior.",
+          "en": "Fein and Mittel Kork: a smooth, microcement-style finish, warm to the touch, for indoor floors and walls.",
+          "de": "Fein und Mittel Kork: glatte Oberfläche wie Mikrozement, warm im Griff, für Böden und Wände innen.",
+          "fr": "Fein et Mittel Kork : finition lisse façon microciment, chaude au toucher, pour sols et murs intérieurs.",
+          "it": "Fein e Mittel Kork: finitura liscia tipo microcemento, calda al tatto, per pavimenti e pareti interni.",
+          "pl": "Fein i Mittel Kork: gładkie wykończenie jak mikrocement, ciepłe w dotyku, na podłogi i ściany wewnątrz.",
+          "no": "Fein og Mittel Kork: glatt finish som mikrosement, varm å ta på, for gulv og vegger innendørs.",
+          "fi": "Fein ja Mittel Kork: sileä, mikrosementin kaltainen ja lämmin pinta sisätilojen lattioihin ja seiniin."
+        }
       }
     },
     {
@@ -295,6 +631,18 @@
         "pl": "Powłoka termiczna i akustyczna",
         "no": "Varme- og lydbelegg",
         "fi": "Lämpö- ja äänieristepinnoite"
+      },
+      "description": {
+        "lead": {
+          "es": "Grob 3/4 mm Kork: acabado rugoso para paredes, con la máxima protección térmica y acústica.",
+          "en": "Grob 3/4 mm Kork: a textured finish for walls, with maximum thermal and acoustic protection.",
+          "de": "Grob 3/4 mm Kork: raue Oberfläche für Wände, mit maximalem Wärme- und Schallschutz.",
+          "fr": "Grob 3/4 mm Kork : finition rugueuse pour les murs, avec une protection thermique et acoustique maximale.",
+          "it": "Grob 3/4 mm Kork: finitura ruvida per pareti, con la massima protezione termica e acustica.",
+          "pl": "Grob 3/4 mm Kork: chropowate wykończenie ścian z maksymalną ochroną termiczną i akustyczną.",
+          "no": "Grob 3/4 mm Kork: grov finish for vegger, med maksimal varme- og lydbeskyttelse.",
+          "fi": "Grob 3/4 mm Kork: karhea seinäpinta parhaalla lämpö- ja ääneneristyksellä."
+        }
       }
     },
     {
@@ -308,6 +656,18 @@
         "pl": "Plaża piaskowa",
         "no": "Sandstrand",
         "fi": "Hiekkaranta"
+      },
+      "description": {
+        "lead": {
+          "es": "Revestimiento de arena para piscinas tipo playa: aspecto de arena natural, antideslizante en seco y en mojado, y sin mantenimiento.",
+          "en": "Sand coating for beach-entry pools: natural sand look, non-slip when dry and wet, and maintenance-free.",
+          "de": "Sandbeschichtung für Schwimmbecken im Strandstil: Optik von Natursand, rutschfest im Trockenen und Nassen, wartungsfrei.",
+          "fr": "Revêtement de sable pour piscines de type plage : aspect sable naturel, antidérapant à sec comme mouillé, sans entretien.",
+          "it": "Rivestimento in sabbia per piscine tipo spiaggia: aspetto di sabbia naturale, antiscivolo da asciutto e da bagnato, senza manutenzione.",
+          "pl": "Powłoka z piasku do basenów typu plaża: wygląd naturalnego piasku, antypoślizgowa na sucho i na mokro, bez konserwacji.",
+          "no": "Sandbelegg for strandbasseng: utseende som naturlig sand, sklisikkert tørt og vått, og vedlikeholdsfritt.",
+          "fi": "Hiekkapinnoite rantamallisiin uima-altaisiin: luonnonhiekan näköinen, liukumaton kuivana ja märkänä, huoltovapaa."
+        }
       }
     },
     {
@@ -321,6 +681,18 @@
         "pl": "Pigmenty",
         "no": "Pigmenter",
         "fi": "Pigmentit"
+      },
+      "description": {
+        "lead": {
+          "es": "Zement Color Lab: pigmentos para dar color a tu microcemento y morteros Zement, con carta NCS y colores que puedes mezclar entre sí.",
+          "en": "Zement Color Lab: pigments to colour your Zement microcement and mortars, with an NCS colour chart and colours you can mix together.",
+          "de": "Zement Color Lab: Pigmente zum Einfärben Ihres Zement-Mikrozements und -Mörtels, mit NCS-Farbkarte und untereinander mischbaren Farben.",
+          "fr": "Zement Color Lab : pigments pour colorer votre microciment et vos mortiers Zement, avec nuancier NCS et des couleurs mélangeables entre elles.",
+          "it": "Zement Color Lab: pigmenti per colorare il tuo microcemento e le malte Zement, con cartella NCS e colori miscelabili tra loro.",
+          "pl": "Zement Color Lab: pigmenty do barwienia mikrocementu i zapraw Zement, z wzornikiem NCS i kolorami, które można ze sobą mieszać.",
+          "no": "Zement Color Lab: pigmenter for å farge mikrosement og mørtler fra Zement, med NCS-fargekart og farger som kan blandes.",
+          "fi": "Zement Color Lab: pigmentit Zementin mikrosementin ja laastien sävyttämiseen, NCS-värikartta ja keskenään sekoitettavat sävyt."
+        }
       }
     }
   ],

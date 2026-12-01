@@ -1030,9 +1030,12 @@ class ZementCommerce extends Module
                 continue;
             }
             $key = ZementSubfamilies::all()[$id]['key'];
+            $subfamily = new Category($id, $idLang);
             $item = [
                 'key' => $key,
-                'name' => (string) (new Category($id, $idLang))->name,
+                'name' => (string) $subfamily->name,
+                // HTML que genera la importación del catálogo (texto escapado): se pinta tal cual.
+                'description' => trim((string) $subfamily->description),
                 'url' => ZementSubfamilies::url($this->context->link, $id),
                 'ids' => $ids,
                 'active' => $key === $wanted,

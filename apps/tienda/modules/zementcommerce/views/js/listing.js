@@ -119,6 +119,10 @@
         link.removeAttribute('aria-current');
       }
     }
+    // Descripción de la gama: solo la activa (con «Todos», ninguna).
+    for (const description of subs.querySelectorAll('[data-zm-sub-desc]')) {
+      description.hidden = description.getAttribute('data-zm-sub-desc') !== value;
+    }
     if (current) {
       history.replaceState(history.state, '', current.href);
       const family = subs.getAttribute('data-zm-family');
