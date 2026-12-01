@@ -1,7 +1,7 @@
 {**
  * Barra superior: «Volver a la web» (portada de la web de marca) a la izquierda de todo y
  * «Profesionales» (tarifa y alta). Los contenedores `_desktop_*` pasan en móvil a sus `_mobile_*`
- * del menú lateral (tema: modules/ps_mainmenu/ps_mainmenu.tpl).
+ * del panel «Compra por familia» (zementhome: family-menu.tpl).
  *}
 {if $zementWebUrl}
   <div id="_desktop_zement_web" class="zm-nav-web-wrap">

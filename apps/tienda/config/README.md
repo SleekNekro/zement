@@ -36,6 +36,15 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - IONOS: subir `apps/tienda/modules/zementhome` a `modules/`, instalarlo desde Módulos y desenganchar esos bloques en Diseño → Posiciones.
 - TODO: fotos para las familias sin imagen (imprimaciones, barnices, morteros, aditivos); hasta entonces muestran una superficie azul de marca.
 
+## Menú de la cabecera (01/12/2026)
+
+- **«☰ Compra por familia»** (módulo `zementhome`, gancho `displayTop`, el primero; plantilla `family-menu.tpl`) sustituye al menú lateral de Hummingbird: familias en el orden de `catalog.json`, con sus subfamilias visibles y su número de productos. Está en todas las páginas, a la izquierda del logotipo; se cachea por idioma y lo vacían los cambios de catálogo.
+- Es un `<details>`: funciona sin JavaScript; con él, Escape lo cierra (y devuelve el foco al botón) y también un clic fuera. Escritorio: panel bajo la cabecera, en 2 o 4 columnas. Móvil: solo el icono, panel a una columna con desplazamiento y, al final, sobre fondo oscuro, lo que llevaba el menú lateral: idioma, moneda, teléfono, «Profesionales» y «Volver a la web» (el tema pasa ahí los bloques `_desktop_*` de la barra superior).
+- **ps_mainmenu** queda instalado pero **desenganchado de `displayTop`**: lo hace `pnpm tienda:home` (`setup-home.php`), que además engancha `zementhome` a `displayTop` en primera posición. Para volver al menú lateral: enganchar `ps_mainmenu` a `displayTop`, quitar de ahí `zementhome` y recuperar la plantilla `theme/zement/modules/ps_mainmenu/ps_mainmenu.tpl` del historial de Git.
+- **Subfamilias como filtro** (módulo `zementcommerce`, `ZementSubfamilies.php`): una subfamilia no tiene página propia; se ve en la de su familia con `?sub=<clave>` y el filtro «Gama» marcado (el servidor ya pinta la página filtrada; con JavaScript cambia sin recargar y actualiza la dirección). Las URL antiguas de subfamilia redirigen con 301; el menú, las migas de pan, «Volver a…» de la ficha y `z/c/<subfamilia>` llevan a la familia filtrada.
+- IONOS: subir `zementhome` y `zementcommerce`, ejecutar `setup-home.php` y `setup-commerce.php` (registra los ganchos nuevos) y vaciar la caché.
+- **Ojo en local** (tienda en la red local): `pnpm tienda:home`, `tienda:commerce` y `tienda:settings` no pasan `ZEMENT_WEB_URL` al contenedor y dejan los enlaces a la web en `http://localhost:4321`. Para la red local, ejecutar el script con `docker exec -e ZEMENT_WEB_URL=http://<ip>:4321 …`.
+
 ## Pie
 
 - Script [`scripts/setup-footer.php`](scripts/setup-footer.php) (`pnpm tienda:footer`, 26/11/2026). Rehace los bloques de `ps_linklist` cada vez que se ejecuta:
@@ -121,7 +130,7 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
     - calculadora de cantidades;
     - «Complete su sistema», con las cantidades de cada capa.
   - **Portada:** asesor «¿Qué va a hacer?».
-  - **Barra superior:** enlaces «Volver a la web» (portada) y «Profesionales» a la web, en cada idioma; en móvil, en el menú lateral.
+  - **Barra superior:** enlaces «Volver a la web» (portada) y «Profesionales» a la web, en cada idioma; en móvil, al final del menú «Compra por familia».
 - **Datos:** [`catalog/commerce.json`](../catalog/commerce.json): consumos y envases, sistemas, productos relacionados y proyectos.
   - Cada cifra lleva la frase de la ficha de la que sale.
   - Cuando la ficha da un intervalo, se toma el valor que pide más producto.

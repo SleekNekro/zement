@@ -9,7 +9,8 @@
  * - Módulo zementcommerce: normas de la ficha bajo el resumen (displayZementProductBadges) y,
  *   tras la compra, calculadora y «Complete su sistema» (displayZementProductTools).
  * - Encima de la ficha, «Volver a <familia>»: vuelve a la página anterior si era de la tienda
- *   (conserva filtros y posición) y, si no, abre la familia del producto.
+ *   (conserva filtros y posición) y, si no, abre la familia del producto (si es una subfamilia,
+ *   su familia con el filtro aplicado).
  * - La descripción larga (12 apartados de la ficha técnica) va plegada como «Información
  *   adicional», con cada apartado en su propio desplegable: la ficha cabe en menos pantallas.
  *}
@@ -17,7 +18,9 @@
 
 {block name='content' prepend}
     {if $product.id_category_default}
-        <a class="zm-back" href="{url entity='category' id=$product.id_category_default}" data-zm-back>
+        {* Una subfamilia no tiene página propia: «Volver a…» lleva a su familia filtrada. *}
+        {capture name='zm_back_url'}{url entity='category' id=$product.id_category_default}{/capture}
+        <a class="zm-back" href="{$modules.zementcommerce.subfamilyUrls[$product.id_category_default]|default:($smarty.capture.zm_back_url|trim)}" data-zm-back>
             <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C4;</i>
             <span>{l s='Back to %category%' sprintf=['%category%' => $product.category_name] d='Shop.Theme.Catalog'}</span>
         </a>

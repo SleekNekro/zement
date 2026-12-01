@@ -5,14 +5,14 @@
     {
       "key": "morteros",
       "name": {
-        "es": "Correctores y reparadores de soporte",
-        "en": "Substrate correctors and repairers",
-        "de": "Untergrundkorrektur und -reparatur",
-        "fr": "Correcteurs et réparateurs de support",
-        "it": "Correttori e riparatori del supporto",
-        "pl": "Korekta i naprawa podłoża",
-        "no": "Korrigering og reparasjon av underlag",
-        "fi": "Alustan korjaus ja oikaisu"
+        "es": "Reparadores",
+        "en": "Repair products",
+        "de": "Reparaturprodukte",
+        "fr": "Produits de réparation",
+        "it": "Prodotti di riparazione",
+        "pl": "Produkty naprawcze",
+        "no": "Reparasjonsprodukter",
+        "fi": "Korjaustuotteet"
       }
     },
     {
