@@ -16,7 +16,10 @@ interface Props {
 const { locale, contact, class: className } = Astro.props;
 const text = formText[locale];
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
-const fieldLabel = 'label text-sand grid gap-1';
+// Etiqueta arriba (alineada abajo), campo y error: en una fila, los campos quedan a la misma altura
+// aunque una etiqueta ocupe más líneas que las demás.
+const fieldLabel =
+  'label text-sand grid grid-rows-[1fr_auto_auto] gap-2 [&>span:first-child]:self-end';
 const field = 'field tracking-normal normal-case';
 ---
 

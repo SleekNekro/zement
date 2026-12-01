@@ -197,19 +197,26 @@
     letter-spacing: 0.02em;
   }
 
+  /*
+   * Campo de formulario: caja crema clara (crema y blanco a partes iguales) sobre el fondo
+   * oscuro, para que se vea dónde escribir.
+   */
   .field {
-    @apply w-full min-w-0 border-0 border-b border-line-dark bg-transparent py-3 text-paper outline-none;
+    --field-bg: color-mix(in srgb, var(--zm-color-cream) 50%, var(--zm-color-white));
 
+    @apply w-full min-w-0 border px-4 py-3 text-ink outline-none;
+
+    border-color: var(--field-bg);
     font-weight: var(--zm-weight-body);
-    transition: border-color var(--zm-duration-fast) var(--zm-ease);
+    background-color: var(--field-bg);
   }
 
   .field::placeholder {
-    color: color-mix(in srgb, var(--zm-color-paper) 55%, transparent); /* ≥ 4,5:1 sobre oscuro */
+    color: color-mix(in srgb, var(--zm-color-ink) 70%, var(--field-bg)); /* ≥ 4,5:1 */
   }
 
   .field:focus {
-    border-bottom-color: var(--zm-color-sand);
+    border-color: var(--zm-color-gold);
   }
 
   /* Con teclado, el campo activo lleva el anillo de foco del sitio (oro sobre oscuro). */
