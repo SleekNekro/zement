@@ -9,7 +9,7 @@
  *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
  *   inicio de sesión y registro
  *   (templates/customer)
- *   y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
+ *   la etiqueta «Envase» de la ficha (Container), y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
  *
  * Mismo formato que missing.php (iso => dominio sin puntos => [original en inglés => traducción]).
  * Lo aplica setup-settings.php después de missing.php, así que estas mandan.
@@ -49,6 +49,7 @@ return [
             'Menu' => 'Menú',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Envase',
             'Back to %category%' => 'Volver a %category%',
             'Additional information' => 'Información adicional',
         ],
@@ -102,6 +103,7 @@ return [
             'Menu' => 'Menü',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Gebinde',
             'Back to %category%' => 'Zurück zu %category%',
             'Additional information' => 'Weitere Informationen',
         ],
@@ -137,6 +139,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Contenant',
             'Back to %category%' => 'Retour à %category%',
             'Additional information' => 'Informations complémentaires',
         ],
@@ -172,6 +175,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Confezione',
             'Back to %category%' => 'Torna a %category%',
             'Additional information' => 'Informazioni aggiuntive',
         ],
@@ -207,6 +211,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Opakowanie',
             'Back to %category%' => 'Wróć do: %category%',
             'Additional information' => 'Informacje dodatkowe',
         ],
@@ -242,6 +247,7 @@ return [
             'Menu' => 'Meny',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Emballasje',
             'Back to %category%' => 'Tilbake til %category%',
             'Additional information' => 'Mer informasjon',
         ],
@@ -277,6 +283,7 @@ return [
             'Menu' => 'Valikko',
         ],
         'ShopThemeCatalog' => [
+            'Container' => 'Pakkaus',
             'Back to %category%' => 'Takaisin: %category%',
             'Additional information' => 'Lisätietoja',
         ],

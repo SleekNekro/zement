@@ -2,7 +2,8 @@
  * Ficha técnica en PDF del producto: la del idioma de la página y, si se pide (withLanguages),
  * enlaces a las de los demás idiomas. Adjuntos «<clave>-<iso>.pdf» (import-catalog.php).
  *
- * Parámetros: product, withLanguages (bool), buttonClass.
+ * Parámetros: product, withLanguages (bool), buttonClass, variant ('link': enlace discreto bajo
+ * la compra, en vez de botón).
  *}
 {if $product.attachments}
     {assign var='sheetCurrent' value=null}
@@ -21,7 +22,7 @@
     {assign var='sheetTitle' value=$sheetCurrent.name|regex_replace:'/\s*\([A-Z]{2}\)$/':''}
 
     <div class="zm-sheet-download">
-        <a class="btn {$buttonClass|default:'btn-primary'} zm-sheet-download__main"
+        <a class="{if $variant|default:'' == 'link'}zm-sheet-download__link{else}btn {$buttonClass|default:'btn-primary'} zm-sheet-download__main{/if}"
             href="{url entity='attachment' params=['id_attachment' => $sheetCurrent.id_attachment]}"
             aria-label="{l s='Download %attachment_name%' sprintf=['%attachment_name%' => $sheetCurrent.name] d='Shop.Theme.Actions'}"
         >
