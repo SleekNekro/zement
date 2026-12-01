@@ -5,7 +5,10 @@
  * 2. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
  *    todos los productos de la familia y se desliza en horizontal (flechas en la cabecera, que
- *    se desactivan en los extremos; sin JavaScript, la barra de desplazamiento).
+ *    se desactivan en los extremos; sin JavaScript, la barra de desplazamiento). Cada fila va
+ *    en una banda a todo el ancho que alterna papel y piedra (solo colores de la marca);
+ * 3. tras la segunda familia, la banda azul marino «¿Eres profesional?» (o, para una cuenta
+ *    profesional aprobada, el recordatorio de que ve sus precios sin IVA).
  *}
 {if $zementHero}
     <section class="zm-home-hero" aria-labelledby="zm-home-hero-title">
@@ -43,8 +46,10 @@
 {/if}
 
 {if $zementFamilies}
-    {foreach from=$zementFamilies item=family}
+    {assign var=zmBandTones value=['paper', 'stone']}
+    {foreach from=$zementFamilies item=family name=families}
         {if $family.products}
+            <div class="zm-home-band zm-home-band--{$zmBandTones[($smarty.foreach.families.index % 2)]}">
             <section class="zm-home-row container" aria-labelledby="zm-home-row-{$family.id}">
                 <div class="zm-home-row__head">
                     <h2 class="zm-home-row__title" id="zm-home-row-{$family.id}">{$family.name}</h2>
@@ -63,6 +68,22 @@
                 </div>
                 <div class="zm-home-row__track" data-zm-row-track>
                     {include file='catalog/_partials/productlist.tpl' products=$family.products}
+                </div>
+            </section>
+            </div>
+        {/if}
+
+        {if $smarty.foreach.families.iteration == $zementProBandAfter && $zementProBand}
+            <section class="zm-pro-band" aria-labelledby="zm-pro-band-title">
+                <div class="zm-pro-band__inner container">
+                    <div class="zm-pro-band__copy">
+                        <h2 class="zm-pro-band__title" id="zm-pro-band-title">{$zementProBand.title}</h2>
+                        <p class="zm-pro-band__text">{$zementProBand.text}</p>
+                    </div>
+                    <a class="btn zm-btn-light zm-pro-band__cta" href="{$zementProBand.url}">
+                        {$zementProBand.cta}
+                        <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C8;</i>
+                    </a>
                 </div>
             </section>
         {/if}

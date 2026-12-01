@@ -78,6 +78,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Descuento por cantidad',
             'dialogTier' => 'Desde %1$s unidades: %2$s cada una',
             'dialogPallet' => '+ 1 palé (%1$s uds.)',
+            'cartPallet' => 'Precio de palé',
+            'cartPalletFrom' => 'Precio de palé desde %1$s uds.',
         ],
         'en' => [
             'calculator' => 'Calculate the quantity',
@@ -147,6 +149,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Quantity discount',
             'dialogTier' => 'From %1$s units: %2$s each',
             'dialogPallet' => '+ 1 pallet (%1$s units)',
+            'cartPallet' => 'Pallet price',
+            'cartPalletFrom' => 'Pallet price from %1$s units',
         ],
         'de' => [
             'calculator' => 'Menge berechnen',
@@ -216,6 +220,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Mengenrabatt',
             'dialogTier' => 'Ab %1$s Einheiten: je %2$s',
             'dialogPallet' => '+ 1 Palette (%1$s Stk.)',
+            'cartPallet' => 'Palettenpreis',
+            'cartPalletFrom' => 'Palettenpreis ab %1$s Stk.',
         ],
         'fr' => [
             'calculator' => 'Calculez la quantité',
@@ -285,6 +291,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Remise sur quantité',
             'dialogTier' => 'À partir de %1$s unités : %2$s l’unité',
             'dialogPallet' => '+ 1 palette (%1$s unités)',
+            'cartPallet' => 'Prix palette',
+            'cartPalletFrom' => 'Prix palette dès %1$s unités',
         ],
         'it' => [
             'calculator' => 'Calcoli la quantità',
@@ -354,6 +362,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Sconto per quantità',
             'dialogTier' => 'Da %1$s unità: %2$s ciascuna',
             'dialogPallet' => '+ 1 pallet (%1$s pz.)',
+            'cartPallet' => 'Prezzo pallet',
+            'cartPalletFrom' => 'Prezzo pallet da %1$s pz.',
         ],
         'pl' => [
             'calculator' => 'Oblicz ilość',
@@ -423,6 +433,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Rabat ilościowy',
             'dialogTier' => 'Od %1$s szt.: %2$s za sztukę',
             'dialogPallet' => '+ 1 paleta (%1$s szt.)',
+            'cartPallet' => 'Cena paletowa',
+            'cartPalletFrom' => 'Cena paletowa od %1$s szt.',
         ],
         'no' => [
             'calculator' => 'Beregn mengden',
@@ -492,6 +504,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Mengderabatt',
             'dialogTier' => 'Fra %1$s enheter: %2$s per stk.',
             'dialogPallet' => '+ 1 pall (%1$s stk.)',
+            'cartPallet' => 'Pallpris',
+            'cartPalletFrom' => 'Pallpris fra %1$s stk.',
         ],
         'fi' => [
             'calculator' => 'Laske määrä',
@@ -561,6 +575,8 @@ final class ZementCommerceStrings
             'dialogTiers' => 'Määräalennus',
             'dialogTier' => 'Vähintään %1$s kpl: %2$s/kpl',
             'dialogPallet' => '+ 1 lava (%1$s kpl)',
+            'cartPallet' => 'Lavahinta',
+            'cartPalletFrom' => 'Lavahinta vähintään %1$s kpl',
         ],
     ];
 

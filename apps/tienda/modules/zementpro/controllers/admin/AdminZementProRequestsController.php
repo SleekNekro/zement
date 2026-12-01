@@ -320,7 +320,7 @@ class AdminZementProRequestsController extends ModuleAdminController
             : htmlspecialchars($label);
     }
 
-    /** Distribuidor: negocio, dirección y contacto. Candidato: contacto, zona y por qué (resumido). */
+    /** Distribuidor: negocio, dirección y contacto. Candidato: contacto y por qué (resumido). */
     public function detailsLabel(?string $business, array $row): string
     {
         $request = new ZementProRequest((int) $row['id_zementpro_request']);
@@ -333,7 +333,6 @@ class AdminZementProRequestsController extends ModuleAdminController
             $lines[] = htmlspecialchars($request->contact_name) . ' · ' . $this->phoneLink($request->contact_phone);
         }
         if ($request->isCandidate()) {
-            $lines[] = '<small>Zona: ' . htmlspecialchars($request->sales_area) . '</small>';
             $lines[] = '<small>' . htmlspecialchars(Tools::substr((string) $request->motivation, 0, 140))
                 . (Tools::strlen((string) $request->motivation) > 140 ? '…' : '') . '</small>';
         }
@@ -398,7 +397,6 @@ class AdminZementProRequestsController extends ModuleAdminController
             $rows['Persona de contacto'] = htmlspecialchars($request->contact_name) . ' · ' . $this->phoneLink($request->contact_phone);
         }
         if ($request->isCandidate()) {
-            $rows['Zona donde querría vender'] = htmlspecialchars($request->sales_area);
             $rows['Por qué le interesa'] = nl2br(htmlspecialchars((string) $request->motivation));
         }
 

@@ -1,6 +1,7 @@
 {**
- * Carrito lateral (Zement): panel a la derecha con los productos, el envío gratuito, el subtotal
- * y los botones de seguir comprando y tramitar el pedido.
+ * Carrito lateral (Zement): panel a la derecha con los productos (foto sobre blanco, o la firma si
+ * no hay foto; quitar con papelera), el envío gratuito, el subtotal y los botones de finalizar la
+ * compra, ver el carrito y seguir comprando.
  *
  * Es el «modal» del carrito de Hummingbird (data-ps-ref="blockcart-modal"), así que lo abre y lo
  * cierra el propio tema; zement.css lo convierte en panel lateral. Lo pinta
@@ -37,8 +38,10 @@
             {foreach from=$cart.products item=line}
               <li class="zm-cart__item{if isset($added) && $added && $added.id_product == $line.id_product && $added.id_product_attribute == $line.id_product_attribute} zm-cart__item--added{/if}">
                 <a class="zm-cart__media" href="{$line.url}">
-                  {if $line.default_image}
+                  {if $line.default_image && ($line.default_image.small.url|replace:'-default-':'') == $line.default_image.small.url}
                     <img src="{$line.default_image.small.url}" alt="" loading="lazy" width="80" height="80">
+                  {else}
+                    <img class="zm-cart__logo" src="{$urls.theme_assets}img/zement-logo-navy.svg" alt="" width="2034" height="438" loading="lazy">
                   {/if}
                 </a>
                 <div class="zm-cart__info">
@@ -47,8 +50,10 @@
                     <span class="zm-cart__attr">{$property}: {$value}</span>
                   {/foreach}
                   <span class="zm-cart__qty">{$line.quantity} × {$line.price}</span>
-                  <a class="zm-cart__remove" rel="nofollow" href="{$line.remove_from_cart_url}" data-zm-cart-remove>
-                    {l s='Remove' d='Shop.Theme.Actions'}
+                  <a class="zm-cart__remove" rel="nofollow" href="{$line.remove_from_cart_url}" data-zm-cart-remove
+                    aria-label="{l s='Remove %productName% from cart' sprintf=['%productName%' => $line.name] d='Shop.Theme.Checkout'}">
+                    <i class="material-icons" aria-hidden="true">&#xE872;</i>
+                    <span aria-hidden="true">{l s='Remove' d='Shop.Theme.Checkout'}</span>
                   </a>
                 </div>
                 <span class="zm-cart__total">{$line.total}</span>

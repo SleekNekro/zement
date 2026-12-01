@@ -36,7 +36,7 @@
       'zm_pro_contact',
       'zm_pro_phone',
     ],
-    candidate: ['zm_pro_contact', 'zm_pro_phone', 'zm_pro_area', 'zm_pro_reason'],
+    candidate: ['zm_pro_contact', 'zm_pro_phone', 'zm_pro_reason'],
   };
   const extraNames = [...new Set(Object.values(required).flat()), 'zm_pro_business_other'];
 

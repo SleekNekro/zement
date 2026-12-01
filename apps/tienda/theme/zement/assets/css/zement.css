@@ -853,10 +853,15 @@ img[src*='/img/p/'][src*='-default-'] {
   font-size: 0.625rem;
 }
 
-/* Boletín: banda secundaria como las de la web. */
+/*
+ * Boletín: sobre papel (blanco roto), separado del contenido por un filete, para que tras la
+ * última banda de la portada (papel o piedra) no quede otra banda de piedra suelta.
+ */
 .footer__before .ps-emailsubscription {
-  /* Bootstrap pinta .bg-body-tertiary con !important a partir de esta variable: = stone. */
-  --bs-tertiary-bg-rgb: 235, 231, 223;
+  /* Bootstrap pinta .bg-body-tertiary con !important a partir de esta variable: = paper. */
+  --bs-tertiary-bg-rgb: 246, 245, 241;
+
+  border-top: var(--zm-hairline) solid var(--zm-color-line);
 }
 
 .footer__before .ps-emailsubscription .h3 {
@@ -1665,6 +1670,8 @@ img[src*='/img/p/'][src*='-default-'] {
   gap: 0 0.375rem;
   align-items: baseline;
   margin: 0;
+  padding-left: 0.625rem;
+  border-left: 2px solid var(--zm-color-gold);
   color: var(--zm-color-navy);
 }
 
@@ -2286,7 +2293,6 @@ body:has(.zm-subs__shown) .products__count,
     .zm-listing__bar,
     .zm-sheet__stat,
     .zm-system__step,
-    .zm-trust,
     .footer__before
   ) {
   opacity: 0;
@@ -2307,7 +2313,6 @@ body:has(.zm-subs__shown) .products__count,
     .zm-listing__bar,
     .zm-sheet__stat,
     .zm-system__step,
-    .zm-trust,
     .footer__before
   ).is-visible {
   opacity: 1;
@@ -2796,9 +2801,10 @@ body:has(.zm-subs__shown) .products__count,
 }
 
 .zm-cart__media {
-  display: block;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
-  background: var(--zm-color-stone);
+  background: var(--zm-photo-bg);
 }
 
 .zm-cart__media img {
@@ -2828,6 +2834,9 @@ body:has(.zm-subs__shown) .products__count,
 }
 
 .zm-cart__remove {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
   align-self: flex-start;
   margin-top: 0.25rem;
   color: var(--zm-color-muted);
@@ -3446,4 +3455,388 @@ body:has(.zm-subs__shown) .products__count,
 .zm-auth__forgot:focus-visible {
   outline: 2px solid var(--zm-color-navy);
   outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Color con la paleta de la marca (sin colores nuevos): bandas papel y piedra en la portada,
+ * banda azul marino para profesionales, fondo blanco tras las fotos y un filete oro en el
+ * precio. Sin crema: sobre la tienda quedaba amarillento (decisión del 01/12/2026).
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --zm-photo-bg: var(--zm-color-white);
+}
+
+.zm-home-band {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.zm-home-band--paper {
+  background: var(--zm-color-paper);
+}
+
+.zm-home-band--stone {
+  background: var(--zm-color-stone);
+}
+
+.zm-home-band .zm-home-row {
+  margin-bottom: 0;
+}
+
+/* Banda «¿Eres profesional?» (zementhome): azul marino a todo el ancho. */
+.zm-pro-band {
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+.zm-pro-band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zm-pro-band__copy {
+  max-width: 40rem;
+}
+
+.zm-pro-band__title {
+  margin: 0 0 0.5rem;
+  color: var(--zm-color-paper);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+}
+
+.zm-pro-band__text {
+  margin: 0;
+  color: var(--zm-color-sand);
+}
+
+.zm-pro-band__cta {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Tarjetas: foto (o placa) sobre blanco; el filete oro del precio, en .zm-buy__price. */
+.product-miniature__image-container,
+.product-miniature .zm-no-photo {
+  background: var(--zm-photo-bg);
+}
+
+/*
+ * Sobre piedra, el gris secundario no llega a 4,5:1 (4,05): los textos
+ * pequeños que van en esas cajas pasan a tinta.
+ */
+.cart-grid__aside-wrapper :is(.zm-trust__label, .zm-trust__detail, .zm-free-shipping, small),
+.category__header :is(.category__description, .category__description *, .zm-listing__label),
+.zm-cart-empty__text {
+  color: var(--zm-color-ink);
+}
+
+/* Página de familia: cabecera en una banda de piedra a todo el ancho. */
+.category__header {
+  position: relative;
+  isolation: isolate;
+  padding-block: 1.5rem 1.25rem;
+}
+
+.category__header::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  z-index: -1;
+  background: var(--zm-color-stone);
+  content: '';
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Carrito (checkout/_partials/cart-detailed*.tpl): líneas claras, resumen en caja de piedra que
+ * acompaña al bajar y carrito vacío con dos salidas.
+ * ------------------------------------------------------------------------------------------- */
+.cart__list {
+  border-top: var(--zm-hairline) solid var(--zm-color-navy);
+}
+
+.cart__item {
+  border-bottom: var(--zm-hairline) solid var(--zm-color-line);
+}
+
+.zm-line {
+  display: grid;
+  grid-template-areas:
+    'media info info'
+    'media qty total'
+    'media remove remove';
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  padding-block: 1.25rem;
+}
+
+.zm-line__media {
+  display: grid;
+  grid-area: media;
+  place-items: center;
+  align-self: start;
+  aspect-ratio: 1;
+  background: var(--zm-photo-bg);
+}
+
+.zm-line__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.zm-line__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.zm-line__placeholder img,
+.zm-cart__media .zm-cart__logo {
+  width: 70%;
+  height: auto;
+  object-fit: contain;
+}
+
+.zm-line__info {
+  display: grid;
+  grid-area: info;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.zm-line__name {
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.zm-line__attr {
+  color: var(--zm-color-muted);
+  font-size: 0.8125rem;
+}
+
+.zm-line__unit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.375rem;
+  align-items: baseline;
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+}
+
+.zm-line__regular {
+  color: var(--zm-color-muted);
+}
+
+.zm-line__price {
+  color: var(--zm-color-navy);
+  font-weight: var(--zm-weight-ui);
+}
+
+.zm-line__each {
+  color: var(--zm-color-muted);
+  font-size: 0.75rem;
+}
+
+.zm-line__pallet {
+  margin: 0;
+  color: var(--zm-color-muted);
+  font-size: 0.75rem;
+}
+
+.zm-line__pallet--on {
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  border-left: 2px solid var(--zm-color-gold);
+  background: var(--zm-color-stone);
+  color: var(--zm-color-navy);
+  font-weight: var(--zm-weight-ui);
+}
+
+.zm-line__qty {
+  grid-area: qty;
+}
+
+/* Cantidad: el campo con ancho suficiente para cuatro cifras (antes salía cortado). */
+.zm-line__qty .quantity-button__group,
+.zm-cart .quantity-button__group {
+  flex-wrap: nowrap;
+  width: 9rem;
+}
+
+.zm-line__qty .form-control {
+  min-width: 3.25rem;
+  padding-inline: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.zm-line__total {
+  grid-area: total;
+  margin: 0;
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: 1.125rem;
+  font-weight: var(--zm-weight-display-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.zm-line__remove {
+  display: inline-flex;
+  grid-area: remove;
+  gap: 0.25rem;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  color: var(--zm-color-muted);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+/* El clic tiene que llegar al enlace (el tema lo reconoce por él y quita la línea sin recargar). */
+.zm-line__remove > * {
+  pointer-events: none;
+}
+
+.zm-line__remove .material-icons {
+  font-size: 1.25rem;
+}
+
+.zm-line__remove:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .zm-line__remove:hover {
+    color: var(--zm-color-danger);
+  }
+}
+
+@media (width >= 768px) {
+  .zm-line {
+    grid-template-areas: 'media info qty total remove';
+    grid-template-columns: 6rem 1fr auto 7.5rem auto;
+  }
+
+  .zm-line__remove-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Resumen del pedido: caja de piedra que acompaña al bajar en escritorio. */
+.cart-grid__aside-wrapper {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--zm-color-stone);
+}
+
+.cart-grid__aside-wrapper > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.375rem;
+}
+
+/* La barra de confianza ya lleva su filete: fuera la línea suelta del tema. */
+.cart-grid__aside-wrapper > hr {
+  display: none;
+}
+
+.cart-summary__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.375rem;
+}
+
+.cart-summary__total {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: var(--zm-hairline) solid var(--zm-color-navy);
+}
+
+.cart-summary__total .cart-summary__line--bold {
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: 1.25rem;
+}
+
+.cart-summary__actions {
+  margin-top: 1.25rem;
+}
+
+.cart-summary__actions .btn {
+  width: 100%;
+}
+
+@media (width >= 992px) {
+  .cart-grid__aside-wrapper {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+/* Carrito vacío (sus botones ya llevan a la portada: fuera «Continuar comprando»). */
+.js-cart-container:has(.zm-cart-empty) .cart__continue-shopping {
+  display: none;
+}
+
+/* Carrito vacío: estado con dos salidas. */
+.zm-cart-empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: clamp(2rem, 5vw, 3rem);
+  border-top: var(--zm-hairline) solid var(--zm-color-navy);
+  background: var(--zm-color-stone);
+}
+
+.zm-cart-empty__icon {
+  color: var(--zm-color-navy);
+  font-size: 2.5rem;
+}
+
+.zm-cart-empty__title {
+  margin: 0;
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+}
+
+.zm-cart-empty__text {
+  margin: 0;
+}
+
+.zm-cart-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.zm-cart-empty__actions .btn {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Barra de confianza en el carrito y el pedido: siempre visible, sobre la caja de piedra. */
+.cart-grid__aside-wrapper .zm-trust {
+  margin-block: 1.25rem 0;
+}
+
+/* Carrito lateral: icono de la papelera. */
+.zm-cart__remove .material-icons {
+  font-size: 1.125rem;
 }

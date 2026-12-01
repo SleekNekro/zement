@@ -6,7 +6,8 @@
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
  *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
  * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional»,
- *   «Ver carrito» (carrito lateral) y los bloques de inicio de sesión y registro
+ *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
+ *   inicio de sesión y registro
  *   (templates/customer)
  *   y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
  *
@@ -32,6 +33,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Ver carrito',
+            'Your cart is empty' => 'Tu carrito está vacío',
+            'Choose by family or go back to the shop home page.' => 'Elige por familia o vuelve a la portada de la tienda.',
+            'Shop by family' => 'Compra por familia',
+            'Back to the shop' => 'Ir a la portada',
+            'each' => 'cada uno',
+            'Remove' => 'Quitar',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Microcemento & Materials',
@@ -49,6 +56,12 @@ return [
     'en' => [
         'ShopThemeCheckout' => [
             'View cart' => 'View cart',
+            'Your cart is empty' => 'Your cart is empty',
+            'Choose by family or go back to the shop home page.' => 'Choose by family or go back to the shop home page.',
+            'Shop by family' => 'Shop by family',
+            'Back to the shop' => 'Back to the shop',
+            'each' => 'each',
+            'Remove' => 'Remove',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Microcement & Materials',
@@ -73,6 +86,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Warenkorb ansehen',
+            'Your cart is empty' => 'Ihr Warenkorb ist leer',
+            'Choose by family or go back to the shop home page.' => 'Wählen Sie nach Produktfamilie oder kehren Sie zur Startseite des Shops zurück.',
+            'Shop by family' => 'Nach Produktfamilie einkaufen',
+            'Back to the shop' => 'Zur Startseite',
+            'each' => 'je Stück',
+            'Remove' => 'Entfernen',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Mikrozement & Materialien',
@@ -102,6 +121,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Voir le panier',
+            'Your cart is empty' => 'Votre panier est vide',
+            'Choose by family or go back to the shop home page.' => 'Choisissez par famille ou revenez à l’accueil de la boutique.',
+            'Shop by family' => 'Acheter par famille',
+            'Back to the shop' => 'Retour à l’accueil',
+            'each' => 'l’unité',
+            'Remove' => 'Retirer',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Microciment & Matériaux',
@@ -131,6 +156,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Vedi carrello',
+            'Your cart is empty' => 'Il tuo carrello è vuoto',
+            'Choose by family or go back to the shop home page.' => 'Scegli per famiglia o torna alla home del negozio.',
+            'Shop by family' => 'Acquista per famiglia',
+            'Back to the shop' => 'Torna alla home',
+            'each' => 'cad.',
+            'Remove' => 'Rimuovi',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Microcemento & Materiali',
@@ -160,6 +191,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Zobacz koszyk',
+            'Your cart is empty' => 'Twój koszyk jest pusty',
+            'Choose by family or go back to the shop home page.' => 'Wybierz według rodziny lub wróć na stronę główną sklepu.',
+            'Shop by family' => 'Kupuj według rodziny',
+            'Back to the shop' => 'Strona główna sklepu',
+            'each' => 'za szt.',
+            'Remove' => 'Usuń',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Mikrocement & Materiały',
@@ -189,6 +226,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Se handlekurven',
+            'Your cart is empty' => 'Handlekurven din er tom',
+            'Choose by family or go back to the shop home page.' => 'Velg etter familie eller gå tilbake til forsiden av butikken.',
+            'Shop by family' => 'Handle etter familie',
+            'Back to the shop' => 'Til forsiden',
+            'each' => 'per stk.',
+            'Remove' => 'Fjern',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Mikrosement & Materialer',
@@ -218,6 +261,12 @@ return [
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Näytä ostoskori',
+            'Your cart is empty' => 'Ostoskorisi on tyhjä',
+            'Choose by family or go back to the shop home page.' => 'Valitse tuoteperheittäin tai palaa kaupan etusivulle.',
+            'Shop by family' => 'Osta tuoteperheittäin',
+            'Back to the shop' => 'Kaupan etusivulle',
+            'each' => '/kpl',
+            'Remove' => 'Poista',
         ],
         'ShopThemeGlobal' => [
             'Microcement & Materials' => 'Mikrosementti & Materiaalit',

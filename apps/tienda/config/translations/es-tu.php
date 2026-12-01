@@ -97,6 +97,7 @@ return [
         'You must wait for confirmation before returning any merchandise.' => 'Espera nuestra confirmación antes de devolver la mercancía.',
     ],
     'ShopThemeActions' => [
+        'Checkout' => 'Finalizar compra',
         'Create your account' => 'Crea tu cuenta',
         'Delete your delivery address' => 'Eliminar tu dirección de entrega',
         'Delete your invoice address' => 'Eliminar tu dirección de facturación',

@@ -66,6 +66,15 @@
             }
         });
         document.addEventListener('click', function (event) {
+            // «Compra por familia» fuera de la cabecera (p. ej. el carrito vacío): abre este menú.
+            var opener = event.target instanceof Element && event.target.closest('[data-zm-open-shop-menu]');
+            if (opener) {
+                event.preventDefault();
+                menu.open = true;
+                window.scrollTo({ top: 0 });
+                toggle.focus();
+                return;
+            }
             if (menu.open && !menu.contains(event.target)) {
                 menu.open = false;
             }

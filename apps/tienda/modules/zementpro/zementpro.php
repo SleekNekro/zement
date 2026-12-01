@@ -17,7 +17,7 @@
  * - Distribuidor (−40 %): además, tipo de negocio, dirección de la tienda o almacén y persona de
  *   contacto con teléfono, obligatorios, para poder comprobar el negocio.
  * - «Quiero ser distribuidor de Zement» (tipo candidate): solicitud comercial aparte que no activa
- *   ninguna tarifa ni grupo (contacto, zona y por qué le interesa). El NIF pasa por VIES solo como
+ *   ninguna tarifa ni grupo (contacto y por qué le interesa). El NIF pasa por VIES solo como
  *   dato informativo. En el panel se marca como contestada o descartada, con nota interna.
  * - Cada alta profesional queda como solicitud en revisión; el cliente compra con precios públicos
  *   hasta que se aprueba. Aviso por correo a la tienda (PS_SHOP_EMAIL).
@@ -72,7 +72,6 @@ class ZementPro extends Module
         'zm_pro_phone' => 'contact_phone',
     ];
     private const CANDIDATE_FIELDS = [
-        'zm_pro_area' => 'sales_area',
         'zm_pro_reason' => 'motivation',
     ];
 
@@ -84,7 +83,6 @@ class ZementPro extends Module
         'zm_pro_city' => 64,
         'zm_pro_contact' => 100,
         'zm_pro_phone' => 32,
-        'zm_pro_area' => 255,
         'zm_pro_reason' => 1000,
     ];
 
@@ -230,7 +228,7 @@ class ZementPro extends Module
 
     /**
      * Datos del distribuidor (negocio y dirección), contacto (distribuidor y candidato) y solicitud
-     * para ser distribuidor (zona y por qué). No son «required» para el núcleo: dependen del tipo y
+     * para ser distribuidor (por qué le interesa). No son «required» para el núcleo: dependen del tipo y
      * los exige validateCustomerFormFields. El tema hijo los agrupa en bloques con su explicación.
      *
      * @param array<string, string> $strings
@@ -272,8 +270,6 @@ class ZementPro extends Module
             $country->addAvailableValue($iso, $name);
         }
 
-        $area = $text('zm_pro_area', $strings['area']);
-        $area->setAvailableValues(['comment' => $strings['areaHelp']]);
         $reason = $text('zm_pro_reason', $strings['reason'], '', 'textarea');
         $reason->setAvailableValues(['rows' => 4]);
 
@@ -286,7 +282,6 @@ class ZementPro extends Module
             $country,
             $text('zm_pro_contact', $strings['contact'], 'name'),
             $text('zm_pro_phone', $strings['phone'], 'tel', 'tel'),
-            $area,
             $reason,
         ];
 
@@ -340,7 +335,7 @@ class ZementPro extends Module
     /**
      * Si se marca «Soy profesional», el tipo, la razón social y el número fiscal son obligatorios.
      * Los dos últimos son campos del núcleo: el error se muestra en el tipo, que es de este módulo.
-     * El distribuidor necesita además negocio, dirección y contacto; el candidato, contacto, zona
+     * El distribuidor necesita además negocio, dirección y contacto; el candidato, contacto
      * y por qué (self::extraErrors).
      *
      * @param array{fields: FormField[]} $params
@@ -447,9 +442,6 @@ class ZementPro extends Module
         }
 
         if ($type === ZementProRequest::CANDIDATE) {
-            if ($missing('zm_pro_area') || $tooLong('zm_pro_area')) {
-                $errors['zm_pro_area'] = 'errorArea';
-            }
             if ($missing('zm_pro_reason') || $tooLong('zm_pro_reason')) {
                 $errors['zm_pro_reason'] = 'errorReason';
             }
@@ -937,7 +929,6 @@ class ZementPro extends Module
             $lines[] = 'Persona de contacto: ' . $request->contact_name . ' · ' . $request->contact_phone;
         }
         if ($request->isCandidate()) {
-            $lines[] = 'Zona donde querría vender: ' . $request->sales_area;
             $lines[] = 'Por qué le interesa: ' . $request->motivation;
         }
 

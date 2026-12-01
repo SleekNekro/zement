@@ -56,6 +56,7 @@ class ZementCommerce extends Module
         'displayZementListingTools',
         'displayZementCardBuy',
         'displayProductActions',
+        'displayCartExtraProductInfo',
         'actionFrontControllerInitBefore',
         'actionFrontControllerSetVariables',
         'actionApplyCartRule',
@@ -166,6 +167,48 @@ class ZementCommerce extends Module
         }
 
         return ['subfamilyUrls' => $urls, 'subfamilyFilter' => $filter];
+    }
+
+    /**
+     * Carrito: en cada línea, «Precio de palé» si la cantidad llega al tramo de palé (el último
+     * descuento por cantidad del envase para el grupo del cliente) o, si no llega, desde cuántas
+     * unidades se aplica.
+     */
+    public function hookDisplayCartExtraProductInfo(array $params): string
+    {
+        $line = $params['product'] ?? null;
+        if (!$line) {
+            return '';
+        }
+        $productId = (int) $line['id_product'];
+        $attributeId = (int) ($line['id_product_attribute'] ?? 0);
+        $context = $this->context;
+        $groupId = (int) ($context->customer->id_default_group ?? Configuration::get('PS_UNIDENTIFIED_GROUP'));
+        $countryId = (int) ($context->country->id ?? Configuration::get('PS_COUNTRY_DEFAULT'));
+        $discounts = SpecificPrice::getQuantityDiscounts(
+            $productId,
+            (int) $context->shop->id,
+            (int) $context->currency->id,
+            $countryId,
+            $groupId,
+            $attributeId ?: null,
+            false,
+            (int) ($context->customer->id ?? 0)
+        ) ?: [];
+        $pallet = 0;
+        foreach ($discounts as $discount) {
+            $pallet = max($pallet, (int) $discount['from_quantity']);
+        }
+        if ($pallet < 2) {
+            return '';
+        }
+
+        $strings = ZementCommerceStrings::forLanguage($context->language->iso_code);
+        $isPallet = (int) $line['quantity'] >= $pallet;
+        $text = $isPallet ? $strings['cartPallet'] : sprintf($strings['cartPalletFrom'], $pallet);
+
+        return '<p class="zm-line__pallet' . ($isPallet ? ' zm-line__pallet--on' : '') . '">'
+            . htmlspecialchars($text, ENT_QUOTES) . '</p>';
     }
 
     /** Cupones de porcentaje: completan la línea hasta su porcentaje, sin sumarse a la tarifa. */

@@ -60,7 +60,7 @@
     {$zmProGroups = [
         'distributor' => ['zm_pro_business', 'zm_pro_business_other', 'zm_pro_street', 'zm_pro_postcode', 'zm_pro_city', 'zm_pro_country'],
         'contact' => ['zm_pro_contact', 'zm_pro_phone'],
-        'candidate' => ['zm_pro_area', 'zm_pro_reason']
+        'candidate' => ['zm_pro_reason']
     ]}
     {$zmProGroupFor = ['distributor' => 'distributor', 'contact' => 'distributor candidate', 'candidate' => 'candidate']}
     {$zmProExtra = array_merge($zmProGroups.distributor, $zmProGroups.contact, $zmProGroups.candidate)}
@@ -92,7 +92,7 @@
     </fieldset>
 
     {if $zmHasPro}
-        <fieldset class="zm-form-section zm-form-section--pro">
+        <fieldset class="zm-form-section zm-form-section--pro" id="zm-pro">
             <legend class="zm-form-section__title">{l s='Professional account' d='Shop.Theme.Customeraccount'}</legend>
             <p class="zm-form-section__intro">{l s='Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' d='Shop.Theme.Customeraccount'}</p>
             {foreach from=$formFields item="field"}

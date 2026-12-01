@@ -9,7 +9,7 @@
  * contacto con teléfono, para poder comprobar el negocio.
  *
  * «Quiero ser distribuidor» (type candidate): solicitud comercial que NO activa ninguna tarifa ni
- * grupo. Lleva contacto, zona donde querría vender y por qué le interesa. Estados: pending,
+ * grupo. Lleva contacto y por qué le interesa (sin zona de venta: Zement no da zonas). Estados: pending,
  * answered (contestada) o dismissed (descartada), con nota interna opcional.
  *
  * Verificación (al pedirla): el NIF-IVA se consulta en VIES. `verification` dice cómo se puede

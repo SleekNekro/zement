@@ -57,7 +57,7 @@ Puntos para la asesoría:
 
 Párrafo propuesto para añadir a continuación (distribuidores y solicitudes para serlo):
 
-> **Distribuidores y solicitudes de distribución.** Si pides una cuenta de distribuidor, te pedimos además el tipo de negocio, la dirección de tu tienda o almacén y una persona de contacto con su teléfono, para comprobar que tu negocio existe antes de activar la tarifa. Si nos pides ser distribuidor de Zement, te pedimos una persona de contacto con su teléfono, la zona donde te gustaría vender y por qué te interesa, para estudiar tu solicitud y contestarte; esta solicitud no activa ninguna tarifa. Podemos añadir una nota interna sobre la respuesta. Base jurídica: medidas precontractuales a petición tuya. Conservamos estos datos mientras tengas cuenta profesional o, en una solicitud de distribución, mientras estudiamos y contestamos tu solicitud.
+> **Distribuidores y solicitudes de distribución.** Si pides una cuenta de distribuidor, te pedimos además el tipo de negocio, la dirección de tu tienda o almacén y una persona de contacto con su teléfono, para comprobar que tu negocio existe antes de activar la tarifa. Si nos pides ser distribuidor de Zement, te pedimos una persona de contacto con su teléfono y por qué te interesa, para estudiar tu solicitud y contestarte; esta solicitud no activa ninguna tarifa. Podemos añadir una nota interna sobre la respuesta. Base jurídica: medidas precontractuales a petición tuya. Conservamos estos datos mientras tengas cuenta profesional o, en una solicitud de distribución, mientras estudiamos y contestamos tu solicitud.
 
 Puntos para la asesoría (distribuidores):
 

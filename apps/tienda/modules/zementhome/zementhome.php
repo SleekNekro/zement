@@ -70,6 +70,24 @@ class ZementHome extends Module
         'fi' => ['title' => 'Osta tuoteperheittäin', 'one' => '1 tuote', 'many' => '%d tuotetta'],
     ];
 
+    /**
+     * Banda «¿Eres profesional?» de la portada (tras la segunda familia), en los 8 idiomas. Sin
+     * cifras de descuento: son internas. A una cuenta profesional ya aprobada no se le muestra.
+     */
+    private const PRO_BAND = [
+        'es' => ['title' => '¿Eres profesional?', 'text' => 'Aplicadores y distribuidores: pide tu alta y, cuando la aprobemos, verás tu tarifa sin IVA en toda la tienda.', 'cta' => 'Pedir el alta profesional'],
+        'en' => ['title' => 'Are you a professional?', 'text' => 'Applicators and distributors: request your account and, once we approve it, you will see your price list excluding VAT across the shop.', 'cta' => 'Request a professional account'],
+        'de' => ['title' => 'Sind Sie Profi?', 'text' => 'Verarbeiter und Händler: Beantragen Sie Ihren Zugang – nach unserer Freigabe sehen Sie Ihre Preise ohne MwSt. im gesamten Shop.', 'cta' => 'Profi-Zugang beantragen'],
+        'fr' => ['title' => 'Vous êtes professionnel ?', 'text' => 'Applicateurs et distributeurs : demandez votre accès ; une fois validé, vous verrez vos prix HT dans toute la boutique.', 'cta' => 'Demander un accès professionnel'],
+        'it' => ['title' => 'Sei un professionista?', 'text' => 'Applicatori e distributori: richiedi l’accesso e, una volta approvato, vedrai i tuoi prezzi IVA esclusa in tutto il negozio.', 'cta' => 'Richiedi l’accesso professionale'],
+        'pl' => ['title' => 'Jesteś profesjonalistą?', 'text' => 'Wykonawcy i dystrybutorzy: złóż wniosek, a po jego zatwierdzeniu zobaczysz swoje ceny netto w całym sklepie.', 'cta' => 'Poproś o dostęp profesjonalny'],
+        'no' => ['title' => 'Er du profesjonell?', 'text' => 'Applikatører og forhandlere: be om tilgang, så ser du prisene dine uten mva. i hele butikken når vi har godkjent den.', 'cta' => 'Be om profesjonell tilgang'],
+        'fi' => ['title' => 'Oletko ammattilainen?', 'text' => 'Asentajat ja jälleenmyyjät: hae ammattilaistiliä – kun hyväksymme sen, näet hintasi ilman arvonlisäveroa koko kaupassa.', 'cta' => 'Hae ammattilaistiliä'],
+    ];
+
+    /** Tras cuántas familias va la banda «¿Eres profesional?» en la portada. */
+    private const PRO_BAND_AFTER = 2;
+
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
 
     private const MENU_TEMPLATE = 'module:zementhome/views/templates/hook/family-menu.tpl';
@@ -120,7 +138,9 @@ class ZementHome extends Module
      */
     public function hookDisplayHome(): string
     {
-        $cacheId = $this->getCacheId('zementhome');
+        // La banda profesional cambia si el cliente ya es profesional: caché aparte.
+        $isPro = $this->isProCustomer();
+        $cacheId = $this->getCacheId('zementhome|' . ($isPro ? 'pro' : 'public'));
 
         if (!$this->isCached(self::TEMPLATE, $cacheId)) {
             $families = $this->getFamilies((int) $this->context->language->id);
@@ -131,6 +151,8 @@ class ZementHome extends Module
 
             $this->context->smarty->assign([
                 'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
+                'zementProBand' => $this->proBand($isPro),
+                'zementProBandAfter' => self::PRO_BAND_AFTER,
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
                     'title' => $strings['title'],
@@ -148,6 +170,35 @@ class ZementHome extends Module
         }
 
         return $this->fetch(self::TEMPLATE, $cacheId);
+    }
+
+    /** Cliente con sesión en un grupo profesional (ZEMENT_PRO_GROUPS, módulo zementpro). */
+    private function isProCustomer(): bool
+    {
+        $customer = $this->context->customer;
+        if (!$customer || !$customer->isLogged()) {
+            return false;
+        }
+        $groups = array_map('intval', json_decode((string) Configuration::get('ZEMENT_PRO_GROUPS'), true) ?: []);
+
+        return in_array((int) $customer->id_default_group, $groups, true);
+    }
+
+    /**
+     * Banda «¿Eres profesional?»: al público, el alta con «Soy profesional» ya marcado. A quien ya
+     * tiene cuenta profesional aprobada no se le muestra.
+     *
+     * @return array{title: string, text: string, cta: string, url: string}|null
+     */
+    private function proBand(bool $isPro): ?array
+    {
+        if ($isPro) {
+            return null;
+        }
+        $strings = self::PRO_BAND[$this->context->language->iso_code] ?? self::PRO_BAND['en'];
+        $link = $this->context->link;
+
+        return ['title' => $strings['title'], 'text' => $strings['text'], 'cta' => $strings['cta'], 'url' => $link->getPageLink('registration', null, null, ['zm_pro' => 1]) . '#zm-pro'];
     }
 
     /**
