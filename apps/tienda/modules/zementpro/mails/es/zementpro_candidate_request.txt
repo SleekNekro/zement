@@ -1,0 +1,12 @@
+Alguien quiere ser distribuidor de Zement. No activa ninguna tarifa: contéstale tú y márcala en el panel como contestada o descartada.
+
+Razón social: {company}
+CIF / NIF-IVA: {vat}
+Contacto: {firstname} {lastname}
+Correo: {email}
+Idioma: {language}
+Web o redes: {website}
+Verificación: {verification}
+{details}
+
+Revísala en el panel: Clientes → Solicitudes profesionales.

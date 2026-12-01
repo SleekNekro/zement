@@ -1,0 +1,11 @@
+Hei {firstname},
+
+olemme saaneet hakemuksesi Zement-jälleenmyyjäksi. Luemme sen huolella ja kirjoitamme sinulle tähän osoitteeseen kertoaksemme, miten teemme yhteistyötä jälleenmyyjien kanssa.
+
+Tilisi toimii kuten ennenkin: sillä välin voit ostaa kaupasta julkisin hinnoin.
+
+Jos haluat kertoa meille jotain muuta, kirjoita osoitteeseen {contact_email}.
+
+Siirry kauppaan: {shop_url}
+
+Zement

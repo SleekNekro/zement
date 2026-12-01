@@ -1,0 +1,11 @@
+Hi {firstname},
+
+We have received your application to become a Zement distributor. We will read it carefully and write to you at this address to talk about how we work with distributors.
+
+Your account works as usual: in the meantime, you can buy in the shop at public prices.
+
+If you would like to tell us anything else, write to {contact_email}.
+
+Go to the shop: {shop_url}
+
+Zement

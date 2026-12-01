@@ -1,0 +1,11 @@
+Dzień dobry {firstname},
+
+otrzymaliśmy wniosek o zostanie dystrybutorem Zement. Uważnie go przeczytamy i napiszemy na ten adres, aby opowiedzieć, jak współpracujemy z dystrybutorami.
+
+Konto działa jak dotąd: w tym czasie można kupować w sklepie po cenach detalicznych.
+
+Jeśli chcą Państwo coś dodać, prosimy pisać na adres {contact_email}.
+
+Przejdź do sklepu: {shop_url}
+
+Zement

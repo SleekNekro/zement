@@ -1,0 +1,11 @@
+Hei {firstname},
+
+vi har mottatt søknaden din om å bli Zement-forhandler. Vi leser den nøye og skriver til deg på denne adressen for å fortelle hvordan vi jobber med forhandlere.
+
+Kontoen din fungerer som vanlig: i mellomtiden kan du handle i butikken til ordinære priser.
+
+Vil du fortelle oss noe mer, skriv til {contact_email}.
+
+Til butikken: {shop_url}
+
+Zement
