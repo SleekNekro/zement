@@ -52,6 +52,7 @@ class ZementCommerce extends Module
         'displayZementNoPhoto',
         'displayZementListingTools',
         'displayZementCardBuy',
+        'displayProductActions',
         'actionApplyCartRule',
         'actionGetCartRuleContextualValue',
     ];
@@ -84,6 +85,28 @@ class ZementCommerce extends Module
     public function install(): bool
     {
         return parent::install() && $this->registerHook(self::HOOKS);
+    }
+
+    /**
+     * Ficha: «+ 1 palé» junto al botón de compra, si el envase elegido tiene tramo de palé (el
+     * último descuento por cantidad). Va dentro del bloque de compra, que PrestaShop vuelve a
+     * pintar al cambiar de envase. Lo maneja views/js/pallet.js.
+     */
+    public function hookDisplayProductActions(array $params): string
+    {
+        $product = $params['product'] ?? null;
+        $discounts = $product['quantity_discounts'] ?? [];
+        $pallet = 0;
+        foreach ($discounts as $discount) {
+            $pallet = max($pallet, (int) ($discount['quantity'] ?? $discount['from_quantity'] ?? 0));
+        }
+        if ($pallet < 2) {
+            return '';
+        }
+        $label = sprintf(ZementCommerceStrings::forLanguage($this->context->language->iso_code)['dialogPallet'], $pallet);
+
+        return '<button type="button" class="zm-qty__pallet zm-pallet" data-zm-pallet="' . $pallet . '">'
+            . htmlspecialchars($label, ENT_QUOTES) . '</button>';
     }
 
     /** Cupones de porcentaje: completan la línea hasta su porcentaje, sin sumarse a la tarifa. */
@@ -154,6 +177,11 @@ class ZementCommerce extends Module
             $this->context->controller->registerJavascript(
                 'zementcommerce-calculator',
                 'modules/' . $this->name . '/views/js/calculator.js',
+                ['position' => 'bottom', 'priority' => 200]
+            );
+            $this->context->controller->registerJavascript(
+                'zementcommerce-pallet',
+                'modules/' . $this->name . '/views/js/pallet.js',
                 ['position' => 'bottom', 'priority' => 200]
             );
         }
@@ -520,6 +548,7 @@ class ZementCommerce extends Module
                         'close' => $strings['dialogClose'],
                         'tiers' => $strings['dialogTiers'],
                         'tier' => $strings['dialogTier'],
+                        'pallet' => $strings['dialogPallet'],
                         'calculator' => $strings['calculator'],
                     ],
                     'formats' => array_map(fn (array $format): array => [

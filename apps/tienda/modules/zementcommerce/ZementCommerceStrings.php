@@ -76,6 +76,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Cerrar',
             'dialogTiers' => 'Descuento por cantidad',
             'dialogTier' => 'Desde %1$s unidades: %2$s cada una',
+            'dialogPallet' => '+ 1 palé (%1$s uds.)',
         ],
         'en' => [
             'calculator' => 'Calculate the quantity',
@@ -143,6 +144,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Close',
             'dialogTiers' => 'Quantity discount',
             'dialogTier' => 'From %1$s units: %2$s each',
+            'dialogPallet' => '+ 1 pallet (%1$s units)',
         ],
         'de' => [
             'calculator' => 'Menge berechnen',
@@ -210,6 +212,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Schließen',
             'dialogTiers' => 'Mengenrabatt',
             'dialogTier' => 'Ab %1$s Einheiten: je %2$s',
+            'dialogPallet' => '+ 1 Palette (%1$s Stk.)',
         ],
         'fr' => [
             'calculator' => 'Calculez la quantité',
@@ -277,6 +280,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Fermer',
             'dialogTiers' => 'Remise sur quantité',
             'dialogTier' => 'À partir de %1$s unités : %2$s l’unité',
+            'dialogPallet' => '+ 1 palette (%1$s unités)',
         ],
         'it' => [
             'calculator' => 'Calcoli la quantità',
@@ -344,6 +348,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Chiudi',
             'dialogTiers' => 'Sconto per quantità',
             'dialogTier' => 'Da %1$s unità: %2$s ciascuna',
+            'dialogPallet' => '+ 1 pallet (%1$s pz.)',
         ],
         'pl' => [
             'calculator' => 'Oblicz ilość',
@@ -411,6 +416,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Zamknij',
             'dialogTiers' => 'Rabat ilościowy',
             'dialogTier' => 'Od %1$s szt.: %2$s za sztukę',
+            'dialogPallet' => '+ 1 paleta (%1$s szt.)',
         ],
         'no' => [
             'calculator' => 'Beregn mengden',
@@ -478,6 +484,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Lukk',
             'dialogTiers' => 'Mengderabatt',
             'dialogTier' => 'Fra %1$s enheter: %2$s per stk.',
+            'dialogPallet' => '+ 1 pall (%1$s stk.)',
         ],
         'fi' => [
             'calculator' => 'Laske määrä',
@@ -545,6 +552,7 @@ final class ZementCommerceStrings
             'dialogClose' => 'Sulje',
             'dialogTiers' => 'Määräalennus',
             'dialogTier' => 'Vähintään %1$s kpl: %2$s/kpl',
+            'dialogPallet' => '+ 1 lava (%1$s kpl)',
         ],
     ];
 

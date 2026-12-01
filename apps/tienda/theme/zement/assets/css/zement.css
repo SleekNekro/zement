@@ -3064,6 +3064,31 @@ button.zm-buy__format {
   appearance: none;
 }
 
+/* «+ 1 palé»: sube la cantidad al siguiente palé completo (solo envases con tramo de palé). */
+.zm-qty__pallet {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: var(--zm-hairline) dashed var(--zm-color-navy);
+  color: var(--zm-color-navy);
+  font-size: 0.8125rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: var(--zm-tracking-label);
+  text-transform: uppercase;
+  background: transparent;
+}
+
+.zm-qty__pallet[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .zm-qty__pallet:hover {
+    background: var(--zm-color-stone);
+  }
+}
+
+.zm-qty__pallet:focus-visible,
 .zm-qty__step:focus-visible,
 .zm-qty__input:focus-visible,
 .zm-qty__close:focus-visible,

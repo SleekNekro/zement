@@ -4,6 +4,7 @@
  * para elegir envase y cantidad, con el precio por unidad (según los descuentos por cantidad de
  * la ficha) y el total. Al confirmar, se rellena el formulario de la tarjeta y se añade por el
  * flujo normal de PrestaShop (aviso y carrito lateral). Sin JavaScript, la tarjeta añade 1 envase.
+ * Si el envase tiene tramo de palé, «+ 1 palé» sube la cantidad al siguiente palé completo.
  */
 (() => {
   const CARD_FORM = '[data-zm-buy-dialog]';
@@ -43,6 +44,7 @@
           </button>
         </div>
       </div>
+      <button type="button" class="zm-qty__pallet" data-zm-qty-pallet hidden></button>
       <div class="zm-qty__tiers" data-zm-qty-tiers-wrap hidden>
         <p class="zm-qty__label" data-zm-qty-text="tiers"></p>
         <ul class="zm-qty__tier-list" data-zm-qty-tiers></ul>
@@ -74,6 +76,9 @@
       format.tiers[0].price,
     );
 
+  // Unidades de un palé: el último tramo de descuento por cantidad (el único que da la tarifa).
+  const palletSize = (format) => (format.tiers.length > 1 ? format.tiers.at(-1).qty : 0);
+
   const currentQuantity = () => {
     const value = Number.parseInt(input.value, 10);
     return Number.isFinite(value) && value >= state.data.min ? value : state.data.min;
@@ -85,6 +90,11 @@
     const unit = unitPrice(format, quantity);
     $('[data-zm-qty-unit]').textContent = money.format(unit);
     $('[data-zm-qty-total]').textContent = money.format(Math.round(unit * quantity * 100) / 100);
+
+    const pallet = palletSize(format);
+    const palletButton = $('[data-zm-qty-pallet]');
+    palletButton.hidden = pallet === 0;
+    palletButton.textContent = fill(state.data.strings.pallet ?? '', String(pallet));
 
     const tiers = format.tiers.slice(1);
     $('[data-zm-qty-tiers-wrap]').hidden = tiers.length === 0;
@@ -181,6 +191,12 @@
       render();
     });
   }
+
+  $('[data-zm-qty-pallet]').addEventListener('click', () => {
+    const pallet = palletSize(state.data.formats[state.formatIndex]);
+    input.value = String((Math.floor(currentQuantity() / pallet) + 1) * pallet);
+    render();
+  });
 
   input.addEventListener('input', render);
   input.addEventListener('change', () => {
