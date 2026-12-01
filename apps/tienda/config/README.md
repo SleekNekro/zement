@@ -85,7 +85,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - **Búsqueda:** exacta (`PS_SEARCH_FUZZY = 0`).
 - `pnpm tienda:settings` copia toda la carpeta `apps/tienda/config` al contenedor (el script lee `translations/`).
 - Portada (`zementhome` 0.3.0), al estilo de una tienda clásica:
-  - Contenido: bloque principal compacto, accesos a las familias y una fila de 4 productos por familia, con las miniaturas del tema.
+  - Contenido: bloque principal compacto y una fila de productos por familia para cuatro familias, con la tarjeta de escaparate. Orden de las filas: Microcemento, Imprimaciones y Barnices y tapaporos primero (`ZementHome::HOME_FIRST`), después las demás en el orden del catálogo; el menú «Compra por familia» mantiene el orden del catálogo.
   - Caché: por idioma. `pnpm tienda:home` registra los ganchos que la vacían.
 - Correo de la tienda: info@zement.es (`config/company.php`) como remitente, contacto «Servicio al cliente» y destino de los avisos (solicitudes profesionales). Para que los correos salgan de verdad hay que configurar el SMTP de ese buzón en el panel: Parámetros avanzados → Correo electrónico.
 

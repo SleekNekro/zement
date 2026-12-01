@@ -2,7 +2,8 @@
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
  *    debajo, una franja de pruebas (fichas, normas, sistema por capas y asesoramiento);
- * 2. una fila de productos de cada una de las cuatro primeras familias (el resto, en el menú),
+ * 2. una fila de productos de cuatro familias: Microcemento, Imprimaciones y Barnices primero
+ *    (ZementHome::HOME_FIRST) y después las demás en el orden del catálogo (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
  *    todos los productos de la familia y se desliza en horizontal (flechas en la cabecera, que
  *    se desactivan en los extremos; sin JavaScript, la barra de desplazamiento). Cada fila va
