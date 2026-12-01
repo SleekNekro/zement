@@ -27,7 +27,7 @@
     '.zm-projects__list > li',
     '.zm-home-row__head',
     '.products > *',
-    '.zm-listing__bar',
+    '.zm-toolbar',
     '.zm-sheet__stat',
     '.zm-system__step',
     '.zm-trust',

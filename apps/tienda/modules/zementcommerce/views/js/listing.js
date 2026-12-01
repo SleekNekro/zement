@@ -1,6 +1,8 @@
 /**
- * Listado de una familia (módulo zementcommerce, plantilla listing.tpl): filtros rápidos por capa
- * y tipo, contador «4 de 12 productos» y cambio entre tarjetas y tabla, sin recargar la página.
+ * Listado de una familia (módulo zementcommerce, plantilla listing.tpl): una sola barra con los
+ * filtros rápidos por capa y tipo, el contador («11 productos» / «4 de 11 productos», en el
+ * elemento data-zm-count del tema), el orden y el cambio entre tarjetas y tabla, sin recargar.
+ * En móvil los filtros se pliegan en «Filtrar (n)» (un <details>, abierto en escritorio).
  * La gama (subfamilia) es otro filtro: sus enlaces (`data-zm-sub`, plantilla subcategories.tpl del
  * tema) llevan a `?sub=<clave>`, que el servidor ya pinta filtrado; aquí se filtra sin recargar y
  * se actualizan la dirección (para compartirla) y el título.
@@ -31,6 +33,9 @@
   const subs = document.querySelector('[data-zm-subs]');
   const subLinks = subs ? [...subs.querySelectorAll('[data-zm-sub]')] : [];
   const cardList = () => document.getElementById('js-product-list');
+  const filtersBox = root.querySelector('[data-zm-filters]');
+  const filtersCount = root.querySelector('[data-zm-filters-count]');
+  const mobile = window.matchMedia('(width < 768px)');
 
   /** Entrada escalonada de lo que vuelve a verse (estilo .zm-enter del tema, solo con movimiento). */
   const enter = (elements) => {
@@ -78,10 +83,18 @@
           .replace('%2$s', String(index.length))
       : '';
     empty.hidden = visible.size > 0;
-    // Con un filtro activo manda «N de M productos»: se oculta el «Hay M productos» del tema.
-    const total = document.querySelector('.products__count');
-    if (total) {
-      total.hidden = active;
+
+    // Un solo contador: el del tema (se vuelve a pintar al ordenar, por eso se busca cada vez).
+    const count = document.querySelector('[data-zm-count]');
+    if (count) {
+      count.textContent = active ? status.textContent : count.getAttribute('data-zm-total');
+    }
+
+    // «Filtrar (n)»: filtros de la barra activos (la gama va aparte, en la cabecera).
+    if (filtersCount) {
+      const used = Object.entries(filters).filter(([field, value]) => field !== 'sub' && value);
+      filtersCount.textContent = used.length ? `(${used.length})` : '';
+      filtersCount.hidden = used.length === 0;
     }
   };
 
@@ -172,12 +185,26 @@
   if (subs) {
     filters.sub = subs.getAttribute('data-zm-active') ?? '';
     subs.querySelector('[data-zm-sub-style]')?.remove();
-    subs.querySelector('[data-zm-sub-shown]')?.remove();
     apply();
   }
 
   for (const element of root.querySelectorAll('[data-zm-js]')) {
     element.hidden = false;
+  }
+
+  // Filtros plegados en móvil, siempre abiertos en escritorio; Escape los pliega.
+  if (filtersBox) {
+    const syncFilters = () => {
+      filtersBox.open = !mobile.matches;
+    };
+    syncFilters();
+    mobile.addEventListener('change', syncFilters);
+    filtersBox.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobile.matches && filtersBox.open) {
+        filtersBox.open = false;
+        filtersBox.querySelector('summary')?.focus();
+      }
+    });
   }
 
   let saved = 'cards';
