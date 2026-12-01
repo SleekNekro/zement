@@ -5,8 +5,9 @@
  *
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
  *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
- * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional» y
- *   «Ver carrito» (carrito lateral)
+ * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional»,
+ *   «Ver carrito» (carrito lateral) y los bloques de inicio de sesión y registro
+ *   (templates/customer)
  *   y el lema del pie (el de la web: apps/web/src/i18n → brand.tagline).
  *
  * Mismo formato que missing.php (iso => dominio sin puntos => [original en inglés => traducción]).
@@ -17,6 +18,18 @@ declare(strict_types=1);
 
 return [
     'es' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Tus datos',
+            'Account access' => 'Acceso a tu cuenta',
+            'Professional account' => 'Cuenta profesional',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Opcional, para aplicadores y distribuidores: pide tu tarifa y verás tus precios sin IVA.',
+            'Newsletter and privacy' => 'Boletín y privacidad',
+            'No account yet?' => '¿Aún no tienes cuenta?',
+            'With your account you can:' => 'Con tu cuenta puedes:',
+            'Follow your orders' => 'Seguir tus pedidos',
+            'Save your delivery and billing addresses' => 'Guardar tus direcciones de envío y facturación',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'Si eres profesional, pedir tu tarifa sin IVA',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Ver carrito',
         ],
@@ -46,6 +59,18 @@ return [
         ],
     ],
     'de' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Ihre Daten',
+            'Account access' => 'Kontozugang',
+            'Professional account' => 'Geschäftskonto',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Optional, für Verarbeiter und Händler: Fordern Sie Ihre Konditionen an und sehen Sie Ihre Preise ohne MwSt.',
+            'Newsletter and privacy' => 'Newsletter und Datenschutz',
+            'No account yet?' => 'Noch kein Konto?',
+            'With your account you can:' => 'Mit Ihrem Konto können Sie:',
+            'Follow your orders' => 'Ihre Bestellungen verfolgen',
+            'Save your delivery and billing addresses' => 'Ihre Liefer- und Rechnungsadressen speichern',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'als Profi Ihre Preise ohne MwSt. anfordern',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Warenkorb ansehen',
         ],
@@ -63,6 +88,18 @@ return [
         ],
     ],
     'fr' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Vos coordonnées',
+            'Account access' => 'Accès à votre compte',
+            'Professional account' => 'Compte professionnel',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Facultatif, pour les applicateurs et distributeurs : demandez vos tarifs et voyez vos prix HT.',
+            'Newsletter and privacy' => 'Newsletter et confidentialité',
+            'No account yet?' => 'Pas encore de compte ?',
+            'With your account you can:' => 'Avec votre compte, vous pouvez :',
+            'Follow your orders' => 'suivre vos commandes',
+            'Save your delivery and billing addresses' => 'enregistrer vos adresses de livraison et de facturation',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'si vous êtes professionnel, demander vos tarifs HT',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Voir le panier',
         ],
@@ -80,6 +117,18 @@ return [
         ],
     ],
     'it' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'I tuoi dati',
+            'Account access' => 'Accesso al tuo account',
+            'Professional account' => 'Account professionale',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Facoltativo, per applicatori e distributori: richiedi i tuoi prezzi e vedrai i prezzi IVA esclusa.',
+            'Newsletter and privacy' => 'Newsletter e privacy',
+            'No account yet?' => 'Non hai ancora un account?',
+            'With your account you can:' => 'Con il tuo account puoi:',
+            'Follow your orders' => 'seguire i tuoi ordini',
+            'Save your delivery and billing addresses' => 'salvare i tuoi indirizzi di spedizione e fatturazione',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'se sei un professionista, richiedere i tuoi prezzi IVA esclusa',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Vedi carrello',
         ],
@@ -97,6 +146,18 @@ return [
         ],
     ],
     'pl' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Twoje dane',
+            'Account access' => 'Dostęp do konta',
+            'Professional account' => 'Konto profesjonalne',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Opcjonalnie, dla wykonawców i dystrybutorów: poproś o cennik i zobacz ceny netto.',
+            'Newsletter and privacy' => 'Newsletter i prywatność',
+            'No account yet?' => 'Nie masz jeszcze konta?',
+            'With your account you can:' => 'Dzięki kontu możesz:',
+            'Follow your orders' => 'śledzić swoje zamówienia',
+            'Save your delivery and billing addresses' => 'zapisać adresy dostawy i rozliczeniowe',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'jako profesjonalista poprosić o ceny netto',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Zobacz koszyk',
         ],
@@ -114,6 +175,18 @@ return [
         ],
     ],
     'no' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Dine opplysninger',
+            'Account access' => 'Tilgang til kontoen',
+            'Professional account' => 'Profesjonell konto',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Valgfritt, for applikatører og forhandlere: be om dine priser og se prisene eks. mva.',
+            'Newsletter and privacy' => 'Nyhetsbrev og personvern',
+            'No account yet?' => 'Har du ikke konto ennå?',
+            'With your account you can:' => 'Med kontoen din kan du:',
+            'Follow your orders' => 'følge bestillingene dine',
+            'Save your delivery and billing addresses' => 'lagre leverings- og fakturaadressene dine',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'som profesjonell be om priser eks. mva.',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Se handlekurven',
         ],
@@ -131,6 +204,18 @@ return [
         ],
     ],
     'fi' => [
+        'ShopThemeCustomeraccount' => [
+            'Your details' => 'Tietosi',
+            'Account access' => 'Tilin käyttö',
+            'Professional account' => 'Ammattilaistili',
+            'Optional, for applicators and distributors: ask for your trade prices and see your prices excluding VAT.' => 'Valinnainen, asentajille ja jälleenmyyjille: pyydä hintasi ja näe hinnat ilman arvonlisäveroa.',
+            'Newsletter and privacy' => 'Uutiskirje ja tietosuoja',
+            'No account yet?' => 'Eikö sinulla ole vielä tiliä?',
+            'With your account you can:' => 'Tililläsi voit:',
+            'Follow your orders' => 'seurata tilauksiasi',
+            'Save your delivery and billing addresses' => 'tallentaa toimitus- ja laskutusosoitteesi',
+            'If you are a professional, ask for your trade prices excluding VAT' => 'ammattilaisena pyytää hintasi ilman arvonlisäveroa',
+        ],
         'ShopThemeCheckout' => [
             'View cart' => 'Näytä ostoskori',
         ],

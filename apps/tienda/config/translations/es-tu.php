@@ -247,6 +247,7 @@ return [
     ],
     'ModulesEmailsubscriptionShop' => [
         'A verification email has been sent. Please check your inbox.' => 'Te hemos enviado un correo de verificación. Revisa tu bandeja de entrada.',
+        'Sign up for our newsletter[1][2]%conditions%[/2]' => 'Suscríbete a nuestro boletín[1][2]%conditions%[/2]',
         'Subscribe to our newsletter' => 'Suscríbete a nuestro boletín',
         'Thank you for subscribing to our newsletter.' => 'Gracias por suscribirte a nuestro boletín.',
         'You have successfully subscribed to this newsletter.' => 'Te has suscrito al boletín.',
