@@ -97,8 +97,7 @@
         "pl": "Masy wyrównujące podłoże",
         "no": "Avrettingsmasser for underlag",
         "fi": "Alustan tasoitteet"
-      },
-      "hidden": true
+      }
     },
     {
       "key": "imprimaciones",
@@ -135,14 +134,14 @@
             "fi": "Akryylipohjusteet, vesiohenteiset: imukykyisille alustoille, kuten betonille, laasteille tai kipsille."
           },
           {
-            "es": "Epoxídicas: para soportes húmedos; Zement Seal crea una barrera de vapor y funciona incluso bajo el agua.",
-            "en": "Epoxy: for damp substrates; Zement Seal creates a vapour barrier and works even underwater.",
-            "de": "Epoxid: für feuchte Untergründe; Zement Seal bildet eine Dampfsperre und wirkt sogar unter Wasser.",
-            "fr": "Époxy : pour les supports humides ; Zement Seal crée une barrière de vapeur et agit même sous l’eau.",
-            "it": "Epossidici: per supporti umidi; Zement Seal crea una barriera al vapore e funziona anche sott’acqua.",
-            "pl": "Epoksydowe: do wilgotnych podłoży; Zement Seal tworzy barierę paroszczelną i działa nawet pod wodą.",
-            "no": "Epoksy: for fuktige underlag; Zement Seal danner en dampsperre og virker til og med under vann.",
-            "fi": "Epoksipohjusteet: kosteille alustoille; Zement Seal muodostaa höyrynsulun ja toimii jopa veden alla."
+            "es": "Epoxídicas: para soportes húmedos; Zement Seal 2K crea una barrera de vapor y funciona incluso bajo el agua.",
+            "en": "Epoxy: for damp substrates; Zement Seal 2K creates a vapour barrier and works even underwater.",
+            "de": "Epoxid: für feuchte Untergründe; Zement Seal 2K bildet eine Dampfsperre und wirkt sogar unter Wasser.",
+            "fr": "Époxy : pour les supports humides ; Zement Seal 2K crée une barrière de vapeur et agit même sous l’eau.",
+            "it": "Epossidici: per supporti umidi; Zement Seal 2K crea una barriera al vapore e funziona anche sott’acqua.",
+            "pl": "Epoksydowe: do wilgotnych podłoży; Zement Seal 2K tworzy barierę paroszczelną i działa nawet pod wodą.",
+            "no": "Epoksy: for fuktige underlag; Zement Seal 2K danner en dampsperre og virker til og med under vann.",
+            "fi": "Epoksipohjusteet: kosteille alustoille; Zement Seal 2K muodostaa höyrynsulun ja toimii jopa veden alla."
           }
         ]
       }
@@ -188,14 +187,14 @@
       },
       "description": {
         "lead": {
-          "es": "Para soportes húmedos o en inmersión: Zement Seal hace de barrera de vapor, y la arena de cuarzo Quartz Dune refuerza el anclaje.",
-          "en": "For damp or submerged substrates: Zement Seal acts as a vapour barrier, and Quartz Dune quartz sand reinforces the bond.",
-          "de": "Für feuchte oder ständig unter Wasser stehende Untergründe: Zement Seal wirkt als Dampfsperre, und der Quarzsand Quartz Dune verstärkt die Haftung.",
-          "fr": "Pour les supports humides ou immergés : Zement Seal fait office de barrière de vapeur, et le sable de quartz Quartz Dune renforce l’accroche.",
-          "it": "Per supporti umidi o in immersione: Zement Seal fa da barriera al vapore e la sabbia di quarzo Quartz Dune rinforza l’adesione.",
-          "pl": "Do podłoży wilgotnych lub zanurzonych: Zement Seal działa jak bariera paroszczelna, a piasek kwarcowy Quartz Dune wzmacnia przyczepność.",
-          "no": "For fuktige eller neddykkede underlag: Zement Seal fungerer som dampsperre, og kvartssanden Quartz Dune forsterker heften.",
-          "fi": "Kosteille tai veden alla oleville alustoille: Zement Seal toimii höyrynsulkuna, ja Quartz Dune -kvartsihiekka vahvistaa tartuntaa."
+          "es": "Para soportes húmedos o en inmersión: Zement Seal 2K hace de barrera de vapor, y la arena de cuarzo Zement Quartz Sand refuerza el anclaje.",
+          "en": "For damp or submerged substrates: Zement Seal 2K acts as a vapour barrier, and Zement Quartz Sand reinforces the bond.",
+          "de": "Für feuchte oder ständig unter Wasser stehende Untergründe: Zement Seal 2K wirkt als Dampfsperre, und der Quarzsand Zement Quartz Sand verstärkt die Haftung.",
+          "fr": "Pour les supports humides ou immergés : Zement Seal 2K fait office de barrière de vapeur, et le sable de quartz Zement Quartz Sand renforce l’accroche.",
+          "it": "Per supporti umidi o in immersione: Zement Seal 2K fa da barriera al vapore e la sabbia di quarzo Zement Quartz Sand rinforza l’adesione.",
+          "pl": "Do podłoży wilgotnych lub zanurzonych: Zement Seal 2K działa jak bariera paroszczelna, a piasek kwarcowy Zement Quartz Sand wzmacnia przyczepność.",
+          "no": "For fuktige eller neddykkede underlag: Zement Seal 2K fungerer som dampsperre, og kvartssanden Zement Quartz Sand forsterker heften.",
+          "fi": "Kosteille tai veden alla oleville alustoille: Zement Seal 2K toimii höyrynsulkuna, ja Zement Quartz Sand -kvartsihiekka vahvistaa tartuntaa."
         }
       }
     },
@@ -740,6 +739,14 @@
       "pallet": null
     },
     {
+      "key": "zement-level-floor",
+      "category": "niveladores",
+      "reference": null,
+      "sheet": false,
+      "name": "Zement Level Floor",
+      "pallet": null
+    },
+    {
       "key": "zement-prime",
       "category": "imprimaciones-acrilicas",
       "reference": null,
@@ -790,6 +797,7 @@
     {
       "key": "zement-seal",
       "category": "imprimaciones-epoxidicas",
+      "name": "Zement Seal 2K",
       "reference": null,
       "formats": [
         {
@@ -812,7 +820,7 @@
     {
       "key": "zement-quartz-sand",
       "category": "imprimaciones-epoxidicas",
-      "name": "Zement Quartz Dune",
+      "name": "Zement Quartz Sand",
       "reference": null,
       "pallet": null
     },
