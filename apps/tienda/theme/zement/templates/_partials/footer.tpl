@@ -1,10 +1,11 @@
 {**
  * Pie como el de la web de marca (apps/web: SiteFooter.astro): logotipo grande a la izquierda y,
- * a su lado, alineados abajo, los enlaces de la web en dos columnas y el contacto directo; debajo,
- * la barra con los textos legales y el copyright con el lema.
+ * a su lado, alineados abajo, el asesoramiento (teléfono y correo) y dos columnas de enlaces:
+ * «Tu cuenta» (módulo zementhome, cambia con la sesión) y «Zement» (la web, bloque de ps_linklist
+ * de setup-footer.php). Debajo, la barra con los textos legales y el copyright con el lema.
  *
- * Enlaces: el bloque «Zement» de ps_linklist (setup-footer.php). Solo se pinta ps_linklist en
- * displayFooter: la cuenta y el contacto de la tienda ya están en la cabecera y aquí.
+ * Las columnas son desplegables que flotan sobre el pie sin moverlo (assets/js/zement-footer.js).
+ * Solo se pintan esos dos módulos en displayFooter.
  *}
 {extends file='parent:_partials/footer.tpl'}
 
@@ -22,17 +23,8 @@
             </div>
 
             <div class="zm-foot__side">
-                <div class="zm-foot__links">
-                    {hook h='displayFooter' mod='ps_linklist'}
-                </div>
-                <ul class="zm-foot__contact">
-                    {if $shop.email}
-                        <li><a class="zm-foot__email" href="mailto:{$shop.email}">{$shop.email}</a></li>
-                    {/if}
-                    {if $shop.phone}
-                        <li><a href="tel:{$shop.phone|regex_replace:'/[^0-9+]/':''}">{$shop.phone}</a></li>
-                    {/if}
-                </ul>
+                {hook h='displayFooter' mod='zementhome'}
+                {hook h='displayFooter' mod='ps_linklist'}
             </div>
         </div>
 

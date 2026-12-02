@@ -55,6 +55,11 @@ assets:
         path: assets/js/zement-cart.js
         priority: 300
         position: bottom
+      # Pie: los desplegables se cierran al pulsar fuera o con Escape.
+      - id: zement-footer
+        path: assets/js/zement-footer.js
+        priority: 310
+        position: bottom
 
 theme_settings:
   default_layout: layout-full-width

@@ -63,6 +63,12 @@ foreach (ZementHome::CACHE_HOOKS as $hook) {
 // La portada de Zement, la primera en displayHome.
 $home->updatePosition((int) Hook::getIdByName('displayHome'), false, 1);
 
+// Pie: asesoramiento y «Tu cuenta» (el tema lo pinta con {hook h='displayFooter' mod='zementhome'}).
+if (!$home->isRegisteredInHook('displayFooter')) {
+    $home->registerHook('displayFooter');
+    echo "+ zementhome enganchado a displayFooter (asesoramiento y «Tu cuenta»)\n";
+}
+
 // Menú de la cabecera: «Compra por familia» en lugar del menú lateral de ps_mainmenu.
 if (!$home->isRegisteredInHook('displayTop')) {
     $home->registerHook('displayTop');
