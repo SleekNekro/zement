@@ -95,7 +95,9 @@ def norms(content: dict) -> list[dict[str, str]]:
     return found
 
 
-AGGREGATE = re.compile(r"árido|granulometr", re.IGNORECASE)
+# Tamaño del árido («Tamaño máximo del árido», «Granulometría»), no filas de consumo como
+# «Árido 2-6 mm» de las fichas Dune.
+AGGREGATE = re.compile(r"^(tamaño (máximo )?del árido|granulometr)", re.IGNORECASE)
 THICKNESS = re.compile(r"espesor.*capa", re.IGNORECASE)
 
 
