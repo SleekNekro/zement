@@ -22,3 +22,7 @@ CLAUDE.md
 
 # Fotos base de envases para generate-packaging.mjs (llevan otra marca: no se suben)
 apps/tienda/catalog/images/envases-base/
+
+# Recortes y versiones transparentes de packaging-photos.mjs (se regeneran)
+apps/tienda/catalog/images/envases-fotos/cut-*.png
+apps/tienda/catalog/images/envases-png/
