@@ -700,42 +700,98 @@
       "key": "zement-repair-10",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 54.85,
+          "reference": null
+        }
+      ],
       "pallet": 48
     },
     {
       "key": "zement-repair-20",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 49.85,
+          "reference": null
+        }
+      ],
       "pallet": 48
     },
     {
       "key": "zement-repair-40",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 46.85,
+          "reference": null
+        }
+      ],
       "pallet": 48
     },
     {
       "key": "zement-flex-sanitary",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "5 kg",
+          "price": 59.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
       "key": "zement-latex-flex",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "garrafa",
+          "size": "5 L",
+          "price": 39.85,
+          "reference": null
+        }
+      ],
       "pallet": 144
     },
     {
       "key": "malla-160g",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "rollo",
+          "size": "50 m²",
+          "price": 94.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
       "key": "malla-80g",
       "category": "correctores",
       "reference": null,
+      "formats": [
+        {
+          "container": "rollo",
+          "size": "50 m²",
+          "price": 54.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -743,6 +799,14 @@
       "category": "niveladores",
       "reference": null,
       "name": "Zement Level Floor",
+      "formats": [
+        {
+          "container": "saco",
+          "size": "25 kg",
+          "price": 109.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -814,6 +878,14 @@
       "reference": null,
       "sheet": false,
       "name": "Zement Prime 2K",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "5 kg",
+          "price": 84.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -821,6 +893,14 @@
       "category": "imprimaciones-epoxidicas",
       "name": "Zement Quartz Sand",
       "reference": null,
+      "formats": [
+        {
+          "container": "saco",
+          "size": "25 kg",
+          "price": 19.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -829,6 +909,14 @@
       "reference": null,
       "sheet": false,
       "name": "Zement Prime PU 2K",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "3+1 kg",
+          "price": 139.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -1162,6 +1250,14 @@
       "category": "piscinas",
       "name": "Zement Dune 2K",
       "reference": null,
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg",
+          "price": 149.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -1169,12 +1265,28 @@
       "category": "piscinas",
       "reference": null,
       "name": "Zement Dune 3K",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg",
+          "price": 169.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
       "key": "zement-color-lab",
       "category": "complementos",
       "reference": null,
+      "formats": [
+        {
+          "container": "bote",
+          "size": "250 ml",
+          "price": 9.85,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -1300,6 +1412,26 @@
       "pl": "Kanister {size}",
       "no": "Kanne {size}",
       "fi": "Kanisteri {size}"
+    },
+    "saco": {
+      "es": "Saco de {size}",
+      "en": "{size} bag",
+      "de": "Sack {size}",
+      "fr": "Sac de {size}",
+      "it": "Sacco da {size}",
+      "pl": "Worek {size}",
+      "no": "Sekk {size}",
+      "fi": "Säkki {size}"
+    },
+    "rollo": {
+      "es": "Rollo de {size}",
+      "en": "{size} roll",
+      "de": "Rolle {size}",
+      "fr": "Rouleau de {size}",
+      "it": "Rotolo da {size}",
+      "pl": "Rolka {size}",
+      "no": "Rull {size}",
+      "fi": "Rulla {size}"
     }
   },
   "variantGroups": {

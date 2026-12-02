@@ -1727,12 +1727,12 @@
   "malla-160g": {
    "de": {
     "subtitle": "GLASFASERGEWEBE ZUR ARMIERUNG VON MIKROZEMENT-SYSTEMEN",
-    "formats": "Rolle 50 m × 1 m Breite",
+    "formats": "Rolle 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rolle 50 m × 1 m Breite",
+    "format": "Rolle 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Maschenweite"
@@ -1742,12 +1742,12 @@
    },
    "en": {
     "subtitle": "FIBERGLASS MESH FOR REINFORCING MICROCEMENT SYSTEMS",
-    "formats": "Roll of 50 m × 1 m wide",
+    "formats": "50 m² roll",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Roll of 50 m × 1 m wide",
+    "format": "50 m² roll",
     "stat": {
      "value": "3.5 × 3.8 mm",
      "label": "Mesh size"
@@ -1757,12 +1757,12 @@
    },
    "es": {
     "subtitle": "MALLA DE FIBRA DE VIDRIO PARA REFORZAR SISTEMAS DE MICROCEMENTO",
-    "formats": "Rollo de 50 m × 1 m de ancho",
+    "formats": "Rollo de 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rollo de 50 m × 1 m de ancho",
+    "format": "Rollo de 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Luz de malla"
@@ -1772,12 +1772,12 @@
    },
    "fi": {
     "subtitle": "LASIKUITUVERKKO MIKROSEMENTTIJÄRJESTELMIEN VAHVISTAMISEEN",
-    "formats": "Rulla, 50 m × 1 m (leveys)",
+    "formats": "Rulla 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rulla, 50 m × 1 m (leveys)",
+    "format": "Rulla 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Silmäkoko"
@@ -1787,12 +1787,12 @@
    },
    "fr": {
     "subtitle": "TREILLIS EN FIBRE DE VERRE POUR RENFORCER LE MICROCIMENT",
-    "formats": "Rouleau de 50 m × 1 m de large",
+    "formats": "Rouleau de 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rouleau de 50 m × 1 m de large",
+    "format": "Rouleau de 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Taille des mailles"
@@ -1802,12 +1802,12 @@
    },
    "it": {
     "subtitle": "RETE IN FIBRA DI VETRO PER RINFORZARE I SISTEMI DI MICROCEMENTO",
-    "formats": "Rotolo da 50 m × 1 m di larghezza",
+    "formats": "Rotolo da 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rotolo da 50 m × 1 m di larghezza",
+    "format": "Rotolo da 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Maglia"
@@ -1817,12 +1817,12 @@
    },
    "no": {
     "subtitle": "GLASSFIBERNETT FOR ARMERING AV MIKROSEMENTSYSTEMER",
-    "formats": "Rull på 50 m × 1 m bredde",
+    "formats": "Rull 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rull på 50 m × 1 m bredde",
+    "format": "Rull 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Maskevidde"
@@ -1832,12 +1832,12 @@
    },
    "pl": {
     "subtitle": "SIATKA Z WŁÓKNA SZKLANEGO DO WZMACNIANIA MIKROCEMENTU",
-    "formats": "Rolka 50 m × 1 m szerokości",
+    "formats": "Rolka 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rolka 50 m × 1 m szerokości",
+    "format": "Rolka 50 m²",
     "stat": {
      "value": "3,5 × 3,8 mm",
      "label": "Oczko siatki"
@@ -1849,12 +1849,12 @@
   "malla-80g": {
    "de": {
     "subtitle": "GLASFASERGEWEBE ZUR ARMIERUNG VON MIKROZEMENT-SYSTEMEN",
-    "formats": "Rolle 50 m × 1 m Breite",
+    "formats": "Rolle 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rolle 50 m × 1 m Breite",
+    "format": "Rolle 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Maschenweite"
@@ -1864,12 +1864,12 @@
    },
    "en": {
     "subtitle": "FIBERGLASS MESH FOR REINFORCING MICROCEMENT SYSTEMS",
-    "formats": "Roll of 50 m × 1 m wide",
+    "formats": "50 m² roll",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Roll of 50 m × 1 m wide",
+    "format": "50 m² roll",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Mesh size"
@@ -1879,12 +1879,12 @@
    },
    "es": {
     "subtitle": "MALLA DE FIBRA DE VIDRIO PARA REFORZAR SISTEMAS DE MICROCEMENTO",
-    "formats": "Rollo de 50 m × 1 m de ancho",
+    "formats": "Rollo de 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rollo de 50 m × 1 m de ancho",
+    "format": "Rollo de 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Luz de malla"
@@ -1894,12 +1894,12 @@
    },
    "fi": {
     "subtitle": "LASIKUITUVERKKO MIKROSEMENTTIJÄRJESTELMIEN VAHVISTAMISEEN",
-    "formats": "Rulla, 50 m × 1 m (leveys)",
+    "formats": "Rulla 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rulla, 50 m × 1 m (leveys)",
+    "format": "Rulla 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Silmäkoko"
@@ -1909,12 +1909,12 @@
    },
    "fr": {
     "subtitle": "TREILLIS EN FIBRE DE VERRE POUR RENFORCER LE MICROCIMENT",
-    "formats": "Rouleau de 50 m × 1 m de large",
+    "formats": "Rouleau de 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rouleau de 50 m × 1 m de large",
+    "format": "Rouleau de 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Taille des mailles"
@@ -1924,12 +1924,12 @@
    },
    "it": {
     "subtitle": "RETE IN FIBRA DI VETRO PER RINFORZARE I SISTEMI DI MICROCEMENTO",
-    "formats": "Rotolo da 50 m × 1 m di larghezza",
+    "formats": "Rotolo da 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rotolo da 50 m × 1 m di larghezza",
+    "format": "Rotolo da 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Maglia"
@@ -1939,12 +1939,12 @@
    },
    "no": {
     "subtitle": "GLASSFIBERNETT FOR ARMERING AV MIKROSEMENTSYSTEMER",
-    "formats": "Rull på 50 m × 1 m bredde",
+    "formats": "Rull 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rull på 50 m × 1 m bredde",
+    "format": "Rull 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Maskevidde"
@@ -1954,12 +1954,12 @@
    },
    "pl": {
     "subtitle": "SIATKA Z WŁÓKNA SZKLANEGO DO WZMACNIANIA MIKROCEMENTU",
-    "formats": "Rolka 50 m × 1 m szerokości",
+    "formats": "Rolka 50 m²",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Rolka 50 m × 1 m szerokości",
+    "format": "Rolka 50 m²",
     "stat": {
      "value": "5 × 5 mm",
      "label": "Oczko siatki"
@@ -3415,123 +3415,245 @@
   "zement-color-lab": {
    "de": {
     "subtitle": "PIGMENTPASTEN FÜR MÖRTEL UND MIKROZEMENTE",
-    "formats": null,
+    "formats": "Dose 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Dose 250 ml",
     "stat": {
-     "value": "50",
-     "label": "NCS-Farben in Farbkarte"
+     "value": "1,23-2,90",
+     "label": "Dichte (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmente zum Einfärben von Zement-Mikrozement und -Mörteln"
    },
    "en": {
     "subtitle": "PIGMENT PASTES FOR MORTARS AND MICROCEMENTS",
-    "formats": null,
+    "formats": "250 ml tin",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "250 ml tin",
     "stat": {
-     "value": "50",
-     "label": "NCS colours in the chart"
+     "value": "1.23-2.90",
+     "label": "Density (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigments to colour your Zement microcement and mortars"
    },
    "es": {
     "subtitle": "PASTAS PIGMENTARIAS PARA MORTEROS Y MICROCEMENTOS",
-    "formats": null,
+    "formats": "Bote de 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Bote de 250 ml",
     "stat": {
-     "value": "50",
-     "label": "Colores NCS en carta"
+     "value": "1,23-2,90",
+     "label": "Densidad (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmentos para dar color a tu microcemento y morteros Zement"
    },
    "fi": {
     "subtitle": "PIGMENTTITAHNAT LAASTEILLE JA MIKROSEMENTEILLE",
-    "formats": null,
+    "formats": "Purkki 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Purkki 250 ml",
     "stat": {
-     "value": "50",
-     "label": "NCS-sävyä värikartassa"
+     "value": "1,23-2,90",
+     "label": "Tiheys (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmentit Zement-mikrosementin ja -laastien sävyttämiseen"
    },
    "fr": {
     "subtitle": "PÂTES PIGMENTAIRES POUR MORTIERS ET MICROCIMENTS",
-    "formats": null,
+    "formats": "Pot de 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Pot de 250 ml",
     "stat": {
-     "value": "50",
-     "label": "Couleurs NCS au nuancier"
+     "value": "1,23-2,90",
+     "label": "Densité (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigments pour colorer le microciment et les mortiers Zement"
    },
    "it": {
     "subtitle": "PASTE PIGMENTARIE PER MALTE E MICROCEMENTI",
-    "formats": null,
+    "formats": "Barattolo da 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Barattolo da 250 ml",
     "stat": {
-     "value": "50",
-     "label": "Colori NCS in cartella"
+     "value": "1,23-2,90",
+     "label": "Densità (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmenti per colorare microcemento e malte Zement"
    },
    "no": {
     "subtitle": "PIGMENTPASTAER FOR MØRTEL OG MIKROSEMENT",
-    "formats": null,
+    "formats": "Boks 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Boks 250 ml",
     "stat": {
-     "value": "50",
-     "label": "NCS-farger i fargekartet"
+     "value": "1,23-2,90",
+     "label": "Tetthet (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmenter for å farge Zement-mikrosement og -mørtler"
    },
    "pl": {
     "subtitle": "PASTY PIGMENTOWE DO ZAPRAW I MIKROCEMENTÓW",
-    "formats": null,
+    "formats": "Puszka 250 ml",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Puszka 250 ml",
     "stat": {
-     "value": "50",
-     "label": "Kolorów NCS w karcie"
+     "value": "1,23-2,90",
+     "label": "Gęstość (g/cm³)"
     },
     "norms": [],
     "pitch": "Pigmenty do barwienia mikrocementu i zapraw Zement"
+   }
+  },
+  "zement-dune-3k": {
+   "de": {
+    "subtitle": "ALIPHATISCHES ZWEIKOMPONENTEN-PU ZUM BINDEN VON DEKORSTEIN",
+    "formats": "Set 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Set 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Mischung A : B nach Gewicht"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "en": {
+    "subtitle": "TWO-COMPONENT ALIPHATIC POLYURETHANE FOR BINDING DECORATIVE STONE",
+    "formats": "20 kg kit",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "20 kg kit",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Mix ratio A : B by weight"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "es": {
+    "subtitle": "POLIURETANO ALIFÁTICO BICOMPONENTE PARA AGLOMERAR PIEDRA DECORATIVA",
+    "formats": "Kit de 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Mezcla A : B en peso"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fi": {
+    "subtitle": "KAKSIKOMPONENTTINEN ALIFAATTINEN POLYURETAANI KORISTEKIVEN SIDONTAAN",
+    "formats": "Sarja 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sarja 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Seos A : B painon mukaan"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fr": {
+    "subtitle": "POLYURÉTHANE ALIPHATIQUE BICOMPOSANT POUR AGGLOMÉRER DES GRANULATS",
+    "formats": "Kit de 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Mélange A : B en poids"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "it": {
+    "subtitle": "POLIURETANO ALIFATICO BICOMPONENTE PER LEGARE PIETRA DECORATIVA",
+    "formats": "Kit da 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit da 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Miscela A : B in peso"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "no": {
+    "subtitle": "TOKOMPONENT ALIFATISK POLYURETAN FOR BINDING AV DEKORATIV STEIN",
+    "formats": "Sett 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sett 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Blanding A : B etter vekt"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "pl": {
+    "subtitle": "DWUSKŁADNIKOWY ALIFATYCZNY POLIURETAN DO KAMIENIA DEKORACYJNEGO",
+    "formats": "Zestaw 20 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Zestaw 20 kg",
+    "stat": {
+     "value": "100 : 108",
+     "label": "Mieszanka A : B wagowo"
+    },
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-dune-fix": {
@@ -3658,121 +3780,121 @@
   },
   "zement-dune": {
    "de": {
-    "subtitle": "NATURSANDBESCHICHTUNG FÜR POOLS IM STRANDSTIL",
-    "formats": "Sack 25 kg",
+    "subtitle": "ALIPHATISCHES POLYURETHAN ZUM BINDEN VON NATURZUSCHLÄGEN",
+    "formats": "Set 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sack 25 kg",
+    "format": "Set 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Schichtdicke in einer Lage"
+     "value": "100 %",
+     "label": "Feststoffgehalt"
     },
     "norms": [],
     "pitch": "Sandbelag für Strandbecken, witterungsbeständig"
    },
    "en": {
-    "subtitle": "NATURAL SAND COATING FOR BEACH-STYLE SWIMMING POOLS",
-    "formats": "25 kg bag",
+    "subtitle": "ALIPHATIC POLYURETHANE FOR BINDING NATURAL AGGREGATES",
+    "formats": "20 kg kit",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "25 kg bag",
+    "format": "20 kg kit",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Thickness in a single coat"
+     "value": "100 %",
+     "label": "Solids content"
     },
     "norms": [],
     "pitch": "Sand finish for beach-style pools, weather resistant"
    },
    "es": {
-    "subtitle": "REVESTIMIENTO DE ARENA NATURAL PARA PISCINAS TIPO PLAYA",
-    "formats": "Saco de 25 kg",
+    "subtitle": "POLIURETANO ALIFÁTICO PARA AGLOMERAR ÁRIDOS NATURALES",
+    "formats": "Kit de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Saco de 25 kg",
+    "format": "Kit de 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Espesor en una sola capa"
+     "value": "100 %",
+     "label": "Contenido en sólidos"
     },
     "norms": [],
     "pitch": "Arena para piscinas tipo playa, resistente a la intemperie"
    },
    "fi": {
-    "subtitle": "LUONNONHIEKKAPINNOITE RANTATYYLISILLE UIMA-ALTAILLE",
-    "formats": "25 kg:n säkki",
+    "subtitle": "ALIFAATTINEN POLYURETAANI LUONNONKIVIAINESTEN SIDONTAAN",
+    "formats": "Sarja 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "25 kg:n säkki",
+    "format": "Sarja 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Paksuus yhdellä kerroksella"
+     "value": "100 %",
+     "label": "Kiintoainepitoisuus"
     },
     "norms": [],
     "pitch": "Hiekkapinnoite rantamallisiin altaisiin, säänkestävä"
    },
    "fr": {
-    "subtitle": "REVÊTEMENT DE SABLE NATUREL POUR PISCINES DE TYPE PLAGE",
-    "formats": "Sac de 25 kg",
+    "subtitle": "POLYURÉTHANE ALIPHATIQUE POUR AGGLOMÉRER DES GRANULATS",
+    "formats": "Kit de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sac de 25 kg",
+    "format": "Kit de 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Épaisseur en une seule couche"
+     "value": "100 %",
+     "label": "Extrait sec"
     },
     "norms": [],
     "pitch": "Revêtement de sable pour piscines plage, résistant aux intempéries"
    },
    "it": {
-    "subtitle": "RIVESTIMENTO DI SABBIA NATURALE PER PISCINE IN STILE SPIAGGIA",
-    "formats": "Sacco da 25 kg",
+    "subtitle": "POLIURETANO ALIFATICO PER LEGARE AGGREGATI NATURALI",
+    "formats": "Kit da 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sacco da 25 kg",
+    "format": "Kit da 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Spessore in una sola mano"
+     "value": "100 %",
+     "label": "Contenuto di solidi"
     },
     "norms": [],
     "pitch": "Rivestimento in sabbia per piscine a spiaggia, resistente"
    },
    "no": {
-    "subtitle": "NATURLIG SANDBELEGG FOR BASSENGER I STRANDSTIL",
-    "formats": "Sekk på 25 kg",
+    "subtitle": "ALIFATISK POLYURETAN FOR BINDING AV NATURLIG TILSLAG",
+    "formats": "Sett 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sekk på 25 kg",
+    "format": "Sett 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Tykkelse i ett lag"
+     "value": "100 %",
+     "label": "Tørrstoffinnhold"
     },
     "norms": [],
     "pitch": "Sandbelegg for strandbasseng, værbestandig"
    },
    "pl": {
-    "subtitle": "NATURALNA OKŁADZINA PIASKOWA DO BASENÓW TYPU PLAŻOWEGO",
-    "formats": "Worek 25 kg",
+    "subtitle": "ALIFATYCZNY POLIURETAN DO WIĄZANIA KRUSZYW NATURALNYCH",
+    "formats": "Zestaw 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Worek 25 kg",
+    "format": "Zestaw 20 kg",
     "stat": {
-     "value": "3-5 mm",
-     "label": "Grubość w jednej warstwie"
+     "value": "100 %",
+     "label": "Zawartość części stałych"
     },
     "norms": [],
     "pitch": "Piaskowa okładzina do basenów plażowych, odporna na pogodę"
@@ -3781,12 +3903,12 @@
   "zement-flex-sanitary": {
    "de": {
     "subtitle": "FLEXIBLER, WASSERDICHTER 2K-ZEMENTMÖRTEL",
-    "formats": "Sack 20 kg + Kanister 5 L",
+    "formats": "Eimer 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sack 20 kg + Kanister 5 L",
+    "format": "Eimer 5 kg",
     "stat": {
      "value": "60 Min.",
      "label": "Verarbeitungszeit"
@@ -3796,12 +3918,12 @@
    },
    "en": {
     "subtitle": "TWO-COMPONENT FLEXIBLE WATERPROOF CEMENTITIOUS MORTAR",
-    "formats": "20 kg bag + 5 L pail",
+    "formats": "5 kg bucket",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "20 kg bag + 5 L pail",
+    "format": "5 kg bucket",
     "stat": {
      "value": "60 min",
      "label": "Pot life"
@@ -3811,12 +3933,12 @@
    },
    "es": {
     "subtitle": "MORTERO CEMENTOSO FLEXIBLE E IMPERMEABLE BICOMPONENTE",
-    "formats": "Saco de 20 kg + bidón de 5 L",
+    "formats": "Cubo de 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Saco de 20 kg + bidón de 5 L",
+    "format": "Cubo de 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Vida de la mezcla"
@@ -3826,12 +3948,12 @@
    },
    "fi": {
     "subtitle": "JOUSTAVA VEDENPITÄVÄ 2K-SEMENTTILAASTI",
-    "formats": "20 kg:n säkki + 5 L:n kanisteri",
+    "formats": "Sanko 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "20 kg:n säkki + 5 L:n kanisteri",
+    "format": "Sanko 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Käyttöaika"
@@ -3841,12 +3963,12 @@
    },
    "fr": {
     "subtitle": "MORTIER-CIMENT SOUPLE IMPERMÉABLE BICOMPOSANT",
-    "formats": "Sac de 20 kg + bidon de 5 L",
+    "formats": "Seau de 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sac de 20 kg + bidon de 5 L",
+    "format": "Seau de 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Durée de vie du mélange"
@@ -3856,12 +3978,12 @@
    },
    "it": {
     "subtitle": "MALTA CEMENTIZIA FLESSIBILE IMPERMEABILE BICOMPONENTE",
-    "formats": "Sacco da 20 kg + tanica da 5 L",
+    "formats": "Secchio da 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sacco da 20 kg + tanica da 5 L",
+    "format": "Secchio da 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Vita utile dell'impasto"
@@ -3871,12 +3993,12 @@
    },
    "no": {
     "subtitle": "FLEKSIBEL, VANNTETT SEMENTMØRTEL, TO KOMPONENTER",
-    "formats": "Sekk på 20 kg + dunk på 5 L",
+    "formats": "Spann 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sekk på 20 kg + dunk på 5 L",
+    "format": "Spann 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Brukstid"
@@ -3886,12 +4008,12 @@
    },
    "pl": {
     "subtitle": "ELASTYCZNA, WODOSZCZELNA ZAPRAWA CEMENTOWA 2K",
-    "formats": "Worek 20 kg + kanister 5 l",
+    "formats": "Wiadro 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Worek 20 kg + kanister 5 l",
+    "format": "Wiadro 5 kg",
     "stat": {
      "value": "60 min",
      "label": "Czas użyteczności mieszanki"
@@ -3948,12 +4070,12 @@
    },
    "fi": {
     "subtitle": "SIDEAINE-DISPERSIO ALUSTAN LUJITTAMISEEN JA TARTUNNAN PARANTAMISEEN",
-    "formats": "5 L:n kanisteri",
+    "formats": "Kanisteri 5 L",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "5 L:n kanisteri",
+    "format": "Kanisteri 5 L",
     "stat": {
      "value": "1:1",
      "label": "Enim. laimennus vedellä"
@@ -3993,12 +4115,12 @@
    },
    "no": {
     "subtitle": "VANDIG BINDEMIDDEL FOR KONSOLIDERING OG HEFT PÅ UNDERLAG",
-    "formats": "Dunk 5 L",
+    "formats": "Kanne 5 L",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Dunk 5 L",
+    "format": "Kanne 5 L",
     "stat": {
      "value": "1:1",
      "label": "Maks. vannfortynning"
@@ -4141,6 +4263,168 @@
      "label": "Czas przydatności mieszanki"
     },
     "norms": [],
+    "pitch": null
+   }
+  },
+  "zement-level-floor": {
+   "de": {
+    "subtitle": "SELBSTNIVELLIERENDER DEKORMÖRTEL, DURCHGEFÄRBT, FÜR INNEN",
+    "formats": "Sack 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sack 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Druckfestigkeit nach 28 Tagen"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "en": {
+    "subtitle": "DECORATIVE INTEGRALLY COLOURED SELF-LEVELLING MORTAR, INDOOR",
+    "formats": "25 kg bag",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "25 kg bag",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Compressive strength, 28 d"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "es": {
+    "subtitle": "MORTERO AUTONIVELANTE DECORATIVO COLOREADO PARA INTERIOR",
+    "formats": "Saco de 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Saco de 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Compresión a 28 días"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "fi": {
+    "subtitle": "KORISTEELLINEN VÄRJÄTTY ITSETASOITTUVA LAASTI SISÄTILOIHIN",
+    "formats": "Säkki 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Säkki 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Puristuslujuus 28 vrk"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "fr": {
+    "subtitle": "MORTIER AUTOLISSANT DÉCORATIF COLORÉ POUR L'INTÉRIEUR",
+    "formats": "Sac de 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sac de 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Compression à 28 jours"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "it": {
+    "subtitle": "MALTA AUTOLIVELLANTE DECORATIVA COLORATA PER INTERNI",
+    "formats": "Sacco da 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sacco da 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Compressione a 28 giorni"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "no": {
+    "subtitle": "DEKORATIV, FARGET SELVUTJEVNENDE MØRTEL FOR INNENDØRS BRUK",
+    "formats": "Sekk 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sekk 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Trykkfasthet etter 28 døgn"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
+    "pitch": null
+   },
+   "pl": {
+    "subtitle": "DEKORACYJNA ZAPRAWA SAMOPOZIOMUJĄCA BARWIONA DO WNĘTRZ",
+    "formats": "Worek 25 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Worek 25 kg",
+    "stat": {
+     "value": "> 45 MPa",
+     "label": "Ściskanie po 28 dniach"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C40-F10-A22"
+     }
+    ],
     "pitch": null
    }
   },
@@ -4635,120 +4919,120 @@
   "zement-quartz-sand": {
    "de": {
     "subtitle": "REINER, TROCKENER QUARZSAND, KÖRNUNG 0,6 MM",
-    "formats": "Körnung 0,6 mm",
+    "formats": "Sack 25 kg",
     "layer": null,
     "aggregate": "Körnung 0,6 mm nominal (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominal (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Körnung 0,6 mm",
+    "format": "Sack 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "SiO₂-Gehalt"
+     "value": "0,6 mm",
+     "label": "Nennkörnung"
     },
     "norms": [],
     "pitch": "Quarzsand zum Einstreuen für rutschhemmende Oberflächen"
    },
    "en": {
     "subtitle": "PURE, DRY QUARTZ SAND, 0.6 MM GRAIN SIZE",
-    "formats": "Grain size 0.6 mm",
+    "formats": "25 kg bag",
     "layer": null,
     "aggregate": "Aggregate 0.6 mm nominal (0.4-0.8 mm)",
     "aggregateValue": "0.6 mm nominal (0.4-0.8 mm)",
     "thickness": null,
-    "format": "Grain size 0.6 mm",
+    "format": "25 kg bag",
     "stat": {
-     "value": "> 99 %",
-     "label": "Silica content (SiO₂)"
+     "value": "0.6 mm",
+     "label": "Nominal grain size"
     },
     "norms": [],
     "pitch": "Quartz sand to broadcast for anti-slip finishes"
    },
    "es": {
     "subtitle": "ARENA DE CUARZO PURA Y SECA, GRANULOMETRÍA 0,6 MM",
-    "formats": "Granulometría 0,6 mm",
+    "formats": "Saco de 25 kg",
     "layer": null,
     "aggregate": "Árido 0,6 mm nominal (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominal (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Granulometría 0,6 mm",
+    "format": "Saco de 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Contenido en sílice (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Granulometría nominal"
     },
     "norms": [],
     "pitch": "Arena de cuarzo para espolvorear y lograr acabados antideslizantes"
    },
    "fi": {
     "subtitle": "PUHDAS, KUIVA KVARTSIHIEKKA, RAEKOKO 0,6 MM",
-    "formats": "Raekoko 0,6 mm",
+    "formats": "Säkki 25 kg",
     "layer": null,
     "aggregate": "Raekoko 0,6 mm nimellinen (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nimellinen (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Raekoko 0,6 mm",
+    "format": "Säkki 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Piidioksidipitoisuus (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Nimellisraekoko"
     },
     "norms": [],
     "pitch": "Kvartsihiekka sirotteluun liukuesteisiin pintoihin"
    },
    "fr": {
     "subtitle": "SABLE DE QUARTZ PUR ET SEC, GRANULOMÉTRIE 0,6 MM",
-    "formats": "Granulométrie 0,6 mm",
+    "formats": "Sac de 25 kg",
     "layer": null,
     "aggregate": "Granulat 0,6 mm nominal (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominal (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Granulométrie 0,6 mm",
+    "format": "Sac de 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Teneur en silice (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Granulométrie nominale"
     },
     "norms": [],
     "pitch": "Sable de quartz à saupoudrer pour des finitions antidérapantes"
    },
    "it": {
     "subtitle": "SABBIA DI QUARZO PURA E SECCA, GRANULOMETRIA 0,6 MM",
-    "formats": "Granulometria 0,6 mm",
+    "formats": "Sacco da 25 kg",
     "layer": null,
     "aggregate": "Granulometria 0,6 mm nominale (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominale (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Granulometria 0,6 mm",
+    "format": "Sacco da 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Contenuto di silice (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Granulometria nominale"
     },
     "norms": [],
     "pitch": "Sabbia di quarzo da spolverare per finiture antiscivolo"
    },
    "no": {
     "subtitle": "REN, TØRR KVARTSSAND, KORNSTØRRELSE 0,6 MM",
-    "formats": "Kornstørrelse 0,6 mm",
+    "formats": "Sekk 25 kg",
     "layer": null,
     "aggregate": "Tilslag 0,6 mm nominell (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominell (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Kornstørrelse 0,6 mm",
+    "format": "Sekk 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Silikainnhold (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Nominell kornstørrelse"
     },
     "norms": [],
     "pitch": "Kvartssand til avstrøing for sklisikre overflater"
    },
    "pl": {
     "subtitle": "CZYSTY, SUCHY PIASEK KWARCOWY, UZIARNIENIE 0,6 MM",
-    "formats": "Uziarnienie 0,6 mm",
+    "formats": "Worek 25 kg",
     "layer": null,
     "aggregate": "Kruszywo 0,6 mm nominalnie (0,4-0,8 mm)",
     "aggregateValue": "0,6 mm nominalnie (0,4-0,8 mm)",
     "thickness": null,
-    "format": "Uziarnienie 0,6 mm",
+    "format": "Worek 25 kg",
     "stat": {
-     "value": "> 99 %",
-     "label": "Zawartość krzemionki (SiO₂)"
+     "value": "0,6 mm",
+     "label": "Uziarnienie nominalne"
     },
     "norms": [],
     "pitch": "Piasek kwarcowy do posypki na powierzchnie antypoślizgowe"
@@ -4757,12 +5041,12 @@
   "zement-repair-10": {
    "de": {
     "subtitle": "DRUCKFESTER REPARATUR- UND AUSGLEICHSMÖRTEL",
-    "formats": "Papiersack 25 kg",
+    "formats": "Eimer 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "Max. 1-5 mm; gesamt 3-4 mm",
-    "format": "Papiersack 25 kg",
+    "format": "Eimer 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
@@ -4772,12 +5056,12 @@
    },
    "en": {
     "subtitle": "COMPRESSIVE-STRENGTH REPAIR AND LEVELLING MORTAR",
-    "formats": "25 kg paper bag",
+    "formats": "20 kg bucket",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-5 mm max.; final 3-4 mm",
-    "format": "25 kg paper bag",
+    "format": "20 kg bucket",
     "stat": {
      "value": "> 40 MPa",
      "label": "Compressive strength, 28 d"
@@ -4787,12 +5071,12 @@
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN RESISTENTE A COMPRESIÓN",
-    "formats": "Saco de papel de 25 kg",
+    "formats": "Cubo de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-5 mm máx.; final 3-4 mm",
-    "format": "Saco de papel de 25 kg",
+    "format": "Cubo de 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Compresión a 28 días"
@@ -4802,12 +5086,12 @@
    },
    "fi": {
     "subtitle": "PURISTUSLUJUUDELTAAN LUJA KORJAUS- JA TASAUSLAASTI",
-    "formats": "25 kg:n paperisäkki",
+    "formats": "Sanko 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "enint. 1–5 mm; lopullinen 3–4 mm",
-    "format": "25 kg:n paperisäkki",
+    "format": "Sanko 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Puristuslujuus 28 vrk"
@@ -4817,12 +5101,12 @@
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ RÉSISTANT À LA COMPRESSION",
-    "formats": "Sac en papier de 25 kg",
+    "formats": "Seau de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-5 mm max. ; final 3-4 mm",
-    "format": "Sac en papier de 25 kg",
+    "format": "Seau de 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Compression à 28 jours"
@@ -4832,12 +5116,12 @@
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO RESISTENTE A COMPRESSIONE",
-    "formats": "Sacco di carta da 25 kg",
+    "formats": "Secchio da 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-5 mm max; finale 3-4 mm",
-    "format": "Sacco di carta da 25 kg",
+    "format": "Secchio da 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Compressione a 28 giorni"
@@ -4847,12 +5131,12 @@
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL, TRYKKFAST",
-    "formats": "Papirsekk på 25 kg",
+    "formats": "Spann 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "Maks. 1-5 mm; ferdig 3-4 mm",
-    "format": "Papirsekk på 25 kg",
+    "format": "Spann 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Trykkfasthet etter 28 døgn"
@@ -4862,12 +5146,12 @@
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA ODPORNA NA ŚCISKANIE",
-    "formats": "Worek papierowy 25 kg",
+    "formats": "Wiadro 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "maks. 1-5 mm; końcowa 3-4 mm",
-    "format": "Worek papierowy 25 kg",
+    "format": "Wiadro 20 kg",
     "stat": {
      "value": "> 40 MPa",
      "label": "Ściskanie po 28 dniach"
@@ -4879,12 +5163,12 @@
   "zement-repair-20": {
    "de": {
     "subtitle": "REPARATUR- UND AUSGLEICHSMÖRTEL FÜR GROSSE SCHICHTDICKEN",
-    "formats": "Papiersack 25 kg",
+    "formats": "Eimer 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "Max. 1-30 mm; gesamt mind. 3-4 mm",
-    "format": "Papiersack 25 kg",
+    "format": "Eimer 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
@@ -4894,12 +5178,12 @@
    },
    "en": {
     "subtitle": "HIGH-BUILD REPAIR AND LEVELLING MORTAR",
-    "formats": "25 kg paper bag",
+    "formats": "20 kg bucket",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-30 mm max.; minimum final 3-4 mm",
-    "format": "25 kg paper bag",
+    "format": "20 kg bucket",
     "stat": {
      "value": "> 50 MPa",
      "label": "Compressive strength, 28 d"
@@ -4909,12 +5193,12 @@
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN DE GRAN ESPESOR",
-    "formats": "Saco de papel de 25 kg",
+    "formats": "Cubo de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-30 mm máx.; final mínimo 3-4 mm",
-    "format": "Saco de papel de 25 kg",
+    "format": "Cubo de 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Compresión a 28 días"
@@ -4924,12 +5208,12 @@
    },
    "fi": {
     "subtitle": "PAKSUKERROKSINEN KORJAUS- JA TASAUSLAASTI",
-    "formats": "25 kg:n paperisäkki",
+    "formats": "Sanko 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "enint. 1–30 mm; lopullinen väh. 3–4 mm",
-    "format": "25 kg:n paperisäkki",
+    "format": "Sanko 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Puristuslujuus 28 vrk"
@@ -4939,12 +5223,12 @@
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ DE FORTE ÉPAISSEUR",
-    "formats": "Sac en papier de 25 kg",
+    "formats": "Seau de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-30 mm max. ; final minimum 3-4 mm",
-    "format": "Sac en papier de 25 kg",
+    "format": "Seau de 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Compression à 28 jours"
@@ -4954,12 +5238,12 @@
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO DI GRANDE SPESSORE",
-    "formats": "Sacco di carta da 25 kg",
+    "formats": "Secchio da 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "1-30 mm max; finale minimo 3-4 mm",
-    "format": "Sacco di carta da 25 kg",
+    "format": "Secchio da 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Compressione a 28 giorni"
@@ -4969,12 +5253,12 @@
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL FOR STORE TYKKELSER",
-    "formats": "Papirsekk på 25 kg",
+    "formats": "Spann 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "Maks. 1-30 mm; minste ferdig 3-4 mm",
-    "format": "Papirsekk på 25 kg",
+    "format": "Spann 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Trykkfasthet etter 28 døgn"
@@ -4984,12 +5268,12 @@
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA DO GRUBYCH WARSTW",
-    "formats": "Worek papierowy 25 kg",
+    "formats": "Wiadro 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "maks. 1-30 mm; końcowa min. 3-4 mm",
-    "format": "Worek papierowy 25 kg",
+    "format": "Wiadro 20 kg",
     "stat": {
      "value": "> 50 MPa",
      "label": "Ściskanie po 28 dniach"
@@ -5001,12 +5285,12 @@
   "zement-repair-40": {
    "de": {
     "subtitle": "REPARATUR- UND AUSGLEICHSMÖRTEL FÜR SEHR GROSSE SCHICHTDICKEN",
-    "formats": "Papiersack 25 kg",
+    "formats": "Eimer 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; gesamt mind. 3-4 mm",
-    "format": "Papiersack 25 kg",
+    "format": "Eimer 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Druckfestigkeit nach 28 Tagen"
@@ -5016,12 +5300,12 @@
    },
    "en": {
     "subtitle": "VERY HIGH-BUILD REPAIR AND LEVELLING MORTAR",
-    "formats": "25 kg paper bag",
+    "formats": "20 kg bucket",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; minimum final 3-4 mm",
-    "format": "25 kg paper bag",
+    "format": "20 kg bucket",
     "stat": {
      "value": "> 60 MPa",
      "label": "Compressive strength, 28 d"
@@ -5031,12 +5315,12 @@
    },
    "es": {
     "subtitle": "MORTERO DE REPARACIÓN Y NIVELACIÓN DE MUY GRAN ESPESOR",
-    "formats": "Saco de papel de 25 kg",
+    "formats": "Cubo de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; final mínimo 3-4 mm",
-    "format": "Saco de papel de 25 kg",
+    "format": "Cubo de 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Compresión a 28 días"
@@ -5046,12 +5330,12 @@
    },
    "fi": {
     "subtitle": "ERITTÄIN PAKSUKERROKSINEN KORJAUS- JA TASAUSLAASTI",
-    "formats": "25 kg:n paperisäkki",
+    "formats": "Sanko 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2–70 mm; lopullinen väh. 3–4 mm",
-    "format": "25 kg:n paperisäkki",
+    "format": "Sanko 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Puristuslujuus 28 vrk"
@@ -5061,12 +5345,12 @@
    },
    "fr": {
     "subtitle": "MORTIER DE RÉPARATION ET DE PLANÉITÉ DE TRÈS FORTE ÉPAISSEUR",
-    "formats": "Sac en papier de 25 kg",
+    "formats": "Seau de 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm ; final minimum 3-4 mm",
-    "format": "Sac en papier de 25 kg",
+    "format": "Seau de 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Compression à 28 jours"
@@ -5076,12 +5360,12 @@
    },
    "it": {
     "subtitle": "MALTA DA RIPRISTINO E LIVELLAMENTO DI GRANDISSIMO SPESSORE",
-    "formats": "Sacco di carta da 25 kg",
+    "formats": "Secchio da 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; finale minimo 3-4 mm",
-    "format": "Sacco di carta da 25 kg",
+    "format": "Secchio da 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Compressione a 28 giorni"
@@ -5091,12 +5375,12 @@
    },
    "no": {
     "subtitle": "REPARASJONS- OG AVRETTINGSMØRTEL FOR SVÆRT STORE TYKKELSER",
-    "formats": "Papirsekk på 25 kg",
+    "formats": "Spann 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; minste ferdig 3-4 mm",
-    "format": "Papirsekk på 25 kg",
+    "format": "Spann 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Trykkfasthet etter 28 døgn"
@@ -5106,12 +5390,12 @@
    },
    "pl": {
     "subtitle": "ZAPRAWA NAPRAWCZA I WYRÓWNUJĄCA DO BARDZO GRUBYCH WARSTW",
-    "formats": "Worek papierowy 25 kg",
+    "formats": "Wiadro 20 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": "2-70 mm; końcowa min. 3-4 mm",
-    "format": "Worek papierowy 25 kg",
+    "format": "Wiadro 20 kg",
     "stat": {
      "value": "> 60 MPa",
      "label": "Ściskanie po 28 dniach"
@@ -5367,96 +5651,96 @@
   "zement-prime-2k": {
    "es": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit de 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit de 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "en": {
     "subtitle": null,
-    "formats": null,
+    "formats": "5 kg kit",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "5 kg kit",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "de": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Set 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Set 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "fr": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit de 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit de 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "it": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit da 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit da 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "pl": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Zestaw 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Zestaw 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "no": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Sett 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Sett 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "fi": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Sarja 5 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Sarja 5 kg",
     "stat": null,
     "norms": [],
     "pitch": null
@@ -5465,194 +5749,96 @@
   "zement-prime-pu-2k": {
    "es": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit de 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit de 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "en": {
     "subtitle": null,
-    "formats": null,
+    "formats": "3+1 kg kit",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "3+1 kg kit",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "de": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Set 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Set 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "fr": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit de 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit de 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "it": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Kit da 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Kit da 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "pl": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Zestaw 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Zestaw 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "no": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Sett 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
+    "format": "Sett 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
    },
    "fi": {
     "subtitle": null,
-    "formats": null,
+    "formats": "Sarja 3+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   }
-  },
-  "zement-dune-3k": {
-   "es": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "en": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "de": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fr": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "it": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "pl": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "no": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fi": {
-    "subtitle": null,
-    "formats": null,
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": null,
+    "format": "Sarja 3+1 kg",
     "stat": null,
     "norms": [],
     "pitch": null
@@ -6076,7 +6262,7 @@
    "rateUnit": "kg",
    "thickness": 3,
    "pack": {
-    "size": 25,
+    "size": 20,
     "unit": "kg"
    },
    "source": "Rendimiento: 1,4 kg/mm/m² · Espesor final de 3-4 mm · Saco de 25 kg"
@@ -6087,7 +6273,7 @@
    "rateUnit": "kg",
    "thickness": 3,
    "pack": {
-    "size": 25,
+    "size": 20,
     "unit": "kg"
    },
    "source": "Rendimiento: 1,4 kg/mm/m² · Espesor final mínimo de 3-4 mm · Saco de 25 kg"
@@ -6098,7 +6284,7 @@
    "rateUnit": "kg",
    "thickness": 3,
    "pack": {
-    "size": 25,
+    "size": 20,
     "unit": "kg"
    },
    "source": "Rendimiento: 1,7 kg/mm/m² · Espesor final mínimo de 3-4 mm · Saco de 25 kg"
@@ -6108,7 +6294,7 @@
    "rate": 7.5,
    "rateUnit": "kg",
    "pack": {
-    "size": 25,
+    "size": 20,
     "unit": "kg"
    },
    "source": "Rendimiento: aprox. 7,5 kg/m² de Zement Dune · Saco de 25 kg"
