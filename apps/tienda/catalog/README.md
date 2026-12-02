@@ -40,8 +40,8 @@ catalog/
 
 | Familia (clave)                           | Subfamilias (clave): productos                                                                                                                                                                                                                                                 |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Reparadores (`morteros`)                  | Correctores (`correctores`): Repair 10, 20 y 40, Flex Sanitary, Latex Flex, Malla 160G, Malla 80G · Niveladores de soporte (`niveladores`): oculta, sin producto                                                                                                               |
-| Imprimaciones (`imprimaciones`)           | Acrílicas (`imprimaciones-acrilicas`): Prime, Prime Tack, Prime Grip · Epoxídicas (`imprimaciones-epoxidicas`): Seal, Prime 2K, Quartz Dune · Poliuretánicas (`imprimaciones-poliuretanicas`): Prime PU 2K                                                                     |
+| Reparadores (`morteros`)                  | Correctores (`correctores`): Repair 10, 20 y 40, Flex Sanitary, Latex Flex, Malla 160G, Malla 80G · Niveladores de soporte (`niveladores`): Zement Level Floor                                                                                                               |
+| Imprimaciones (`imprimaciones`)           | Acrílicas (`imprimaciones-acrilicas`): Prime, Prime Tack, Prime Grip · Epoxídicas (`imprimaciones-epoxidicas`): Seal 2K, Prime 2K, Quartz Sand · Poliuretánicas (`imprimaciones-poliuretanicas`): Prime PU 2K                                                                     |
 | Microcemento (`microcemento`)             | En polvo (`aqua-mix`): Basis Grob 0,6, Basis 0,4, Mittel 0,2 y Fein 0,02/0,06 Aqua Mix · Listo al uso (`direkt-1k`): Basis, Mittel y Fein Direkt 1K · Listo al uso 2K (`direkt-2k`): Basis, Mittel y Fein Direkt 2K · 2K Level floor (`direkt-level-2k`): Fein Direkt Level 2K |
 | Barnices y tapaporos (`proteccion`)       | Sin subfamilias: Seal Pore, Protect Aqua 2K (acabado Matt, Satin, Gloss), Protect Repel                                                                                                                                                                                        |
 | Metálicos (`metalicos`)                   | Veladuras (`veladuras`): Metallic Lasur (Gold, Silver, Copper, Bronze) · Metal puro (`metal-puro`): Zement Metallic (Brass, Bronze, Copper, Aluminium, Oxide) · Metal sintético (`metal-sintetico`): oculta, sin producto                                                      |
@@ -53,7 +53,7 @@ catalog/
 - `parent`: la subfamilia cuelga de esa familia. El producto va a su subfamilia (categoría por defecto) y también a la familia, para que la familia liste todos sus productos. El orden de `catalog.json` es el de la tienda (familias, subfamilias y productos dentro de cada una).
 - `hidden`: subfamilia creada pero desactivada, a la espera de producto.
 - `description`: texto corto de la familia o subfamilia en los 8 idiomas, en tono de tienda y sacado de las fichas: `{ "lead": {idioma: texto}, "points": [ {idioma: texto}, … ] }`. `lead` es una o dos frases (máx. ~200 caracteres); `points` (opcional, 2–3) ayuda a elegir dentro de la familia. La importación lo convierte en `<p>` y `<ul><li>` con el texto escapado (el JSON nunca lleva HTML). Sigue admitiendo el formato antiguo (texto plano por idioma → `<p>`). En la página de familia, la descripción de la gama activa sale bajo el filtro «Gama».
-- `name` en un producto con ficha: nombre comercial que sustituye al de la ficha en los 8 idiomas (Zement Quartz Sand → **Zement Quartz Dune**; Zement Dune → **Zement Dune 2K**). La clave y la URL no cambian.
+- `name` en un producto con ficha: nombre comercial que sustituye al de la ficha en los 8 idiomas (Zement Seal → **Zement Seal 2K**; Zement Dune → **Zement Dune 2K**). La clave y la URL no cambian.
 - `variants`: color (`color`) o acabado (`finish`) del producto, con los nombres de grupo de `variantGroups`. Se crea una combinación por formato y valor, con el precio del formato. Los grupos de atributos se guardan en `ZEMENT_ATTRIBUTE_GROUPS` (la instalación trae un «Color» de demostración que no se usa).
 - `active: false`: producto que no se vende de momento. Se importa desactivado y sin visibilidad (no sale en listados, búsqueda, sistemas ni enlaces estables); no se borra. Ahora: Protect Sanitary 2K, Protect Diluent, Zement Latex, Mittel Direkt Level 2K y Zement Dune Fix.
 - La portada de la tienda enseña las 4 primeras familias (`zementhome`).
@@ -69,9 +69,8 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
-- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Dune y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
+- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
 - **Productos nuevos sin ficha ni precio** (lista del 01/12/2026): Zement Prime 2K, Zement Prime PU 2K y Zement Dune 3K. Se ven solo con el nombre y «Solicitar presupuesto»; faltan la ficha técnica, los textos, la imagen, los formatos y el precio.
-- **Subfamilias ocultas, sin producto**: «Niveladores de soporte» (falta el nombre Zement del nivelador de interior) y «Metal sintético» (Gold, Silver, Bronze y Copper sin nombre de producto ni ficha).
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.
 - **Metallic Direkt**: está en la tarifa, pero aún no tiene ficha técnica. Ahora no se vende (desactivado).
@@ -80,7 +79,7 @@ catalog/
   - Protect Sanitary 2K: kit de 3+1 kg en la tarifa; 4 + 1 kg en la ficha.
   - Prime: garrafa de 5 kg y bote de 1 kg en la tarifa; garrafas de 5 L y 25 L en la ficha. Prime Tack: garrafa de 5 kg; 5 L y 25 L en la ficha. Prime Grip: solo cubo de 5 kg; también 10 kg en la ficha.
   - Zement Metallic y Metallic Lasur: botes de 5 y 2 kg en la tarifa; envases de 5 L en la ficha. Su consumo va en litros por m² y no hay densidad, así que la calculadora da la cantidad sin número de envases.
-  - Zement Seal: garrafa de 5 L en la tarifa; envases metálicos (A + B) en la ficha.
+  - Zement Seal 2K: garrafa de 5 L en la tarifa; envases metálicos (A + B) en la ficha.
   - Formatos nuevos de la tarifa, sin dato en la ficha: cubos de 5 kg de Fein y Mittel (Aqua Mix y Direkt 1K) y kits de 5 kg de Fein y Mittel Direkt 2K.
   - Protectores: la tarifa calcula el €/kg con el diluyente o el agua que se añade en destino («+ 1 L agua», «+ 1 en destino»); el formato que se vende es el kit de 3+1 kg.
 - **Palé**: solo el formato principal tiene las unidades por palé (de la ficha). Faltan las de los formatos pequeños y las de los productos cuya ficha no las da.
