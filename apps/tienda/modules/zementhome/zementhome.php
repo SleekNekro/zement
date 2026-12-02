@@ -4,7 +4,8 @@
  * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal y, debajo, una
  * fila de productos de cada familia (los productos, a la vista). Además, en la cabecera de todas
  * las páginas (displayTop), el menú «☰ Compra por familia» con las familias y sus subfamilias,
- * que sustituye al menú lateral de ps_mainmenu (lo desengancha config/scripts/setup-home.php).
+ * que sustituye al menú lateral de ps_mainmenu (lo desengancha config/scripts/setup-home.php), y en
+ * el pie (displayFooter) el asesoramiento con teléfono y correo y la columna «Tu cuenta».
  *
  * Solo usa contenido que ya existe en los 8 idiomas (nombres de familia y de producto,
  * imágenes de las fichas y cadenas traducidas de PrestaShop): no añade textos de marca.
@@ -29,9 +30,6 @@ if (is_file(_PS_MODULE_DIR_ . 'zementcommerce/ZementSubfamilies.php')) {
 
 class ZementHome extends Module
 {
-    /** Filas de catálogo en la portada (las demás familias, en el menú). */
-    private const HOME_FAMILIES = 4;
-
     /**
      * Familias que abren la portada, por su clave del catálogo (ZEMENT_CATEGORIES): primero el
      * microcemento, que tiene fotos y precios, y después las capas que lo acompañan. Las demás
@@ -92,12 +90,37 @@ class ZementHome extends Module
         'fi' => ['title' => 'Oletko ammattilainen?', 'text' => 'Asentajat ja jälleenmyyjät: hae ammattilaistiliä – kun hyväksymme sen, näet hintasi ilman arvonlisäveroa koko kaupassa.', 'cta' => 'Hae ammattilaistiliä'],
     ];
 
+    /**
+     * Pie de todas las páginas (displayFooter): asesoramiento con el teléfono y el correo, y la
+     * columna «Tu cuenta», en los 8 idiomas (tono cercano en la tienda; formal en DE y FR).
+     */
+    private const FOOTER_STRINGS = [
+        'es' => ['adviceTitle' => '¿Dudas con tu proyecto?', 'adviceText' => 'Llámanos o escríbenos: te ayudamos a elegir los productos y las cantidades.',
+            'account' => 'Tu cuenta', 'signIn' => 'Iniciar sesión', 'register' => 'Crear cuenta', 'myAccount' => 'Mi cuenta', 'orders' => 'Mis pedidos', 'addresses' => 'Mis direcciones', 'cart' => 'Carrito', 'pro' => 'Alta profesional'],
+        'en' => ['adviceTitle' => 'Questions about your project?', 'adviceText' => 'Call or email us: we will help you choose the products and quantities.',
+            'account' => 'Your account', 'signIn' => 'Sign in', 'register' => 'Create an account', 'myAccount' => 'My account', 'orders' => 'My orders', 'addresses' => 'My addresses', 'cart' => 'Cart', 'pro' => 'Professional account'],
+        'de' => ['adviceTitle' => 'Fragen zu Ihrem Projekt?', 'adviceText' => 'Rufen Sie uns an oder schreiben Sie uns: Wir helfen Ihnen bei der Wahl der Produkte und Mengen.',
+            'account' => 'Ihr Konto', 'signIn' => 'Anmelden', 'register' => 'Konto erstellen', 'myAccount' => 'Mein Konto', 'orders' => 'Meine Bestellungen', 'addresses' => 'Meine Adressen', 'cart' => 'Warenkorb', 'pro' => 'Profi-Zugang'],
+        'fr' => ['adviceTitle' => 'Des questions sur votre projet ?', 'adviceText' => 'Appelez-nous ou écrivez-nous : nous vous aidons à choisir les produits et les quantités.',
+            'account' => 'Votre compte', 'signIn' => 'Se connecter', 'register' => 'Créer un compte', 'myAccount' => 'Mon compte', 'orders' => 'Mes commandes', 'addresses' => 'Mes adresses', 'cart' => 'Panier', 'pro' => 'Accès professionnel'],
+        'it' => ['adviceTitle' => 'Dubbi sul tuo progetto?', 'adviceText' => 'Chiamaci o scrivici: ti aiutiamo a scegliere i prodotti e le quantità.',
+            'account' => 'Il tuo account', 'signIn' => 'Accedi', 'register' => 'Crea un account', 'myAccount' => 'Il mio account', 'orders' => 'I miei ordini', 'addresses' => 'I miei indirizzi', 'cart' => 'Carrello', 'pro' => 'Accesso professionale'],
+        'pl' => ['adviceTitle' => 'Masz pytania o swój projekt?', 'adviceText' => 'Zadzwoń lub napisz do nas: pomożemy Ci dobrać produkty i ilości.',
+            'account' => 'Twoje konto', 'signIn' => 'Zaloguj się', 'register' => 'Załóż konto', 'myAccount' => 'Moje konto', 'orders' => 'Moje zamówienia', 'addresses' => 'Moje adresy', 'cart' => 'Koszyk', 'pro' => 'Dostęp profesjonalny'],
+        'no' => ['adviceTitle' => 'Spørsmål om prosjektet ditt?', 'adviceText' => 'Ring eller skriv til oss, så hjelper vi deg med å velge produkter og mengder.',
+            'account' => 'Din konto', 'signIn' => 'Logg inn', 'register' => 'Opprett konto', 'myAccount' => 'Min konto', 'orders' => 'Mine bestillinger', 'addresses' => 'Mine adresser', 'cart' => 'Handlekurv', 'pro' => 'Profesjonell tilgang'],
+        'fi' => ['adviceTitle' => 'Kysyttävää projektistasi?', 'adviceText' => 'Soita tai kirjoita meille, niin autamme valitsemaan tuotteet ja määrät.',
+            'account' => 'Oma tili', 'signIn' => 'Kirjaudu sisään', 'register' => 'Luo tili', 'myAccount' => 'Tilin tiedot', 'orders' => 'Omat tilaukset', 'addresses' => 'Omat osoitteet', 'cart' => 'Ostoskori', 'pro' => 'Ammattilaistili'],
+    ];
+
     /** Tras cuántas familias va la banda «¿Eres profesional?» en la portada. */
     private const PRO_BAND_AFTER = 2;
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
 
     private const MENU_TEMPLATE = 'module:zementhome/views/templates/hook/family-menu.tpl';
+
+    private const FOOTER_TEMPLATE = 'module:zementhome/views/templates/hook/footer.tpl';
 
     /** Cambios de catálogo que vacían la caché de la portada. */
     public const CACHE_HOOKS = [
@@ -113,7 +136,7 @@ class ZementHome extends Module
     {
         $this->name = 'zementhome';
         $this->tab = 'front_office_features';
-        $this->version = '0.5.0';
+        $this->version = '0.6.0';
         $this->author = 'Zement';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => _PS_VERSION_];
@@ -122,13 +145,13 @@ class ZementHome extends Module
         parent::__construct();
 
         $this->displayName = 'Zement · Portada';
-        $this->description = 'Bloque principal y familias del catálogo en la portada, y menú «Compra por familia» en la cabecera.';
+        $this->description = 'Bloque principal y familias del catálogo en la portada, menú «Compra por familia» en la cabecera y asesoramiento y cuenta en el pie.';
     }
 
     public function install(): bool
     {
         return parent::install()
-            && $this->registerHook(['displayHome', 'displayTop', ...self::CACHE_HOOKS])
+            && $this->registerHook(['displayHome', 'displayTop', 'displayFooter', ...self::CACHE_HOOKS])
             && $this->updatePosition((int) Hook::getIdByName('displayHome'), false, 1);
     }
 
@@ -157,7 +180,8 @@ class ZementHome extends Module
             $phone = (string) ($company['phone'] ?? '');
 
             $this->context->smarty->assign([
-                'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
+                // Todas las familias con productos, una fila cada una.
+                'zementFamilies' => $families,
                 'zementProBand' => $this->proBand($isPro),
                 'zementProBandAfter' => self::PRO_BAND_AFTER,
                 'zementHero' => [
@@ -250,6 +274,49 @@ class ZementHome extends Module
         }
 
         return $this->fetch(self::MENU_TEMPLATE, $cacheId);
+    }
+
+    /**
+     * Pie (displayFooter, lo pinta el tema en _partials/footer.tpl): asesoramiento con el teléfono
+     * y el correo de la tienda, y la columna «Tu cuenta». Cambia con la sesión (con o sin cuenta,
+     * profesional o no), así que no se cachea: son solo enlaces.
+     */
+    public function hookDisplayFooter(): string
+    {
+        $strings = self::FOOTER_STRINGS[$this->context->language->iso_code] ?? self::FOOTER_STRINGS['en'];
+        $link = $this->context->link;
+        $customer = $this->context->customer;
+        $logged = $customer && $customer->isLogged();
+        $company = json_decode((string) Configuration::get('ZEMENT_COMPANY'), true) ?: [];
+        $phone = (string) ($company['phone'] ?? '');
+
+        $account = $logged
+            ? [
+                ['label' => $strings['myAccount'], 'url' => $link->getPageLink('my-account')],
+                ['label' => $strings['orders'], 'url' => $link->getPageLink('history')],
+                ['label' => $strings['addresses'], 'url' => $link->getPageLink('addresses')],
+            ]
+            : [
+                ['label' => $strings['signIn'], 'url' => $link->getPageLink('authentication')],
+                ['label' => $strings['register'], 'url' => $link->getPageLink('registration')],
+            ];
+        $account[] = ['label' => $strings['cart'], 'url' => $link->getPageLink('cart', null, null, ['action' => 'show'])];
+        // El alta profesional, a quien aún no es profesional: en el registro o, con sesión, en sus datos.
+        if (!$this->isProCustomer()) {
+            $account[] = ['label' => $strings['pro'], 'url' => $link->getPageLink($logged ? 'identity' : 'registration', null, null, ['zm_pro' => 1]) . '#zm-pro'];
+        }
+
+        $this->context->smarty->assign('zementFooter', [
+            'adviceTitle' => $strings['adviceTitle'],
+            'adviceText' => $strings['adviceText'],
+            'phone' => $phone,
+            'tel' => preg_replace('/[^0-9+]/', '', $phone),
+            'email' => (string) Configuration::get('PS_SHOP_EMAIL'),
+            'accountTitle' => $strings['account'],
+            'account' => $account,
+        ]);
+
+        return $this->fetch(self::FOOTER_TEMPLATE);
     }
 
     public function hookActionProductAdd(): void

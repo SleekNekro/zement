@@ -899,13 +899,14 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * Pie como el de la web: logotipo grande a la izquierda (7 de 12 columnas) y, alineados abajo a
- * la derecha, los enlaces en dos columnas y el contacto directo, en etiqueta.
+ * Pie como el de la web: logotipo grande a la izquierda (6 de 12 columnas) y, alineados abajo a
+ * la derecha, el asesoramiento (teléfono y correo) y dos columnas de enlaces en etiqueta: «Tu
+ * cuenta» y «Zement», plegadas en todos los tamaños (<details>, sin JavaScript).
  */
 .zm-foot__top {
   display: grid;
   gap: 1.5rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1rem;
 }
 
 @media (width >= 992px) {
@@ -915,12 +916,14 @@ img[src*='/img/p/'][src*='-default-'] {
     align-items: end;
   }
 
+  /* El logotipo, centrado en altura respecto al asesoramiento y los desplegables. */
   .zm-foot__logo {
-    grid-column: span 7;
+    grid-column: span 6;
+    align-self: center;
   }
 
   .zm-foot__side {
-    grid-column: 9 / span 4;
+    grid-column: 8 / span 5;
     padding-bottom: 0.5rem;
   }
 }
@@ -933,79 +936,189 @@ img[src*='/img/p/'][src*='-default-'] {
 
 .zm-foot__side {
   display: grid;
-  gap: 0.75rem;
+  gap: 0 2.5rem;
+  align-content: end;
+}
+
+@media (width >= 768px) {
+  .zm-foot__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.25rem;
+  }
+
+  .zm-foot__advice {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Asesoramiento: la frase cercana y el contacto directo, lo primero que se lee del pie. */
+.zm-foot__advice {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--zm-hairline) solid var(--zm-color-line-dark);
+}
+
+.footer__main .zm-foot__advice-title {
+  margin: 0;
+  color: var(--zm-color-paper);
+  font-family: var(--zm-font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.zm-foot__advice-text {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--zm-color-sand);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.zm-foot__advice-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.footer__main .zm-foot__advice-contact a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--zm-color-paper);
+  text-decoration: underline;
+  text-decoration-color: var(--zm-color-line-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.zm-foot__phone {
+  font-family: var(--zm-font-display);
+  font-size: 1.125rem;
+  font-stretch: var(--zm-stretch-display);
+}
+
+.zm-foot__email {
+  font-size: 0.875rem;
+}
+
+/*
+ * Columnas de enlaces: título en etiqueta arena con un filete debajo. La lista se abre como un
+ * desplegable que flota hacia arriba, sobre el pie, sin cambiar su altura (zement-footer.js lo
+ * cierra al pulsar fuera o con Escape).
+ */
+.zm-foot__col {
+  position: relative;
+  border-bottom: var(--zm-hairline) solid var(--zm-color-line-dark);
+}
+
+.zm-foot__col-title {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--zm-color-sand);
   font-size: 0.6875rem;
   font-weight: var(--zm-weight-ui);
-  line-height: 1.6;
+  letter-spacing: var(--zm-tracking-label);
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.zm-foot__col-title::-webkit-details-marker {
+  display: none;
+}
+
+/* Signo + / −: dos trazos; el vertical gira hasta tumbarse sobre el otro al abrir. */
+.zm-foot__col-icon {
+  position: relative;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+}
+
+.zm-foot__col-icon::before,
+.zm-foot__col-icon::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentcolor;
+  content: '';
+}
+
+.zm-foot__col-icon::after {
+  transform: rotate(90deg);
+  transition: transform var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-foot__col[open] .zm-foot__col-icon::after {
+  transform: rotate(0deg);
+}
+
+.zm-foot__list {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  left: 0;
+  display: grid;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: var(--zm-hairline) solid var(--zm-color-line-dark);
+  background: var(--zm-color-night);
+  list-style: none;
+}
+
+.motion .zm-foot__col[open] .zm-foot__list {
+  animation: zm-foot-drop var(--zm-duration-fast) var(--zm-ease) both;
+}
+
+@keyframes zm-foot-drop {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.footer__main .zm-foot__list a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--zm-color-paper);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
   letter-spacing: var(--zm-tracking-label);
   text-transform: uppercase;
 }
 
-.zm-foot__links .ps-linklist {
-  width: auto;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-}
-
-.zm-foot__links .footer-block__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.zm-foot__links .footer-block__content.collapse {
-  display: block;
-}
-
-.zm-foot__links .footer-block__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.zm-foot__side a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  color: var(--zm-color-sand);
-}
-
-@media (width >= 992px) {
-  .zm-foot__side a {
+@media (width >= 768px) {
+  .footer__main .zm-foot__list a {
     min-height: 2.25rem;
   }
 }
 
-.zm-foot__side a:hover {
-  color: var(--zm-color-paper);
+@media (hover: hover) {
+  .footer__main .zm-foot__list a:hover,
+  .footer__main .zm-foot__advice-contact a:hover,
+  .zm-foot__col-title:hover {
+    color: var(--zm-color-sand);
+  }
 }
 
-/* El último enlace sale a la web de marca: flecha hacia fuera, como «Tienda» en la web. */
-.zm-foot__links li:last-child a::after {
+/* El último enlace de «Zement» sale a la web de marca: flecha hacia fuera, como «Tienda» en la web. */
+.zm-foot__list--web li:last-child a::after {
   margin-left: 0.5em;
   content: '↗';
-}
-
-.zm-foot__contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-  margin: 0;
-  padding: 0.5rem 0 0;
-  border-top: var(--zm-hairline) solid var(--zm-color-line-dark);
-  list-style: none;
-}
-
-.zm-foot__email {
-  letter-spacing: normal;
-  text-transform: none;
 }
 
 .zement-footer-legal {
@@ -1036,28 +1149,7 @@ img[src*='/img/p/'][src*='-default-'] {
   font-size: inherit;
 }
 
-.zement-footer-legal .ps-linklist {
-  width: auto;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.zement-footer-legal .footer-block__title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.zement-footer-legal .footer-block__content.collapse {
-  display: block;
-}
-
-.zement-footer-legal .footer-block__list {
+.zm-foot__legal-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0 2rem;
@@ -1066,14 +1158,16 @@ img[src*='/img/p/'][src*='-default-'] {
   list-style: none;
 }
 
-.zement-footer-legal .footer-block__list a {
+.zm-foot__legal-list a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
 }
 
-.zement-footer-legal .footer-block__list a:hover {
-  color: var(--zm-color-paper);
+@media (hover: hover) {
+  .zm-foot__legal-list a:hover {
+    color: var(--zm-color-paper);
+  }
 }
 
 /* Cabecera alta (barra, logotipo y familias): no se queda fija para no tapar el contenido. */
