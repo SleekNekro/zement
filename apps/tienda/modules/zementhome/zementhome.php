@@ -30,9 +30,6 @@ if (is_file(_PS_MODULE_DIR_ . 'zementcommerce/ZementSubfamilies.php')) {
 
 class ZementHome extends Module
 {
-    /** Filas de catálogo en la portada (las demás familias, en el menú). */
-    private const HOME_FAMILIES = 4;
-
     /**
      * Familias que abren la portada, por su clave del catálogo (ZEMENT_CATEGORIES): primero el
      * microcemento, que tiene fotos y precios, y después las capas que lo acompañan. Las demás
@@ -183,7 +180,8 @@ class ZementHome extends Module
             $phone = (string) ($company['phone'] ?? '');
 
             $this->context->smarty->assign([
-                'zementFamilies' => array_slice($families, 0, self::HOME_FAMILIES),
+                // Todas las familias con productos, una fila cada una.
+                'zementFamilies' => $families,
                 'zementProBand' => $this->proBand($isPro),
                 'zementProBandAfter' => self::PRO_BAND_AFTER,
                 'zementHero' => [
