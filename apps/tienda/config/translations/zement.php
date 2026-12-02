@@ -5,7 +5,7 @@
  *
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
  *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
- * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional»,
+ * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional», «Sobre el producto»,
  *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
  *   inicio de sesión y registro
  *   (templates/customer)
@@ -54,6 +54,7 @@ return [
             'Container' => 'Envase',
             'Back to %category%' => 'Volver a %category%',
             'Additional information' => 'Información adicional',
+            'About this product' => 'Sobre el producto',
         ],
     ],
     'en' => [
@@ -110,6 +111,7 @@ return [
             'Container' => 'Gebinde',
             'Back to %category%' => 'Zurück zu %category%',
             'Additional information' => 'Weitere Informationen',
+            'About this product' => 'Über das Produkt',
         ],
     ],
     'fr' => [
@@ -148,6 +150,7 @@ return [
             'Container' => 'Contenant',
             'Back to %category%' => 'Retour à %category%',
             'Additional information' => 'Informations complémentaires',
+            'About this product' => 'À propos du produit',
         ],
     ],
     'it' => [
@@ -186,6 +189,7 @@ return [
             'Container' => 'Confezione',
             'Back to %category%' => 'Torna a %category%',
             'Additional information' => 'Informazioni aggiuntive',
+            'About this product' => 'Informazioni sul prodotto',
         ],
     ],
     'pl' => [
@@ -224,6 +228,7 @@ return [
             'Container' => 'Opakowanie',
             'Back to %category%' => 'Wróć do: %category%',
             'Additional information' => 'Informacje dodatkowe',
+            'About this product' => 'O produkcie',
         ],
     ],
     'no' => [
@@ -262,6 +267,7 @@ return [
             'Container' => 'Emballasje',
             'Back to %category%' => 'Tilbake til %category%',
             'Additional information' => 'Mer informasjon',
+            'About this product' => 'Om produktet',
         ],
     ],
     'fi' => [
@@ -300,6 +306,7 @@ return [
             'Container' => 'Pakkaus',
             'Back to %category%' => 'Takaisin: %category%',
             'Additional information' => 'Lisätietoja',
+            'About this product' => 'Tietoa tuotteesta',
         ],
     ],
 ];
