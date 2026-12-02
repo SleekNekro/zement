@@ -704,9 +704,11 @@ final class ZementCatalogImporter
     private function replaceAttachments(Product $product, array $sheet, string $key): void
     {
         $productId = (int) $product->id;
+        // Solo las fichas <clave>-<idioma>.pdf de este producto: con LIKE '<clave>-%' la clave
+        // «zement-latex» borraba también las de «zement-latex-flex».
         $old = Db::getInstance()->executeS(
-            'SELECT id_attachment FROM `' . _DB_PREFIX_ . "attachment` WHERE file_name LIKE '"
-            . pSQL($key) . "-%.pdf'"
+            'SELECT id_attachment FROM `' . _DB_PREFIX_ . "attachment` WHERE file_name REGEXP '^"
+            . pSQL($key) . "-[a-z]{2}\\\\.pdf$'"
         );
 
         foreach ($old as $row) {

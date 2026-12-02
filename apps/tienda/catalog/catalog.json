@@ -742,7 +742,6 @@
       "key": "zement-level-floor",
       "category": "niveladores",
       "reference": null,
-      "sheet": false,
       "name": "Zement Level Floor",
       "pallet": null
     },
@@ -1169,7 +1168,6 @@
       "key": "zement-dune-3k",
       "category": "piscinas",
       "reference": null,
-      "sheet": false,
       "name": "Zement Dune 3K",
       "pallet": null
     },

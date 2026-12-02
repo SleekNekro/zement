@@ -1,29 +1,29 @@
 {
   "key": "zement-dune",
-  "source": "ZEMENT DUNE",
+  "source": "ZEMENT DUNE 2K",
   "languages": {
     "de": {
-      "file": "ZEMENT DUNE ALEMÁN.pdf",
+      "file": "ZEMENT DUNE 2K ALEMÁN.pdf",
       "label": "TECHNISCHES DATENBLATT",
       "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
-      "name": "Zement Dune",
-      "subtitle": "NATURSANDBESCHICHTUNG FÜR POOLS IM STRANDSTIL",
+      "name": "Zement Dune 2K",
+      "subtitle": "ALIPHATISCHES POLYURETHAN ZUM BINDEN VON NATURZUSCHLÄGEN",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Schichtdicke in einer Lage"
+          "value": "100 %",
+          "label": "Feststoffgehalt"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Haftzugfestigkeit"
+          "value": "90-120 Min.",
+          "label": "Verarbeitungszeit bei 20 °C"
         },
         {
-          "value": "> 20 Tage",
-          "label": "Vor dem Befüllen des Pools"
+          "value": "55 D",
+          "label": "Shore-Härte"
         },
         {
-          "value": "25 kg",
-          "label": "Sack Zuschlag"
+          "value": "24 MPa",
+          "label": "Zugfestigkeit"
         }
       ],
       "sections": [
@@ -32,14 +32,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Hochwetterbeständige Sandbeschichtung für Pools im Strandstil. Sie haftet auf einem bewehrten, abgedichteten Spritzbetonuntergrund und verleiht die Optik von Strandsand, mit einer im trockenen wie im nassen Zustand hochgradig rutschhemmenden Oberfläche."
+              "text": "Lösemittelfreies aliphatisches Polyurethanharz zum Binden natürlicher Zuschläge. Ergibt einen glatten, modernen, harten und pflegeleichten Belag mit poriger oder halbporiger Oberfläche, je nach Zuschlag."
             },
             {
               "type": "list",
               "items": [
-                "Bindemittel aus organischen Harzen und Quarzzuschlag.",
-                "Farben: gebrochenes Weiß und Sand.",
-                "Vergilbt nicht und ist wartungsfrei."
+                "Fugenloser, flexibler und rissbeständiger Belag.",
+                "Wird farblos geliefert; als aliphatisches Isocyanat vergilbt es unter Sonnenlicht nicht."
               ]
             }
           ]
@@ -50,9 +49,9 @@
             {
               "type": "list",
               "items": [
-                "Beschichtung von Schwimmbecken.",
-                "Wasserdurchlässig; verhindert stehendes Wasser.",
-                "Oberflächenfestiger und Bindemittel zum Verbinden von gebrochenen Zuschlägen."
+                "Wege, Gehwege, Fußgängerzonen und Stege.",
+                "Parkplätze, Radwege und Straßen (bei Fahrzeugverkehr technische Abteilung konsultieren).",
+                "Baumscheiben, Einfassungen, Freizeitparks, Geschäftsräume und Designprojekte."
               ]
             }
           ]
@@ -61,21 +60,26 @@
           "title": "UNTERGRÜNDE",
           "blocks": [
             {
-              "type": "p",
-              "text": "Beton, im Neu- oder Altbau, mit festen Wänden und Böden, die perfekt abgedichtet sind."
+              "type": "list",
+              "items": [
+                "Eben, nivelliert, kompakt und tragfähig (Haftzugfestigkeit mind. 1,5 N/mm²), gleichmäßige Oberfläche.",
+                "Frei von Rissen (vorher ausbessern), sauber und trocken, ohne Staub, lose Teile, Öle, organische Rückstände und Zementschlämme.",
+                "Asphaltuntergründe sauber und trocken. Ränder mit Ziegel, Stein oder Beton abschließbar.",
+                "Kritische Punkte: unseren technischen Service konsultieren."
+              ]
             }
           ]
         },
         {
-          "title": "BESTÄNDIGKEIT",
+          "title": "UMGEBUNGSBEDINGUNGEN",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Chemisch: unempfindlich gegenüber Meeresklima, saurem Regen (Schwefeldämpfe) und Kohlenstoffbelastung; verträgt verdünnte alkalische und saure Lösungen.",
-                "UV-beständig; behält seine Eigenschaften von -30 bis +60 °C.",
-                "Im pastösen Zustand nicht brennbar; trocken ist es wasch-und regenfest.",
-                "Verschließt Poren und kapillare Haarrisse; nach der Polymerisation geruchlos."
+                "Untergrund 10 bis 25 °C; Umgebung 10 bis 30 °C und relative Luftfeuchtigkeit 30 bis 80 %.",
+                "Untergrundfeuchte unter 4 %.",
+                "Bei höheren Temperaturen besondere Vorkehrungen treffen; bei niedrigeren härtet das Produkt sehr langsam aus.",
+                "Hohe Hitze und Feuchtigkeit können Blasen oder Schaum verursachen."
               ]
             }
           ]
@@ -85,19 +89,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Auf den perfekt abgedichteten Untergrund einen Anstrich einkomponentige Abdichtung auftragen (20 kg)."
+              "text": "Produkt homogenisieren und den in einem geeigneten Zwangsmischer vorgelegten Zuschlägen zugeben."
             },
             {
               "type": "p",
-              "text": "Anschließend Zement Dune (Sack à 25 kg, weißer Quarzzuschlag oder Sand) mit zweikomponentigem UV-beständigem Harz (A 10 kg + B 5 kg) mit 7-10 % bezogen auf das Gewicht des Zuschlags vermischt auftragen."
+              "text": "Zuschläge und Harz 2 Minuten mischen und sofort in eine Schubkarre entleeren, um es innerhalb der Verarbeitungszeit zur Einbaustelle zu bringen. Jede Charge gleich lang und vollständig durchmischen, um Farbunterschiede zu vermeiden."
             },
             {
               "type": "p",
-              "text": "Bei trockener Oberfläche mit Schleifpapier der Körnung 240 anschleifen. Falls gewünscht, mit der Rolle einen reichlichen Anstrich UV-Harz auf die gesamte Fläche auftragen."
+              "text": "Mit glatter (nicht gezahnter) Kelle auf die gewünschte Schichtdicke aufziehen und verdichten."
             },
             {
               "type": "p",
-              "text": "Den Pool frühestens 20 Tage nach der Verarbeitung befüllen."
+              "text": "Empfohlen: abschließende Versiegelung mit demselben verdünnten Harz oder einem aliphatischen Polyurethan-Versiegler, ohne Produkt anzuhäufen: Aufgesogener Überschuss kann schäumen und Flecken verursachen."
+            },
+            {
+              "type": "p",
+              "text": "Saubere Zuschläge mit geeigneter Kornverteilung verwenden: Feinanteile erschweren die Haftung."
+            }
+          ]
+        },
+        {
+          "title": "CHEMISCHE BESTÄNDIGKEIT",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kontakt mit der Oberfläche 24 Std. bei Raumtemperatur. Skala: 5 = keine Veränderung; 0 = nicht empfohlen."
+            },
+            {
+              "type": "p",
+              "text": "Testbenzin (White Spirit), Benzin, Diesel, Xylol, Methoxypropylacetat, Isopropanol, Kaffee, Schmieröl,"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Skydrol, Bleichlauge, Trichlorisocyanursäure, Formalin, Natriumhydroxid, Ammoniak (3 %)"
+            },
+            {
+              "type": "p",
+              "text": "Ethanol, Wasserstoffperoxid"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Essigsäure (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Schwefelsäure (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -107,10 +200,10 @@
             {
               "type": "list",
               "items": [
-                "Weder Wasser noch Zusatzmittel beimischen. Besondere Bereiche (Risse) mit dem geeigneten Gewebe behandeln.",
-                "Kunststoffgefäße; Kellen aus Kunststoff und Edelstahl. Werkzeuge mit einem speziellen Reinigungslösemittel säubern.",
-                "Nicht bei Regen- oder Frostgefahr, starken Temperaturwechseln, direkter Sonneneinstrahlung oder starkem Wind verarbeiten; Planen bereithalten.",
-                "Handschuhe und Schutzbrille tragen. Außerhalb der Reichweite von Kindern aufbewahren; leere Gebinde gemäß den geltenden Vorschriften entsorgen."
+                "Enthält Isocyanate: Sicherheitsdatenblatt beachten, Haut und Augen schützen.",
+                "Nur für den industriellen und gewerblichen Gebrauch; nicht für Heimwerker.",
+                "Werkzeuge mit Polyurethan-Lösemittel reinigen, solange das Produkt frisch ist; ausgehärtet nur mit Spezialabbeizern entfernbar.",
+                "Leere Gebinde wie volle behandeln und einem zugelassenen Entsorger übergeben."
               ]
             }
           ]
@@ -122,82 +215,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Beschichtung",
+                  "title": "Vor der Verarbeitung",
                   "rows": [
                     {
                       "key": "Zusammensetzung",
-                      "value": "Organische Harze und Quarzzuschlag"
+                      "value": "Lösemittelfreies aliphatisches Polyisocyanat; flüssig"
                     },
                     {
-                      "key": "Farben",
-                      "value": "Gebrochenes Weiß und Sand"
+                      "key": "Feststoffgehalt",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Dichte der Paste",
-                      "value": "1,7 kg/l"
+                      "key": "Flammpunkt",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Verbrauch",
-                      "value": "Ca. 7,5 kg/m² Zement Dune; Harz 7-10 % bezogen auf das Zuschlaggewicht"
+                      "key": "Farbe",
+                      "value": "Gebrochenes Weiß (ausgehärtet: farblos)"
+                    },
+                    {
+                      "key": "Dichte (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viskosität (20 °C)",
+                      "value": "Ca. 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Verarbeitungszeit",
+                      "value": "90-120 Min. (20 °C, 40 % rel. LF)"
                     }
                   ]
                 },
                 {
-                  "title": "Verarbeitung",
+                  "title": "Endprodukt",
                   "rows": [
                     {
-                      "key": "Schichtdicke",
-                      "value": "3-5 mm in einer Lage"
+                      "key": "Endzustand",
+                      "value": "Elastomerer Feststoff; Filmdichte 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Verarbeitungstemperatur",
-                      "value": "5 bis 30 °C (auf dem Boden)"
+                      "key": "Max. Bruchdehnung",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Grifffest",
-                      "value": "6-7 Std."
+                      "key": "Zugfestigkeit",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Vollständige Aushärtung",
-                      "value": "16-17 Std."
+                      "key": "Shore-Härte",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Wasseraufnahme",
+                      "value": "Vernachlässigbar (6 Tage, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Aushärtung",
+                  "rows": [
+                    {
+                      "key": "Grifffest / vollständig",
+                      "value": "5-7 Std. / 18-24 Std. (20 °C, 40 % rel. LF; 4 cm dicker Probekörper)"
                     },
                     {
                       "key": "Inbetriebnahme",
-                      "value": "> 20 Tage"
-                    }
-                  ]
-                },
-                {
-                  "title": "Leistungsmerkmale",
-                  "rows": [
-                    {
-                      "key": "Haftzugfestigkeit",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Trocknungsschwindung",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Kapillare Wasseraufnahme",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Brandverhalten",
-                      "value": "Nicht brennbar"
-                    }
-                  ]
-                },
-                {
-                  "title": "Lieferform",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Sack 25 kg"
-                    },
-                    {
-                      "key": "Zweikomponentiges UV-Harz",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Leichte Belastung nach 24-48 Std. Aushärtung"
                     }
                   ]
                 }
@@ -211,6 +295,7 @@
             {
               "type": "list",
               "items": [
+                "Rutschhemmung: Klasse 2 nach UNE-EN 12633 (2003).",
                 "Die Qualitätskontrollparameter werden im Spezifikationsblatt des Produkts aufgeführt."
               ]
             }
@@ -221,10 +306,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: Sack 25 kg",
-                "UV-Harz: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Metallgebinde 5 kg", "Gebinde 25 kg und 200 kg"]
             }
           ]
         },
@@ -233,39 +315,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 Monate ab Herstellungsdatum, in der ungeöffneten Originalverpackung, vor Witterung und Feuchtigkeit geschützt."
+              "text": "12 Monate ab Herstellungsdatum, in der ungeöffneten Originalverpackung. Zwischen 10 und 30 °C lagern."
             }
           ]
         },
         {
-          "title": "OBERFLÄCHENEFFEKT",
-          "blocks": []
+          "title": "VERBRAUCH UND SCHICHTDICKEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Zuschlag 2-6 mm",
+                      "value": "Harz 5-7 % (800 g/cm/m²); 1,25 kg je 25 kg Stein."
+                    },
+                    {
+                      "key": "Zuschlag 6-8 mm",
+                      "value": "Harz 4-6 % (640 g/cm/m²); 1 kg je 25 kg Stein."
+                    },
+                    {
+                      "key": "Harter Untergrund",
+                      "value": "Fußgängerverkehr: 10 mm (2-6 mm) oder 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Weicher Untergrund",
+                      "value": "Fußgängerverkehr: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stein: 17 kg/cm/m². Richtwerte; Prozentangaben bezogen auf das Zuschlaggewicht."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "en": {
-      "file": "ZEMENT DUNE INGLÉS.pdf",
+      "file": "ZEMENT DUNE 2K INGLÉS.pdf",
       "label": "TECHNICAL DATA SHEET",
       "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
-      "name": "Zement Dune",
-      "subtitle": "NATURAL SAND COATING FOR BEACH-STYLE SWIMMING POOLS",
+      "name": "Zement Dune 2K",
+      "subtitle": "ALIPHATIC POLYURETHANE FOR BINDING NATURAL AGGREGATES",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Thickness in a single coat"
+          "value": "100 %",
+          "label": "Solids content"
         },
         {
-          "value": "> 2.0 MPa",
-          "label": "Adhesion"
+          "value": "90-120 min",
+          "label": "Working time at 20 °C"
         },
         {
-          "value": "> 20 days",
-          "label": "Before filling the pool"
+          "value": "55 D",
+          "label": "Shore hardness"
         },
         {
-          "value": "25 kg",
-          "label": "Aggregate bag"
+          "value": "24 MPa",
+          "label": "Tensile strength"
         }
       ],
       "sections": [
@@ -274,14 +387,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Sand coating with high weather resistance for beach-style swimming pools. It bonds to a reinforced, waterproofed shotcrete substrate and gives the visual look of beach sand, with a highly slip-resistant finish both dry and wet."
+              "text": "Solvent-free aliphatic polyurethane resin for binding natural aggregates. It gives a smooth, attractive, contemporary, hard and low-maintenance pavement, with a porous or semi-porous finish depending on the aggregate used."
             },
             {
               "type": "list",
               "items": [
-                "Binder of organic resins and quartz aggregate.",
-                "Colours: off-white and sand.",
-                "Does not yellow and requires no maintenance."
+                "Seamless, flexible, crack-resistant continuous coating.",
+                "Supplied colourless; being an aliphatic isocyanate, it does not change colour in sunlight."
               ]
             }
           ]
@@ -292,9 +404,9 @@
             {
               "type": "list",
               "items": [
-                "Swimming pool coating.",
-                "Water-permeable; prevents standing water.",
-                "Surface fixative and bulk binder for bonding crushed aggregates."
+                "Paths, pavements, pedestrian areas and walkways.",
+                "Car parks, cycle lanes and roads (for vehicular traffic, consult our technical department).",
+                "Tree pits, tree surrounds, theme parks, retail premises and design projects."
               ]
             }
           ]
@@ -303,21 +415,26 @@
           "title": "SUBSTRATES",
           "blocks": [
             {
-              "type": "p",
-              "text": "Concrete, new or old, with walls and floors of good consistency and perfectly waterproofed."
+              "type": "list",
+              "items": [
+                "Flat, level, compact and cohesive (minimum tensile strength of 1.5 N/mm²), with a uniform surface.",
+                "Free of cracks and fissures (repair them beforehand), clean and dry, free of dust, loose particles, oils, organic residues and laitance.",
+                "Clean, dry asphalt substrates. Edges can be finished with brick, stone or concrete.",
+                "Critical points: consult our technical service."
+              ]
             }
           ]
         },
         {
-          "title": "RESISTANCE",
+          "title": "AMBIENT CONDITIONS",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Chemical: unaffected by marine atmospheres, acid rain (sulphurous vapours) and carbon pollution; withstands dilute alkaline and acid solutions.",
-                "UV-resistant; keeps its properties from -30 to +60 °C.",
-                "Non-flammable in paste state; once dry, it is impervious to washing and rain.",
-                "Seals porosities and capillary microcracks; odourless once polymerised."
+                "Substrate temperature 10 to 25 °C; ambient 10 to 30 °C and relative humidity 30 to 80 %.",
+                "Substrate moisture below 4 %.",
+                "At higher temperatures, take specific precautions; at lower temperatures, curing is very slow.",
+                "High heat and humidity may cause bubbles or foam."
               ]
             }
           ]
@@ -327,19 +444,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "On the perfectly waterproofed substrate, apply one coat of one-component waterproofing (20 kg)."
+              "text": "Homogenise the product and add it to the aggregates, previously placed in a suitable mechanical mixer."
             },
             {
               "type": "p",
-              "text": "Then apply Zement Dune (25 kg bag, white quartz or sand aggregate) mixed with two-component UV-resistant resin (A 10 kg + B 5 kg) at 7-10 % of the aggregate weight."
+              "text": "Mix aggregates and resin for 2 minutes and pour immediately into a wheelbarrow to take it to the application area, respecting the working time. Coat each batch fully and for the same length of time to avoid differences in shade."
             },
             {
               "type": "p",
-              "text": "With the surface dry, sand with 240-grit paper. If desired, roller-apply a generous coat of UV resin over the whole surface."
+              "text": "Spread and compact to the desired depth with a smooth (non-notched) trowel or float."
             },
             {
               "type": "p",
-              "text": "Do not fill the pool until at least 20 days have passed since application."
+              "text": "A final sealing coat is recommended, using the same resin diluted or an aliphatic polyurethane sealer, without letting product build up: excess absorbed product may foam and stain."
+            },
+            {
+              "type": "p",
+              "text": "Use clean aggregates with a suitable size distribution: fine particles hinder adhesion."
+            }
+          ]
+        },
+        {
+          "title": "CHEMICAL RESISTANCE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Surface contact for 24 h at room temperature. Scale: 5 = no change; 0 = not recommended."
+            },
+            {
+              "type": "p",
+              "text": "White spirit, petrol, diesel, xylene, methoxypropyl acetate, isopropyl alcohol, coffee, lubricating oil,"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Skydrol, bleach, trichloroisocyanuric acid, formalin, sodium hydroxide, ammonia (3 %)"
+            },
+            {
+              "type": "p",
+              "text": "Ethanol, hydrogen peroxide"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Acetic acid (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Sulphuric acid (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -349,10 +555,10 @@
             {
               "type": "list",
               "items": [
-                "Do not add water or additives. Treat critical areas (cracks) with suitable mesh.",
-                "Plastic containers; plastic and stainless steel trowels. Clean tools with a specific cleaning solvent.",
-                "Do not apply if there is a risk of rain, frost, major temperature changes, direct sun or strong wind; keep tarpaulins at hand.",
-                "Gloves and protective goggles. Keep out of the reach of children; dispose of empty containers in accordance with current regulations."
+                "Contains isocyanates: follow the safety data sheet and protect skin and eyes.",
+                "For industrial and professional use only; not suitable for DIY.",
+                "Clean tools with polyurethane solvent while the product is fresh; once hardened, it can only be removed with special strippers.",
+                "Treat empty containers as full and hand them over to an authorised waste manager."
               ]
             }
           ]
@@ -364,82 +570,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Coating",
+                  "title": "Before application",
                   "rows": [
                     {
                       "key": "Composition",
-                      "value": "Organic resins and quartz aggregate"
+                      "value": "Solvent-free aliphatic polyisocyanate; liquid"
                     },
                     {
-                      "key": "Colours",
-                      "value": "Off-white and sand"
+                      "key": "Solids content",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Paste density",
-                      "value": "1.7 kg/l"
+                      "key": "Flash point",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Coverage",
-                      "value": "Approx. 7.5 kg/m² of Zement Dune; resin 7-10 % of aggregate weight"
+                      "key": "Colour",
+                      "value": "Off-white (cured: colourless)"
+                    },
+                    {
+                      "key": "Density (20 °C)",
+                      "value": "1.12 g/cm³"
+                    },
+                    {
+                      "key": "Viscosity (20 °C)",
+                      "value": "Approx. 2,500 mPa·s"
+                    },
+                    {
+                      "key": "Working time",
+                      "value": "90-120 min (20 °C, 40 % RH)"
                     }
                   ]
                 },
                 {
-                  "title": "Application",
+                  "title": "Final product",
                   "rows": [
                     {
-                      "key": "Thickness",
-                      "value": "3-5 mm in one coat"
+                      "key": "Final state",
+                      "value": "Elastomeric solid; film density 1.10-1.15 g/cm³"
                     },
                     {
-                      "key": "Application temperature",
-                      "value": "5 to 30 °C (on the pavement)"
+                      "key": "Max. elongation",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Touch dry",
-                      "value": "6-7 h"
+                      "key": "Tensile strength",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Full hardening",
-                      "value": "16-17 h"
+                      "key": "Shore hardness",
+                      "value": "55 D"
                     },
                     {
-                      "key": "Ready for service",
-                      "value": "> 20 days"
+                      "key": "Water absorption",
+                      "value": "Negligible (6 days, 20 °C)"
                     }
                   ]
                 },
                 {
-                  "title": "Performance",
+                  "title": "Curing",
                   "rows": [
                     {
-                      "key": "Adhesion",
-                      "value": "> 2.0 N/mm²"
+                      "key": "Tack-free / full cure",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % RH; 4 cm thick test block)"
                     },
                     {
-                      "key": "Drying shrinkage",
-                      "value": "< 4.5 mm/m"
-                    },
-                    {
-                      "key": "Capillary water absorption",
-                      "value": "< 0.04 kg/(m²·min0.5)"
-                    },
-                    {
-                      "key": "Reaction to fire",
-                      "value": "Non-combustible"
-                    }
-                  ]
-                },
-                {
-                  "title": "Format",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "25 kg bag"
-                    },
-                    {
-                      "key": "Two-component UV-resistant resin",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "key": "Return to service",
+                      "value": "Light traffic after 24-48 h of curing"
                     }
                   ]
                 }
@@ -453,6 +650,7 @@
             {
               "type": "list",
               "items": [
+                "Slip resistance: class 2 according to UNE-EN 12633 (2003).",
                 "Quality control parameters are detailed in the product specification sheet."
               ]
             }
@@ -463,10 +661,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: 25 kg bag",
-                "UV resin: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["5 kg metal container", "25 kg and 200 kg containers"]
             }
           ]
         },
@@ -475,39 +670,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 months from the date of manufacture, in its original closed packaging, protected from the weather and moisture."
+              "text": "12 months from the manufacturing date, in its original sealed container. Store between 10 and 30 °C."
             }
           ]
         },
         {
-          "title": "FINISH EFFECT",
-          "blocks": []
+          "title": "CONSUMPTION AND THICKNESSES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Aggregate 2-6 mm",
+                      "value": "Resin 5-7 % (800 g/cm/m²); 1.25 kg per 25 kg of stone."
+                    },
+                    {
+                      "key": "Aggregate 6-8 mm",
+                      "value": "Resin 4-6 % (640 g/cm/m²); 1 kg per 25 kg of stone."
+                    },
+                    {
+                      "key": "Hard substrate",
+                      "value": "Pedestrian traffic: 10 mm (2-6 mm) or 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Soft substrate",
+                      "value": "Pedestrian traffic: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stone: 17 kg/cm/m². Indicative values; percentages based on aggregate weight."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "es": {
-      "file": "ZEMENT DUNE ESPAÑOL.pdf",
+      "file": "ZEMENT DUNE 2K ESPAÑOL.pdf",
       "label": "FICHA TÉCNICA",
       "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
-      "name": "Zement Dune",
-      "subtitle": "REVESTIMIENTO DE ARENA NATURAL PARA PISCINAS TIPO PLAYA",
+      "name": "Zement Dune 2K",
+      "subtitle": "POLIURETANO ALIFÁTICO PARA AGLOMERAR ÁRIDOS NATURALES",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Espesor en una sola capa"
+          "value": "100 %",
+          "label": "Contenido en sólidos"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Adherencia"
+          "value": "90-120 min",
+          "label": "Tiempo de trabajo a 20 °C"
         },
         {
-          "value": "> 20 días",
-          "label": "Antes de llenar la piscina"
+          "value": "55 D",
+          "label": "Dureza Shore"
         },
         {
-          "value": "25 kg",
-          "label": "Saco de árido"
+          "value": "24 MPa",
+          "label": "Resistencia a tracción"
         }
       ],
       "sections": [
@@ -516,14 +742,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Revestimiento de arena de alta resistencia a la intemperie para piscinas tipo playa. Se adhiere a un soporte de hormigón gunitado armado e impermeabilizado y da el aspecto visual de la arena de playa, con un acabado altamente antideslizante en seco y en mojado."
+              "text": "Resina de poliuretano alifático sin disolventes para aglomerar áridos naturales. Da un pavimento liso, atractivo y contemporáneo, duro y de bajo mantenimiento, con acabado poroso o semiporoso según el árido empleado."
             },
             {
               "type": "list",
               "items": [
-                "Conglomerado de resinas orgánicas y árido de cuarzo.",
-                "Colores: blanquecino y arena.",
-                "No amarillea y no requiere mantenimiento."
+                "Revestimiento continuo sin juntas, flexible y resistente al agrietamiento.",
+                "Se suministra incoloro; al ser un isocianato alifático, no cambia de color bajo la luz solar."
               ]
             }
           ]
@@ -534,9 +759,9 @@
             {
               "type": "list",
               "items": [
-                "Revestimiento de piscinas.",
-                "Permeable al agua; evita el agua encharcada.",
-                "Fijador superficial y aglomerante en masa para unir áridos triturados."
+                "Senderos, aceras, zonas peatonales y pasarelas.",
+                "Aparcamientos, carriles bici y carreteras (para tráfico vehicular, consultar a nuestro departamento técnico).",
+                "Alcorques, cercos, parques temáticos, locales comerciales y proyectos de diseño."
               ]
             }
           ]
@@ -545,21 +770,26 @@
           "title": "SOPORTES",
           "blocks": [
             {
-              "type": "p",
-              "text": "Hormigón, en obra nueva o antigua, con paredes y suelos de buena consistencia y perfectamente impermeabilizados."
+              "type": "list",
+              "items": [
+                "Planos, nivelados, compactos y cohesivos (tracción mínima de 1,5 N/mm²), de superficie uniforme.",
+                "Sin grietas ni fisuras (repararlas antes), limpios y secos, sin polvo, partículas sueltas, aceites, residuos orgánicos ni lechada.",
+                "Soportes asfálticos limpios y secos. Bordes rematables con ladrillo, piedra u hormigón.",
+                "Puntos críticos: consultar a nuestro servicio técnico."
+              ]
             }
           ]
         },
         {
-          "title": "RESISTENCIAS",
+          "title": "CONDICIONES AMBIENTALES",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Química: insensible a atmósferas marinas, lluvias ácidas (vapores sulfurosos) y polución carbónica; soporta soluciones alcalinas y ácidas diluidas.",
-                "Resistente a la radiación UV; conserva sus propiedades de -30 a +60 °C.",
-                "Ininflamable en estado pastoso; seco, es impermeable al lavado y a la lluvia.",
-                "Obtura porosidades y microfisuras capilares; inodoro una vez polimerizado."
+                "Temperatura del soporte de 10 a 25 °C; ambiente de 10 a 30 °C y humedad relativa del 30 al 80 %.",
+                "Humedad del soporte inferior al 4 %.",
+                "Con temperaturas más altas, tomar precauciones específicas; con temperaturas más bajas, el curado es muy lento.",
+                "El calor y la humedad elevados pueden provocar burbujas o espuma."
               ]
             }
           ]
@@ -569,19 +799,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Sobre el soporte perfectamente impermeabilizado, aplicar una mano de impermeabilizante monocomponente (20 kg)."
+              "text": "Homogeneizar el producto y añadirlo a los áridos, colocados antes en una mezcladora mecánica adecuada."
             },
             {
               "type": "p",
-              "text": "A continuación, aplicar Zement Dune (saco de 25 kg, árido blanco cuarzo o arena) mezclado con resina UV bicomponente (A 10 kg + B 5 kg) en un 7-10 % sobre el peso del árido."
+              "text": "Mezclar áridos y resina 2 minutos y verter enseguida en una carretilla para llevarlo al lugar de aplicación, respetando el tiempo de trabajo. Impregnar cada lote por completo y durante el mismo tiempo para evitar diferencias de tonalidad."
             },
             {
               "type": "p",
-              "text": "Con la superficie seca, lijar con grano 240. Si se desea, dar con rodillo una mano generosa de resina UV sobre toda la superficie."
+              "text": "Extender y compactar a la profundidad deseada con espátula lisa (sin dientes) o llana."
             },
             {
               "type": "p",
-              "text": "No llenar la piscina hasta pasados 20 días como mínimo desde la aplicación."
+              "text": "Se recomienda un sellado final con la misma resina diluida o con un sellador de poliuretano alifático, sin acumular producto: el exceso absorbido puede espumar y manchar."
+            },
+            {
+              "type": "p",
+              "text": "Usar áridos limpios y con la distribución de tamaños adecuada: las partículas finas dificultan la adhesión."
+            }
+          ]
+        },
+        {
+          "title": "RESISTENCIA QUÍMICA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Contacto con la superficie durante 24 h a temperatura ambiente. Escala: 5 = sin alteración; 0 = no recomendado."
+            },
+            {
+              "type": "p",
+              "text": "White spirit, gasolina, gasóleo, xileno, acetato de metoxipropilo, alcohol isopropílico, café, aceite"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "lubricante, Skydrol, lejía, ácido tricloroisocianúrico, formalina, hidróxido de sodio, amoniaco (3 %)"
+            },
+            {
+              "type": "p",
+              "text": "Etanol, peróxido de hidrógeno"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ácido acético (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ácido sulfúrico (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -591,10 +910,10 @@
             {
               "type": "list",
               "items": [
-                "No incorporar agua ni aditivos. Tratar las zonas singulares (fisuras) con la malla adecuada.",
-                "Recipientes de plástico; llanas de plástico y acero inoxidable. Limpiar las herramientas con un disolvente de limpieza específico.",
-                "No aplicar con riesgo de lluvia, heladas, cambios importantes de temperatura, insolación directa o viento fuerte; tener lonas a mano.",
-                "Guantes y gafas protectoras. Mantener fuera del alcance de los niños; eliminar los envases vacíos conforme a la normativa vigente."
+                "Contiene isocianatos: seguir la hoja de seguridad y proteger piel y ojos.",
+                "Solo para uso industrial y profesional; no apto para bricolaje.",
+                "Limpiar las herramientas con disolvente de poliuretano mientras el producto está fresco; endurecido, solo se elimina con decapantes especiales.",
+                "Tratar los envases vacíos como llenos y entregarlos a un gestor de residuos autorizado."
               ]
             }
           ]
@@ -606,82 +925,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Revestimiento",
+                  "title": "Antes de la aplicación",
                   "rows": [
                     {
                       "key": "Composición",
-                      "value": "Resinas orgánicas y árido de cuarzo"
+                      "value": "Poliisocianato alifático sin disolventes; líquido"
                     },
                     {
-                      "key": "Colores",
-                      "value": "Blanquecino y arena"
+                      "key": "Contenido en sólidos",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Densidad de la pasta",
-                      "value": "1,7 kg/l"
+                      "key": "Punto de inflamación",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Rendimiento",
-                      "value": "Aprox. 7,5 kg/m² de Zement Dune; resina 7-10 % sobre el peso del árido"
+                      "key": "Color",
+                      "value": "Blanquecino (curado: incoloro)"
+                    },
+                    {
+                      "key": "Densidad (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viscosidad (20 °C)",
+                      "value": "Aprox. 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Tiempo de trabajo",
+                      "value": "90-120 min (20 °C, 40 % HR)"
                     }
                   ]
                 },
                 {
-                  "title": "Aplicación",
+                  "title": "Producto final",
                   "rows": [
                     {
-                      "key": "Espesor",
-                      "value": "3-5 mm en una capa"
+                      "key": "Estado final",
+                      "value": "Sólido elastomérico; densidad del film 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Temperatura de aplicación",
-                      "value": "5 a 30 °C (sobre el pavimento)"
+                      "key": "Elongación máxima",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Secado al tacto",
-                      "value": "6-7 h"
+                      "key": "Resistencia a tracción",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Endurecimiento total",
-                      "value": "16-17 h"
+                      "key": "Dureza Shore",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Absorción de agua",
+                      "value": "Despreciable (6 días, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Curado",
+                  "rows": [
+                    {
+                      "key": "Secado al tacto / total",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % HR; taco de 4 cm)"
                     },
                     {
                       "key": "Puesta en servicio",
-                      "value": "> 20 días"
-                    }
-                  ]
-                },
-                {
-                  "title": "Prestaciones",
-                  "rows": [
-                    {
-                      "key": "Adherencia",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Retracción de secado",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Absorción capilar de agua",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Comportamiento al fuego",
-                      "value": "No combustible"
-                    }
-                  ]
-                },
-                {
-                  "title": "Formato",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Saco de 25 kg"
-                    },
-                    {
-                      "key": "Resina UV bicomponente",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Tráfico ligero a las 24-48 h de curado"
                     }
                   ]
                 }
@@ -695,6 +1005,7 @@
             {
               "type": "list",
               "items": [
+                "Resistencia al deslizamiento: clase 2 según UNE-EN 12633 (2003).",
                 "Los parámetros de control de calidad se detallan en la hoja de especificaciones del producto."
               ]
             }
@@ -705,10 +1016,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: saco de 25 kg",
-                "Resina UV: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Envase metálico de 5 kg", "Envases de 25 kg y 200 kg"]
             }
           ]
         },
@@ -717,39 +1025,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado, al abrigo de la intemperie y de la humedad."
+              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado. Conservar entre 10 y 30 °C."
             }
           ]
         },
         {
-          "title": "EFECTO ACABADO",
-          "blocks": []
+          "title": "CONSUMO Y ESPESORES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Árido 2-6 mm",
+                      "value": "Resina 5-7 % (800 g/cm/m²); 1,25 kg por 25 kg de piedra."
+                    },
+                    {
+                      "key": "Árido 6-8 mm",
+                      "value": "Resina 4-6 % (640 g/cm/m²); 1 kg por 25 kg de piedra."
+                    },
+                    {
+                      "key": "Soporte duro",
+                      "value": "Tráfico peatonal: 10 mm (2-6 mm) o 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Soporte blando",
+                      "value": "Tráfico peatonal: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Piedra: 17 kg/cm/m². Valores orientativos; porcentajes sobre el peso del árido."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "fi": {
-      "file": "ZEMENT DUNE FINLANDÉS.pdf",
+      "file": "ZEMENT DUNE 2K FINLANDÉS.pdf",
       "label": "TEKNINEN TIETOLEHTI",
       "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
-      "name": "Zement Dune",
-      "subtitle": "LUONNONHIEKKAPINNOITE RANTATYYLISILLE UIMA-ALTAILLE",
+      "name": "Zement Dune 2K",
+      "subtitle": "ALIFAATTINEN POLYURETAANI LUONNONKIVIAINESTEN SIDONTAAN",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Paksuus yhdellä kerroksella"
+          "value": "100 %",
+          "label": "Kiintoainepitoisuus"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Tartunta"
+          "value": "90-120 min",
+          "label": "Käyttöaika 20 °C:ssa"
         },
         {
-          "value": "> 20 vrk",
-          "label": "Ennen altaan täyttöä"
+          "value": "55 D",
+          "label": "Shore-kovuus"
         },
         {
-          "value": "25 kg",
-          "label": "Kiviainessäkki"
+          "value": "24 MPa",
+          "label": "Vetolujuus"
         }
       ],
       "sections": [
@@ -758,14 +1097,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Erittäin sääkestävä hiekkapinnoite rantatyylisille uima-altaille. Kiinnittyy raudoitettuun, vedeneristettyyn ruiskubetonialustaan ja antaa rantahiekan ulkonäön sekä erittäin hyvän liukuesteisyyden kuivana ja märkänä."
+              "text": "Liuotteeton alifaattinen polyuretaanihartsi luonnonkiviainesten sitomiseen. Tuloksena on sileä, kaunis ja moderni, kova ja vähän huoltoa vaativa pinta, jonka ulkonäkö on huokoinen tai puolihuokoinen käytetyn kiviaineksen mukaan."
             },
             {
               "type": "list",
               "items": [
-                "Orgaanisten hartsien ja kvartsikiviaineksen sideaine.",
-                "Värit: luonnonvalkoinen ja hiekka.",
-                "Ei kellastu eikä vaadi huoltoa."
+                "Saumaton, joustava ja halkeilua kestävä pinnoite.",
+                "Toimitetaan väritönä; alifaattisena isosyanaattina se ei muuta väriään auringonvalossa."
               ]
             }
           ]
@@ -776,9 +1114,9 @@
             {
               "type": "list",
               "items": [
-                "Uima-altaiden pinnoitus.",
-                "Vettä läpäisevä; estää veden lammikoitumisen.",
-                "Pintasiloite ja massasideaine murskattujen kiviainesten sitomiseen."
+                "Polut, jalkakäytävät, kävelyalueet ja kävelysillat.",
+                "Pysäköintialueet, pyörätiet ja tiet (ajoneuvoliikenteen osalta ota yhteyttä tekniseen osastoomme).",
+                "Puunympärykset, reunukset, teemapuistot, liiketilat ja design-kohteet."
               ]
             }
           ]
@@ -787,21 +1125,26 @@
           "title": "ALUSTAT",
           "blocks": [
             {
-              "type": "p",
-              "text": "Betoni, uusi tai vanha, jonka seinät ja lattiat ovat lujia ja täysin vedeneristettyjä."
+              "type": "list",
+              "items": [
+                "Tasaiset, vaakasuorat, tiiviit ja koheesiolujat (vetolujuus väh. 1,5 N/mm²), pinnaltaan yhtenäiset.",
+                "Ei halkeamia eikä railoja (korjaa ne ensin); puhtaat ja kuivat, ei pölyä, irtonaisia osia, öljyjä, orgaanisia jäämiä eikä sementtiliimaa.",
+                "Puhtaat ja kuivat asfalttialustat. Reunat voidaan viimeistellä tiilellä, kivellä tai betonilla.",
+                "Kriittiset kohdat: ota yhteyttä tekniseen palveluumme."
+              ]
             }
           ]
         },
         {
-          "title": "KESTÄVYYS",
+          "title": "YMPÄRISTÖOLOSUHTEET",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Kemiallinen: ei reagoi merellisiin olosuhteisiin, happosateeseen (rikkihöyryt) eikä hiilipäästöihin; kestää laimeita emäksisiä ja happoliuoksia.",
-                "UV-säteilyn kestävä; säilyttää ominaisuutensa lämpötilassa -30...+60 °C.",
-                "Palamaton tahnamaisessa tilassa; kuivana pesun ja sateen kestävä.",
-                "Tukkii huokoset ja kapillaarihalkeamat; hajuton polymeroiduttuaan."
+                "Alustan lämpötila 10-25 °C; ilman lämpötila 10-30 °C ja suhteellinen kosteus 30-80 %.",
+                "Alustan kosteus alle 4 %.",
+                "Korkeammissa lämpötiloissa on noudatettava erityisiä varotoimia; alhaisemmissa lämpötiloissa kovettuminen on erittäin hidasta.",
+                "Kuumuus ja korkea kosteus voivat aiheuttaa kuplia tai vaahtoa."
               ]
             }
           ]
@@ -811,19 +1154,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Levitä täysin vedeneristetylle alustalle yksi kerros yksikomponenttista vedeneristettä (20 kg)."
+              "text": "Sekoita tuote tasaiseksi ja lisää se kiviaineksiin, jotka on ensin laitettu sopivaan mekaaniseen sekoittimeen."
             },
             {
               "type": "p",
-              "text": "Levitä sitten Zement Dune (25 kg:n säkki, valkoinen kvartsikiviaines tai hiekka) sekoitettuna kaksikomponenttiseen UV-hartsiin (A 10 kg + B 5 kg) 7-10 % kiviaineksen painosta."
+              "text": "Sekoita kiviainekset ja hartsi 2 minuuttia ja kaada heti kottikärryyn levityskohteeseen vientiä varten käyttöaikaa noudattaen. Kastele jokainen erä kokonaan ja saman ajan, jotta sävyeroja ei synny."
             },
             {
               "type": "p",
-              "text": "Kun pinta on kuiva, hio 240-karkeuden paperilla. Halutessasi levitä telalla runsas kerros UV-hartsia koko pinnalle."
+              "text": "Levitä ja tiivistä halutulle paksuudelle sileällä (hammastamattomalla) lastalla tai sivelylastalla."
             },
             {
               "type": "p",
-              "text": "Älä täytä allasta ennen kuin levityksestä on kulunut vähintään 20 vrk."
+              "text": "Suositellaan viimeistelysaumausta samalla laimennetulla hartsilla tai alifaattisella polyuretaanisaumausaineella; älä anna tuotetta kertyä: imeytynyt ylimäärä voi vaahdota ja tahrata."
+            },
+            {
+              "type": "p",
+              "text": "Käytä puhtaita ja sopivasti lajiteltuja kiviaineksia: hienoainekset heikentävät tartuntaa."
+            }
+          ]
+        },
+        {
+          "title": "KEMIALLINEN KESTÄVYYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kosketus pintaan 24 h huoneenlämmössä. Asteikko: 5 = ei muutosta; 0 = ei suositella."
+            },
+            {
+              "type": "p",
+              "text": "Mineraalitärpätti (white spirit), bensiini, dieselöljy, ksyleeni, metoksipropyyliasetaatti,"
+            },
+            {
+              "type": "p",
+              "text": "isopropyylialkoholi, kahvi, voiteluöljy, Skydrol, valkaisuaine, trikloori-isosyanuurihappo, formaliini, natriumhydroksidi, ammoniakki (3 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Etanoli, vetyperoksidi"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Etikkahappo (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Rikkihappo (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -833,10 +1265,10 @@
             {
               "type": "list",
               "items": [
-                "Älä lisää vettä äläkä lisäaineita. Käsittele erityiskohdat (halkeamat) sopivalla verkolla.",
-                "Muoviastiat; muovi- ja ruostumattomasta teräksestä valmistetut lastat. Puhdista työvälineet erityisellä puhdistusliuottimella.",
-                "Älä levitä sateen, pakkasen, suurten lämpötilanvaihteluiden, suoran auringonpaisteen tai kovan tuulen uhatessa; pidä suojapeitteet käsillä.",
-                "Käytä suojakäsineitä ja suojalaseja. Säilytä lasten ulottumattomissa; hävitä tyhjät pakkaukset voimassa olevien säännösten mukaisesti."
+                "Sisältää isosyanaatteja: noudata käyttöturvallisuustiedotetta ja suojaa iho ja silmät.",
+                "Vain teolliseen ja ammattikäyttöön; ei sovellu itse tehtäväksi.",
+                "Puhdista työvälineet polyuretaaniliuottimella tuotteen ollessa tuore; kovettunut tuote poistuu vain erityisillä poistoaineilla.",
+                "Käsittele tyhjät pakkaukset täysien tavoin ja toimita ne valtuutetulle jätehuoltoyritykselle."
               ]
             }
           ]
@@ -848,82 +1280,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Pinnoite",
+                  "title": "Ennen levitystä",
                   "rows": [
                     {
                       "key": "Koostumus",
-                      "value": "Orgaaniset hartsit ja kvartsikiviaines"
+                      "value": "Liuotteeton alifaattinen polyisosyanaatti; neste"
                     },
                     {
-                      "key": "Värit",
-                      "value": "Luonnonvalkoinen ja hiekka"
+                      "key": "Kiintoainepitoisuus",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Massan tiheys",
-                      "value": "1,7 kg/l"
+                      "key": "Leimahduspiste",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Riittoisuus",
-                      "value": "n. 7,5 kg/m² Zement Dunea; hartsi 7-10 % kiviaineksen painosta"
+                      "key": "Väri",
+                      "value": "Vaalea (kovettuneena: väritön)"
+                    },
+                    {
+                      "key": "Tiheys (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viskositeetti (20 °C)",
+                      "value": "n. 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Käyttöaika",
+                      "value": "90-120 min (20 °C, 40 % RH)"
                     }
                   ]
                 },
                 {
-                  "title": "Levitys",
+                  "title": "Lopputuote",
                   "rows": [
                     {
-                      "key": "Paksuus",
-                      "value": "3-5 mm yhdellä kerroksella"
+                      "key": "Lopputila",
+                      "value": "Kimmoisa kiinteä aine; kalvon tiheys 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Levityslämpötila",
-                      "value": "5-30 °C (lattiapinnalla)"
+                      "key": "Murtovenymä",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Pintakuivuus",
-                      "value": "6-7 h"
+                      "key": "Vetolujuus",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Täysi kovettuminen",
-                      "value": "16-17 h"
+                      "key": "Shore-kovuus",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Vedenimeytyminen",
+                      "value": "Merkityksetön (6 vrk, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Kovettuminen",
+                  "rows": [
+                    {
+                      "key": "Pintakuivuus / täysi kovettuminen",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % RH; 4 cm:n paksuinen koekappale)"
                     },
                     {
                       "key": "Käyttöönotto",
-                      "value": "> 20 vrk"
-                    }
-                  ]
-                },
-                {
-                  "title": "Suorituskyky",
-                  "rows": [
-                    {
-                      "key": "Tartunta",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Kuivumiskutistuma",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Kapillaarinen vedenimeytyminen",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Palokäyttäytyminen",
-                      "value": "Palamaton"
-                    }
-                  ]
-                },
-                {
-                  "title": "Pakkaus",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "25 kg:n säkki"
-                    },
-                    {
-                      "key": "Kaksikomponenttinen UV-hartsi",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Kevyt liikenne 24-48 h kovettumisen jälkeen"
                     }
                   ]
                 }
@@ -937,6 +1360,7 @@
             {
               "type": "list",
               "items": [
+                "Liukuesteisyys: luokka 2 standardin UNE-EN 12633 (2003) mukaan.",
                 "Laadunvalvonnan parametrit on eritelty tuotteen eritelmälehdessä."
               ]
             }
@@ -947,10 +1371,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: 25 kg:n säkki",
-                "UV-hartsi: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["5 kg:n metallipakkaus", "25 kg:n ja 200 kg:n pakkaukset"]
             }
           ]
         },
@@ -959,39 +1380,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa, suojattuna säältä ja kosteudelta."
+              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa. Säilytä 10-30 °C:ssa."
             }
           ]
         },
         {
-          "title": "PINTAEFEKTI",
-          "blocks": []
+          "title": "RIITTOISUUS JA PAKSUUDET",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Kiviaines 2-6 mm",
+                      "value": "Hartsi 5-7 % (800 g/cm/m²); 1,25 kg 25 kg:aa kiveä kohti."
+                    },
+                    {
+                      "key": "Kiviaines 6-8 mm",
+                      "value": "Hartsi 4-6 % (640 g/cm/m²); 1 kg 25 kg:aa kiveä kohti."
+                    },
+                    {
+                      "key": "Kova alusta",
+                      "value": "Jalankulkuliikenne: 10 mm (2-6 mm) tai 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Pehmeä alusta",
+                      "value": "Jalankulkuliikenne: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kivi: 17 kg/cm/m². Ohjearvoja; prosenttiosuudet kiviaineksen painosta."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "fr": {
-      "file": "ZEMENT DUNE FRANCÉS.pdf",
+      "file": "ZEMENT DUNE 2K FRANCÉS.pdf",
       "label": "FICHE TECHNIQUE",
       "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
-      "name": "Zement Dune",
-      "subtitle": "REVÊTEMENT DE SABLE NATUREL POUR PISCINES DE TYPE PLAGE",
+      "name": "Zement Dune 2K",
+      "subtitle": "POLYURÉTHANE ALIPHATIQUE POUR AGGLOMÉRER DES GRANULATS",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Épaisseur en une seule couche"
+          "value": "100 %",
+          "label": "Extrait sec"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Adhérence"
+          "value": "90-120 min",
+          "label": "Durée de vie du mélange à 20 °C"
         },
         {
-          "value": "> 20 jours",
-          "label": "Avant de remplir la piscine"
+          "value": "55 D",
+          "label": "Dureté Shore"
         },
         {
-          "value": "25 kg",
-          "label": "Sac de granulat"
+          "value": "24 MPa",
+          "label": "Résistance à la traction"
         }
       ],
       "sections": [
@@ -1000,14 +1452,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Revêtement de sable à haute résistance aux intempéries pour piscines de type plage. Il adhère à un support en béton projeté armé et imperméabilisé et donne l'aspect visuel du sable de plage, avec une finition très antidérapante à sec comme en milieu mouillé."
+              "text": "Résine de polyuréthane aliphatique sans solvant pour agglomérer des granulats naturels. Elle donne un revêtement lisse, attrayant et contemporain, dur et d'entretien réduit, à finition poreuse ou semi-poreuse selon le granulat."
             },
             {
               "type": "list",
               "items": [
-                "Liant de résines organiques et granulat de quartz.",
-                "Coloris : blanc cassé et sable.",
-                "Ne jaunit pas et ne demande aucun entretien."
+                "Revêtement continu sans joints, flexible et résistant à la fissuration.",
+                "Livrée incolore ; isocyanate aliphatique, elle ne change pas de couleur au soleil."
               ]
             }
           ]
@@ -1018,9 +1469,9 @@
             {
               "type": "list",
               "items": [
-                "Revêtement de piscines.",
-                "Perméable à l'eau ; évite les flaques d'eau stagnante.",
-                "Fixateur de surface et liant dans la masse pour agglomérer des granulats concassés."
+                "Sentiers, trottoirs, zones piétonnes et passerelles.",
+                "Parkings, pistes cyclables et routes (circulation de véhicules : consulter notre service technique).",
+                "Fosses d'arbres, entourages, parcs à thème, locaux commerciaux et projets de design."
               ]
             }
           ]
@@ -1029,21 +1480,26 @@
           "title": "SUPPORTS",
           "blocks": [
             {
-              "type": "p",
-              "text": "Béton, neuf ou ancien, avec des parois et des sols de bonne cohésion et parfaitement imperméabilisés."
+              "type": "list",
+              "items": [
+                "Plans, nivelés, compacts et cohésifs (traction minimale de 1,5 N/mm²), à surface uniforme.",
+                "Sans fissures ni fentes (les réparer au préalable), propres et secs, exempts de poussière, de particules non adhérentes, d'huiles, de résidus organiques et de laitance.",
+                "Supports bitumineux propres et secs. Bordures finissables en brique, pierre ou béton.",
+                "Points critiques : consulter notre service technique."
+              ]
             }
           ]
         },
         {
-          "title": "RÉSISTANCES",
+          "title": "CONDITIONS AMBIANTES",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Chimique : insensible aux atmosphères marines, aux pluies acides (vapeurs sulfureuses) et à la pollution carbonée ; supporte les solutions alcalines et acides diluées.",
-                "Résistant au rayonnement UV ; conserve ses propriétés de -30 à +60 °C.",
-                "Ininflammable à l'état pâteux ; sec, il résiste au lessivage et à la pluie.",
-                "Obture les porosités et les microfissures capillaires ; inodore une fois polymérisé."
+                "Température du support de 10 à 25 °C ; ambiante de 10 à 30 °C et humidité relative de 30 à 80 %.",
+                "Humidité du support inférieure à 4 %.",
+                "À des températures plus élevées, prendre des précautions ; à des températures plus basses, le durcissement est très lent.",
+                "Une chaleur et une humidité élevées peuvent provoquer des bulles ou de la mousse."
               ]
             }
           ]
@@ -1053,19 +1509,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Sur le support parfaitement imperméabilisé, appliquer une couche d'imperméabilisant monocomposant (20 kg)."
+              "text": "Homogénéiser le produit et l'ajouter aux granulats, placés au préalable dans un malaxeur mécanique adapté."
             },
             {
               "type": "p",
-              "text": "Appliquer ensuite Zement Dune (sac de 25 kg, granulat de quartz blanc ou sable) mélangé à de la résine UV bicomposant (A 10 kg + B 5 kg) à raison de 7-10 % du poids du granulat."
+              "text": "Mélanger granulats et résine 2 minutes et verser aussitôt dans une brouette pour l'acheminer sur le lieu d'application, en respectant la durée de vie du mélange. Imprégner chaque gâchée complètement et pendant la même durée pour éviter des écarts de teinte."
             },
             {
               "type": "p",
-              "text": "Surface sèche, poncer au grain 240. Si souhaité, passer au rouleau une couche généreuse de résine UV sur toute la surface."
+              "text": "Étaler et compacter à l'épaisseur souhaitée avec un platoir lisse (sans dents) ou une taloche."
             },
             {
               "type": "p",
-              "text": "Ne pas remplir la piscine avant 20 jours minimum après l'application."
+              "text": "Un scellement final est recommandé avec la même résine diluée ou un produit de scellement en polyuréthane aliphatique, sans accumulation : l'excès absorbé peut mousser et tacher."
+            },
+            {
+              "type": "p",
+              "text": "Utiliser des granulats propres et de granulométrie adaptée : les particules fines gênent l'adhérence."
+            }
+          ]
+        },
+        {
+          "title": "RÉSISTANCE CHIMIQUE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Contact avec la surface pendant 24 h à température ambiante. Échelle : 5 = sans altération ; 0 = non recommandé."
+            },
+            {
+              "type": "p",
+              "text": "White spirit, essence, gazole, xylène, acétate de méthoxypropyle, alcool isopropylique, café, huile"
+            },
+            {
+              "type": "p",
+              "text": "lubrifiante, Skydrol, eau de Javel, acide trichloroisocyanurique, formol, hydroxyde de sodium, ammoniaque (3 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Éthanol, peroxyde d'hydrogène"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Acide acétique (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Acide sulfurique (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -1075,10 +1620,10 @@
             {
               "type": "list",
               "items": [
-                "Ne pas ajouter d'eau ni d'adjuvants. Traiter les points singuliers (fissures) avec la trame adaptée.",
-                "Récipients en plastique ; platoirs en plastique et en acier inoxydable. Nettoyer les outils avec un solvant de nettoyage spécifique.",
-                "Ne pas appliquer en cas de risque de pluie, de gel, de forts écarts de température, d'ensoleillement direct ou de vent fort ; prévoir des bâches.",
-                "Gants et lunettes de protection. Tenir hors de portée des enfants ; éliminer les emballages vides conformément à la réglementation en vigueur."
+                "Contient des isocyanates : suivre la fiche de données de sécurité et protéger la peau et les yeux.",
+                "Réservé à un usage industriel et professionnel ; ne convient pas au bricolage.",
+                "Nettoyer les outils avec un solvant pour polyuréthane tant que le produit est frais ; durci, il ne s'élimine qu'avec des décapants spéciaux.",
+                "Traiter les emballages vides comme pleins et les remettre à un gestionnaire de déchets agréé."
               ]
             }
           ]
@@ -1090,82 +1635,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Revêtement",
+                  "title": "Avant application",
                   "rows": [
                     {
                       "key": "Composition",
-                      "value": "Résines organiques et granulat de quartz"
+                      "value": "Polyisocyanate aliphatique sans solvant ; liquide"
                     },
                     {
-                      "key": "Coloris",
-                      "value": "Blanc cassé et sable"
+                      "key": "Extrait sec",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Densité de la pâte",
-                      "value": "1,7 kg/l"
+                      "key": "Point d'éclair",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Rendement",
-                      "value": "Env. 7,5 kg/m² de Zement Dune ; résine 7-10 % du poids du granulat"
+                      "key": "Couleur",
+                      "value": "Blanc cassé (durci : incolore)"
+                    },
+                    {
+                      "key": "Densité (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viscosité (20 °C)",
+                      "value": "Env. 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Durée de vie du mélange",
+                      "value": "90-120 min (20 °C, 40 % HR)"
                     }
                   ]
                 },
                 {
-                  "title": "Application",
+                  "title": "Produit final",
                   "rows": [
                     {
-                      "key": "Épaisseur",
-                      "value": "3-5 mm en une couche"
+                      "key": "État final",
+                      "value": "Solide élastomère ; densité du film 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Température d'application",
-                      "value": "5 à 30 °C (sur le sol)"
+                      "key": "Allongement max.",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Sec au toucher",
-                      "value": "6-7 h"
+                      "key": "Résistance à la traction",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Durcissement complet",
-                      "value": "16-17 h"
+                      "key": "Dureté Shore",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Absorption d'eau",
+                      "value": "Négligeable (6 jours, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Durcissement",
+                  "rows": [
+                    {
+                      "key": "Sec au toucher / complet",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % HR ; bloc d'essai de 4 cm)"
                     },
                     {
                       "key": "Mise en service",
-                      "value": "> 20 jours"
-                    }
-                  ]
-                },
-                {
-                  "title": "Performances",
-                  "rows": [
-                    {
-                      "key": "Adhérence",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Retrait de séchage",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Absorption capillaire d'eau",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Réaction au feu",
-                      "value": "Non combustible"
-                    }
-                  ]
-                },
-                {
-                  "title": "Conditionnement",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Sac de 25 kg"
-                    },
-                    {
-                      "key": "Résine UV bicomposant",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Circulation légère après 24-48 h de durcissement"
                     }
                   ]
                 }
@@ -1179,6 +1715,7 @@
             {
               "type": "list",
               "items": [
+                "Résistance au glissement : classe 2 selon UNE-EN 12633 (2003).",
                 "Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification du produit."
               ]
             }
@@ -1189,10 +1726,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune : sac de 25 kg",
-                "Résine UV : 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Bidon métallique de 5 kg", "Conditionnements de 25 kg et 200 kg"]
             }
           ]
         },
@@ -1201,39 +1735,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 mois à compter de la date de fabrication, dans l'emballage d'origine fermé, à l'abri des intempéries et de l'humidité."
+              "text": "12 mois à compter de la date de fabrication, dans son emballage d'origine fermé. Conserver entre 10 et 30 °C."
             }
           ]
         },
         {
-          "title": "EFFET DE FINITION",
-          "blocks": []
+          "title": "CONSOMMATION ET ÉPAISSEURS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Granulat 2-6 mm",
+                      "value": "Résine 5-7 % (800 g/cm/m²) ; 1,25 kg pour 25 kg de pierre."
+                    },
+                    {
+                      "key": "Granulat 6-8 mm",
+                      "value": "Résine 4-6 % (640 g/cm/m²) ; 1 kg pour 25 kg de pierre."
+                    },
+                    {
+                      "key": "Support dur",
+                      "value": "Circulation piétonne : 10 mm (2-6 mm) ou 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Support souple",
+                      "value": "Circulation piétonne : 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Pierre : 17 kg/cm/m². Valeurs indicatives ; pourcentages sur le poids du granulat."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "it": {
-      "file": "ZEMENT DUNE ITALIANO.pdf",
+      "file": "ZEMENT DUNE 2K ITALIANO.pdf",
       "label": "SCHEDA TECNICA",
       "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
-      "name": "Zement Dune",
-      "subtitle": "RIVESTIMENTO DI SABBIA NATURALE PER PISCINE IN STILE SPIAGGIA",
+      "name": "Zement Dune 2K",
+      "subtitle": "POLIURETANO ALIFATICO PER LEGARE AGGREGATI NATURALI",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Spessore in una sola mano"
+          "value": "100 %",
+          "label": "Contenuto di solidi"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Aderenza"
+          "value": "90-120 min",
+          "label": "Vita utile a 20 °C"
         },
         {
-          "value": "> 20 giorni",
-          "label": "Prima di riempire la piscina"
+          "value": "55 D",
+          "label": "Durezza Shore"
         },
         {
-          "value": "25 kg",
-          "label": "Sacco di aggregato"
+          "value": "24 MPa",
+          "label": "Resistenza a trazione"
         }
       ],
       "sections": [
@@ -1242,14 +1807,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Rivestimento di sabbia ad alta resistenza agli agenti atmosferici per piscine in stile spiaggia. Aderisce a un supporto in calcestruzzo proiettato armato e impermeabilizzato e restituisce l'aspetto visivo della sabbia di spiaggia, con una finitura altamente antiscivolo sia all'asciutto sia al bagnato."
+              "text": "Resina di poliuretano alifatico senza solventi per legare aggregati naturali. Dà una pavimentazione liscia, attraente e contemporanea, dura e a bassa manutenzione, con finitura porosa o semiporosa a seconda dell'aggregato impiegato."
             },
             {
               "type": "list",
               "items": [
-                "Legante di resine organiche e aggregato di quarzo.",
-                "Colori: biancastro e sabbia.",
-                "Non ingiallisce e non richiede manutenzione."
+                "Rivestimento continuo senza giunti, flessibile e resistente alla fessurazione.",
+                "Fornita incolore; trattandosi di un isocianato alifatico, non cambia colore alla luce solare."
               ]
             }
           ]
@@ -1260,9 +1824,9 @@
             {
               "type": "list",
               "items": [
-                "Rivestimento di piscine.",
-                "Permeabile all'acqua; evita i ristagni.",
-                "Fissativo superficiale e legante in massa per unire aggregati frantumati."
+                "Sentieri, marciapiedi, aree pedonali e passerelle.",
+                "Parcheggi, piste ciclabili e strade (per il traffico veicolare, consultare il nostro ufficio tecnico).",
+                "Aiuole alberate, cordoli, parchi a tema, locali commerciali e progetti di design."
               ]
             }
           ]
@@ -1271,21 +1835,26 @@
           "title": "SUPPORTI",
           "blocks": [
             {
-              "type": "p",
-              "text": "Calcestruzzo, di nuova o vecchia realizzazione, con pareti e fondi di buona consistenza e perfettamente impermeabilizzati."
+              "type": "list",
+              "items": [
+                "Piani, livellati, compatti e coesivi (trazione minima di 1,5 N/mm²), con superficie uniforme.",
+                "Privi di crepe e fessure (ripararle prima), puliti e asciutti, senza polvere, particelle incoerenti, oli, residui organici né lattime.",
+                "Supporti asfaltici puliti e asciutti. Bordi rifinibili con mattoni, pietra o calcestruzzo.",
+                "Punti critici: consultare il nostro servizio tecnico."
+              ]
             }
           ]
         },
         {
-          "title": "RESISTENZE",
+          "title": "CONDIZIONI AMBIENTALI",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Chimica: insensibile ad atmosfere marine, piogge acide (vapori solforosi) e inquinamento da carbonio; sopporta soluzioni alcaline e acide diluite.",
-                "Resistente ai raggi UV; mantiene le proprie proprietà da -30 a +60 °C.",
-                "Non infiammabile allo stato pastoso; asciutto, è impermeabile al dilavamento e alla pioggia.",
-                "Chiude porosità e microfessure capillari; inodore dopo la polimerizzazione."
+                "Temperatura del supporto da 10 a 25 °C; ambiente da 10 a 30 °C e umidità relativa dal 30 all'80 %.",
+                "Umidità del supporto inferiore al 4 %.",
+                "Con temperature più alte adottare precauzioni specifiche; con temperature più basse la polimerizzazione è molto lenta.",
+                "Caldo e umidità elevati possono causare bolle o schiuma."
               ]
             }
           ]
@@ -1295,19 +1864,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Sul supporto perfettamente impermeabilizzato, applicare una mano di impermeabilizzante monocomponente (20 kg)."
+              "text": "Omogeneizzare il prodotto e aggiungerlo agli aggregati, già collocati in una betoniera meccanica adatta."
             },
             {
               "type": "p",
-              "text": "Applicare quindi Zement Dune (sacco da 25 kg, aggregato bianco di quarzo o sabbia) miscelato con resina UV bicomponente (A 10 kg + B 5 kg) al 7-10 % sul peso dell'aggregato."
+              "text": "Miscelare aggregati e resina per 2 minuti e versare subito in una carriola per portare l'impasto al luogo di applicazione, nel rispetto della vita utile. Impregnare ogni lotto completamente e per lo stesso tempo, per evitare differenze di tonalità."
             },
             {
               "type": "p",
-              "text": "A superficie asciutta, carteggiare con carta a grana 240. Se desiderato, stendere a rullo una mano abbondante di resina UV su tutta la superficie."
+              "text": "Stendere e compattare allo spessore desiderato con spatola liscia (senza denti) o frattazzo."
             },
             {
               "type": "p",
-              "text": "Non riempire la piscina prima di almeno 20 giorni dall'applicazione."
+              "text": "Si raccomanda una sigillatura finale con la stessa resina diluita o con un sigillante di poliuretano alifatico, senza accumuli di prodotto: l'eccesso assorbito può schiumare e macchiare."
+            },
+            {
+              "type": "p",
+              "text": "Usare aggregati puliti e con la corretta distribuzione granulometrica: le particelle fini ostacolano l'adesione."
+            }
+          ]
+        },
+        {
+          "title": "RESISTENZA CHIMICA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Contatto con la superficie per 24 h a temperatura ambiente. Scala: 5 = nessuna alterazione; 0 = non raccomandato."
+            },
+            {
+              "type": "p",
+              "text": "White spirit, benzina, gasolio, xilene, acetato di metossipropile, alcol isopropilico, caffè, olio"
+            },
+            {
+              "type": "p",
+              "text": "lubrificante, Skydrol, candeggina, acido tricloroisocianurico, formalina, idrossido di sodio, ammoniaca (3 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Etanolo, perossido di idrogeno"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Acido acetico (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Acido solforico (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -1317,10 +1975,10 @@
             {
               "type": "list",
               "items": [
-                "Non aggiungere acqua né additivi. Trattare i punti singolari (fessure) con la rete adatta.",
-                "Contenitori di plastica; spatole di plastica e acciaio inox. Pulire gli attrezzi con uno specifico solvente detergente.",
-                "Non applicare con rischio di pioggia, gelo, forti sbalzi di temperatura, sole diretto o vento forte; tenere a portata di mano dei teli.",
-                "Guanti e occhiali di protezione. Tenere fuori dalla portata dei bambini; smaltire i contenitori vuoti in conformità alla normativa vigente."
+                "Contiene isocianati: seguire la scheda di sicurezza e proteggere pelle e occhi.",
+                "Solo per uso industriale e professionale; non adatto al fai da te.",
+                "Pulire gli attrezzi con solvente per poliuretano finché il prodotto è fresco; una volta indurito, si rimuove solo con sverniciatori speciali.",
+                "Trattare i contenitori vuoti come pieni e consegnarli a un gestore di rifiuti autorizzato."
               ]
             }
           ]
@@ -1332,82 +1990,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Rivestimento",
+                  "title": "Prima dell'applicazione",
                   "rows": [
                     {
                       "key": "Composizione",
-                      "value": "Resine organiche e aggregato di quarzo"
+                      "value": "Poliisocianato alifatico senza solventi; liquido"
                     },
                     {
-                      "key": "Colori",
-                      "value": "Biancastro e sabbia"
+                      "key": "Contenuto di solidi",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Densità dell'impasto",
-                      "value": "1,7 kg/l"
+                      "key": "Punto di infiammabilità",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Resa",
-                      "value": "Ca. 7,5 kg/m² di Zement Dune; resina 7-10 % sul peso dell'aggregato"
+                      "key": "Colore",
+                      "value": "Biancastro (polimerizzato: incolore)"
+                    },
+                    {
+                      "key": "Densità (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viscosità (20 °C)",
+                      "value": "Ca. 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Vita utile",
+                      "value": "90-120 min (20 °C, 40 % UR)"
                     }
                   ]
                 },
                 {
-                  "title": "Applicazione",
+                  "title": "Prodotto finale",
                   "rows": [
                     {
-                      "key": "Spessore",
-                      "value": "3-5 mm in una mano"
+                      "key": "Stato finale",
+                      "value": "Solido elastomerico; densità del film 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Temperatura di applicazione",
-                      "value": "da 5 a 30 °C (sulla pavimentazione)"
+                      "key": "Allungamento massimo",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Asciutto al tatto",
-                      "value": "6-7 h"
+                      "key": "Resistenza a trazione",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Indurimento completo",
-                      "value": "16-17 h"
+                      "key": "Durezza Shore",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Assorbimento d'acqua",
+                      "value": "Trascurabile (6 giorni, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Polimerizzazione",
+                  "rows": [
+                    {
+                      "key": "Asciutto al tatto / totale",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % UR; blocco di prova da 4 cm)"
                     },
                     {
                       "key": "Messa in servizio",
-                      "value": "> 20 giorni"
-                    }
-                  ]
-                },
-                {
-                  "title": "Prestazioni",
-                  "rows": [
-                    {
-                      "key": "Aderenza",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Ritiro da essiccamento",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Assorbimento capillare d'acqua",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Reazione al fuoco",
-                      "value": "Non combustibile"
-                    }
-                  ]
-                },
-                {
-                  "title": "Formato",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Sacco da 25 kg"
-                    },
-                    {
-                      "key": "Resina UV bicomponente",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Traffico leggero dopo 24-48 h di polimerizzazione"
                     }
                   ]
                 }
@@ -1421,6 +2070,7 @@
             {
               "type": "list",
               "items": [
+                "Resistenza allo scivolamento: classe 2 secondo UNE-EN 12633 (2003).",
                 "I parametri di controllo qualità sono dettagliati nella scheda di specifica del prodotto."
               ]
             }
@@ -1431,10 +2081,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: sacco da 25 kg",
-                "Resina UV: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Contenitore metallico da 5 kg", "Contenitori da 25 kg e 200 kg"]
             }
           ]
         },
@@ -1443,39 +2090,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa, al riparo dalle intemperie e dall'umidità."
+              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa. Conservare tra 10 e 30 °C."
             }
           ]
         },
         {
-          "title": "EFFETTO DI FINITURA",
-          "blocks": []
+          "title": "CONSUMI E SPESSORI",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Aggregato 2-6 mm",
+                      "value": "Resina 5-7 % (800 g/cm/m²); 1,25 kg ogni 25 kg di pietra."
+                    },
+                    {
+                      "key": "Aggregato 6-8 mm",
+                      "value": "Resina 4-6 % (640 g/cm/m²); 1 kg ogni 25 kg di pietra."
+                    },
+                    {
+                      "key": "Supporto duro",
+                      "value": "Traffico pedonale: 10 mm (2-6 mm) o 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Supporto morbido",
+                      "value": "Traffico pedonale: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Pietra: 17 kg/cm/m². Valori indicativi; percentuali sul peso dell'aggregato."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "no": {
-      "file": "ZEMENT DUNE NORUEGO.pdf",
+      "file": "ZEMENT DUNE 2K NORUEGO.pdf",
       "label": "TEKNISK DATABLAD",
       "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
-      "name": "Zement Dune",
-      "subtitle": "NATURLIG SANDBELEGG FOR BASSENGER I STRANDSTIL",
+      "name": "Zement Dune 2K",
+      "subtitle": "ALIFATISK POLYURETAN FOR BINDING AV NATURLIG TILSLAG",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Tykkelse i ett lag"
+          "value": "100 %",
+          "label": "Tørrstoffinnhold"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Heft"
+          "value": "90-120 min",
+          "label": "Brukstid ved 20 °C"
         },
         {
-          "value": "> 20 døgn",
-          "label": "Før bassenget fylles"
+          "value": "55 D",
+          "label": "Shore-hardhet"
         },
         {
-          "value": "25 kg",
-          "label": "Sekk med tilslag"
+          "value": "24 MPa",
+          "label": "Strekkfasthet"
         }
       ],
       "sections": [
@@ -1484,14 +2162,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Sandbelegg med høy værbestandighet for bassenger i strandstil. Hefter til et armert, tettet underlag av sprøytebetong og gir det visuelle uttrykket av strandsand, med en svært sklisikker finish både tørr og våt."
+              "text": "Løsemiddelfri alifatisk polyuretanharpiks for binding av naturlig tilslag. Gir et glatt, tiltalende og moderne belegg som er hardt og vedlikeholdsvennlig, med porøs eller halvporøs finish avhengig av tilslaget som brukes."
             },
             {
               "type": "list",
               "items": [
-                "Bindemiddel av organiske harpikser og kvartstilslag.",
-                "Farger: off-white og sand.",
-                "Gulner ikke og krever ikke vedlikehold."
+                "Fugefritt, sømløst belegg som er fleksibelt og motstandsdyktig mot sprekkdannelse.",
+                "Leveres fargeløst; som alifatisk isocyanat skifter det ikke farge i sollys."
               ]
             }
           ]
@@ -1502,9 +2179,9 @@
             {
               "type": "list",
               "items": [
-                "Belegg for bassenger.",
-                "Vanngjennomtrengelig; hindrer stillestående vann.",
-                "Overflatefikserer og bindemiddel i massen for å binde knust tilslag."
+                "Stier, fortau, gangarealer og gangbroer.",
+                "Parkeringsplasser, sykkelstier og veier (for kjøretøytrafikk, kontakt vår tekniske avdeling).",
+                "Trebed, trekranser, fornøyelsesparker, forretningslokaler og designprosjekter."
               ]
             }
           ]
@@ -1513,21 +2190,26 @@
           "title": "UNDERLAG",
           "blocks": [
             {
-              "type": "p",
-              "text": "Betong, nytt eller gammelt, med faste vegger og gulv og perfekt tetting."
+              "type": "list",
+              "items": [
+                "Plane, avrettede, kompakte og sammenhengende (minste strekkfasthet 1,5 N/mm²), med jevn overflate.",
+                "Uten sprekker og riss (utbedres på forhånd), rene og tørre, uten støv, løse partikler, olje, organiske rester og sementslam.",
+                "Rene og tørre asfaltunderlag. Kantene kan avsluttes med murstein, stein eller betong.",
+                "Kritiske punkter: kontakt vår tekniske avdeling."
+              ]
             }
           ]
         },
         {
-          "title": "BESTANDIGHET",
+          "title": "OMGIVELSESFORHOLD",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Kjemisk: upåvirket av marint miljø, sur nedbør (svoveldamp) og karbonforurensning; tåler alkaliske og fortynnede sure løsninger.",
-                "UV-bestandig; beholder egenskapene sine fra -30 til +60 °C.",
-                "Ikke brennbar i pastaform; tørr er den upåvirket av vask og regn.",
-                "Tetter porer og kapillære mikrosprekker; luktfri etter polymerisering."
+                "Underlagstemperatur 10 til 25 °C; lufttemperatur 10 til 30 °C og relativ fuktighet 30 til 80 %.",
+                "Underlagets fuktighet under 4 %.",
+                "Ved høyere temperaturer må det tas særlige forholdsregler; ved lavere temperaturer går herdingen svært langsomt.",
+                "Høy varme og fuktighet kan gi bobler eller skumdannelse."
               ]
             }
           ]
@@ -1537,19 +2219,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "På det perfekt tettede underlaget påføres ett strøk énkomponent tetningsmiddel (20 kg)."
+              "text": "Rør produktet jevnt og tilsett det tilslaget, som på forhånd er lagt i en egnet mekanisk blander."
             },
             {
               "type": "p",
-              "text": "Påfør deretter Zement Dune (sekk på 25 kg, tilslag av hvit kvarts eller sand) blandet med tokomponent UV-harpiks (A 10 kg + B 5 kg) i 7-10 % av tilslagets vekt."
+              "text": "Bland tilslag og harpiks i 2 minutter og hell straks i en trillebår for transport til påføringsstedet, innenfor brukstiden. Belegg hver blanding fullstendig og like lenge for å unngå fargeforskjeller."
             },
             {
               "type": "p",
-              "text": "Når overflaten er tørr, slipes den med 240-papir. Om ønskelig rulles et rikelig strøk UV-harpiks over hele overflaten."
+              "text": "Brett ut og komprimer til ønsket tykkelse med glatt (uten tenner) murerbrett eller glattebrett."
             },
             {
               "type": "p",
-              "text": "Bassenget må ikke fylles før det har gått minst 20 døgn siden påføringen."
+              "text": "Det anbefales en avsluttende forsegling med samme harpiks fortynnet eller med en alifatisk polyuretanforsegler, uten at produktet samler seg: overskudd som suges opp kan skumme og gi flekker."
+            },
+            {
+              "type": "p",
+              "text": "Bruk rent tilslag med riktig kornfordeling: fine partikler svekker hefte."
+            }
+          ]
+        },
+        {
+          "title": "KJEMISK BESTANDIGHET",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kontakt med overflaten i 24 timer ved romtemperatur. Skala: 5 = ingen endring; 0 = ikke anbefalt."
+            },
+            {
+              "type": "p",
+              "text": "White spirit, bensin, diesel, xylen, metoksypropylacetat, isopropylalkohol, kaffe,"
+            },
+            {
+              "type": "p",
+              "text": "smøreolje, Skydrol, blekemiddel, trikloroisocyanursyre, formalin, natriumhydroksid, ammoniakk (3 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Etanol, hydrogenperoksid"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Eddiksyre (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Svovelsyre (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -1559,10 +2330,10 @@
             {
               "type": "list",
               "items": [
-                "Ikke tilsett vann eller tilsetningsstoffer. Behandle utsatte partier (sprekker) med egnet nett.",
-                "Bruk plastbeholdere og glattebrett av plast og rustfritt stål. Rengjør verktøyet med et egnet rengjøringsløsemiddel.",
-                "Må ikke påføres ved fare for regn, frost, store temperatursvingninger, direkte sol eller sterk vind; ha presenninger tilgjengelig.",
-                "Bruk hansker og vernebriller. Oppbevares utilgjengelig for barn; tomme emballasjer skal kasseres i samsvar med gjeldende regelverk."
+                "Inneholder isocyanater: følg sikkerhetsdatabladet og beskytt hud og øyne.",
+                "Kun til industriell og profesjonell bruk; ikke egnet for gjør-det-selv.",
+                "Rengjør verktøyet med polyuretanløsemiddel mens produktet er ferskt; herdet kan det bare fjernes med spesielle avbeisingsmidler.",
+                "Behandle tomme emballasjer som fulle og lever dem til et godkjent avfallsmottak."
               ]
             }
           ]
@@ -1574,82 +2345,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Belegg",
+                  "title": "Før påføring",
                   "rows": [
                     {
                       "key": "Sammensetning",
-                      "value": "Organiske harpikser og kvartstilslag"
+                      "value": "Løsemiddelfritt alifatisk polyisocyanat; væske"
                     },
                     {
-                      "key": "Farger",
-                      "value": "Off-white og sand"
+                      "key": "Tørrstoffinnhold",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Pastaens tetthet",
-                      "value": "1,7 kg/l"
+                      "key": "Flammepunkt",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Forbruk",
-                      "value": "Ca. 7,5 kg/m² Zement Dune; harpiks 7-10 % av tilslagets vekt"
+                      "key": "Farge",
+                      "value": "Off-white (herdet: fargeløs)"
+                    },
+                    {
+                      "key": "Densitet (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Viskositet (20 °C)",
+                      "value": "Ca. 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Brukstid",
+                      "value": "90-120 min (20 °C, 40 % RF)"
                     }
                   ]
                 },
                 {
-                  "title": "Påføring",
+                  "title": "Ferdig produkt",
                   "rows": [
                     {
-                      "key": "Tykkelse",
-                      "value": "3-5 mm i ett lag"
+                      "key": "Sluttilstand",
+                      "value": "Elastomert fast stoff; filmtetthet 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Påføringstemperatur",
-                      "value": "5 til 30 °C (på gulvet)"
+                      "key": "Maks. forlengelse",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Berøringstørr",
-                      "value": "6-7 t"
+                      "key": "Strekkfasthet",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Full herding",
-                      "value": "16-17 t"
+                      "key": "Shore-hardhet",
+                      "value": "55 D"
                     },
                     {
-                      "key": "Klar til bruk",
-                      "value": "> 20 døgn"
+                      "key": "Vannabsorpsjon",
+                      "value": "Ubetydelig (6 døgn, 20 °C)"
                     }
                   ]
                 },
                 {
-                  "title": "Ytelse",
+                  "title": "Herding",
                   "rows": [
                     {
-                      "key": "Heft",
-                      "value": "> 2,0 N/mm²"
+                      "key": "Berøringstørr / full herding",
+                      "value": "5-7 t / 18-24 t (20 °C, 40 % RF; 4 cm tykk prøveblokk)"
                     },
                     {
-                      "key": "Tørkesvinn",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Kapillær vannabsorpsjon",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Brannegenskaper",
-                      "value": "Ikke brennbar"
-                    }
-                  ]
-                },
-                {
-                  "title": "Leveringsform",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Sekk på 25 kg"
-                    },
-                    {
-                      "key": "Tokomponent UV-harpiks",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "key": "Ibruktakelse",
+                      "value": "Lett trafikk etter 24-48 t herding"
                     }
                   ]
                 }
@@ -1663,6 +2425,7 @@
             {
               "type": "list",
               "items": [
+                "Sklimotstand: klasse 2 iht. UNE-EN 12633 (2003).",
                 "Kvalitetskontrollparametrene er nærmere beskrevet i produktets spesifikasjonsark."
               ]
             }
@@ -1673,10 +2436,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: sekk på 25 kg",
-                "UV-harpiks: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Metallkanne på 5 kg", "Beholdere på 25 kg og 200 kg"]
             }
           ]
         },
@@ -1685,39 +2445,70 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje, beskyttet mot vær og fuktighet."
+              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje. Oppbevares mellom 10 og 30 °C."
             }
           ]
         },
         {
-          "title": "FINISHEFFEKT",
-          "blocks": []
+          "title": "FORBRUK OG TYKKELSER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Tilslag 2-6 mm",
+                      "value": "Harpiks 5-7 % (800 g/cm/m²); 1,25 kg per 25 kg stein."
+                    },
+                    {
+                      "key": "Tilslag 6-8 mm",
+                      "value": "Harpiks 4-6 % (640 g/cm/m²); 1 kg per 25 kg stein."
+                    },
+                    {
+                      "key": "Hardt underlag",
+                      "value": "Gangtrafikk: 10 mm (2-6 mm) eller 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Mykt underlag",
+                      "value": "Gangtrafikk: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stein: 17 kg/cm/m². Veiledende verdier; prosentandeler av tilslagets vekt."
+            }
+          ]
         }
       ],
       "pages": 2
     },
     "pl": {
-      "file": "ZEMENT DUNE POLACO.pdf",
+      "file": "ZEMENT DUNE 2K POLACO.pdf",
       "label": "KARTA TECHNICZNA",
       "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
-      "name": "Zement Dune",
-      "subtitle": "NATURALNA OKŁADZINA PIASKOWA DO BASENÓW TYPU PLAŻOWEGO",
+      "name": "Zement Dune 2K",
+      "subtitle": "ALIFATYCZNY POLIURETAN DO WIĄZANIA KRUSZYW NATURALNYCH",
       "stats": [
         {
-          "value": "3-5 mm",
-          "label": "Grubość w jednej warstwie"
+          "value": "100 %",
+          "label": "Zawartość części stałych"
         },
         {
-          "value": "> 2,0 MPa",
-          "label": "Przyczepność"
+          "value": "90-120 min",
+          "label": "Czas użyteczności w 20 °C"
         },
         {
-          "value": "> 20 dni",
-          "label": "Przed napełnieniem basenu"
+          "value": "55 D",
+          "label": "Twardość Shore'a"
         },
         {
-          "value": "25 kg",
-          "label": "Worek kruszywa"
+          "value": "24 MPa",
+          "label": "Wytrzymałość na rozciąganie"
         }
       ],
       "sections": [
@@ -1726,14 +2517,13 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Okładzina piaskowa o wysokiej odporności na warunki atmosferyczne do basenów typu plażowego. Przylega do zbrojonego, zaizolowanego podłoża z betonu natryskowego (torkretu) i nadaje wygląd plażowego piasku, z wysoce antypoślizgowym wykończeniem na sucho i na mokro."
+              "text": "Bezrozpuszczalnikowa żywica z alifatycznego poliuretanu do wiązania kruszyw naturalnych. Daje gładką, atrakcyjną, nowoczesną nawierzchnię, twardą i łatwą w utrzymaniu, o wykończeniu porowatym lub półporowatym w zależności od kruszywa."
             },
             {
               "type": "list",
               "items": [
-                "Spoiwo z żywic organicznych i kruszywo kwarcowe.",
-                "Kolory: złamana biel i piaskowy.",
-                "Nie żółknie i nie wymaga konserwacji."
+                "Ciągła powłoka bez spoin, elastyczna i odporna na pękanie.",
+                "Dostarczana bezbarwna; jako alifatyczny izocyjanian nie zmienia koloru w świetle słonecznym."
               ]
             }
           ]
@@ -1744,9 +2534,9 @@
             {
               "type": "list",
               "items": [
-                "Okładzina basenów.",
-                "Przepuszczalna dla wody; zapobiega zaleganiu wody.",
-                "Utrwalacz powierzchniowy i spoiwo masowe do łączenia kruszyw łamanych."
+                "Ścieżki, chodniki, strefy piesze i kładki.",
+                "Parkingi, ścieżki rowerowe i drogi (ruch pojazdów: skonsultować się z działem technicznym).",
+                "Misy drzew, obrzeża, parki tematyczne, lokale handlowe i projekty designerskie."
               ]
             }
           ]
@@ -1755,21 +2545,26 @@
           "title": "PODŁOŻA",
           "blocks": [
             {
-              "type": "p",
-              "text": "Beton, w nowych lub starych obiektach, o ścianach i podłogach o dobrej wytrzymałości i doskonale zaizolowanych."
+              "type": "list",
+              "items": [
+                "Równe, wypoziomowane, zwarte i spoiste (minimalna wytrzymałość na odrywanie 1,5 N/mm²), o jednolitej powierzchni.",
+                "Bez rys i pęknięć (naprawić je wcześniej), czyste i suche, bez pyłu, luźnych cząstek, olejów, resztek organicznych i mleczka cementowego.",
+                "Podłoża asfaltowe czyste i suche. Krawędzie można wykończyć cegłą, kamieniem lub betonem.",
+                "Miejsca krytyczne: skonsultować się z naszym serwisem technicznym."
+              ]
             }
           ]
         },
         {
-          "title": "ODPORNOŚCI",
+          "title": "WARUNKI OTOCZENIA",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Chemiczna: niewrażliwa na atmosferę morską, kwaśne deszcze (opary siarki) i zanieczyszczenie węglowe; wytrzymuje rozcieńczone roztwory zasadowe i kwaśne.",
-                "Odporna na promieniowanie UV; zachowuje właściwości od -30 do +60 °C.",
-                "Niepalna w stanie plastycznym; po wyschnięciu jest odporna na zmywanie i deszcz.",
-                "Zamyka pory i kapilarne mikropęknięcia; bezwonna po spolimeryzowaniu."
+                "Temperatura podłoża od 10 do 25 °C; temperatura otoczenia od 10 do 30 °C i wilgotność względna od 30 do 80 %.",
+                "Wilgotność podłoża poniżej 4 %.",
+                "Przy wyższych temperaturach zachować szczególne środki ostrożności; przy niższych utwardzanie jest bardzo wolne.",
+                "Wysoka temperatura i wilgotność mogą powodować pęcherze lub pienienie."
               ]
             }
           ]
@@ -1779,19 +2574,108 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Na doskonale zaizolowane podłoże nałożyć jedną warstwę jednoskładnikowej hydroizolacji (20 kg)."
+              "text": "Produkt wymieszać i dodać do kruszywa, wcześniej umieszczonego w odpowiedniej mieszarce mechanicznej."
             },
             {
               "type": "p",
-              "text": "Następnie nałożyć Zement Dune (worek 25 kg, kruszywo kwarcowe białe lub piaskowe) wymieszany z dwuskładnikową żywicą UV (A 10 kg + B 5 kg) w ilości 7-10 % masy kruszywa."
+              "text": "Mieszać kruszywo z żywicą 2 minuty i od razu wylać do taczki, aby przewieźć na miejsce aplikacji, w czasie użyteczności. Każdą partię impregnować całkowicie i przez ten sam czas, aby uniknąć różnic w odcieniu."
             },
             {
               "type": "p",
-              "text": "Gdy powierzchnia jest sucha, przeszlifować papierem o gradacji 240. W razie potrzeby nałożyć wałkiem obficie jedną warstwę żywicy UV na całą powierzchnię."
+              "text": "Rozprowadzić i zagęścić do żądanej grubości gładką pacą (bez zębów) lub pacą stalową."
             },
             {
               "type": "p",
-              "text": "Nie napełniać basenu wcześniej niż po upływie co najmniej 20 dni od aplikacji."
+              "text": "Zaleca się końcowe uszczelnienie tą samą żywicą rozcieńczoną lub uszczelniaczem z alifatycznego poliuretanu, bez gromadzenia produktu: nadmiar może się pienić i plamić."
+            },
+            {
+              "type": "p",
+              "text": "Stosować czyste kruszywo o odpowiednim uziarnieniu: drobne cząstki utrudniają przyczepność."
+            }
+          ]
+        },
+        {
+          "title": "ODPORNOŚĆ CHEMICZNA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kontakt z powierzchnią przez 24 h w temperaturze otoczenia. Skala: 5 = bez zmian; 0 = niezalecane."
+            },
+            {
+              "type": "p",
+              "text": "Benzyna lakiernicza (white spirit), benzyna, olej napędowy, ksylen, octan metoksypropylu, alkohol"
+            },
+            {
+              "type": "p",
+              "text": "izopropylowy, kawa, olej smarowy, Skydrol, wybielacz, kwas trichloroizocyjanurowy, formalina, wodorotlenek sodu, amoniak (3 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "5",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Etanol, nadtlenek wodoru"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "4",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kwas octowy (10 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "2",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kwas siarkowy (30 %)"
+            },
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "1",
+                      "value": ""
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -1801,10 +2685,10 @@
             {
               "type": "list",
               "items": [
-                "Nie dodawać wody ani dodatków. Miejsca szczególne (rysy) zabezpieczyć odpowiednią siatką.",
-                "Plastikowe pojemniki; pace z tworzywa i ze stali nierdzewnej. Narzędzia czyścić specjalnym rozpuszczalnikiem czyszczącym.",
-                "Nie aplikować przy ryzyku deszczu, mrozu, dużych zmian temperatury, bezpośredniego nasłonecznienia lub silnego wiatru; mieć pod ręką plandeki.",
-                "Rękawice i okulary ochronne. Przechowywać poza zasięgiem dzieci; puste opakowania utylizować zgodnie z obowiązującymi przepisami."
+                "Zawiera izocyjaniany: przestrzegać karty charakterystyki i chronić skórę oraz oczy.",
+                "Wyłącznie do użytku przemysłowego i profesjonalnego; nie nadaje się do prac amatorskich.",
+                "Narzędzia czyścić rozpuszczalnikiem do poliuretanów, póki produkt jest świeży; stwardniały usuwają tylko specjalne środki do usuwania powłok.",
+                "Puste opakowania traktować jak pełne i przekazać autoryzowanemu podmiotowi zajmującemu się odpadami."
               ]
             }
           ]
@@ -1816,82 +2700,73 @@
               "type": "table",
               "groups": [
                 {
-                  "title": "Okładzina",
+                  "title": "Przed aplikacją",
                   "rows": [
                     {
                       "key": "Skład",
-                      "value": "Żywice organiczne i kruszywo kwarcowe"
+                      "value": "Alifatyczny poliizocyjanian bez rozpuszczalników; ciecz"
                     },
                     {
-                      "key": "Kolory",
-                      "value": "Złamana biel i piaskowy"
+                      "key": "Zawartość części stałych",
+                      "value": "100 %"
                     },
                     {
-                      "key": "Gęstość masy",
-                      "value": "1,7 kg/l"
+                      "key": "Temperatura zapłonu",
+                      "value": "100 °C"
                     },
                     {
-                      "key": "Wydajność",
-                      "value": "Ok. 7,5 kg/m² Zement Dune; żywica 7-10 % masy kruszywa"
+                      "key": "Kolor",
+                      "value": "Złamana biel (po utwardzeniu: bezbarwny)"
+                    },
+                    {
+                      "key": "Gęstość (20 °C)",
+                      "value": "1,12 g/cm³"
+                    },
+                    {
+                      "key": "Lepkość (20 °C)",
+                      "value": "Ok. 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Czas użyteczności",
+                      "value": "90-120 min (20 °C, 40 % wilg. wzgl.)"
                     }
                   ]
                 },
                 {
-                  "title": "Aplikacja",
+                  "title": "Produkt końcowy",
                   "rows": [
                     {
-                      "key": "Grubość",
-                      "value": "3-5 mm w jednej warstwie"
+                      "key": "Stan końcowy",
+                      "value": "Ciało stałe elastomerowe; gęstość powłoki 1,10-1,15 g/cm³"
                     },
                     {
-                      "key": "Temperatura aplikacji",
-                      "value": "5 do 30 °C (na posadzce)"
+                      "key": "Maks. wydłużenie",
+                      "value": "21 %"
                     },
                     {
-                      "key": "Sucha w dotyku",
-                      "value": "6-7 h"
+                      "key": "Wytrzymałość na rozciąganie",
+                      "value": "24 MPa"
                     },
                     {
-                      "key": "Pełne utwardzenie",
-                      "value": "16-17 h"
+                      "key": "Twardość Shore'a",
+                      "value": "55 D"
+                    },
+                    {
+                      "key": "Nasiąkliwość",
+                      "value": "Pomijalna (6 dni, 20 °C)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Utwardzanie",
+                  "rows": [
+                    {
+                      "key": "Sucha w dotyku / pełne",
+                      "value": "5-7 h / 18-24 h (20 °C, 40 % wilg. wzgl.; próbka grubości 4 cm)"
                     },
                     {
                       "key": "Oddanie do użytku",
-                      "value": "> 20 dni"
-                    }
-                  ]
-                },
-                {
-                  "title": "Właściwości użytkowe",
-                  "rows": [
-                    {
-                      "key": "Przyczepność",
-                      "value": "> 2,0 N/mm²"
-                    },
-                    {
-                      "key": "Skurcz przy wysychaniu",
-                      "value": "< 4,5 mm/m"
-                    },
-                    {
-                      "key": "Kapilarna nasiąkliwość",
-                      "value": "< 0,04 kg/(m²·min0,5)"
-                    },
-                    {
-                      "key": "Reakcja na ogień",
-                      "value": "Niepalna"
-                    }
-                  ]
-                },
-                {
-                  "title": "Opakowanie",
-                  "rows": [
-                    {
-                      "key": "Zement Dune",
-                      "value": "Worek 25 kg"
-                    },
-                    {
-                      "key": "Dwuskładnikowa żywica UV",
-                      "value": "15 kg (A 10 kg + B 5 kg)"
+                      "value": "Ruch lekki po 24-48 h utwardzania"
                     }
                   ]
                 }
@@ -1905,6 +2780,7 @@
             {
               "type": "list",
               "items": [
+                "Odporność na poślizg: klasa 2 wg UNE-EN 12633 (2003).",
                 "Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji produktu."
               ]
             }
@@ -1915,10 +2791,7 @@
           "blocks": [
             {
               "type": "packs",
-              "items": [
-                "Zement Dune: worek 25 kg",
-                "Żywica UV: 15 kg (A 10 + B 5)"
-              ]
+              "items": ["Pojemnik metalowy 5 kg", "Pojemniki 25 kg i 200 kg"]
             }
           ]
         },
@@ -1927,19 +2800,48 @@
           "blocks": [
             {
               "type": "p",
-              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu, chronione przed warunkami atmosferycznymi i wilgocią."
+              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu. Przechowywać w temperaturze od 10 do 30 °C."
             }
           ]
         },
         {
-          "title": "EFEKT WYKOŃCZENIA",
-          "blocks": []
+          "title": "ZUŻYCIE I GRUBOŚCI",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Kruszywo 2-6 mm",
+                      "value": "Żywica 5-7 % (800 g/cm/m²); 1,25 kg na 25 kg kamienia."
+                    },
+                    {
+                      "key": "Kruszywo 6-8 mm",
+                      "value": "Żywica 4-6 % (640 g/cm/m²); 1 kg na 25 kg kamienia."
+                    },
+                    {
+                      "key": "Podłoże twarde",
+                      "value": "Ruch pieszy: 10 mm (2-6 mm) lub 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Podłoże miękkie",
+                      "value": "Ruch pieszy: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kamień: 17 kg/cm/m². Wartości orientacyjne; procenty w odniesieniu do masy kruszywa."
+            }
+          ]
         }
       ],
       "pages": 2
     }
   },
-  "images": [
-    "zement-dune.jpg"
-  ]
+  "images": ["zement-dune.jpg"]
 }
