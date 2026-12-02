@@ -1,0 +1,2039 @@
+{
+  "key": "zement-level-floor",
+  "source": "ZEMENT LEVEL FLOOR",
+  "languages": {
+    "de": {
+      "file": "ZEMENT LEVEL FLOOR ALEMÁN.pdf",
+      "label": "TECHNISCHES DATENBLATT",
+      "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
+      "name": "Zement Level Floor",
+      "subtitle": "SELBSTNIVELLIERENDER DEKORMÖRTEL, DURCHGEFÄRBT, FÜR INNEN",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Druckfestigkeit nach 28 Tagen"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Biegezugfestigkeit nach 28 Tagen"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Empfohlene Schichtdicke"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Je m² und mm Schichtdicke"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Selbstnivellierender, porzellanartiger, schwindfreier und fließfähiger Mörtel, durchgefärbt nach der zement-Farbkarte und für dekorative Sichtoberflächen vorgesehen."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Spezialzement, ausgewählte Zuschläge, Harze, Wirkstoffe und Zusatzmittel.",
+                "Hohe Ebenheit; geeignet für leichte und mäßig schwere Beanspruchung.",
+                "Ideal zum Überarbeiten mit zement-Mikrozement, Epoxid, Polyurethan oder anderen Beschichtungen."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VERWENDUNG",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Reparatur, Ausgleich und Gestaltung von Böden im Neubau oder in der Sanierung.",
+                "Böden mit hohen Anforderungen an die Ebenheit."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNTERGRÜNDE UND VORBEREITUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Selbstnivellierender Estrich mit Haftbrücke Zement Prime Tack (ausgehärtet > 48 Std.) oder Beton bzw. Anhydritestrich mit Druckfestigkeit > 25 N/mm²; neuer Beton oder Estrich, vollständig abgebunden (≥ 28 Tage)."
+            },
+            {
+              "type": "p",
+              "text": "Tragfähiger, harter, trockener Untergrund, frei von Staub, losen Bereichen, Farben und Ölen. Nicht auf rissigem, geschädigtem Beton oder bei möglichen Bewegungen auftragen."
+            },
+            {
+              "type": "p",
+              "text": "Beton mit Druckfestigkeit > 25 N/mm²: abfräsen, bis das Korn sichtbar wird. Schwache Untergründe: abfräsen, absaugen und mit Silikathärter verfestigen. Estrich älter als 7 Tage: anschleifen, Poren öffnen und absaugen."
+            },
+            {
+              "type": "p",
+              "text": "Vor dem Gießen 1-2 Anstriche Zement Prime auftragen."
+            }
+          ]
+        },
+        {
+          "title": "MISCHEN UND VERARBEITUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Von Hand: einen 25-kg-Sack mit 4,5-5 Litern sauberem Wasser zu einer homogenen, klumpenfreien Masse anmischen. Mit Spritzmaschine: ca. 18-20 % Wasser."
+            },
+            {
+              "type": "p",
+              "text": "2-3 Minuten mischen und 2 Minuten reifen lassen. Bei Bedarf mit der Stachelwalze eingeschlossene Luft entfernen und die Verlaufeigenschaften verbessern."
+            },
+            {
+              "type": "p",
+              "text": "Nach dem Trocknen und falls erforderlich die gesamte Fläche anschleifen und absaugen, um Zementschlämme zu entfernen und die Haftung des Finishs zu sichern. Als Schlussschutz eine wasserbasierte Lackierung auftragen."
+            }
+          ]
+        },
+        {
+          "title": "EMPFEHLUNGEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Verarbeitung bei 10 bis 30 °C; bei allen Mischungen mit demselben Wasseranteil und ohne Zusatzmittel.",
+                "Mindestschichtdicken je nach Untergrund, Randfuge (mind. 5 mm) und Dehnfugen einhalten.",
+                "Enthält Zement: Kontakt mit Augen und Haut sowie Einatmen des Staubs vermeiden; Handschuhe und Schutzbrille tragen. Außerhalb der Reichweite von Kindern aufbewahren.",
+                "Leere Gebinde gemäß den geltenden Vorschriften entsorgen."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EIGENSCHAFTEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Mörtel (Pulver)",
+                  "rows": [
+                    {
+                      "key": "Zusammensetzung",
+                      "value": "Spezialzement, Zuschläge, Harze und Zusatzmittel; Farbe nach Farbkarte"
+                    },
+                    {
+                      "key": "Verbrauch",
+                      "value": "1,2 kg/m² und mm Schichtdicke"
+                    }
+                  ]
+                },
+                {
+                  "title": "Anwendung",
+                  "rows": [
+                    {
+                      "key": "Anmachwasser",
+                      "value": "20 % im Labor (4,5-5 l je 25-kg-Sack)"
+                    },
+                    {
+                      "key": "Mischen / Reifezeit / Verarbeitungszeit",
+                      "value": "2-3 Min. / 2 Min. / 25-30 Min."
+                    },
+                    {
+                      "key": "Erstarrungsbeginn",
+                      "value": "45 Min."
+                    },
+                    {
+                      "key": "Empfohlene Schichtdicke",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Verarbeitungstemperatur",
+                      "value": "10 bis 30 °C (mindestens 5 °C)"
+                    },
+                    {
+                      "key": "Trocknung / Begehbarkeit",
+                      "value": "Grifffest 4-5 Std. (20 °C); begehbar > 8 Std."
+                    }
+                  ]
+                },
+                {
+                  "title": "Leistungsmerkmale",
+                  "rows": [
+                    {
+                      "key": "Biegezug- / Druckfestigkeit (28 Tage)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Böhme-Verschleiß / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Haftzugfestigkeit (Beton und Keramik)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Schlagfestigkeit",
+                      "value": "Fallhöhe > 1.500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Brandverhalten",
+                      "value": "Euroklasse A1fl"
+                    },
+                    {
+                      "key": "Bezeichnung EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MASSGEBLICHE PRÜFNORMEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Böhme-Verschleiß: UNE-EN 13892-3. Schlag: UNE-EN ISO 6272-1. Bezeichnung: UNE-EN 13813. Qualitätskontrollparameter im Spezifikationsblatt."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LIEFERFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Feuchtigkeitsgeschützter Papiersack", "25 kg", "48 Säcke je Palette"]
+            }
+          ]
+        },
+        {
+          "title": "LAGERUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 Monate ab Herstellungsdatum, in der ungeöffneten Originalverpackung, vor Witterung und Feuchtigkeit geschützt."
+            }
+          ]
+        },
+        {
+          "title": "WARTEZEITEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Versiegeln mit Zement Prime",
+                      "value": "24 Std."
+                    },
+                    {
+                      "key": "Wasserbasierte Lackierung",
+                      "value": "> 12 Std. und Feuchte < 4 %."
+                    },
+                    {
+                      "key": "Fliesen, Teppich, Parkett",
+                      "value": "Feuchte < 4 %."
+                    },
+                    {
+                      "key": "Lösemittelhaltige Harze",
+                      "value": "Ab 7 Tagen, bei Feuchte < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Die Zeiten können je nach Umgebungstemperatur erheblich variieren."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "en": {
+      "file": "ZEMENT LEVEL FLOOR INGLÉS.pdf",
+      "label": "TECHNICAL DATA SHEET",
+      "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
+      "name": "Zement Level Floor",
+      "subtitle": "DECORATIVE INTEGRALLY COLOURED SELF-LEVELLING MORTAR, INDOOR",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Compressive strength, 28 d"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Flexural strength, 28 d"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Recommended thickness"
+        },
+        {
+          "value": "1.2 kg",
+          "label": "Per m² per mm thickness"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Porcelain-type, non-shrink, fluid self-levelling mortar, integrally coloured according to the zement colour chart and designed for a decorative exposed finish."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Special cement, selected aggregates, resins, active components and additives.",
+                "High flatness; suitable for light and moderately heavy traffic.",
+                "Ideal for covering with zement microcement, epoxy, polyurethane or other coatings."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "USES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Repair, levelling and decoration of floors in new build or refurbishment.",
+                "Floors requiring high flatness."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUBSTRATES AND PREPARATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Self-levelling screed, with Zement Prime Tack bonding bridge (cured > 48 h), or concrete or anhydrite mortar with compressive strength > 25 N/mm²; new concrete or screed, fully set (≥ 28 days)."
+            },
+            {
+              "type": "p",
+              "text": "Substrate sound, hard, dry and free of dust, loose areas, paint and oils. Do not apply over cracked or degraded concrete, or concrete liable to movement."
+            },
+            {
+              "type": "p",
+              "text": "Concrete with compressive strength > 25 N/mm²: mill until the aggregate is exposed. Weak bases: mill, vacuum and reinforce with silicate hardener. Screed cured > 7 days: sand, open the pores and vacuum."
+            },
+            {
+              "type": "p",
+              "text": "Before pouring, apply 1-2 coats of Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "MIXING AND APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "By hand: mix one 25 kg bag with 4.5-5 litres of clean water until a homogeneous, lump-free paste is obtained. With a spraying machine: approx. 18-20 % water."
+            },
+            {
+              "type": "p",
+              "text": "Mix for 2-3 minutes and leave to stand for 2 minutes. If necessary, use a spiked roller to remove entrapped air and level better."
+            },
+            {
+              "type": "p",
+              "text": "After drying and if required, sand and vacuum the whole surface to remove laitance and ensure adhesion of the finish. As a final protection, apply a water-based lacquer."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMENDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Apply at 10 to 30 °C; with the same percentage of water in all batches and without additives.",
+                "Respect the minimum thicknesses according to the substrate, the perimeter joint (min. 5 mm) and expansion joints.",
+                "Contains cement: avoid contact with eyes and skin and do not inhale the dust; wear gloves and goggles. Keep out of the reach of children.",
+                "Dispose of empty containers in accordance with current legislation."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARACTERISTICS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Mortar (powder)",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "Special cement, aggregates, resins and additives; colour per colour chart"
+                    },
+                    {
+                      "key": "Coverage",
+                      "value": "1.2 kg/m² per mm of thickness"
+                    }
+                  ]
+                },
+                {
+                  "title": "Application",
+                  "rows": [
+                    {
+                      "key": "Mixing water",
+                      "value": "20 % in the laboratory (4.5-5 l per 25 kg bag)"
+                    },
+                    {
+                      "key": "Mixing / standing / pot life",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Initial set",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Recommended thickness",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Application temperature",
+                      "value": "10 to 30 °C (minimum 5 °C)"
+                    },
+                    {
+                      "key": "Drying / foot traffic",
+                      "value": "Touch-dry 4-5 h (20 °C); foot traffic > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Performance",
+                  "rows": [
+                    {
+                      "key": "Flexural / compressive strength (28 d)",
+                      "value": "> 12.0 / > 45.0 N/mm²"
+                    },
+                    {
+                      "key": "Böhme abrasion wear / UNE-EN 13748-1",
+                      "value": "< 17.9 cm³/50 cm² / < 20.0 mm"
+                    },
+                    {
+                      "key": "Adhesion (concrete and ceramic)",
+                      "value": "> 1.0 N/mm²"
+                    },
+                    {
+                      "key": "Impact resistance",
+                      "value": "Drop height > 1,500 mm; IR > 14.7 N·m"
+                    },
+                    {
+                      "key": "Reaction to fire",
+                      "value": "Euroclass A1fl"
+                    },
+                    {
+                      "key": "EN 13813 designation",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERENCE TEST STANDARDS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Böhme abrasion wear: UNE-EN 13892-3. Impact: UNE-EN ISO 6272-1. Designation: UNE-EN 13813. Quality control parameters in the specification sheet."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PACKAGING",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["25 kg moisture-proof paper bag", "48 bags per pallet"]
+            }
+          ]
+        },
+        {
+          "title": "STORAGE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 months from the date of manufacture, in its original closed packaging, protected from the weather and moisture."
+            }
+          ]
+        },
+        {
+          "title": "WAITING TIMES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Seal with Zement Prime",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Water-based lacquer",
+                      "value": "> 12 h and moisture < 4 %."
+                    },
+                    {
+                      "key": "Tiling, carpet, parquet",
+                      "value": "Moisture < 4 %."
+                    },
+                    {
+                      "key": "Solvent-based resins",
+                      "value": "From 7 days, with moisture < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Times may vary considerably with ambient temperature."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "es": {
+      "file": "ZEMENT LEVEL FLOOR ESPAÑOL.pdf",
+      "label": "FICHA TÉCNICA",
+      "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
+      "name": "Zement Level Floor",
+      "subtitle": "MORTERO AUTONIVELANTE DECORATIVO COLOREADO PARA INTERIOR",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Compresión a 28 días"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Flexotracción a 28 días"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Espesor recomendado"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Por m² y mm de espesor"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Mortero autonivelante porcelánico, sin retracción y fluido, coloreado en masa según la carta de colores de zement y pensado para acabado visto decorativo."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cemento especial, áridos seleccionados, resinas, componentes activos y aditivos.",
+                "Alta planimetría; apto para tráfico ligero y pesado moderado.",
+                "Idóneo para recubrir con microcemento zement, epoxi, poliuretano u otros revestimientos."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "USOS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Reparación, nivelación y decoración de suelos en obra nueva o rehabilitación.",
+                "Suelos que requieren una alta planimetría."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SOPORTES Y PREPARACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Autonivelante recrecido, con puente de unión Zement Prime Tack (curado > 48 h), u hormigón o mortero de anhidrita con resistencia a compresión > 25 N/mm²; hormigón nuevo o recrecido, totalmente fraguado (≥ 28 días)."
+            },
+            {
+              "type": "p",
+              "text": "Soporte sólido, duro, seco y exento de polvo, zonas disgregadas, pinturas y aceites. No aplicar sobre hormigones fisurados, degradados o con posibilidad de movimientos."
+            },
+            {
+              "type": "p",
+              "text": "Hormigón con compresión > 25 N/mm²: fresar hasta que aparezca el árido. Bases débiles: fresar, aspirar y reforzar con endurecedor de silicato. Recrecido curado > 7 días: lijar, abrir poro y aspirar."
+            },
+            {
+              "type": "p",
+              "text": "Antes del vertido, aplicar 1-2 pasadas de Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "MEZCLA Y APLICACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A mano: mezclar un saco de 25 kg con 4,5-5 litros de agua limpia hasta lograr una masa homogénea y sin grumos. Con máquina de proyección: aprox. 18-20 % de agua."
+            },
+            {
+              "type": "p",
+              "text": "Amasar 2-3 minutos y dejar reposar 2 minutos. Si es necesario, pasar el rodillo de púas para eliminar el aire ocluido y nivelar mejor."
+            },
+            {
+              "type": "p",
+              "text": "Tras el secado y si se requiere, lijar y aspirar toda la superficie para eliminar lechadas y garantizar la adherencia del acabado. Como protección final, aplicar un barniz al agua."
+            }
+          ]
+        },
+        {
+          "title": "RECOMENDACIONES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Aplicar de 10 a 30 °C; con el mismo porcentaje de agua en todos los amasados y sin aditivos.",
+                "Respetar los espesores mínimos según el soporte, la junta perimetral (mín. 5 mm) y las juntas de dilatación.",
+                "Contiene cemento: evitar el contacto con ojos y piel y la inhalación del polvo; usar guantes y gafas. Mantener fuera del alcance de los niños.",
+                "Eliminar los envases vacíos conforme a la normativa vigente."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTERÍSTICAS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Mortero (polvo)",
+                  "rows": [
+                    {
+                      "key": "Composición",
+                      "value": "Cemento especial, áridos, resinas y aditivos; color según carta de colores"
+                    },
+                    {
+                      "key": "Rendimiento",
+                      "value": "1,2 kg/m² y mm de espesor"
+                    }
+                  ]
+                },
+                {
+                  "title": "Aplicación",
+                  "rows": [
+                    {
+                      "key": "Agua de amasado",
+                      "value": "20 % en laboratorio (4,5-5 l por saco de 25 kg)"
+                    },
+                    {
+                      "key": "Amasado / reposo / vida",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Inicio de fraguado",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Espesor recomendado",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Temperatura de aplicación",
+                      "value": "10 a 30 °C (mínimo 5 °C)"
+                    },
+                    {
+                      "key": "Secado / transitable",
+                      "value": "Al tacto 4-5 h (20 °C); peatonal > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prestaciones",
+                  "rows": [
+                    {
+                      "key": "Flexotracción / compresión (28 d)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Desgaste Böhme / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Adherencia (hormigón y cerámica)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Resistencia al impacto",
+                      "value": "Altura de caída > 1.500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Comportamiento al fuego",
+                      "value": "Euroclase A1fl"
+                    },
+                    {
+                      "key": "Designación EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMAS DE ENSAYO DE REFERENCIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Desgaste Böhme: UNE-EN 13892-3. Impacto: UNE-EN ISO 6272-1. Designación: UNE-EN 13813. Parámetros de control de calidad en la hoja de especificaciones."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRESENTACIÓN",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Saco de papel antihumedad de 25 kg", "48 sacos por palé"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado, al abrigo de la intemperie y de la humedad."
+            }
+          ]
+        },
+        {
+          "title": "TIEMPOS DE ESPERA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Sellar con Zement Prime",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Laca al agua",
+                      "value": "> 12 h y humedad < 4 %."
+                    },
+                    {
+                      "key": "Alicatado, moqueta, parquet",
+                      "value": "Humedad < 4 %."
+                    },
+                    {
+                      "key": "Resinas con disolvente",
+                      "value": "A partir de 7 días, con humedad < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Los tiempos pueden variar considerablemente con la temperatura ambiente."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fi": {
+      "file": "ZEMENT LEVEL FLOOR FINLANDÉS.pdf",
+      "label": "TEKNINEN TIETOLEHTI",
+      "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
+      "name": "Zement Level Floor",
+      "subtitle": "KORISTEELLINEN VÄRJÄTTY ITSETASOITTUVA LAASTI SISÄTILOIHIN",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Puristuslujuus 28 vrk"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Taivutusvetolujuus 28 vrk"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Suositeltu paksuus"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Per m² ja paksuus-mm"
+        }
+      ],
+      "sections": [
+        {
+          "title": "TUOTE",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Posliinimainen, kutistumaton ja juokseva itsetasoittuva laasti, joka on värjätty läpi massan zementin värikartan mukaan ja tarkoitettu koristeelliseksi näkyväksi pinnaksi."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Erikoissementti, valitut kiviainekset, hartsit, aktiiviset komponentit ja lisäaineet.",
+                "Erittäin hyvä tasaisuus; soveltuu kevyelle ja kohtalaisen raskaalle liikenteelle.",
+                "Sopii päällystettäväksi zement-mikrosementillä, epoksilla, polyuretaanilla tai muilla pinnoitteilla."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "KÄYTTÖKOHTEET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Lattioiden korjaus, tasoitus ja koristelu uudisrakennuksissa tai saneerauskohteissa.",
+                "Lattiat, joilta vaaditaan erittäin hyvää tasaisuutta."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ALUSTAT JA VALMISTELU",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Itsetasoittuva lattiatasoite Zement Prime Tack -tartuntasillalla (kovettunut > 48 h) tai betoni tai anhydriittilaasti, jonka puristuslujuus on > 25 N/mm²; uusi betoni tai lattiatasoite täysin kovettuneena (≥ 28 vrk)."
+            },
+            {
+              "type": "p",
+              "text": "Alustan on oltava luja, kova, kuiva ja puhdas pölystä, irtonaisista osista, maaleista ja öljyistä. Älä levitä halkeilleelle, rapautuneelle tai liikkeille alttiille betonille."
+            },
+            {
+              "type": "p",
+              "text": "Betoni, jonka puristuslujuus on > 25 N/mm²: jyrsi pintaa, kunnes kiviaines tulee esiin. Heikot alustat: jyrsi, imuroi ja lujita silikaattikovetteella. Lattiatasoite kovettunut > 7 vrk: hio, avaa huokoset ja imuroi."
+            },
+            {
+              "type": "p",
+              "text": "Levitä ennen valua 1-2 kertaa Zement Prime -pohjustetta."
+            }
+          ]
+        },
+        {
+          "title": "SEKOITUS JA LEVITYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Käsin: sekoita 25 kg:n säkki 4,5-5 litraan puhdasta vettä, kunnes massa on tasaista ja paakutonta. Ruiskutuskoneella: n. 18-20 % vettä."
+            },
+            {
+              "type": "p",
+              "text": "Sekoita 2-3 minuuttia ja anna levätä 2 minuuttia. Tarvittaessa käytä piikkitelaa sisään jääneen ilman poistamiseen ja tasoittumisen parantamiseen."
+            },
+            {
+              "type": "p",
+              "text": "Kuivumisen jälkeen ja tarvittaessa hio ja imuroi koko pinta sementtiliiman poistamiseksi ja pinnoitteen tartunnan varmistamiseksi. Lopuksi suojaksi levitä vesiohenteista lakkaa."
+            }
+          ]
+        },
+        {
+          "title": "SUOSITUKSET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Levitä 10-30 °C:ssa; käytä kaikissa erissä samaa vesimäärää äläkä lisää lisäaineita.",
+                "Noudata alustan mukaisia vähimmäispaksuuksia, reunasaumaa (väh. 5 mm) ja liikuntasaumoja.",
+                "Sisältää sementtiä: vältä kosketusta silmiin ja ihoon äläkä hengitä pölyä; käytä käsineitä ja suojalaseja. Säilytä lasten ulottumattomissa.",
+                "Tyhjät pakkaukset on hävitettävä voimassa olevien säännösten mukaisesti."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OMINAISUUDET",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Laasti (jauhe)",
+                  "rows": [
+                    {
+                      "key": "Koostumus",
+                      "value": "Erikoissementti, kiviainekset, hartsit ja lisäaineet; väri värikartan mukaan"
+                    },
+                    {
+                      "key": "Kulutus",
+                      "value": "1,2 kg/m² ja paksuus-mm"
+                    }
+                  ]
+                },
+                {
+                  "title": "Levitys",
+                  "rows": [
+                    {
+                      "key": "Sekoitusvesi",
+                      "value": "20 % laboratoriossa (4,5-5 l 25 kg:n säkkiä kohti)"
+                    },
+                    {
+                      "key": "Sekoitus / lepo / käyttöaika",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Kovettumisen alkaminen",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Suositeltu paksuus",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Levityslämpötila",
+                      "value": "10-30 °C (väh. 5 °C)"
+                    },
+                    {
+                      "key": "Kuivuminen / kävelykelpoisuus",
+                      "value": "Pintakuiva 4-5 h (20 °C); kävely > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Suorituskyky",
+                  "rows": [
+                    {
+                      "key": "Taivutusvetolujuus / puristuslujuus (28 vrk)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Böhme-kulutus / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Tartunta (betoni ja keramiikka)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Iskunkestävyys",
+                      "value": "Pudotuskorkeus > 1 500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Palokäyttäytyminen",
+                      "value": "Euroluokka A1fl"
+                    },
+                    {
+                      "key": "Nimike EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VIITESTANDARDIT",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Böhme-kulutus: UNE-EN 13892-3. Isku: UNE-EN ISO 6272-1. Nimike: UNE-EN 13813. Laadunvalvonnan parametrit on eritelty eritelmälehdessä."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PAKKAUS",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["25 kg:n kosteudenkestävä paperisäkki", "48 säkkiä lavalla"]
+            }
+          ]
+        },
+        {
+          "title": "SÄILYTYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa, suojattuna säältä ja kosteudelta."
+            }
+          ]
+        },
+        {
+          "title": "ODOTUSAJAT",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Sulku Zement Prime -tuotteella",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Vesiohenteinen lakka",
+                      "value": "> 12 h ja kosteus < 4 %."
+                    },
+                    {
+                      "key": "Laatoitus, matto, parketti",
+                      "value": "Kosteus < 4 %."
+                    },
+                    {
+                      "key": "Liuotinpohjaiset hartsit",
+                      "value": "7 vrk:n jälkeen, kosteuden ollessa < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Ajat voivat vaihdella merkittävästi ympäristön lämpötilan mukaan."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fr": {
+      "file": "ZEMENT LEVEL FLOOR FRANCÉS.pdf",
+      "label": "FICHE TECHNIQUE",
+      "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
+      "name": "Zement Level Floor",
+      "subtitle": "MORTIER AUTOLISSANT DÉCORATIF COLORÉ POUR L'INTÉRIEUR",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Compression à 28 jours"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Flexion à 28 jours"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Épaisseur recommandée"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Par m² et par mm d'épaisseur"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUIT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Mortier autolissant de type porcelainique, sans retrait et fluide, coloré dans la masse selon la carte de couleurs zement et destiné à une finition apparente décorative."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Ciment spécial, granulats sélectionnés, résines, composants actifs et adjuvants.",
+                "Planéité élevée ; adapté à la circulation légère et à la circulation lourde modérée.",
+                "Idéal pour être recouvert de microciment zement, d'époxy, de polyuréthane ou d'autres revêtements."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UTILISATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Réparation, mise à niveau et décoration de sols en construction neuve ou en réhabilitation.",
+                "Sols exigeant une planéité élevée."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTS ET PRÉPARATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Chape autolissante, avec pont d'adhérence Zement Prime Tack (durci > 48 h), ou béton ou mortier d'anhydrite avec une résistance à la compression > 25 N/mm² ; béton neuf ou chape, entièrement pris (≥ 28 jours)."
+            },
+            {
+              "type": "p",
+              "text": "Support solide, dur, sec et exempt de poussière, de zones désagrégées, de peintures et d'huiles. Ne pas appliquer sur des bétons fissurés, dégradés ou susceptibles de mouvements."
+            },
+            {
+              "type": "p",
+              "text": "Béton avec compression > 25 N/mm² : fraiser jusqu'à l'apparition du granulat. Bases faibles : fraiser, aspirer et renforcer avec un durcisseur de silicate. Chape durcie > 7 jours : poncer, ouvrir les pores et aspirer."
+            },
+            {
+              "type": "p",
+              "text": "Avant la coulée, appliquer 1-2 couches de Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "MÉLANGE ET APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "À la main : mélanger un sac de 25 kg avec 4,5-5 litres d'eau propre jusqu'à obtenir une pâte homogène et sans grumeaux. Avec une machine à projeter : env. 18-20 % d'eau."
+            },
+            {
+              "type": "p",
+              "text": "Malaxer 2-3 minutes et laisser reposer 2 minutes. Si nécessaire, passer le rouleau débulleur à pointes pour éliminer l'air occlus et mieux niveler."
+            },
+            {
+              "type": "p",
+              "text": "Après séchage et si nécessaire, poncer et aspirer toute la surface pour éliminer la laitance et garantir l'adhérence de la finition. Comme protection finale, appliquer un vernis à l'eau."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMANDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Appliquer entre 10 et 30 °C ; avec le même pourcentage d'eau pour toutes les gâchées et sans adjuvants.",
+                "Respecter les épaisseurs minimales selon le support, le joint périphérique (min. 5 mm) et les joints de dilatation.",
+                "Contient du ciment : éviter le contact avec les yeux et la peau et l'inhalation de la poussière ; porter des gants et des lunettes. Tenir hors de portée des enfants.",
+                "Éliminer les emballages vides conformément à la réglementation en vigueur."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTÉRISTIQUES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Mortier (poudre)",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "Ciment spécial, granulats, résines et adjuvants ; couleur selon la carte de couleurs"
+                    },
+                    {
+                      "key": "Rendement",
+                      "value": "1,2 kg/m² et par mm d'épaisseur"
+                    }
+                  ]
+                },
+                {
+                  "title": "Application",
+                  "rows": [
+                    {
+                      "key": "Eau de gâchage",
+                      "value": "20 % en laboratoire (4,5-5 l par sac de 25 kg)"
+                    },
+                    {
+                      "key": "Malaxage / repos / durée de vie",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Début de prise",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Épaisseur recommandée",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Température d'application",
+                      "value": "10 à 30 °C (minimum 5 °C)"
+                    },
+                    {
+                      "key": "Séchage / circulable",
+                      "value": "Sec au toucher 4-5 h (20 °C) ; piétonnier > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Performances",
+                  "rows": [
+                    {
+                      "key": "Flexion / compression (28 j)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Usure Böhme / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Adhérence (béton et céramique)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Résistance au choc",
+                      "value": "Hauteur de chute > 1 500 mm ; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Réaction au feu",
+                      "value": "Euroclasse A1fl"
+                    },
+                    {
+                      "key": "Désignation EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMES D'ESSAI DE RÉFÉRENCE",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Usure Böhme : UNE-EN 13892-3. Choc : UNE-EN ISO 6272-1. Désignation : UNE-EN 13813. Les paramètres de contrôle qualité figurent dans la fiche de spécification."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDITIONNEMENT",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Sac en papier anti-humidité de 25 kg", "48 sacs par palette"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mois à compter de la date de fabrication, dans l'emballage d'origine fermé, à l'abri des intempéries et de l'humidité."
+            }
+          ]
+        },
+        {
+          "title": "DÉLAIS D'ATTENTE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Scellement avec Zement Prime",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Laque à l'eau",
+                      "value": "> 12 h et humidité < 4 %."
+                    },
+                    {
+                      "key": "Carrelage, moquette, parquet",
+                      "value": "Humidité < 4 %."
+                    },
+                    {
+                      "key": "Résines avec solvant",
+                      "value": "À partir de 7 jours, avec humidité < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Les délais peuvent varier considérablement selon la température ambiante."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "it": {
+      "file": "ZEMENT LEVEL FLOOR ITALIANO.pdf",
+      "label": "SCHEDA TECNICA",
+      "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
+      "name": "Zement Level Floor",
+      "subtitle": "MALTA AUTOLIVELLANTE DECORATIVA COLORATA PER INTERNI",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Compressione a 28 giorni"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Flessione a 28 giorni"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Spessore consigliato"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Per m² e mm di spessore"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODOTTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Malta autolivellante di tipo porcellanato, senza ritiro e fluida, colorata in massa secondo la cartella colori zement e pensata per finiture decorative a vista."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cemento speciale, aggregati selezionati, resine, componenti attivi e additivi.",
+                "Elevata planarità; adatta a traffico leggero e pesante moderato.",
+                "Ideale da rivestire con microcemento zement, epossidico, poliuretano o altri rivestimenti."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UTILIZZI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Ripristino, livellamento e decorazione di pavimenti in nuove costruzioni o ristrutturazioni.",
+                "Pavimenti che richiedono un'elevata planarità."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTI E PREPARAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Massetto autolivellante, con ponte di adesione Zement Prime Tack (stagionato > 48 h), oppure calcestruzzo o massetto di anidrite con resistenza a compressione > 25 N/mm²; calcestruzzo nuovo o massetto, completamente stagionato (≥ 28 giorni)."
+            },
+            {
+              "type": "p",
+              "text": "Supporto solido, duro, asciutto e privo di polvere, parti incoerenti, pitture e oli. Non applicare su calcestruzzi fessurati, degradati o soggetti a possibili movimenti."
+            },
+            {
+              "type": "p",
+              "text": "Calcestruzzo con compressione > 25 N/mm²: fresare fino a far affiorare l'aggregato. Basi deboli: fresare, aspirare e rinforzare con indurente al silicato. Massetto stagionato > 7 giorni: carteggiare, aprire i pori e aspirare."
+            },
+            {
+              "type": "p",
+              "text": "Prima della colata, applicare 1-2 mani di Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "MISCELAZIONE E APPLICAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "A mano: miscelare un sacco da 25 kg con 4,5-5 litri di acqua pulita fino a ottenere un impasto omogeneo e privo di grumi. Con macchina a proiezione: ca. 18-20 % di acqua."
+            },
+            {
+              "type": "p",
+              "text": "Impastare 2-3 minuti e lasciare riposare 2 minuti. Se necessario, passare il rullo a punte per eliminare l'aria inglobata e livellare meglio."
+            },
+            {
+              "type": "p",
+              "text": "Dopo l'asciugatura e, se necessario, carteggiare e aspirare l'intera superficie per eliminare il lattime e garantire l'adesione della finitura. Come protezione finale, applicare una vernice all'acqua."
+            }
+          ]
+        },
+        {
+          "title": "RACCOMANDAZIONI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Applicare tra 10 e 30 °C; con la stessa percentuale di acqua in tutti gli impasti e senza additivi.",
+                "Rispettare gli spessori minimi in base al supporto, il giunto perimetrale (min. 5 mm) e i giunti di dilatazione.",
+                "Contiene cemento: evitare il contatto con occhi e pelle e non inalare la polvere; usare guanti e occhiali. Tenere fuori dalla portata dei bambini.",
+                "Smaltire i contenitori vuoti in conformità alla normativa vigente."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARATTERISTICHE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Malta (polvere)",
+                  "rows": [
+                    {
+                      "key": "Composizione",
+                      "value": "Cemento speciale, aggregati, resine e additivi; colore secondo cartella colori"
+                    },
+                    {
+                      "key": "Resa",
+                      "value": "1,2 kg/m² e mm di spessore"
+                    }
+                  ]
+                },
+                {
+                  "title": "Applicazione",
+                  "rows": [
+                    {
+                      "key": "Acqua d'impasto",
+                      "value": "20 % in laboratorio (4,5-5 l per sacco da 25 kg)"
+                    },
+                    {
+                      "key": "Miscelazione / riposo / vita utile",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Inizio presa",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Spessore consigliato",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Temperatura di applicazione",
+                      "value": "da 10 a 30 °C (minimo 5 °C)"
+                    },
+                    {
+                      "key": "Asciutto / pedonabile",
+                      "value": "Al tatto 4-5 h (20 °C); pedonabile > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prestazioni",
+                  "rows": [
+                    {
+                      "key": "Flessione / compressione (28 g)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Usura Böhme / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Aderenza (calcestruzzo e ceramica)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Resistenza all'impatto",
+                      "value": "Altezza di caduta > 1.500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Reazione al fuoco",
+                      "value": "Euroclasse A1fl"
+                    },
+                    {
+                      "key": "Designazione EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORME DI PROVA DI RIFERIMENTO",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Usura Böhme: UNE-EN 13892-3. Impatto: UNE-EN ISO 6272-1. Designazione: UNE-EN 13813. Parametri di controllo qualità nella scheda di specifica."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONFEZIONE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Sacco di carta anti-umidità da 25 kg", "48 sacchi per pallet"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa, al riparo dalle intemperie e dall'umidità."
+            }
+          ]
+        },
+        {
+          "title": "TEMPI DI ATTESA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Sigillatura con Zement Prime",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Vernice all'acqua",
+                      "value": "> 12 h e umidità < 4 %."
+                    },
+                    {
+                      "key": "Piastrellatura, moquette, parquet",
+                      "value": "Umidità < 4 %."
+                    },
+                    {
+                      "key": "Resine a solvente",
+                      "value": "Dopo 7 giorni, con umidità < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "I tempi possono variare notevolmente con la temperatura ambiente."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "no": {
+      "file": "ZEMENT LEVEL FLOOR NORUEGO.pdf",
+      "label": "TEKNISK DATABLAD",
+      "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
+      "name": "Zement Level Floor",
+      "subtitle": "DEKORATIV, FARGET SELVUTJEVNENDE MØRTEL FOR INNENDØRS BRUK",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Trykkfasthet etter 28 døgn"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Bøyestrekkfasthet 28 døgn"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Anbefalt tykkelse"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Per m² og mm tykkelse"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Flytende, svinnfri selvutjevnende mørtel av porselenstype, farget i hele massen etter zements fargekart og beregnet på dekorative synlige overflater."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Spesialsement, utvalgte tilslag, harpikser, aktive komponenter og tilsetningsstoffer.",
+                "Svært god planhet; egnet for lett og moderat tung trafikk.",
+                "Egnet for overbelegg med zement mikrosement, epoksy, polyuretan eller andre belegg."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "BRUK",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Utbedring, avretting og dekorering av gulv i nybygg eller rehabilitering.",
+                "Gulv som krever svært god planhet."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNDERLAG OG KLARGJØRING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Selvutjevnende avretting med heftbro Zement Prime Tack (herdet > 48 h), eller betong eller anhydrittmørtel med trykkfasthet > 25 N/mm²; ny betong eller avretting, fullstendig herdet (≥ 28 døgn)."
+            },
+            {
+              "type": "p",
+              "text": "Underlaget må være fast, hardt, tørt og fritt for støv, løse partier, maling og olje. Må ikke påføres på sprukket eller forvitret betong, eller betong med fare for bevegelser."
+            },
+            {
+              "type": "p",
+              "text": "Betong med trykkfasthet > 25 N/mm²: frese til tilslaget kommer frem. Svake underlag: frese, støvsuge og forsterke med silikatherder. Avretting herdet > 7 døgn: slipe, åpne porene og støvsuge."
+            },
+            {
+              "type": "p",
+              "text": "Før utstøping påføres 1-2 strøk Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "BLANDING OG PÅFØRING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "For hånd: bland en sekk på 25 kg med 4,5-5 liter rent vann til en jevn, klumpfri masse. Med sprøytemaskin: ca. 18-20 % vann."
+            },
+            {
+              "type": "p",
+              "text": "Bland i 2-3 minutter og la hvile i 2 minutter. Ved behov kjøres piggvalse over for å fjerne innesluttet luft og gi bedre utjevning."
+            },
+            {
+              "type": "p",
+              "text": "Etter tørking og ved behov slipes og støvsuges hele overflaten for å fjerne sementslam og sikre heft for finishen. Som endelig beskyttelse påføres en vannbasert lakk."
+            }
+          ]
+        },
+        {
+          "title": "ANBEFALINGER",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Påføres ved 10 til 30 °C; med samme vannmengde i alle blandinger og uten tilsetningsstoffer.",
+                "Overhold minste tykkelser etter underlaget, randfuge (min. 5 mm) og bevegelsesfuger.",
+                "Inneholder sement: unngå kontakt med øyne og hud, og ikke pust inn støvet; bruk hansker og vernebriller. Oppbevares utilgjengelig for barn.",
+                "Tomme emballasjer skal kasseres i samsvar med gjeldende regelverk."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EGENSKAPER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Mørtel (pulver)",
+                  "rows": [
+                    {
+                      "key": "Sammensetning",
+                      "value": "Spesialsement, tilslag, harpikser og tilsetningsstoffer; farge etter fargekart"
+                    },
+                    {
+                      "key": "Forbruk",
+                      "value": "1,2 kg/m² og mm tykkelse"
+                    }
+                  ]
+                },
+                {
+                  "title": "Påføring",
+                  "rows": [
+                    {
+                      "key": "Blandevann",
+                      "value": "20 % i laboratorium (4,5-5 l per sekk på 25 kg)"
+                    },
+                    {
+                      "key": "Blanding / hviletid / brukstid",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Begynnende herding",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Anbefalt tykkelse",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Påføringstemperatur",
+                      "value": "10 til 30 °C (minimum 5 °C)"
+                    },
+                    {
+                      "key": "Tørking / gangbar",
+                      "value": "Tørr å ta på 4-5 t (20 °C); gangbar > 8 t"
+                    }
+                  ]
+                },
+                {
+                  "title": "Ytelse",
+                  "rows": [
+                    {
+                      "key": "Bøyestrekkfasthet / trykkfasthet (28 d)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Böhme slitasje / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Heft (betong og keramikk)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Slagfasthet",
+                      "value": "Fallhøyde > 1 500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Brannreaksjon",
+                      "value": "Klasse A1fl"
+                    },
+                    {
+                      "key": "Betegnelse EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERANSESTANDARDER FOR PRØVING",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Böhme slitasje: UNE-EN 13892-3. Slag: UNE-EN ISO 6272-1. Betegnelse: UNE-EN 13813. Kvalitetskontrollparametre i spesifikasjonsarket."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LEVERINGSFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Fuktsikker papirsekk på 25 kg", "48 sekker per pall"]
+            }
+          ]
+        },
+        {
+          "title": "OPPBEVARING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje, beskyttet mot vær og fuktighet."
+            }
+          ]
+        },
+        {
+          "title": "VENTETIDER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Forsegling med Zement Prime",
+                      "value": "24 t."
+                    },
+                    {
+                      "key": "Vannbasert lakk",
+                      "value": "> 12 t og fuktighet < 4 %."
+                    },
+                    {
+                      "key": "Fliser, teppe, parkett",
+                      "value": "Fuktighet < 4 %."
+                    },
+                    {
+                      "key": "Løsemiddelbaserte harpikser",
+                      "value": "Fra 7 døgn, med fuktighet < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Tidene kan variere betydelig med omgivelsestemperaturen."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "pl": {
+      "file": "ZEMENT LEVEL FLOOR POLACO.pdf",
+      "label": "KARTA TECHNICZNA",
+      "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
+      "name": "Zement Level Floor",
+      "subtitle": "DEKORACYJNA ZAPRAWA SAMOPOZIOMUJĄCA BARWIONA DO WNĘTRZ",
+      "stats": [
+        {
+          "value": "> 45 MPa",
+          "label": "Ściskanie po 28 dniach"
+        },
+        {
+          "value": "> 12 MPa",
+          "label": "Zginanie po 28 dniach"
+        },
+        {
+          "value": "5-15 mm",
+          "label": "Zalecana grubość warstwy"
+        },
+        {
+          "value": "1,2 kg",
+          "label": "Na m² i mm grubości"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Zaprawa samopoziomująca typu porcelanowego, bezskurczowa i płynna, barwiona w masie według palety kolorów zement i przeznaczona na dekoracyjne wykończenie widoczne."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Cement specjalny, wyselekcjonowane kruszywa, żywice, składniki aktywne i dodatki.",
+                "Wysoka równość; odpowiednia na ruch lekki i umiarkowanie ciężki.",
+                "Nadaje się pod mikrocement zement, żywicę epoksydową, poliuretan i inne okładziny."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ZASTOSOWANIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Naprawa, wyrównywanie i dekoracja posadzek w nowych budynkach i przy renowacji.",
+                "Posadzki wymagające wysokiej równości."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PODŁOŻA I PRZYGOTOWANIE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Wylewka samopoziomująca, z mostkiem sczepnym Zement Prime Tack (utwardzony > 48 h), lub beton albo zaprawa anhydrytowa o wytrzymałości na ściskanie > 25 N/mm²; nowy beton lub wylewka, w pełni związane (≥ 28 dni)."
+            },
+            {
+              "type": "p",
+              "text": "Podłoże wytrzymałe, twarde, suche, bez pyłu, kruszących się miejsc, farb i olejów. Nie stosować na betonach spękanych, zniszczonych lub narażonych na ruchy."
+            },
+            {
+              "type": "p",
+              "text": "Beton o wytrzymałości na ściskanie > 25 N/mm²: frezować do odsłonięcia kruszywa. Podłoża słabe: frezować, odkurzyć i wzmocnić utwardzaczem krzemianowym. Wylewka utwardzona > 7 dni: przeszlifować, otworzyć pory i odkurzyć."
+            },
+            {
+              "type": "p",
+              "text": "Przed wylaniem nałożyć 1-2 warstwy Zement Prime."
+            }
+          ]
+        },
+        {
+          "title": "MIESZANIE I APLIKACJA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Ręcznie: zmieszać worek 25 kg z 4,5-5 litrami czystej wody do uzyskania jednorodnej masy bez grudek. Maszyną natryskową: ok. 18-20 % wody."
+            },
+            {
+              "type": "p",
+              "text": "Mieszać 2-3 minuty i odstawić na 2 minuty. W razie potrzeby przejechać wałkiem kolczastym, aby usunąć zamknięte powietrze i lepiej wyrównać powierzchnię."
+            },
+            {
+              "type": "p",
+              "text": "Po wyschnięciu i w razie potrzeby przeszlifować i odkurzyć całą powierzchnię, aby usunąć mleczko cementowe i zapewnić przyczepność wykończenia. Jako zabezpieczenie końcowe nałożyć lakier wodny."
+            }
+          ]
+        },
+        {
+          "title": "ZALECENIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Stosować w temperaturze od 10 do 30 °C; z tą samą ilością wody w każdym zarobie i bez dodatków.",
+                "Przestrzegać minimalnych grubości zależnie od podłoża, dylatacji obwodowej (min. 5 mm) i dylatacji.",
+                "Zawiera cement: unikać kontaktu z oczami i skórą oraz nie wdychać pyłu; stosować rękawice i okulary. Przechowywać poza zasięgiem dzieci.",
+                "Puste opakowania utylizować zgodnie z obowiązującymi przepisami."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARAKTERYSTYKA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Zaprawa (proszek)",
+                  "rows": [
+                    {
+                      "key": "Skład",
+                      "value": "Cement specjalny, kruszywa, żywice i dodatki; kolor według palety kolorów"
+                    },
+                    {
+                      "key": "Wydajność",
+                      "value": "1,2 kg/m² na mm grubości"
+                    }
+                  ]
+                },
+                {
+                  "title": "Aplikacja",
+                  "rows": [
+                    {
+                      "key": "Woda zarobowa",
+                      "value": "20 % w laboratorium (4,5-5 l na worek 25 kg)"
+                    },
+                    {
+                      "key": "Mieszanie / przerwa / czas użyteczności",
+                      "value": "2-3 min / 2 min / 25-30 min"
+                    },
+                    {
+                      "key": "Początek wiązania",
+                      "value": "45 min"
+                    },
+                    {
+                      "key": "Zalecana grubość warstwy",
+                      "value": "5-15 mm"
+                    },
+                    {
+                      "key": "Temperatura aplikacji",
+                      "value": "10 do 30 °C (minimum 5 °C)"
+                    },
+                    {
+                      "key": "Schnięcie / obciążenie",
+                      "value": "Suche w dotyku 4-5 h (20 °C); ruch piesy > 8 h"
+                    }
+                  ]
+                },
+                {
+                  "title": "Właściwości użytkowe",
+                  "rows": [
+                    {
+                      "key": "Zginanie / ściskanie (28 d)",
+                      "value": "> 12,0 / > 45,0 N/mm²"
+                    },
+                    {
+                      "key": "Ścieralność Böhme / UNE-EN 13748-1",
+                      "value": "< 17,9 cm³/50 cm² / < 20,0 mm"
+                    },
+                    {
+                      "key": "Przyczepność (beton i ceramika)",
+                      "value": "> 1,0 N/mm²"
+                    },
+                    {
+                      "key": "Odporność na uderzenia",
+                      "value": "Wysokość spadku > 1 500 mm; IR > 14,7 N·m"
+                    },
+                    {
+                      "key": "Reakcja na ogień",
+                      "value": "Klasa A1fl"
+                    },
+                    {
+                      "key": "Oznaczenie EN 13813",
+                      "value": "CT-C40-F10-A22"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMY BADAŃ REFERENCYJNYCH",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Ścieralność Böhme: UNE-EN 13892-3. Uderzenia: UNE-EN ISO 6272-1. Oznaczenie: UNE-EN 13813. Parametry kontroli jakości w karcie specyfikacji."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OPAKOWANIE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Worek papierowy przeciwwilgociowy", "25 kg", "48 worków na palecie"]
+            }
+          ]
+        },
+        {
+          "title": "PRZECHOWYWANIE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu, chronione przed warunkami atmosferycznymi i wilgocią."
+            }
+          ]
+        },
+        {
+          "title": "CZASY OCZEKIWANIA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Uszczelnienie Zement Prime",
+                      "value": "24 h."
+                    },
+                    {
+                      "key": "Lakier wodny",
+                      "value": "> 12 h i wilgotność < 4 %."
+                    },
+                    {
+                      "key": "Płytki, wykładzina, parkiet",
+                      "value": "Wilgotność < 4 %."
+                    },
+                    {
+                      "key": "Żywice rozpuszczalnikowe",
+                      "value": "Po 7 dniach, przy wilgotności < 4 %."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Czasy mogą się znacznie różnić w zależności od temperatury otoczenia."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    }
+  },
+  "images": []
+}

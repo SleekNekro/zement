@@ -1,6 +1,6 @@
 # Catálogo de la tienda
 
-El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (38 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI). Los PDF no se guardan en Git (≈ 200 MB): se pasan como carpeta al importar.
+El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (40 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI). Los PDF no se guardan en Git (≈ 200 MB): se pasan como carpeta al importar.
 
 ```
 catalog/
@@ -69,8 +69,8 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
-- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
-- **Productos nuevos sin ficha ni precio** (lista del 01/12/2026): Zement Prime 2K, Zement Prime PU 2K y Zement Dune 3K. Se ven solo con el nombre y «Solicitar presupuesto»; faltan la ficha técnica, los textos, la imagen, los formatos y el precio.
+- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
+- **Productos nuevos sin ficha ni precio** (lista del 01/12/2026): Zement Prime 2K y Zement Prime PU 2K. Se ven solo con el nombre y «Solicitar presupuesto»; faltan la ficha técnica, los textos, la imagen, los formatos y el precio.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.
 - **Metallic Direkt**: está en la tarifa, pero aún no tiene ficha técnica. Ahora no se vende (desactivado).

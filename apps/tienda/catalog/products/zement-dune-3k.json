@@ -1,0 +1,2133 @@
+{
+  "key": "zement-dune-3k",
+  "source": "ZEMENT DUNE 3K",
+  "languages": {
+    "de": {
+      "file": "ZEMENT DUNE 3K ALEMÁN.pdf",
+      "label": "TECHNISCHES DATENBLATT",
+      "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
+      "name": "Zement Dune 3K",
+      "subtitle": "ALIPHATISCHES ZWEIKOMPONENTEN-PU ZUM BINDEN VON DEKORSTEIN",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Mischung A : B nach Gewicht"
+        },
+        {
+          "value": "20 Min.",
+          "label": "Verarbeitungszeit bei 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Shore-A-Härte"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Set A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Transparentes zweikomponentiges aliphatisches Polyurethanharz zum Binden von Dekorsteinen. Ergibt glatte, moderne, widerstandsfähige und pflegeleichte Beläge mit poriger oder halbporiger Oberfläche, je nach Zuschlag, und einer harten, strapazierfähigen Oberfläche."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Aliphatisches Polyurethan: vergilbt nicht.",
+                "Beständig von -15 bis 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VERWENDUNG",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dekorative Beläge aus gebundenem Stein, porig oder halbporig.",
+                "Fußgängerverkehr; bei Fahrzeugverkehr unsere technische Abteilung konsultieren."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNTERGRÜNDE",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Eben, nivelliert, kompakt und tragfähig (Haftzugfestigkeit mind. 1,5 N/mm², Pull-off), gleichmäßige Oberfläche.",
+                "Frei von Rissen (vorher ausbessern), sauber und trocken, ohne Staub, lose Teile, Zementschlämme, Fette, Öle und Moos.",
+                "Asphaltuntergründe sauber und trocken. Ränder mit Ziegel, Stein oder Beton abschließbar.",
+                "Kritische Punkte: unseren technischen Service konsultieren."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UMGEBUNGSBEDINGUNGEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Untergrund 10 bis 25 °C; Umgebung 10 bis 30 °C und relative Luftfeuchtigkeit 30 bis 80 %.",
+                "Untergrundfeuchte unter 4 %.",
+                "Bei höheren Temperaturen besondere Vorkehrungen treffen (Hersteller konsultieren); bei niedrigeren härtet das Produkt sehr langsam aus.",
+                "Hohe Hitze und Feuchtigkeit können Blasen oder Schaum verursachen."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VERARBEITUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Die Komponenten A und B getrennt homogenisieren und mischen (A = 100, B = 108 nach Gewicht)."
+            },
+            {
+              "type": "p",
+              "text": "Die Mischung A+B zum Zuschlag geben und 2 Minuten mit einem geeigneten Mischer mischen; sofort einbauen. Jede Charge gleich lang mischen, um Farbunterschiede zu vermeiden."
+            },
+            {
+              "type": "p",
+              "text": "Gleichmäßig auf die gewünschte Schichtdicke mit glatter Kelle aufziehen und leicht andrücken, um eine glatte, kompakte Oberfläche zu erhalten."
+            },
+            {
+              "type": "p",
+              "text": "Empfohlen: abschließende Versiegelung mit einer dünnen Schicht einkomponentigem Polyurethan-Versiegler, um Oberflächenabrieb zu vermeiden."
+            },
+            {
+              "type": "p",
+              "text": "Saubere Zuschläge mit geeigneter Kornverteilung verwenden: Feinanteile erschweren die Haftung."
+            }
+          ]
+        },
+        {
+          "title": "EMPFEHLUNGEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponente B enthält Isocyanate: Sicherheitsdatenblatt beachten, gut lüften und Hautkontakt vermeiden.",
+                "Nur für den industriellen und gewerblichen Gebrauch; nicht für Heimwerker.",
+                "Nicht mehr als 7 Liter pro Charge mischen (gefährliche Reaktionen).",
+                "Leere Gebinde wie volle behandeln und einem zugelassenen Entsorger übergeben. Reste von A und B dürfen gemischt werden, stets im empfohlenen Verhältnis."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EIGENSCHAFTEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Vor der Verarbeitung",
+                  "rows": [
+                    {
+                      "key": "Zusammensetzung",
+                      "value": "A: Polyolmischung; B: lösemittelfreies Polyisocyanat; beide flüssig"
+                    },
+                    {
+                      "key": "Feststoffgehalt",
+                      "value": "A ca. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Flammpunkt",
+                      "value": "A und B > 100 °C"
+                    },
+                    {
+                      "key": "Farbe",
+                      "value": "A gelb; B farblos"
+                    },
+                    {
+                      "key": "Dichte (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viskosität (25 °C)",
+                      "value": "A 4.300 mPa·s; B 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Mischungsverhältnis",
+                      "value": "A = 100, B = 108 (nach Gewicht)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mischung A+B",
+                  "rows": [
+                    {
+                      "key": "Aussehen",
+                      "value": "Hellgelb; Viskosität 2.800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Verarbeitungszeit",
+                      "value": "20 Min. bei 25 °C; Topfzeit 55 Min. (22 °C, 40 % rel. LF)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Endprodukt",
+                  "rows": [
+                    {
+                      "key": "Endzustand",
+                      "value": "Fester Polyurethan, hellgelb; aliphatisch, vergilbt nicht"
+                    },
+                    {
+                      "key": "Shore-A-Härte",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Max. Bruchdehnung",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Zugfestigkeit",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Einsatztemperatur",
+                      "value": "Beständig von -15 bis 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MASSGEBLICHE PRÜFNORMEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-A-Härte: ISO 868. Mechanische Eigenschaften: EN ISO 527-1/3. Qualitätskontrollparameter im Spezifikationsblatt."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LIEFERFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Set A + B, 6,5 kg", "A 3,12 kg + B 3,38 kg, Metallgebinde"]
+            }
+          ]
+        },
+        {
+          "title": "LAGERUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 Monate ab Herstellungsdatum, in der ungeöffneten Originalverpackung. Zwischen 10 und 30 °C lagern."
+            }
+          ]
+        },
+        {
+          "title": "VERBRAUCH UND SCHICHTDICKEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Zuschlag 2-6 mm",
+                      "value": "Harz 5-7 % (800 g/cm/m²); 1,25 kg je 25 kg Stein."
+                    },
+                    {
+                      "key": "Zuschlag 6-8 mm",
+                      "value": "Harz 4-6 % (640 g/cm/m²); 1 kg je 25 kg Stein."
+                    },
+                    {
+                      "key": "Harter Untergrund",
+                      "value": "Fußgängerverkehr: 10 mm (2-6 mm) oder 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Weicher Untergrund",
+                      "value": "Fußgängerverkehr: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stein: 17 kg/cm/m². Richtwerte; Prozentangaben bezogen auf das Zuschlaggewicht."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "en": {
+      "file": "ZEMENT DUNE 3K INGLÉS.pdf",
+      "label": "TECHNICAL DATA SHEET",
+      "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
+      "name": "Zement Dune 3K",
+      "subtitle": "TWO-COMPONENT ALIPHATIC POLYURETHANE FOR BINDING DECORATIVE STONE",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Mix ratio A : B by weight"
+        },
+        {
+          "value": "20 min",
+          "label": "Working time at 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Shore hardness"
+        },
+        {
+          "value": "6.5 kg",
+          "label": "A + B kit"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Transparent two-component aliphatic polyurethane resin for binding decorative stone. It gives a smooth, contemporary, hard-wearing, low-maintenance pavement, porous or semi-porous depending on the aggregate used, with a hard and durable finish."
+            },
+            {
+              "type": "list",
+              "items": ["Aliphatic polyurethane: does not yellow.", "Stable between -15 and 80 °C."]
+            }
+          ]
+        },
+        {
+          "title": "USES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Decorative bound-stone pavements, porous or semi-porous.",
+                "Pedestrian traffic; for vehicular traffic, consult our technical department."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUBSTRATES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Level, compact and cohesive (minimum tensile strength of 1.5 N/mm², pull-off), with a uniform surface.",
+                "Free of cracks and fissures (repair them beforehand), clean and dry, free of dust, loose particles, laitance, grease, oils and moss.",
+                "Clean, dry asphalt substrates. Edges can be finished with brick, stone or concrete.",
+                "Critical points: consult our technical service."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "AMBIENT CONDITIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Substrate temperature 10 to 25 °C; ambient 10 to 30 °C and relative humidity 30 to 80 %.",
+                "Substrate moisture below 4 %.",
+                "At higher temperatures, take additional precautions (consult the manufacturer); at lower temperatures, curing is very slow.",
+                "High heat and humidity may cause bubbles and foam."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Homogenise components A and B separately and mix them together (A = 100, B = 108 by weight)."
+            },
+            {
+              "type": "p",
+              "text": "Add the A+B mixture to the aggregate and mix for 2 minutes with suitable equipment; spread immediately. Mix each batch for the same length of time to avoid differences in shade."
+            },
+            {
+              "type": "p",
+              "text": "Spread evenly to the desired depth with a flat trowel and press gently to obtain a smooth, compact surface."
+            },
+            {
+              "type": "p",
+              "text": "A thin sealing coat of one-component polyurethane sealer is recommended to prevent surface wear."
+            },
+            {
+              "type": "p",
+              "text": "Use clean aggregates with a suitable size distribution: fine particles hinder adhesion."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMENDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Component B contains isocyanates: follow the safety data sheet, ventilate and avoid skin contact.",
+                "For industrial and professional use only; not suitable for DIY.",
+                "Do not mix more than 7 litres per batch (hazardous reactions).",
+                "Treat empty containers as full and hand them over to an authorised waste manager. Leftovers of A and B may be mixed, always in the recommended ratio."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARACTERISTICS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Before application",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "A: polyol mixture; B: solvent-free polyisocyanate; both liquid"
+                    },
+                    {
+                      "key": "Non-volatile content",
+                      "value": "A approx. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Flash point",
+                      "value": "A and B > 100 °C"
+                    },
+                    {
+                      "key": "Colour",
+                      "value": "A yellow; B colourless"
+                    },
+                    {
+                      "key": "Density (25 °C)",
+                      "value": "A 1.01 g/cm³; B 1.16 g/cm³"
+                    },
+                    {
+                      "key": "Viscosity (25 °C)",
+                      "value": "A 4,300 mPa·s; B 2,500 mPa·s"
+                    },
+                    {
+                      "key": "Mix ratio",
+                      "value": "A = 100, B = 108 (by weight)"
+                    }
+                  ]
+                },
+                {
+                  "title": "A+B mixture",
+                  "rows": [
+                    {
+                      "key": "Appearance",
+                      "value": "Light yellow; viscosity 2,800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Working time",
+                      "value": "20 min at 25 °C; pot life 55 min (22 °C, 40 % RH)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Final product",
+                  "rows": [
+                    {
+                      "key": "Final state",
+                      "value": "Solid polyurethane, light yellow; aliphatic, does not yellow"
+                    },
+                    {
+                      "key": "Shore hardness",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Max. elongation",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Max. tensile strength",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Service temperature",
+                      "value": "Stable between -15 and 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERENCE TEST STANDARDS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore hardness: ISO 868. Mechanical properties: EN ISO 527-1/3. Quality control parameters in the specification sheet."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PACKAGING",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["6.5 kg A + B kit", "A 3.12 kg + B 3.38 kg, metal containers"]
+            }
+          ]
+        },
+        {
+          "title": "STORAGE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 months from the manufacturing date, in its original sealed container. Store between 10 and 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "CONSUMPTION AND THICKNESSES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Aggregate 2-6 mm",
+                      "value": "Resin 5-7 % (800 g/cm/m²); 1.25 kg per 25 kg of stone."
+                    },
+                    {
+                      "key": "Aggregate 6-8 mm",
+                      "value": "Resin 4-6 % (640 g/cm/m²); 1 kg per 25 kg of stone."
+                    },
+                    {
+                      "key": "Hard substrate",
+                      "value": "Pedestrian traffic: 10 mm (2-6 mm) or 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Soft substrate",
+                      "value": "Pedestrian traffic: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stone: 17 kg/cm/m². Indicative values; percentages based on aggregate weight."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "es": {
+      "file": "ZEMENT DUNE 3K ESPAÑOL.pdf",
+      "label": "FICHA TÉCNICA",
+      "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
+      "name": "Zement Dune 3K",
+      "subtitle": "POLIURETANO ALIFÁTICO BICOMPONENTE PARA AGLOMERAR PIEDRA DECORATIVA",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Mezcla A : B en peso"
+        },
+        {
+          "value": "20 min",
+          "label": "Tiempo de trabajo a 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Dureza Shore"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Kit A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Resina transparente de poliuretano alifático de dos componentes para aglomerar piedra decorativa. Da pavimentos lisos, modernos y resistentes, de bajo mantenimiento, porosos o semiporosos según el árido, con un acabado duro y resistente."
+            },
+            {
+              "type": "list",
+              "items": ["Poliuretano alifático: no amarillea.", "Estable entre -15 y 80 °C."]
+            }
+          ]
+        },
+        {
+          "title": "USOS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Pavimentos decorativos de piedra aglomerada, porosos o semiporosos.",
+                "Tráfico peatonal; para tráfico vehicular, consultar a nuestro departamento técnico."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SOPORTES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Nivelados, cohesivos y compactos (tracción mínima de 1,5 N/mm², pull-off), de aspecto regular.",
+                "Sin fisuras ni grietas (tratarlas antes), limpios y secos, sin polvo, partículas sueltas, lechadas, grasas, aceites ni musgos.",
+                "Soportes asfálticos limpios y secos. Bordes rematables con ladrillo, piedra u hormigón.",
+                "Puntos críticos: consultar a nuestro servicio técnico."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDICIONES AMBIENTALES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Soporte de 10 a 25 °C; aire de 10 a 30 °C; humedad relativa del 30 al 80 %.",
+                "Humedad del soporte inferior al 4 %.",
+                "Con más calor, precauciones adicionales (consultar al fabricante); con menos, el curado es muy lento.",
+                "Calor y humedad elevados provocan burbujas y espuma."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APLICACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Homogeneizar por separado los componentes A y B y mezclarlos (A = 100, B = 108 en peso)."
+            },
+            {
+              "type": "p",
+              "text": "Añadir la mezcla A+B al árido y mezclar 2 minutos con un aparato adecuado; extender enseguida. Mezclar cada lote durante el mismo tiempo para evitar diferencias de color."
+            },
+            {
+              "type": "p",
+              "text": "Extender de forma uniforme al espesor deseado con llana plana y presionar suavemente para obtener una superficie lisa y compacta."
+            },
+            {
+              "type": "p",
+              "text": "Se recomienda sellar con una capa fina de sellador de poliuretano monocomponente para evitar el desgaste superficial."
+            },
+            {
+              "type": "p",
+              "text": "Usar áridos limpios y con buena distribución de tamaños: las partículas finas dificultan la adhesión."
+            }
+          ]
+        },
+        {
+          "title": "RECOMENDACIONES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "El componente B contiene isocianatos: seguir la hoja de seguridad, ventilar y evitar el contacto con la piel.",
+                "Solo para uso industrial y profesional; no apto para bricolaje.",
+                "No mezclar más de 7 litros por tanda (reacciones peligrosas).",
+                "Tratar los envases vacíos como llenos y entregarlos a un gestor autorizado. Los restos de A y B pueden mezclarse, siempre en la proporción recomendada."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTERÍSTICAS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Antes de la aplicación",
+                  "rows": [
+                    {
+                      "key": "Composición",
+                      "value": "A: mezcla de polioles; B: poliisocianato sin disolventes; ambos líquidos"
+                    },
+                    {
+                      "key": "Contenido no volátil",
+                      "value": "A aprox. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Punto de inflamación",
+                      "value": "A y B > 100 °C"
+                    },
+                    {
+                      "key": "Color",
+                      "value": "A amarillo; B incoloro"
+                    },
+                    {
+                      "key": "Densidad (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viscosidad (25 °C)",
+                      "value": "A 4.300 mPa·s; B 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Relación de mezcla",
+                      "value": "A = 100, B = 108 (en peso)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mezcla A+B",
+                  "rows": [
+                    {
+                      "key": "Aspecto",
+                      "value": "Amarillo claro; viscosidad 2.800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Tiempo de trabajo",
+                      "value": "20 min a 25 °C; pot life 55 min (22 °C, 40 % HR)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Producto final",
+                  "rows": [
+                    {
+                      "key": "Estado final",
+                      "value": "Poliuretano sólido, amarillo claro; alifático, no amarillea"
+                    },
+                    {
+                      "key": "Dureza Shore",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Elongación máxima",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Tracción máxima",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Temperatura de uso",
+                      "value": "Estable entre -15 y 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMAS DE ENSAYO DE REFERENCIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dureza Shore: ISO 868. Propiedades mecánicas: EN ISO 527-1/3. Parámetros de control de calidad en la hoja de especificaciones."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRESENTACIÓN",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Kit A + B de 6,5 kg", "A 3,12 kg + B 3,38 kg, envases metálicos"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado. Conservar entre 10 y 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "CONSUMO Y ESPESORES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Árido 2-6 mm",
+                      "value": "Resina 5-7 % (800 g/cm/m²); 1,25 kg por 25 kg de piedra."
+                    },
+                    {
+                      "key": "Árido 6-8 mm",
+                      "value": "Resina 4-6 % (640 g/cm/m²); 1 kg por 25 kg de piedra."
+                    },
+                    {
+                      "key": "Soporte duro",
+                      "value": "Tráfico peatonal: 10 mm (2-6 mm) o 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Soporte blando",
+                      "value": "Tráfico peatonal: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Piedra: 17 kg/cm/m². Valores orientativos; porcentajes sobre el peso del árido."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fi": {
+      "file": "ZEMENT DUNE 3K FINLANDÉS.pdf",
+      "label": "TEKNINEN TIETOLEHTI",
+      "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
+      "name": "Zement Dune 3K",
+      "subtitle": "KAKSIKOMPONENTTINEN ALIFAATTINEN POLYURETAANI KORISTEKIVEN SIDONTAAN",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Seos A : B painon mukaan"
+        },
+        {
+          "value": "20 min",
+          "label": "Työaika 25 °C:ssa"
+        },
+        {
+          "value": "85 A",
+          "label": "Shore A -kovuus"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Pakkaus A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Läpinäkyvä kaksikomponenttinen alifaattinen polyuretaanihartsi koristekiven sitomiseen. Tuloksena on sileä, moderni ja kestävä, vähän huoltoa vaativa pinta, jonka ulkonäkö on huokoinen tai puolihuokoinen käytetyn kiviaineksen mukaan ja jonka viimeistely on kova ja kestävä."
+            },
+            {
+              "type": "list",
+              "items": ["Alifaattinen polyuretaani: ei kellastu.", "Pysyvä -15...80 °C:ssa."]
+            }
+          ]
+        },
+        {
+          "title": "USOS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Koristekivestä tehdyt huokoiset tai puolihuokoiset koristelattiat.",
+                "Jalankulkuliikenne; ajoneuvoliikenteen osalta ota yhteyttä tekniseen osastoomme."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SOPORTES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Tasaiset, koheesiolujat ja tiiviit (vetolujuus väh. 1,5 N/mm², pull-off), pinnaltaan yhtenäiset.",
+                "Ei halkeamia eikä railoja (korjaa ne ensin); puhtaat ja kuivat, ei pölyä, irtonaisia osia, sementtiliimaa, rasvoja, öljyjä eikä sammalta.",
+                "Puhtaat ja kuivat asfalttialustat. Reunat voidaan viimeistellä tiilellä, kivellä tai betonilla.",
+                "Kriittiset kohdat: ota yhteyttä tekniseen palveluumme."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDICIONES AMBIENTALES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Alustan lämpötila 10-25 °C; ilman lämpötila 10-30 °C ja suhteellinen kosteus 30-80 %.",
+                "Alustan kosteus alle 4 %.",
+                "Korkeammissa lämpötiloissa on noudatettava lisävarotoimia (ota yhteyttä valmistajaan); alhaisemmissa lämpötiloissa kovettuminen on erittäin hidasta.",
+                "Kuumuus ja korkea kosteus aiheuttavat kuplia ja vaahtoa."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APLICACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Sekoita komponentit A ja B erikseen tasaisiksi ja yhdistä ne (A = 100, B = 108 painon mukaan)."
+            },
+            {
+              "type": "p",
+              "text": "Lisää A+B-seos kiviainekseen ja sekoita 2 minuuttia sopivalla laitteella; levitä heti. Sekoita jokainen erä saman ajan, jotta sävyeroja ei synny."
+            },
+            {
+              "type": "p",
+              "text": "Levitä tasaisesti halutulle paksuudelle sileällä lastalla ja paina kevyesti, jotta pinnasta tulee sileä ja tiivis."
+            },
+            {
+              "type": "p",
+              "text": "Suositellaan viimeistelyä ohuella kerroksella yksikomponenttista polyuretaanisaumausainetta pinnan kulumisen estämiseksi."
+            },
+            {
+              "type": "p",
+              "text": "Käytä puhtaita ja sopivasti lajiteltuja kiviaineksia: hienoainekset heikentävät tartuntaa."
+            }
+          ]
+        },
+        {
+          "title": "RECOMENDACIONES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponentti B sisältää isosyanaatteja: noudata käyttöturvallisuustiedotetta, tuuleta ja vältä ihokosketusta.",
+                "Vain teolliseen ja ammattikäyttöön; ei sovellu itse tehtäväksi.",
+                "Älä sekoita yli 7 litraa kerrallaan (vaaralliset reaktiot).",
+                "Käsittele tyhjät pakkaukset täysien tavoin ja toimita ne valtuutetulle jätehuoltoyritykselle. A:n ja B:n jäämät voi sekoittaa keskenään, aina suositellussa suhteessa."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OMINAISUUDET",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Ennen levitystä",
+                  "rows": [
+                    {
+                      "key": "Koostumus",
+                      "value": "A: polyolien seos; B: liuotteeton polyisosyanaatti; molemmat nesteitä"
+                    },
+                    {
+                      "key": "Kiintoainepitoisuus",
+                      "value": "A n. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Leimahduspiste",
+                      "value": "A ja B > 100 °C"
+                    },
+                    {
+                      "key": "Väri",
+                      "value": "A keltainen; B väritön"
+                    },
+                    {
+                      "key": "Tiheys (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viskositeetti (25 °C)",
+                      "value": "A 4 300 mPa·s; B 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Sekoitussuhde",
+                      "value": "A = 100, B = 108 (painon mukaan)"
+                    }
+                  ]
+                },
+                {
+                  "title": "A+B-seos",
+                  "rows": [
+                    {
+                      "key": "Ulkonäkö",
+                      "value": "Vaaleankeltainen; viskositeetti 2 800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Työaika",
+                      "value": "20 min 25 °C:ssa; pot life 55 min (22 °C, 40 % RH)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Lopputuote",
+                  "rows": [
+                    {
+                      "key": "Lopputila",
+                      "value": "Kiinteä polyuretaani, vaaleankeltainen; alifaattinen, ei kellastu"
+                    },
+                    {
+                      "key": "Shore A -kovuus",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Murtovenymä",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Vetolujuus",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Käyttölämpötila",
+                      "value": "Pysyvä -15...80 °C:ssa"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VIITESTANDARDIT",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-kovuus: ISO 868. Mekaaniset ominaisuudet: EN ISO 527-1/3. Laadunvalvonnan parametrit on eritelty eritelmälehdessä."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PAKKAUS",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["A + B -pakkaus, 6,5 kg", "A 3,12 kg + B 3,38 kg, metallipakkaukset"]
+            }
+          ]
+        },
+        {
+          "title": "SÄILYTYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa. Säilytä 10-30 °C:ssa."
+            }
+          ]
+        },
+        {
+          "title": "RIITTOISUUS JA PAKSUUDET",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Kiviaines 2-6 mm",
+                      "value": "Hartsi 5-7 % (800 g/cm/m²); 1,25 kg 25 kg:aa kiveä kohti."
+                    },
+                    {
+                      "key": "Kiviaines 6-8 mm",
+                      "value": "Hartsi 4-6 % (640 g/cm/m²); 1 kg 25 kg:aa kiveä kohti."
+                    },
+                    {
+                      "key": "Kova alusta",
+                      "value": "Jalankulkuliikenne: 10 mm (2-6 mm) tai 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Pehmeä alusta",
+                      "value": "Jalankulkuliikenne: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kivi: 17 kg/cm/m². Ohjearvoja; prosenttiosuudet kiviaineksen painosta."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fr": {
+      "file": "ZEMENT DUNE 3K FRANCÉS.pdf",
+      "label": "FICHE TECHNIQUE",
+      "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
+      "name": "Zement Dune 3K",
+      "subtitle": "POLYURÉTHANE ALIPHATIQUE BICOMPOSANT POUR AGGLOMÉRER DES GRANULATS",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Mélange A : B en poids"
+        },
+        {
+          "value": "20 min",
+          "label": "Temps de travail à 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Dureté Shore"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Kit A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUIT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Résine transparente de polyuréthane aliphatique bicomposant pour agglomérer de la pierre décorative. Elle donne un revêtement lisse, contemporain et résistant, d'entretien réduit, à finition poreuse ou semi-poreuse selon le granulat, dure et résistante."
+            },
+            {
+              "type": "list",
+              "items": ["Polyuréthane aliphatique : ne jaunit pas.", "Stable entre -15 et 80 °C."]
+            }
+          ]
+        },
+        {
+          "title": "UTILISATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Revêtements décoratifs en pierre agglomérée, poreux ou semi-poreux.",
+                "Circulation piétonne ; pour la circulation de véhicules, consulter notre service technique."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Plans, nivelés, compacts et cohésifs (traction minimale de 1,5 N/mm², pull-off), à surface uniforme.",
+                "Sans fissures ni fentes (les réparer au préalable), propres et secs, exempts de poussière, de particules non adhérentes, de laitance, de graisses, d'huiles et de mousses.",
+                "Supports bitumineux propres et secs. Bordures finissables en brique, pierre ou béton.",
+                "Points critiques : consulter notre service technique."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDITIONS AMBIANTES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Température du support de 10 à 25 °C ; ambiante de 10 à 30 °C et humidité relative de 30 à 80 %.",
+                "Humidité du support inférieure à 4 %.",
+                "À des températures plus élevées, prendre des précautions (consulter le fabricant) ; à des températures plus basses, le durcissement est très lent.",
+                "Une chaleur et une humidité élevées provoquent des bulles et de la mousse."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Homogénéiser séparément les composants A et B puis les mélanger (A = 100, B = 108 en poids)."
+            },
+            {
+              "type": "p",
+              "text": "Ajouter le mélange A+B aux granulats et malaxer 2 minutes avec un appareil adapté ; étaler aussitôt. Malaxer chaque gâchée pendant la même durée pour éviter des écarts de teinte."
+            },
+            {
+              "type": "p",
+              "text": "Étaler de façon uniforme à l'épaisseur souhaitée avec un platoir lisse et presser doucement pour obtenir une surface lisse et compacte."
+            },
+            {
+              "type": "p",
+              "text": "Un scellement avec une fine couche de produit de scellement en polyuréthane monocomposant est recommandé pour éviter l'usure superficielle."
+            },
+            {
+              "type": "p",
+              "text": "Utiliser des granulats propres et de granulométrie adaptée : les particules fines gênent l'adhérence."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMANDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Le composant B contient des isocyanates : suivre la fiche de données de sécurité, ventiler et éviter le contact avec la peau.",
+                "Réservé à un usage industriel et professionnel ; ne convient pas au bricolage.",
+                "Ne pas mélanger plus de 7 litres par gâchée (réactions dangereuses).",
+                "Traiter les emballages vides comme pleins et les remettre à un gestionnaire de déchets agréé. Les restes de A et B peuvent être mélangés, toujours dans la proportion recommandée."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTÉRISTIQUES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Avant application",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "A : mélange de polyols ; B : polyisocyanate sans solvant ; tous deux liquides"
+                    },
+                    {
+                      "key": "Extrait sec",
+                      "value": "A env. 100 % ; B 100 %"
+                    },
+                    {
+                      "key": "Point d'éclair",
+                      "value": "A et B > 100 °C"
+                    },
+                    {
+                      "key": "Couleur",
+                      "value": "A jaune ; B incolore"
+                    },
+                    {
+                      "key": "Densité (25 °C)",
+                      "value": "A 1,01 g/cm³ ; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viscosité (25 °C)",
+                      "value": "A 4 300 mPa·s ; B 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Rapport de mélange",
+                      "value": "A = 100, B = 108 (en poids)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mélange A+B",
+                  "rows": [
+                    {
+                      "key": "Aspect",
+                      "value": "Jaune clair ; viscosité 2 800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Temps de travail",
+                      "value": "20 min à 25 °C ; durée de vie du mélange (pot life) 55 min (22 °C, 40 % HR)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Produit final",
+                  "rows": [
+                    {
+                      "key": "État final",
+                      "value": "Polyuréthane solide, jaune clair ; aliphatique, ne jaunit pas"
+                    },
+                    {
+                      "key": "Dureté Shore",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Allongement max.",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Résistance à la traction",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Température d'utilisation",
+                      "value": "Stable entre -15 et 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMES D'ESSAI DE RÉFÉRENCE",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dureté Shore : ISO 868. Propriétés mécaniques : EN ISO 527-1/3. Paramètres de contrôle qualité dans la fiche de spécification."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDITIONNEMENT",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Kit A + B de 6,5 kg", "A 3,12 kg + B 3,38 kg, bidons", "métalliques"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mois à compter de la date de fabrication, dans son emballage d'origine fermé. Conserver entre 10 et 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "CONSOMMATION ET ÉPAISSEURS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Granulat 2-6 mm",
+                      "value": "Résine 5-7 % (800 g/cm/m²) ; 1,25 kg pour 25 kg de pierre."
+                    },
+                    {
+                      "key": "Granulat 6-8 mm",
+                      "value": "Résine 4-6 % (640 g/cm/m²) ; 1 kg pour 25 kg de pierre."
+                    },
+                    {
+                      "key": "Support dur",
+                      "value": "Circulation piétonne : 10 mm (2-6 mm) ou 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Support souple",
+                      "value": "Circulation piétonne : 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Pierre : 17 kg/cm/m². Valeurs indicatives ; pourcentages sur le poids du granulat."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "it": {
+      "file": "ZEMENT DUNE 3K ITALIANO.pdf",
+      "label": "SCHEDA TECNICA",
+      "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
+      "name": "Zement Dune 3K",
+      "subtitle": "POLIURETANO ALIFATICO BICOMPONENTE PER LEGARE PIETRA DECORATIVA",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Miscela A : B in peso"
+        },
+        {
+          "value": "20 min",
+          "label": "Lavorabilità a 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Durezza Shore"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Kit A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODOTTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Resina trasparente di poliuretano alifatico bicomponente per legare pietra decorativa. Dà una pavimentazione liscia, attraente e contemporanea, dura e a bassa manutenzione, con finitura porosa o semiporosa a seconda dell'aggregato impiegato."
+            },
+            {
+              "type": "list",
+              "items": ["Poliuretano alifatico: non ingiallisce.", "Stabile tra -15 e 80 °C."]
+            }
+          ]
+        },
+        {
+          "title": "UTILIZZI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Pavimentazioni decorative in pietra legata, porose o semiporose.",
+                "Traffico pedonale; per il traffico veicolare, consultare il nostro ufficio tecnico."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Piani, livellati, compatti e coesivi (trazione minima di 1,5 N/mm², pull-off), con superficie uniforme.",
+                "Privi di crepe e fessure (ripararle prima), puliti e asciutti, senza polvere, particelle incoerenti, lattime, oli, grassi né muschi.",
+                "Supporti asfaltici puliti e asciutti. Bordi rifinibili con mattoni, pietra o calcestruzzo.",
+                "Punti critici: consultare il nostro servizio tecnico."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDIZIONI AMBIENTALI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Temperatura del supporto da 10 a 25 °C; ambiente da 10 a 30 °C e umidità relativa dal 30 all'80 %.",
+                "Umidità del supporto inferiore al 4 %.",
+                "Con temperature più alte adottare precauzioni specifiche (consultare il produttore); con temperature più basse la polimerizzazione è molto lenta.",
+                "Caldo e umidità elevati possono causare bolle e schiuma."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Omogeneizzare separatamente i componenti A e B e miscelarli (A = 100, B = 108 in peso)."
+            },
+            {
+              "type": "p",
+              "text": "Aggiungere la miscela A+B agli aggregati e miscelare per 2 minuti con un'apparecchiatura adatta; stendere subito. Miscelare ogni lotto per lo stesso tempo, per evitare differenze di tonalità."
+            },
+            {
+              "type": "p",
+              "text": "Stendere in modo uniforme allo spessore desiderato con spatola liscia e premere leggermente per ottenere una superficie liscia e compatta."
+            },
+            {
+              "type": "p",
+              "text": "Si raccomanda la sigillatura con un sottile strato di sigillante di poliuretano monocomponente, per evitare l'usura superficiale."
+            },
+            {
+              "type": "p",
+              "text": "Usare aggregati puliti e con la corretta distribuzione granulometrica: le particelle fini ostacolano l'adesione."
+            }
+          ]
+        },
+        {
+          "title": "RACCOMANDAZIONI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Il componente B contiene isocianati: seguire la scheda di sicurezza, ventilare ed evitare il contatto con la pelle.",
+                "Solo per uso industriale e professionale; non adatto al fai da te.",
+                "Non miscelare più di 7 litri per impasto (reazioni pericolose).",
+                "Trattare i contenitori vuoti come pieni e consegnarli a un gestore di rifiuti autorizzato. I residui di A e B possono essere miscelati, sempre nel rapporto raccomandato."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARATTERISTICHE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Prima dell'applicazione",
+                  "rows": [
+                    {
+                      "key": "Composizione",
+                      "value": "A: miscela di polioli; B: poliisocianato senza solventi; entrambi liquidi"
+                    },
+                    {
+                      "key": "Contenuto di solidi",
+                      "value": "A ca. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Punto di infiammabilità",
+                      "value": "A e B > 100 °C"
+                    },
+                    {
+                      "key": "Colore",
+                      "value": "A giallo; B incolore"
+                    },
+                    {
+                      "key": "Densità (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viscosità (25 °C)",
+                      "value": "A 4.300 mPa·s; B 2.500 mPa·s"
+                    },
+                    {
+                      "key": "Rapporto di miscelazione",
+                      "value": "A = 100, B = 108 (in peso)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Miscela A+B",
+                  "rows": [
+                    {
+                      "key": "Aspetto",
+                      "value": "Giallo chiaro; viscosità 2.800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Tempo di lavorabilità",
+                      "value": "20 min a 25 °C; pot life 55 min (22 °C, 40 % UR)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prodotto finale",
+                  "rows": [
+                    {
+                      "key": "Stato finale",
+                      "value": "Poliuretano solido, giallo chiaro; alifatico, non ingiallisce"
+                    },
+                    {
+                      "key": "Durezza Shore",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Allungamento massimo",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Resistenza a trazione massima",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Temperatura d'esercizio",
+                      "value": "Stabile tra -15 e 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORME DI PROVA DI RIFERIMENTO",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Durezza Shore: ISO 868. Proprietà meccaniche: EN ISO 527-1/3. Parametri di controllo qualità nella scheda di specifica."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONFEZIONE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Kit A + B da 6,5 kg", "A 3,12 kg + B 3,38 kg, contenitori", "metallici"]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa. Conservare tra 10 e 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "CONSUMI E SPESSORI",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Aggregato 2-6 mm",
+                      "value": "Resina 5-7 % (800 g/cm/m²); 1,25 kg ogni 25 kg di pietra."
+                    },
+                    {
+                      "key": "Aggregato 6-8 mm",
+                      "value": "Resina 4-6 % (640 g/cm/m²); 1 kg ogni 25 kg di pietra."
+                    },
+                    {
+                      "key": "Supporto duro",
+                      "value": "Traffico pedonale: 10 mm (2-6 mm) o 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Supporto morbido",
+                      "value": "Traffico pedonale: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Pietra: 17 kg/cm/m². Valori indicativi; percentuali sul peso dell'aggregato."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "no": {
+      "file": "ZEMENT DUNE 3K NORUEGO.pdf",
+      "label": "TEKNISK DATABLAD",
+      "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
+      "name": "Zement Dune 3K",
+      "subtitle": "TOKOMPONENT ALIFATISK POLYURETAN FOR BINDING AV DEKORATIV STEIN",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Blanding A : B etter vekt"
+        },
+        {
+          "value": "20 min",
+          "label": "Brukstid ved 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Shore-hardhet"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Sett A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Gjennomsiktig tokomponent alifatisk polyuretanharpiks for binding av dekorativ stein. Gir glatte, moderne og slitesterke belegg som er vedlikeholdsvennlige, med porøs eller halvporøs finish avhengig av tilslaget, og med en hard og motstandsdyktig overflate."
+            },
+            {
+              "type": "list",
+              "items": ["Alifatisk polyuretan: gulner ikke.", "Stabil mellom -15 og 80 °C."]
+            }
+          ]
+        },
+        {
+          "title": "BRUK",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dekorative belegg av bundet stein, porøse eller halvporøse.",
+                "Gangtrafikk; for kjøretøytrafikk, kontakt vår tekniske avdeling."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNDERLAG",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Plane, sammenhengende og kompakte (minste strekkfasthet 1,5 N/mm², pull-off), med jevn overflate.",
+                "Uten sprekker og riss (utbedres på forhånd), rene og tørre, uten støv, løse partikler, sementslam, fett, olje og mose.",
+                "Rene og tørre asfaltunderlag. Kantene kan avsluttes med murstein, stein eller betong.",
+                "Kritiske punkter: kontakt vår tekniske avdeling."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OMGIVELSESFORHOLD",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Underlagstemperatur 10 til 25 °C; lufttemperatur 10 til 30 °C og relativ fuktighet 30 til 80 %.",
+                "Underlagets fuktighet under 4 %.",
+                "Ved høyere temperaturer må det tas særlige forholdsregler (kontakt produsenten); ved lavere temperaturer går herdingen svært langsomt.",
+                "Høy varme og fuktighet gir bobler og skumdannelse."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PÅFØRING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Rør komponent A og B jevnt hver for seg og bland dem (A = 100, B = 108 etter vekt)."
+            },
+            {
+              "type": "p",
+              "text": "Tilsett blandingen A+B til tilslaget og bland i 2 minutter med egnet utstyr; brett straks ut. Bland hver blanding like lenge for å unngå fargeforskjeller."
+            },
+            {
+              "type": "p",
+              "text": "Brett jevnt ut til ønsket tykkelse med glatt murerbrett og trykk forsiktig til for å få en glatt og kompakt overflate."
+            },
+            {
+              "type": "p",
+              "text": "Det anbefales å forsegle med et tynt lag énkomponent polyuretanforsegler for å unngå slitasje på overflaten."
+            },
+            {
+              "type": "p",
+              "text": "Bruk rent tilslag med riktig kornfordeling: fine partikler svekker hefte."
+            }
+          ]
+        },
+        {
+          "title": "ANBEFALINGER",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponent B inneholder isocyanater: følg sikkerhetsdatabladet, sørg for god ventilasjon og unngå hudkontakt.",
+                "Kun til industriell og profesjonell bruk; ikke egnet for gjør-det-selv.",
+                "Bland ikke mer enn 7 liter per batch (farlige reaksjoner).",
+                "Behandle tomme emballasjer som fulle og lever dem til et godkjent avfallsmottak. Rester av A og B kan blandes, alltid i anbefalt forhold."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EGENSKAPER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Før påføring",
+                  "rows": [
+                    {
+                      "key": "Sammensetning",
+                      "value": "A: blanding av polyoler; B: løsemiddelfritt polyisocyanat; begge væsker"
+                    },
+                    {
+                      "key": "Tørrstoffinnhold",
+                      "value": "A ca. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Flammepunkt",
+                      "value": "A og B > 100 °C"
+                    },
+                    {
+                      "key": "Farge",
+                      "value": "A gul; B fargeløs"
+                    },
+                    {
+                      "key": "Densitet (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Viskositet (25 °C)",
+                      "value": "A 4 300 mPa·s; B 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Blandingsforhold",
+                      "value": "A = 100, B = 108 (etter vekt)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Blanding A+B",
+                  "rows": [
+                    {
+                      "key": "Utseende",
+                      "value": "Lysegul; viskositet 2 800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Brukstid",
+                      "value": "20 min ved 25 °C; pot life 55 min (22 °C, 40 % RF)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Ferdig produkt",
+                  "rows": [
+                    {
+                      "key": "Sluttilstand",
+                      "value": "Fast polyuretan, lysegul; alifatisk, gulner ikke"
+                    },
+                    {
+                      "key": "Shore-hardhet",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Maks. forlengelse",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Strekkfasthet",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Brukstemperatur",
+                      "value": "Stabil mellom -15 og 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERANSESTANDARDER FOR PRØVING",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-hardhet: ISO 868. Mekaniske egenskaper: EN ISO 527-1/3. Kvalitetskontrollparametere i spesifikasjonsarket."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LEVERINGSFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Sett A + B på 6,5 kg", "A 3,12 kg + B 3,38 kg, metallbeholdere"]
+            }
+          ]
+        },
+        {
+          "title": "OPPBEVARING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje. Oppbevares mellom 10 og 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "FORBRUK OG TYKKELSER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Tilslag 2-6 mm",
+                      "value": "Harpiks 5-7 % (800 g/cm/m²); 1,25 kg per 25 kg stein."
+                    },
+                    {
+                      "key": "Tilslag 6-8 mm",
+                      "value": "Harpiks 4-6 % (640 g/cm/m²); 1 kg per 25 kg stein."
+                    },
+                    {
+                      "key": "Hardt underlag",
+                      "value": "Gangtrafikk: 10 mm (2-6 mm) eller 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Mykt underlag",
+                      "value": "Gangtrafikk: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Stein: 17 kg/cm/m². Veiledende verdier; prosentandeler av tilslagets vekt."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "pl": {
+      "file": "ZEMENT DUNE 3K POLACO.pdf",
+      "label": "KARTA TECHNICZNA",
+      "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
+      "name": "Zement Dune 3K",
+      "subtitle": "DWUSKŁADNIKOWY ALIFATYCZNY POLIURETAN DO KAMIENIA DEKORACYJNEGO",
+      "stats": [
+        {
+          "value": "100 : 108",
+          "label": "Mieszanka A : B wagowo"
+        },
+        {
+          "value": "20 min",
+          "label": "Czas pracy w 25 °C"
+        },
+        {
+          "value": "85 A",
+          "label": "Twardość Shore'a A"
+        },
+        {
+          "value": "6,5 kg",
+          "label": "Zestaw A + B"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Przezroczysta dwuskładnikowa żywica z alifatycznego poliuretanu do wiązania kamienia dekoracyjnego. Daje gładką, nowoczesną i wytrzymałą nawierzchnię, łatwą w utrzymaniu, o wykończeniu porowatym lub półporowatym w zależności od kruszywa, z twardą i odporną powierzchnią."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Poliuretan alifatyczny: nie żółknie.",
+                "Stabilny w zakresie od -15 do 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ZASTOSOWANIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dekoracyjne nawierzchnie z kamienia wiązanego żywicą, porowate lub półporowate.",
+                "Ruch pieszy; w przypadku ruchu pojazdów skonsultować się z naszym działem technicznym."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PODŁOŻA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Równe, wypoziomowane, zwarte i spoiste (minimalna wytrzymałość na odrywanie 1,5 N/mm², pull-off), o jednolitej powierzchni.",
+                "Bez rys i pęknięć (naprawić je wcześniej), czyste i suche, bez pyłu, luźnych cząstek, mleczka cementowego, tłuszczów, olejów i mchów.",
+                "Podłoża asfaltowe czyste i suche. Krawędzie można wykończyć cegłą, kamieniem lub betonem.",
+                "Miejsca krytyczne: skonsultować się z naszym serwisem technicznym."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "WARUNKI OTOCZENIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Temperatura podłoża od 10 do 25 °C; temperatura otoczenia od 10 do 30 °C; wilgotność względna od 30 do 80 %.",
+                "Wilgotność podłoża poniżej 4 %.",
+                "Przy wyższych temperaturach zachować dodatkowe środki ostrożności (skonsultować się z producentem); przy niższych utwardzanie jest bardzo wolne.",
+                "Wysoka temperatura i wilgotność powodują pęcherze i pienienie."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APLIKACJA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Osobno wymieszać składniki A i B do uzyskania jednorodności, a następnie połączyć je (A = 100, B = 108 wagowo)."
+            },
+            {
+              "type": "p",
+              "text": "Dodać mieszankę A+B do kruszywa i mieszać 2 minuty odpowiednim urządzeniem; od razu rozprowadzić. Każdą partię mieszać przez ten sam czas, aby uniknąć różnic w odcieniu."
+            },
+            {
+              "type": "p",
+              "text": "Rozprowadzić równomiernie do żądanej grubości płaską pacą i delikatnie docisnąć, aby uzyskać gładką i zwartą powierzchnię."
+            },
+            {
+              "type": "p",
+              "text": "Zaleca się uszczelnienie cienką warstwą jednoskładnikowego uszczelniacza poliuretanowego, aby zapobiec ścieraniu powierzchni."
+            },
+            {
+              "type": "p",
+              "text": "Stosować czyste kruszywo o odpowiednim uziarnieniu: drobne cząstki utrudniają przyczepność."
+            }
+          ]
+        },
+        {
+          "title": "ZALECENIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Składnik B zawiera izocyjaniany: przestrzegać karty charakterystyki, wietrzyć i unikać kontaktu ze skórą.",
+                "Wyłącznie do użytku przemysłowego i profesjonalnego; nie nadaje się do prac amatorskich.",
+                "Nie mieszać więcej niż 7 litrów na partię (niebezpieczne reakcje).",
+                "Puste opakowania traktować jak pełne i przekazać autoryzowanemu podmiotowi zajmującemu się odpadami. Resztki A i B można połączyć, zawsze w zalecanej proporcji."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARAKTERYSTYKA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Przed aplikacją",
+                  "rows": [
+                    {
+                      "key": "Skład",
+                      "value": "A: mieszanina polioli; B: poliizocyjanian bez rozpuszczalników; oba w postaci cieczy"
+                    },
+                    {
+                      "key": "Zawartość części stałych",
+                      "value": "A ok. 100 %; B 100 %"
+                    },
+                    {
+                      "key": "Temperatura zapłonu",
+                      "value": "A i B > 100 °C"
+                    },
+                    {
+                      "key": "Kolor",
+                      "value": "A żółty; B bezbarwny"
+                    },
+                    {
+                      "key": "Gęstość (25 °C)",
+                      "value": "A 1,01 g/cm³; B 1,16 g/cm³"
+                    },
+                    {
+                      "key": "Lepkość (25 °C)",
+                      "value": "A 4 300 mPa·s; B 2 500 mPa·s"
+                    },
+                    {
+                      "key": "Proporcja mieszania",
+                      "value": "A = 100, B = 108 (wagowo)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mieszanka A+B",
+                  "rows": [
+                    {
+                      "key": "Wygląd",
+                      "value": "Jasnożółty; lepkość 2 800 mPa·s (25 °C)"
+                    },
+                    {
+                      "key": "Czas pracy",
+                      "value": "20 min w 25 °C; pot life 55 min (22 °C, 40 % wilg. wzgl.)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Produkt końcowy",
+                  "rows": [
+                    {
+                      "key": "Stan końcowy",
+                      "value": "Stały poliuretan, jasnożółty; alifatyczny, nie żółknie"
+                    },
+                    {
+                      "key": "Twardość Shore'a A",
+                      "value": "85 A (ISO 868)"
+                    },
+                    {
+                      "key": "Maks. wydłużenie",
+                      "value": "96 %"
+                    },
+                    {
+                      "key": "Wytrzymałość na rozciąganie",
+                      "value": "6 MPa (EN ISO 527-1/3)"
+                    },
+                    {
+                      "key": "Temperatura użytkowania",
+                      "value": "Stabilny w zakresie od -15 do 80 °C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMY BADAŃ REFERENCYJNYCH",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Twardość Shore'a: ISO 868. Właściwości mechaniczne: EN ISO 527-1/3. Parametry kontroli jakości w karcie specyfikacji."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OPAKOWANIE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": ["Zestaw A + B 6,5 kg", "A 3,12 kg + B 3,38 kg, pojemniki", "metalowe"]
+            }
+          ]
+        },
+        {
+          "title": "PRZECHOWYWANIE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu. Przechowywać w temperaturze od 10 do 30 °C."
+            }
+          ]
+        },
+        {
+          "title": "ZUŻYCIE I GRUBOŚCI",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "Kruszywo 2-6 mm",
+                      "value": "Żywica 5-7 % (800 g/cm/m²); 1,25 kg na 25 kg kamienia."
+                    },
+                    {
+                      "key": "Kruszywo 6-8 mm",
+                      "value": "Żywica 4-6 % (640 g/cm/m²); 1 kg na 25 kg kamienia."
+                    },
+                    {
+                      "key": "Podłoże twarde",
+                      "value": "Ruch pieszy: 10 mm (2-6 mm) lub 24 mm (6-8 mm)."
+                    },
+                    {
+                      "key": "Podłoże miękkie",
+                      "value": "Ruch pieszy: 30 mm."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kamień: 17 kg/cm/m². Wartości orientacyjne; procenty w odniesieniu do masy kruszywa."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    }
+  },
+  "images": []
+}
