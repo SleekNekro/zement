@@ -14,8 +14,11 @@
  * - Encima de la ficha, «Volver a <familia>»: vuelve a la página anterior si era de la tienda
  *   (conserva filtros y posición) y, si no, abre la familia del producto (si es una subfamilia,
  *   su familia con el filtro aplicado).
- * - La descripción larga (12 apartados de la ficha técnica) va plegada como «Información
- *   adicional», con cada apartado en su propio desplegable: la ficha cabe en menos pantallas.
+ * - «Sobre el producto»: la descripción larga (apartados de la ficha técnica) a la vista, con las
+ *   cifras destacadas y lo que se lee (descripción, usos, ventajas, aplicación, consumo…) en dos
+ *   columnas; lo que se consulta (características, normas, precauciones, envase, conservación)
+ *   va al final en desplegables. Qué apartado es cada cosa lo marca la importación del catálogo
+ *   (catalog/scripts/ZementSheetHtml.php).
  *}
 {extends file='parent:catalog/product.tpl'}
 
@@ -41,40 +44,30 @@
 
 {block name='product_description'}
     {if $product.description}
-        <div class="accordion-item" id="product_description">
-            <h2 class="accordion-header" id="product_description_heading">
-                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#product_description_collapse" aria-expanded="false" aria-controls="product_description_collapse">
-                    {l s='Additional information' d='Shop.Theme.Catalog'}
-                </button>
-            </h2>
-
-            <div id="product_description_collapse" class="accordion-collapse collapse" aria-labelledby="product_description_heading">
-                <div class="accordion-body">
-                    <div class="product__description rich-text" data-zm-sections>
-                        {$product.description nofilter}
-                    </div>
-                </div>
+        <section class="zm-info" id="product_description" aria-labelledby="product_description_heading">
+            <h2 class="zm-info__title" id="product_description_heading">{l s='About this product' d='Shop.Theme.Catalog'}</h2>
+            <div class="product__description rich-text" data-zm-sections>
+                {$product.description nofilter}
             </div>
-        </div>
+        </section>
         <script>
-            {* Cada <h3> de la descripción pasa a ser un desplegable con lo que le sigue hasta el siguiente <h3>. *}
+            {* Los apartados de consulta (zm-sheet__section--detail) pasan a desplegables cerrados; sin JavaScript, a la vista. *}
             (function () {
                 var root = document.querySelector('[data-zm-sections]');
-                if (!root || !root.querySelector('h3')) return;
-                Array.prototype.slice.call(root.querySelectorAll('h3')).forEach(function (heading) {
+                if (!root) return;
+                Array.prototype.slice.call(root.querySelectorAll('.zm-sheet__section--detail')).forEach(function (section) {
+                    var heading = section.querySelector('h3');
+                    if (!heading) return;
                     var details = document.createElement('details');
                     var summary = document.createElement('summary');
-                    details.className = 'zm-section';
+                    details.className = 'zm-sheet__section zm-sheet__section--detail zm-section';
                     summary.className = 'zm-section__title';
                     summary.textContent = heading.textContent;
                     details.appendChild(summary);
-                    while (heading.nextSibling && heading.nextSibling.nodeName !== 'H3') {
-                        details.appendChild(heading.nextSibling);
-                    }
-                    heading.parentNode.replaceChild(details, heading);
+                    heading.remove();
+                    while (section.firstChild) details.appendChild(section.firstChild);
+                    section.parentNode.replaceChild(details, section);
                 });
-                var first = root.querySelector('details');
-                if (first) first.open = true;
             })();
         </script>
     {/if}

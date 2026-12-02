@@ -13,8 +13,24 @@ final class ZementSheetHtml
 {
     private const META_LENGTH = 160;
 
-    /** @param array<string, mixed> $content */
-    public function __construct(private readonly array $content)
+    /**
+     * Apartados de consulta (datos técnicos, normas, seguridad, envase y conservación), por el
+     * principio de su título en la ficha en español: en la ficha de producto van al final y
+     * plegados. Los demás (descripción, usos, ventajas, aplicación, consumo…) quedan a la vista.
+     */
+    private const DETAIL_TITLES = [
+        'CARACTERÍSTICAS', 'PRESTACIONES', 'NORMAS DE ENSAYO', 'RESISTENCIA', 'DATOS TÉCNICOS',
+        'PROPIEDADES FÍSICAS', 'CERTIFICADOS', 'PRECAUCIONES', 'SEGURIDAD', 'MANIPULACIÓN',
+        'ELIMINACIÓN', 'CONSERVACIÓN', 'ALMACENAJE', 'PRESENTACIÓN', 'COMPOSICIÓN', 'TIEMPOS DE ESPERA',
+    ];
+
+    /**
+     * @param array<string, mixed> $content contenido de la ficha en un idioma
+     * @param array<string, mixed>|null $reference la misma ficha en español: sus títulos deciden qué
+     *        apartados son de consulta (las fichas de los 8 idiomas tienen los mismos apartados y en
+     *        el mismo orden)
+     */
+    public function __construct(private readonly array $content, private readonly ?array $reference = null)
     {
     }
 
@@ -47,8 +63,10 @@ final class ZementSheetHtml
         }
 
         $skipLead = true;
+        $main = '';
+        $details = '';
 
-        foreach ($this->content['sections'] as $section) {
+        foreach ($this->content['sections'] as $index => $section) {
             $blocks = '';
 
             foreach ($section['blocks'] as $block) {
@@ -63,10 +81,18 @@ final class ZementSheetHtml
                 continue;
             }
 
-            $html .= '<div class="zm-sheet__section"><h3>' . $this->escape($section['title'])
-                . '</h3>' . $blocks . '</div>';
+            $title = (string) ($this->reference['sections'][$index]['title'] ?? $section['title']);
+            if ($this->isDetail($title)) {
+                $details .= '<div class="zm-sheet__section zm-sheet__section--detail"><h3>'
+                    . $this->escape($section['title']) . '</h3>' . $blocks . '</div>';
+            } else {
+                $main .= '<div class="zm-sheet__section"><h3>' . $this->escape($section['title'])
+                    . '</h3>' . $blocks . '</div>';
+            }
         }
 
+        // Primero lo que se lee (a la vista) y después lo que se consulta (plegado en la ficha).
+        $html .= $main . $details;
         $html .= '<p class="zm-sheet__disclaimer">' . $this->escape($this->content['disclaimer']) . '</p>';
 
         return $html . '</div>';
@@ -83,6 +109,18 @@ final class ZementSheetHtml
         $cut = mb_substr($text, 0, self::META_LENGTH - 1);
 
         return rtrim(mb_substr($cut, 0, (int) mb_strrpos($cut, ' ')), ' ,.;:') . '…';
+    }
+
+    private function isDetail(string $spanishTitle): bool
+    {
+        $title = mb_strtoupper(trim($spanishTitle));
+        foreach (self::DETAIL_TITLES as $prefix) {
+            if (str_starts_with($title, $prefix)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function lead(): ?string

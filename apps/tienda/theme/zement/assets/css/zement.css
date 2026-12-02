@@ -3063,13 +3063,52 @@ a.zm-chip {
   margin-bottom: 1rem;
 }
 
-/* Con los apartados plegados, la rejilla de la ficha no deja hueco entre ellos. */
-.product__description .zm-sheet:has(.zm-section) {
-  row-gap: 0;
+/*
+ * «Sobre el producto» (catalog/product.tpl): la ficha técnica a la vista. Cifras arriba, lo que se
+ * lee en dos columnas desde tableta y, al final, lo que se consulta en desplegables seguidos.
+ */
+.zm-info {
+  padding-block: 1.5rem 1rem;
 }
 
-.product__description .zm-sheet:has(.zm-section) > :not(.zm-sheet__section) {
-  margin-bottom: 2rem;
+.zm-info__title {
+  margin: 0 0 1.5rem;
+  color: var(--zm-color-navy);
+  font-family: var(--zm-font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+  line-height: 1.2;
+}
+
+.product__description .zm-sheet {
+  --zm-sheet-gap: 2rem;
+
+  gap: var(--zm-sheet-gap) 2.5rem;
+}
+
+@media (width >= 768px) {
+  .product__description .zm-sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product__description .zm-sheet > .zm-sheet__stats,
+  .product__description .zm-sheet > .zm-sheet__section--detail,
+  .product__description .zm-sheet > .zm-sheet__disclaimer {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Los desplegables de consulta, pegados entre sí y con un filete encima del primero. */
+.product__description .zm-sheet__section--detail + .zm-sheet__section--detail {
+  margin-top: calc(-1 * var(--zm-sheet-gap));
+}
+
+.product__description
+  .zm-sheet__section:not(.zm-sheet__section--detail)
+  + .zm-sheet__section--detail,
+.product__description .zm-sheet__stats + .zm-sheet__section--detail {
+  border-top: var(--zm-hairline) solid var(--zm-color-line);
 }
 
 /*

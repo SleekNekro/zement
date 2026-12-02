@@ -316,7 +316,7 @@ final class ZementCatalogImporter
             }
 
             $content = $sheet['languages'][$iso] ?? $sheet['languages']['es'];
-            $html = new ZementSheetHtml($content);
+            $html = new ZementSheetHtml($content, $sheet['languages']['es'] ?? null);
 
             $name = $rename ?? $content['name'];
             $product->name[$idLang] = $name;
