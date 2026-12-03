@@ -2,12 +2,13 @@
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
  * 2. el catálogo: todos los productos en una rejilla (4 columnas en escritorio, 3 en tableta y 2
- *    en móvil), agrupados por familia (Microcemento, Imprimaciones y Barnices primero,
- *    ZementHome::HOME_FIRST, y después las demás en el orden del catálogo). Encima, un filtro
- *    rápido «Todos · Familia · …» que muestra solo una familia sin recargar ni cambiar de página
- *    (la dirección guarda la familia elegida en #<familia>, para volver atrás sin perderla); los
- *    productos entran en cascada y, con una familia elegida, «Todos los productos» lleva a su
- *    página. Sin JavaScript no hay filtro y se ven todos los productos;
+ *    en móvil), agrupados por familia (Microcemento, Imprimaciones, Reparadores y Barnices
+ *    primero, ZementHome::HOME_FIRST, y después las demás en el orden del catálogo). Encima, un
+ *    filtro rápido «Todos · Familia · …», con los botones en su propio orden
+ *    (ZementHome::FILTER_FIRST), que muestra solo una familia sin recargar ni cambiar de
+ *    página (la dirección guarda la familia elegida en #<familia>, para volver atrás sin
+ *    perderla); los productos entran en cascada y, con una familia elegida, «Todos los
+ *    productos» lleva a su página. Sin JavaScript no hay filtro y se ven todos los productos;
  * 3. después, la banda azul marino «¿Eres profesional?» (o, para una cuenta profesional
  *    aprobada, el recordatorio de que ve sus precios sin IVA).
  *}
@@ -47,7 +48,7 @@
                 <button class="zm-filter__chip" type="button" aria-pressed="true" data-zm-filter="">
                     {$zementCatalog.all} <span class="zm-filter__count">{$zementCatalog.count}</span>
                 </button>
-                {foreach from=$zementFamilies item=family}
+                {foreach from=$zementFilters item=family}
                     <button class="zm-filter__chip" type="button" aria-pressed="false" data-zm-filter="{$family.slug}"
                         data-zm-url="{$family.url}" data-zm-count="{$family.count}" data-zm-name="{$family.name}">
                         {$family.name} <span class="zm-filter__count">{$family.count}</span>

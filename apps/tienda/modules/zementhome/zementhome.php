@@ -31,11 +31,18 @@ if (is_file(_PS_MODULE_DIR_ . 'zementcommerce/ZementSubfamilies.php')) {
 class ZementHome extends Module
 {
     /**
-     * Familias que abren la portada, por su clave del catálogo (ZEMENT_CATEGORIES): primero el
-     * microcemento, que tiene fotos y precios, y después las capas que lo acompañan. Las demás
-     * siguen en el orden del catálogo. El menú «Compra por familia» no cambia de orden.
+     * Orden de las familias en el catálogo de la portada, por su clave del catálogo
+     * (ZEMENT_CATEGORIES). Las demás siguen en el orden del catálogo, y el menú «Compra por
+     * familia» no cambia de orden.
+     *
+     * - Botones del filtro: Imprimaciones, Reparadores (morteros), Microcemento y Barnices
+     *   (proteccion), el orden en que se aplican.
+     * - Rejilla («Todos»): el microcemento primero, que es lo que más se busca, y después el mismo
+     *   orden que los botones.
      */
-    private const HOME_FIRST = ['microcemento', 'imprimaciones', 'proteccion'];
+    private const FILTER_FIRST = ['imprimaciones', 'morteros', 'microcemento', 'proteccion'];
+
+    private const HOME_FIRST = ['microcemento', 'imprimaciones', 'morteros', 'proteccion'];
 
     /**
      * Textos de la portada en los 8 idiomas. El titular y la acción profesional son los de la web
@@ -177,12 +184,17 @@ class ZementHome extends Module
         $cacheId = $this->getCacheId('zementhome|' . ($isPro ? 'pro' : 'public'));
 
         if (!$this->isCached(self::TEMPLATE, $cacheId)) {
-            $families = $this->homeOrder($this->getFamilies((int) $this->context->language->id));
+            $families = $this->homeOrder(
+                $this->getFamilies((int) $this->context->language->id),
+                self::HOME_FIRST
+            );
             $iso = $this->context->language->iso_code;
             $strings = self::STRINGS[$iso] ?? self::STRINGS['en'];
             $this->context->smarty->assign([
                 // Todas las familias con productos, en una sola rejilla con filtro por familia.
                 'zementFamilies' => $families,
+                // Las mismas familias, en el orden de los botones del filtro.
+                'zementFilters' => $this->homeOrder($families, self::FILTER_FIRST),
                 'zementCatalog' => (self::CATALOG_STRINGS[$iso] ?? self::CATALOG_STRINGS['en']) + [
                     'count' => array_sum(array_column($families, 'count')),
                 ],
@@ -366,27 +378,28 @@ class ZementHome extends Module
     }
 
     /**
-     * Ordena las familias para la portada: las de self::HOME_FIRST delante, en ese orden; el resto
-     * conserva el orden del catálogo.
+     * Ordena las familias para la portada: las de $first (claves de ZEMENT_CATEGORIES) delante, en
+     * ese orden; el resto conserva el orden en que llegan (el del catálogo).
      *
      * @param list<array<string, mixed>> $families
+     * @param list<string> $first
      *
      * @return list<array<string, mixed>>
      */
-    private function homeOrder(array $families): array
+    private function homeOrder(array $families, array $first): array
     {
         $ids = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
         $rank = [];
-        foreach (self::HOME_FIRST as $position => $key) {
+        foreach ($first as $position => $key) {
             if (isset($ids[$key])) {
                 $rank[(int) $ids[$key]] = $position;
             }
         }
-        $first = array_filter($families, fn (array $family): bool => isset($rank[$family['id']]));
-        usort($first, fn (array $a, array $b): int => $rank[$a['id']] <=> $rank[$b['id']]);
+        $ranked = array_filter($families, fn (array $family): bool => isset($rank[$family['id']]));
+        usort($ranked, fn (array $a, array $b): int => $rank[$a['id']] <=> $rank[$b['id']]);
         $rest = array_filter($families, fn (array $family): bool => !isset($rank[$family['id']]));
 
-        return [...$first, ...array_values($rest)];
+        return [...$ranked, ...array_values($rest)];
     }
 
     /** @return list<array<string, mixed>> */
