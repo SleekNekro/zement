@@ -160,7 +160,6 @@ const pl: Translation = {
         phases: 'Etapy nakładania',
       },
       stepLabel: 'Warstwa',
-      photoTodo: 'TODO: prawdziwe zdjęcie nałożonego produktu (tło)',
       supportLabel: 'Istniejące podłoże',
       beforeLabel: 'Przed systemem',
       beforeShort: 'Przed',

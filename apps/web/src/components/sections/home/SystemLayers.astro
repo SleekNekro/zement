@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import RevealHeading from '../../ui/RevealHeading.astro';
 import Button from '../../ui/Button.astro';
-import Todo from '../../ui/Todo.astro';
 import Value from '../../ui/Value.astro';
 import { sampleBackdrops } from '../../../data/systemSample';
 import type { LocalizedSystem } from '../../../lib/systems';
@@ -143,7 +142,7 @@ const sides = ['front', 'right'] as const;
           ) : null,
         )}
         <div
-          class="bg-paper/55 absolute inset-0 -z-10"
+          class="bg-paper/35 absolute inset-0 -z-10"
           aria-hidden="true"
         />
         <div class="sample">
@@ -299,10 +298,7 @@ const sides = ['front', 'right'] as const;
         ))}
       </div>
 
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-        <Todo text={system.photoTodo} />
-        <span class="text-muted text-sm">{system.thicknessNote}</span>
-      </p>
+      <p class="text-muted mt-6 text-sm">{system.thicknessNote}</p>
     </figure>
 
     <div

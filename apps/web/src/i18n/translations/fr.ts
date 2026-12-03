@@ -166,7 +166,6 @@ const fr: Translation = {
         phases: 'Phases du montage',
       },
       stepLabel: 'Couche',
-      photoTodo: 'TODO: photo réelle du produit appliqué (arrière-plan)',
       supportLabel: 'Support existant',
       beforeLabel: 'Avant le système',
       beforeShort: 'Préalable',
