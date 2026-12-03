@@ -19,22 +19,20 @@ recortada a 2:1 (2128 × 1064): la malla marcada bajo la capa. Fondo de la prepa
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
-| Archivo                      | Uso                                                                                  | Original                    |
-| ---------------------------- | ------------------------------------------------------------------------------------ | --------------------------- |
-| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)                           | `IMG_7797.HEIC` (Descargas) |
-| `sala-sin-crucifijo.jpg`     | Portada: «Tu espacio», a la derecha del titular (sala con árbol, piedra y escultura) | `IMG_1189.HEIC` (Descargas) |
+| Archivo                      | Uso                                                                              | Original                    |
+| ---------------------------- | -------------------------------------------------------------------------------- | --------------------------- |
+| `fondo-aluminio-relieve.jpg` | Portada: fondo (pared metálica con relieve, tono aluminio)                       | `IMG_7797.HEIC` (Descargas) |
+| `relieve-gris.jpg`           | Portada: «Tu espacio», a la derecha del titular (microcemento gris con relieves) | foto enviada por el chat    |
 
 `fondo-aluminio-relieve.jpg` es el 60 % izquierdo de la foto (solo la pared metálica, sin la piedra
 ni la lámpara), en 16:10, sin color, con más contraste y un tinte frío para que parezca
 aluminio.
 
-`sala-sin-crucifijo.jpg` va con la orientación ya aplicada y reducida a 2400 px desde el original de
-5712 × 4284. Va entera (4:3, sin recortar) en las columnas 6-12, hasta el borde derecho; el titular, al lado.
-Se ha quitado el crucifijo de la pared de piedra (tapado con piedra de la misma pared). En la web
-se muestra casi en blanco y negro (75 % de gris, color tenue), con un filtro de gasa encima (velo claro translúcido).
-
-Al pasar el ratón, cada superficie (paredes de microcemento, pared de piedra y suelo) se ve sin
-efectos. Sus máscaras y el mapa de zonas están en `acabados/zonas/` y se generan con
-`apps/web/tools/tu-espacio-zonas/` (ver su README); si cambia la foto, hay que regenerarlos.
+`relieve-gris.jpg` (03/12/2026) se pasó a gris en la propia foto (Core Image: saturación
+0,05, exposición +1,2 EV y contraste 1,2) para que encaje con los grises de la web; 2000 × 1333
+(3:2, sin recortar), en las columnas 6-12, hasta el borde derecho, con el titular al lado. En la
+web va sin filtro; al pasar el ratón se amplía un poco. Sustituye a `sala-sin-crucifijo.jpg` (la
+sala con el árbol), que tenía un efecto por superficie con máscaras (`acabados/zonas/`,
+`tools/tu-espacio-zonas/`): se retiraron con ella y siguen en el historial de Git.
 
 Se sustituyen por fotografía propia de obras Zement cuando exista.
