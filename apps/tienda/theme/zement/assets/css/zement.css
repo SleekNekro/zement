@@ -3867,11 +3867,12 @@ a.zm-chip {
 
 /* ---------------------------------------------------------------------------------------------
  * Color con la paleta de la marca (sin colores nuevos): bandas papel y piedra en la portada,
- * banda azul marino para profesionales, fondo blanco tras las fotos y un filete oro en el
- * precio. Sin crema: sobre la tienda quedaba amarillento (decisión del 01/12/2026).
+ * banda azul marino para profesionales y un filete oro en el precio. Sin crema: sobre la tienda
+ * quedaba amarillento (decisión del 01/12/2026). Las fotos de envase son PNG transparentes: van
+ * sin recuadro, sobre el fondo de la página (03/12/2026; antes, recuadro blanco).
  * ------------------------------------------------------------------------------------------- */
 :root {
-  --zm-photo-bg: var(--zm-color-white);
+  --zm-photo-bg: transparent;
 }
 
 .zm-home-band {
@@ -3926,9 +3927,9 @@ a.zm-chip {
   align-items: center;
 }
 
-/* Tarjetas: foto (o placa) sobre blanco; el filete oro del precio, en .zm-buy__price. */
-.product-miniature__image-container,
-.product-miniature .zm-no-photo {
+/* Tarjetas: la foto, sin recuadro (la placa sin foto lleva el suyo); el filete oro del precio,
+   en .zm-buy__price. */
+.product-miniature__image-container {
   background: var(--zm-photo-bg);
 }
 

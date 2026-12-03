@@ -7,8 +7,10 @@
  *   catalog.json         familias, tarifa (formatos con su PVP web sin IVA), descuentos e IVA
  *   products/<key>.json  contenido de la ficha en los 8 idiomas (extract_sheets.py)
  *   images/<key>.jpg     muestra del efecto acabado, si la ficha la trae
- *   images/envases/<key>--<envase>-<tamaño>.jpg  foto del envase de cada formato
- *                        (generate-packaging.mjs; no hay de los kits)
+ *   images/envases/<key>--<envase>-<tamaño>.png  foto del envase de cada formato (PNG
+ *                        transparente; si no hay, vale la .jpg)
+ *   images/envases/<key>--<envase>-<tamaño>--<valor>.png  la de cada color o acabado, si la hay
+ *                        (import-envases.mjs)
  *   pdfs/<key>-<iso>.pdf ficha técnica original de cada idioma
  *
  * Familias (categories): las que llevan «parent» son subfamilias de esa familia; el producto va
@@ -358,10 +360,24 @@ final class ZementCatalogImporter
         }
         // Fotos: primero el envase de cada formato (la del principal es la portada), después la
         // muestra del acabado de la ficha.
+        // Con colores o acabados, cada uno puede tener su foto; si no, vale la del formato.
+        $variants = $entry['variants'] ?? null;
         $packaging = array_map(fn (array $format): ?string => $this->packagingFile($key, $format), $formats);
+        $variantPackaging = array_map(
+            fn (array $format): array => array_map(
+                fn (string $value): ?string => $this->packagingFile($key, $format, $value),
+                $variants['values'] ?? []
+            ),
+            $formats
+        );
+        $packagingFiles = [];
+        foreach (array_keys($formats) as $position) {
+            $own = array_values(array_filter($variantPackaging[$position]));
+            $packagingFiles = [...$packagingFiles, ...($own ?: array_filter([$packaging[$position]]))];
+        }
         $imageIds = $this->replaceImages(
             $product,
-            [...array_values(array_filter($packaging)), ...($sheet['images'] ?? [])],
+            [...$packagingFiles, ...($sheet['images'] ?? [])],
             $key
         );
         if ($sheet !== null) {
@@ -369,7 +385,7 @@ final class ZementCatalogImporter
         } else {
             echo "  · {$key}: sin ficha técnica (TODO: ficha, textos e imagen)\n";
         }
-        $main = $this->replaceFormats($product, $formats, $packaging, $imageIds, $entry['variants'] ?? null);
+        $main = $this->replaceFormats($product, $formats, $packaging, $imageIds, $variants, $variantPackaging);
         $this->replaceSpecificPrices($product, $hasPrice, $entry['pallet'] ?? null, $main);
         Search::indexation(false, (int) $product->id);
 
@@ -388,9 +404,12 @@ final class ZementCatalogImporter
      * producto tiene variantes. El nombre sale de formatNames (envase + tamaño) en cada idioma; el
      * precio de cada combinación es la diferencia con el del formato principal. Con «variants»
      * (color, acabado), una combinación por formato y valor, con el precio del formato.
+     * Cada combinación enseña la foto de su color o acabado ($variantPackaging, por formato y
+     * valor) o, si no la hay, la de su formato.
      *
      * @param list<array<string, mixed>> $formats
      * @param array{group: string, values: list<string>}|null $variants
+     * @param list<list<string|null>> $variantPackaging
      *
      * @return int primera combinación del formato principal (0 si el producto no tiene combinaciones)
      */
@@ -399,7 +418,8 @@ final class ZementCatalogImporter
         array $formats,
         array $packaging = [],
         array $imageIds = [],
-        ?array $variants = null
+        ?array $variants = null,
+        array $variantPackaging = []
     ): int {
         $product->deleteProductAttributes();
 
@@ -421,16 +441,17 @@ final class ZementCatalogImporter
             foreach ($this->languages as $iso => $idLang) {
                 $names[$idLang] = $this->formatName($format, $iso);
             }
-            // Cada formato enseña la foto de su envase y la muestra del acabado (no los otros envases).
-            $own = $packaging[$position] ?? null;
-            $others = array_filter($packaging);
-            $images = array_values(array_filter(
-                $imageIds,
-                static fn (string $file): bool => $file === $own || !in_array($file, $others, true),
-                ARRAY_FILTER_USE_KEY
-            ));
-
             foreach ($values as $index => $value) {
+                // Cada combinación enseña la foto de su envase (la de su color o acabado, si la
+                // hay) y la muestra del acabado de la ficha, no los otros envases.
+                $own = $variantPackaging[$position][$index] ?? $packaging[$position] ?? null;
+                $others = array_filter([...$packaging, ...array_merge(...$variantPackaging)]);
+                $images = array_values(array_filter(
+                    $imageIds,
+                    static fn (string $file): bool => $file === $own || !in_array($file, $others, true),
+                    ARRAY_FILTER_USE_KEY
+                ));
+
                 $attributes = $withFormat ? [$this->attributeId('format', $names)] : [];
                 if ($value !== null) {
                     $attributes[] = $this->attributeId(
@@ -640,16 +661,25 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Foto del envase de un formato (generate-packaging.mjs), si existe: «envases/<clave>--cubo-20-kg.jpg».
+     * Foto del envase de un formato, si existe: «envases/<clave>--cubo-20-kg.png» (o .jpg); con
+     * $value (color o acabado), la de ese valor: «envases/<clave>--bote-5-kg--gold.png».
      *
      * @param array<string, mixed> $format
      */
-    private function packagingFile(string $key, array $format): ?string
+    private function packagingFile(string $key, array $format, ?string $value = null): ?string
     {
-        $size = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower((string) $format['size'])), '-');
-        $file = "envases/{$key}--{$format['container']}-{$size}.jpg";
+        $slug = static fn (string $text): string
+            => trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($text)), '-');
+        $size = $slug((string) $format['size']);
+        $suffix = $value === null ? '' : '--' . $slug($value);
+        foreach (['png', 'jpg'] as $extension) {
+            $file = "envases/{$key}--{$format['container']}-{$size}{$suffix}.{$extension}";
+            if (is_file(self::ROOT . "/images/{$file}")) {
+                return $file;
+            }
+        }
 
-        return is_file(self::ROOT . "/images/{$file}") ? $file : null;
+        return null;
     }
 
     /**
@@ -681,13 +711,17 @@ final class ZementCatalogImporter
             $base = $image->getPathForCreation();
             copy($source, $base . '.jpg');
 
+            // PrestaShop nombra .jpg todas las fotos; una PNG (envase transparente) se guarda en PNG
+            // dentro, para no perder la transparencia, sea cual sea la configuración PS_IMAGE_QUALITY.
+            $png = str_ends_with($file, '.png');
             foreach (ImageType::getImagesTypes('products') as $type) {
                 ImageManager::resize(
                     $source,
                     $base . '-' . stripslashes($type['name']) . '.jpg',
                     (int) $type['width'],
                     (int) $type['height'],
-                    'jpg'
+                    $png ? 'png' : 'jpg',
+                    $png
                 );
             }
             $ids[$file] = (int) $image->id;
