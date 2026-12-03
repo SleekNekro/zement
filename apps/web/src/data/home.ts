@@ -83,8 +83,6 @@ export interface HomeContent {
     layersHint: string;
     player: { play: string; pause: string; replay: string; phases: string };
     stepLabel: string;
-    /** Foto real del producto aplicado para el fondo de la muestra, hasta tenerla. */
-    photoTodo: string;
     /** Capa base del corte (la superficie existente). */
     supportLabel: string;
     /** Etiqueta de las fases previas al sistema de capas (soporte y reparación). */
@@ -231,7 +229,6 @@ export const home: Record<Locale, HomeContent> = {
         phases: 'Fases del montaje',
       },
       stepLabel: 'Capa',
-      photoTodo: 'TODO: foto real del producto aplicado (fondo)',
       supportLabel: 'Soporte existente',
       beforeLabel: 'Antes del sistema',
       beforeShort: 'Previo',
@@ -419,7 +416,6 @@ export const home: Record<Locale, HomeContent> = {
         phases: 'Build-up phases',
       },
       stepLabel: 'Layer',
-      photoTodo: 'TODO: real photograph of the applied product (background)',
       supportLabel: 'Existing substrate',
       beforeLabel: 'Before the system',
       beforeShort: 'Before',

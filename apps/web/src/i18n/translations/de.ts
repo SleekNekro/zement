@@ -162,7 +162,6 @@ const de: Translation = {
         phases: 'Phasen des Aufbaus',
       },
       stepLabel: 'Schicht',
-      photoTodo: 'TODO: echtes Foto des verarbeiteten Produkts (Hintergrund)',
       supportLabel: 'Bestehender Untergrund',
       beforeLabel: 'Vor dem System',
       beforeShort: 'Vorab',

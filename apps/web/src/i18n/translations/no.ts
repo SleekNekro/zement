@@ -161,7 +161,6 @@ const no: Translation = {
         phases: 'Oppbyggingens faser',
       },
       stepLabel: 'Lag',
-      photoTodo: 'TODO: ekte foto av påført produkt (bakgrunn)',
       supportLabel: 'Eksisterende underlag',
       beforeLabel: 'Før systemet',
       beforeShort: 'Før',

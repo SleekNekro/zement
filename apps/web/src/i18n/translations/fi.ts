@@ -161,7 +161,6 @@ const fi: Translation = {
         phases: 'Rakenteen vaiheet',
       },
       stepLabel: 'Kerros',
-      photoTodo: 'TODO: todellinen kuva asennetusta tuotteesta (tausta)',
       supportLabel: 'Nykyinen alusta',
       beforeLabel: 'Ennen järjestelmää',
       beforeShort: 'Ennen',

@@ -163,7 +163,6 @@ const it: Translation = {
         phases: 'Fasi della sequenza',
       },
       stepLabel: 'Strato',
-      photoTodo: 'TODO: foto reale del prodotto applicato (sfondo)',
       supportLabel: 'Supporto esistente',
       beforeLabel: 'Prima del sistema',
       beforeShort: 'Prima',
