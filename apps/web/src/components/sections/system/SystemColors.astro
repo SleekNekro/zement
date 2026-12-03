@@ -24,7 +24,9 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   anchas), en degradado: del blanco al negro, cada color junto a los que más se le parecen
   (lib/colors.ts). La tira es un único control
   deslizante (colorStrip.ts): con el ratón, el dedo o las flechas se recorre y debajo se lee el
-  código. Sin JavaScript: la tira, con el código al pasar el ratón.
+  código. Al pinchar un color se queda elegido y crece (data-selected: más ancho y alto, desde
+  su centro, sin el salto del marcado); la tira recorta lo que sobresale por los lados. Sin JavaScript: la tira, con el código al
+  pasar el ratón.
 -->
 <section
   id="colores"
@@ -38,7 +40,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   </div>
 
   <div
-    class="mt-8 grid cursor-crosshair touch-pan-y grid-cols-25 md:grid-cols-50 xl:grid-cols-100"
+    class="mt-8 grid cursor-pointer touch-pan-y grid-cols-25 overflow-x-clip md:grid-cols-50 xl:grid-cols-100"
     role="slider"
     tabindex="0"
     aria-label={text.colorsTitle}
@@ -50,7 +52,7 @@ const [customNote, ...otherNotes] = colorChartNotes[locale];
   >
     {swatches.map((swatch, index) => (
       <span
-        class="data-active:outline-night h-16 transition-transform duration-(--zm-duration-fast) data-active:z-10 data-active:-translate-y-2 data-active:outline-2 md:h-28 md:data-active:-translate-y-4 xl:h-56"
+        class="data-active:outline-night h-16 transition-transform duration-(--zm-duration-fast) data-active:z-10 data-active:-translate-y-2 data-active:outline-2 data-selected:z-20 data-selected:translate-y-0 data-selected:scale-x-400 data-selected:scale-y-125 data-selected:shadow-xl data-selected:outline-0 md:h-28 md:data-active:-translate-y-4 md:data-selected:translate-y-0 xl:h-56"
         style={`background-color: ${swatch.hex}`}
         title={swatch.code}
         data-color-index={index}
