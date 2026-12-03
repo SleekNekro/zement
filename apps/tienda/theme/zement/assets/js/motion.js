@@ -22,7 +22,6 @@
 
   /** Lo que aparece al entrar en pantalla (mismos selectores que en zement.css). */
   const REVEAL = [
-    '.zm-proof__item',
     '.zm-projects__title',
     '.zm-projects__list > li',
     '.zm-home-row__head',
