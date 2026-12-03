@@ -9,7 +9,7 @@
 //      (la descripción se deja en blanco: un texto largo no cabe en el recuadro);
 //   4. se devuelve a la foto con su perspectiva y el envase se encuadra en 1200 × 1200 sobre blanco.
 // El resto de la pegatina (logotipo, zona de seguridad, CE, código de barras) queda como en la foto.
-// Los botes de los metálicos, los sacos y los rollos aún no tienen foto real y se saltan.
+// Los sacos y los rollos aún no tienen foto real y se saltan.
 //
 // Uso, desde la raíz:  node apps/tienda/catalog/scripts/packaging-photos.mjs [--png] [clave…]
 //   --png  guarda además la versión con fondo transparente en images/envases-png/ (no se sube).
@@ -144,6 +144,32 @@ const KIT_BUCKET = {
 };
 const KIT_TINS = {
   photo: 10,
+  // El recorte automático se come las esquinas de abajo de las latas (metal claro sobre suelo claro):
+  // se completa con el contorno de cada lata medido en la foto.
+  keep: [
+    [
+      [133, 935],
+      [978, 918],
+      [992, 1000],
+      [992, 1700],
+      [976, 1745],
+      [942, 1768],
+      [840, 1766],
+      [200, 1702],
+      [182, 1672],
+      [174, 1600],
+      [138, 950],
+    ],
+    [
+      [910, 838],
+      [1365, 826],
+      [1356, 1510],
+      [1346, 1535],
+      [1320, 1547],
+      [990, 1528],
+      [990, 900],
+    ],
+  ],
   labels: [
     {
       q: [
@@ -155,6 +181,8 @@ const KIT_TINS = {
       arc: 0,
       part: 'B',
       clipX: 974,
+      // La lata de delante tapa el principio de la pegatina: el texto empieza donde se ve (con el logotipo).
+      left: 0.075,
       template: 'H',
     },
     {
@@ -190,8 +218,8 @@ function photoOf(entry, format) {
     case 'kit':
       return TIN_KITS.has(entry.category) ? KIT_TINS : KIT_BUCKET;
     case 'bote':
-      // Botella: imprimación de 1 kg y pigmentos. Los botes de los metálicos siguen como estaban.
-      return /^(zement-prime|zement-color-lab)$/.test(entry.key) ? BOTTLE : null;
+      // Botella: imprimación de 1 kg y pigmentos. Los botes de los metálicos, en el cubo chato.
+      return /^(zement-prime|zement-color-lab)$/.test(entry.key) ? BOTTLE : BUCKET_M;
     case 'lata':
       return TIN;
     default:
@@ -495,7 +523,8 @@ async function compose(spec) {
       }
       // Líneas de texto: tramos de filas con tinta (las líneas finas del recuadro se descartan).
       {
-        const [u0, u1, v0, v1] = template.bands;
+        const [bandU0, u1, v0, v1] = template.bands;
+        const u0 = label.left ? 0 : bandU0;
         const bx0 = Math.floor(u0 * iw);
         const bx1 = Math.min(iw - 1, Math.floor(u1 * iw));
         const counts = new Int32Array(ih);
@@ -916,7 +945,8 @@ async function compose(spec) {
             tc.letterSpacing = `${style.spacing * px}px`;
           };
           setFont(100);
-          const maxWidth = rx1 - bx0;
+          const textX0 = label.left && key !== 'size' ? Math.max(bx0, label.left * iw) : bx0;
+          const maxWidth = rx1 - textX0;
           if (key === 'size') {
             const digit = tc.measureText('0').actualBoundingBoxAscent / 100;
             // El «00» de la plantilla es más alto que su caja medida (letra fina y algo inclinada).
@@ -1003,7 +1033,7 @@ async function compose(spec) {
               if (ch === ' ') continue;
               const before = tc.measureText(content.slice(0, k)).width;
               const own = tc.measureText(ch).width - style.spacing * px;
-              const mid = bx0 + before + own / 2;
+              const mid = textX0 + before + own / 2;
               tc.save();
               tc.translate(mid, line.y(mid) + offset);
               tc.rotate(Math.atan(line.slope(mid)));
@@ -1077,6 +1107,13 @@ async function compose(spec) {
   const sc = soft.getContext('2d');
   sc.filter = 'blur(0.8px)';
   sc.drawImage(cut, 0, 0);
+  sc.fillStyle = '#000';
+  for (const polygon of spec.keep ?? []) {
+    sc.beginPath();
+    polygon.forEach(([x, y], k) => (k ? sc.lineTo(x, y) : sc.moveTo(x, y)));
+    sc.closePath();
+    sc.fill();
+  }
   w.globalCompositeOperation = 'destination-in';
   w.drawImage(soft, 0, 0);
   w.globalCompositeOperation = 'source-over';
@@ -1262,6 +1299,7 @@ function renderFormat(entry, format, work, png) {
     raw: !!process.env.RAW,
     photo: dataUrl(join(PHOTOS, `${photo.photo}.jpg`)),
     cut: dataUrl(join(PHOTOS, `cut-${photo.photo}.png`)),
+    keep: photo.keep ?? [],
   };
   for (const mode of png ? ['white', 'alpha'] : ['white']) {
     const html = join(work, `${name}-${mode}.html`);
