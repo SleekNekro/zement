@@ -114,7 +114,7 @@ const fi: Translation = {
     intro: {
       title: ['Yksi materiaali.', 'Kaksi tapaa', 'muuttaa.'],
       paragraphs: [
-        'Zement on kerroksellinen mikrosementtijärjestelmä: esikäsittely, pohja, viimeistely ja suojaus. Myymme sitä verkkokaupassamme, joka toimittaa Espanjaan ja muualle Eurooppaan, ja asennamme sitä kohteissa Espanjassa ja ulkomailla.',
+        'Zement on kerroksellinen mikrosementtijärjestelmä: esikäsittely, pohja, viimeistely ja suojaus. Myymme sitä verkkokaupassamme, joka toimittaa Espanjaan ja muualle Eurooppaan.',
         'Jokaisella kerroksella on tuote, jolla on oma tehtävänsä ja oma tekninen tietolehtensä. Ammattilaiset ostavat omalla hinnastollaan. Jos sinulla on projekti, voit tilata asennuksen meiltä tai tehdä sen itse.',
       ],
       link: 'Katso, miten pinta rakentuu',

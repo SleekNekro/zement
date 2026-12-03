@@ -114,7 +114,7 @@ const no: Translation = {
     intro: {
       title: ['Ett materiale.', 'To måter', 'å forandre på.'],
       paragraphs: [
-        'Zement er et lagdelt mikrosementsystem: forarbeid, base, finish og beskyttelse. Vi selger det i nettbutikken vår, med levering til Spania og Europa, og påfører det på stedet, i Spania og i utlandet.',
+        'Zement er et lagdelt mikrosementsystem: forarbeid, base, finish og beskyttelse. Vi selger det i nettbutikken vår, med levering til Spania og Europa.',
         'Hvert lag har et produkt med en bestemt funksjon og sitt eget datablad. Fagfolk handler til egen prisliste; har du et prosjekt, kan du la oss påføre det eller gjøre det selv.',
       ],
       link: 'Se hvordan det bygges opp',

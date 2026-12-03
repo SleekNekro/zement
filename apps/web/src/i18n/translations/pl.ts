@@ -113,7 +113,7 @@ const pl: Translation = {
     intro: {
       title: ['Jeden materiał.', 'Dwa sposoby', 'na przemianę.'],
       paragraphs: [
-        'Zement to wielowarstwowy system mikrocementu: przygotowanie, baza, wykończenie i ochrona. Sprzedajemy go w naszym sklepie internetowym z wysyłką do Hiszpanii i Europy, a aplikację na miejscu wykonujemy w Hiszpanii i za granicą.',
+        'Zement to wielowarstwowy system mikrocementu: przygotowanie, baza, wykończenie i ochrona. Sprzedajemy go w naszym sklepie internetowym z wysyłką do Hiszpanii i Europy.',
         'Każda warstwa ma produkt o konkretnej funkcji i własną kartę techniczną. Profesjonaliści kupują według własnego cennika; jeśli masz projekt, możesz zlecić nam aplikację lub wykonać ją samodzielnie.',
       ],
       link: 'Zobacz, jak powstaje',

@@ -115,7 +115,7 @@ const de: Translation = {
     intro: {
       title: ['Ein Material.', 'Zwei Wege', 'zu verwandeln.'],
       paragraphs: [
-        'Zement ist ein mehrschichtiges Mikrozement-System: Vorbereitung, Grundschicht, Deckschicht und Schutz. Wir verkaufen es in unserem Onlineshop mit Versand nach Spanien und Europa und verarbeiten es vor Ort, in Spanien und im Ausland.',
+        'Zement ist ein mehrschichtiges Mikrozement-System: Vorbereitung, Grundschicht, Deckschicht und Schutz. Wir verkaufen es in unserem Onlineshop mit Versand nach Spanien und Europa.',
         'Jede Schicht hat ein Produkt mit einer klaren Funktion und einem eigenen technischen Merkblatt. Profis kaufen zu ihrer eigenen Preisliste; wenn Sie ein Projekt haben, können Sie uns mit der Verarbeitung beauftragen oder selbst Hand anlegen.',
       ],
       link: 'Sehen, wie es aufgebaut ist',
