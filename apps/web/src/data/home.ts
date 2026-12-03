@@ -182,7 +182,7 @@ export const home: Record<Locale, HomeContent> = {
     intro: {
       title: ['Un material.', 'Dos maneras', 'de transformar.'],
       paragraphs: [
-        'Zement es un sistema de microcemento por capas: preparación, base, acabado y protección. Lo vendemos en nuestra tienda online, con envíos a España y Europa, y lo aplicamos en obra en España.',
+        'Zement es un sistema de microcemento por capas: preparación, base, acabado y protección. Lo vendemos en nuestra tienda online, con envíos a España y Europa.',
         'Cada capa tiene un producto con una función concreta y su ficha técnica. Los profesionales compran con su propia tarifa; si tienes un proyecto, puedes encargarnos la aplicación o hacerlo por tu cuenta.',
       ],
       link: 'Ver cómo se construye',
@@ -369,7 +369,7 @@ export const home: Record<Locale, HomeContent> = {
     intro: {
       title: ['One material.', 'Two ways', 'to transform.'],
       paragraphs: [
-        'Zement is a layered microcement system: preparation, base, finish and protection. We sell it in our online shop, shipping to Spain and Europe, and we apply it on site in Spain.',
+        'Zement is a layered microcement system: preparation, base, finish and protection. We sell it in our online shop, shipping to Spain and Europe.',
         'Each layer has a product with a specific role and its own data sheet. Professionals buy at their own price list; if you have a project, you can have us apply it or do it yourself.',
       ],
       link: 'See how it is built',

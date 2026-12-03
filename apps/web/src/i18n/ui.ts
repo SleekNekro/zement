@@ -6,7 +6,7 @@ export { localePath, locales, type Locale };
 /** Textos cortos de interfaz en español e inglés; el resto de idiomas, en `translations/`. */
 const base = {
   es: {
-    'nav.system': 'Sistema',
+    'nav.system': 'Sistemas',
     'nav.professionals': 'Profesionales',
     'nav.project': 'Tu proyecto',
     'nav.contact': 'Contacto',
@@ -36,7 +36,7 @@ const base = {
       'Borrador pendiente de revisión legal. Este texto no es definitivo hasta que lo valide la asesoría de Zement.',
   },
   en: {
-    'nav.system': 'System',
+    'nav.system': 'Systems',
     'nav.professionals': 'Professionals',
     'nav.project': 'Your project',
     'nav.contact': 'Contact',
