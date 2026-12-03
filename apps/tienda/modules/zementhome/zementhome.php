@@ -339,8 +339,10 @@ class ZementHome extends Module
     private function heroImage(): ?string
     {
         $path = 'themes/' . _THEME_NAME_ . '/assets/img/portada/hero.jpg';
+        $file = _PS_ROOT_DIR_ . '/' . $path;
 
-        return is_file(_PS_ROOT_DIR_ . '/' . $path) ? $this->context->link->getBaseLink() . $path : null;
+        // ?v=<fecha del archivo>: al cambiar la foto cambia la dirección, y nadie ve la antigua en caché.
+        return is_file($file) ? $this->context->link->getBaseLink() . $path . '?v=' . filemtime($file) : null;
     }
 
     private function clearHomeCache(): void
