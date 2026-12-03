@@ -36,3 +36,27 @@ sala con el árbol), que tenía un efecto por superficie con máscaras (`acabado
 `tools/tu-espacio-zonas/`): se retiraron con ella y siguen en el historial de Git.
 
 Se sustituyen por fotografía propia de obras Zement cuando exista.
+
+### Sección «Acabados» de la página de sistema
+
+Fotos propias de `fotos zementttt/acabadosss/` (Descargas, cámara 5472 × 3648), reducidas a
+2400 × 1600 sin recortar ni retocar el color (calidad JPEG 82; los `.CR2` pasados a JPEG con sips).
+Las usa `data/systemFinishes.ts` → `components/sections/system/SystemFinishes.astro`, entre
+«Cómo se aplica» y «Colores». Las obras se ven en 3:2 y las texturas en un recorte vertical 4:5.
+
+| Archivo                      | Pie (es)                   | Original       |
+| ---------------------------- | -------------------------- | -------------- |
+| `obra-escalera.jpg`          | Escalera: peldaños y pared | `LX2A0471.JPG` |
+| `obra-suelo-puerta.jpg`      | Suelo continuo             | `LX2A0536.JPG` |
+| `obra-suelo-mesa.jpg`        | Suelo de comedor           | `LX2A0524.JPG` |
+| `textura-veladuras.jpg`      | Veladuras                  | `LX2A0608.JPG` |
+| `textura-rugosa.jpg`         | Rugoso                     | `LX2A0606.JPG` |
+| `textura-remaches.jpg`       | Relieve de remaches        | `LX2A0466.JPG` |
+| `textura-relieve-floral.jpg` | Relieve floral             | `LX2A0480.CR2` |
+| `textura-plantilla.jpg`      | Relieves con plantilla     | `LX2A0505.JPG` |
+| `textura-cocodrilo.jpg`      | Piel de cocodrilo          | `LX2A0576.JPG` |
+| `textura-oxido.jpg`          | Metálico óxido             | `LX2A0588.JPG` |
+| `textura-metalico-oro.jpg`   | Metálico oro               | `LX2A0618.JPG` |
+
+`textura-remaches.jpg` se encuadra a la izquierda (`position` en el dato) para que el recorte
+vertical no deje fuera los remaches, que están en los bordes.

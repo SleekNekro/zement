@@ -269,6 +269,11 @@ const pl: Translation = {
     specsText: 'Wartości referencyjne każdego produktu, do porównania i zaplanowania prac.',
     stepsTitle: 'Jak się nakłada',
     stepTime: 'Czas',
+    finishesTitle: 'Wykończenia',
+    finishesText:
+      'Prawdziwe powierzchnie z mikrocementu: gładkie, laserunkowe, z reliefem lub metaliczne.',
+    finishesWork: 'Na budowie',
+    finishesTextures: 'Tekstury',
     colorsTitle: 'Kolory',
     faqTitle: 'Najczęściej zadawane pytania',
     ctaTitle: ['Porozmawiamy', 'o Twoim projekcie?'],
