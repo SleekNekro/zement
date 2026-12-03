@@ -276,8 +276,7 @@ const fr: Translation = {
     stepsTitle: 'Comment l’appliquer',
     stepTime: 'Temps',
     finishesTitle: 'Finitions',
-    finishesText:
-      'De vraies surfaces en microciment : lisses, nuagées, en relief ou métallisées.',
+    finishesText: 'De vraies surfaces en microciment : lisses, nuagées, en relief ou métallisées.',
     finishesWork: 'Sur chantier',
     finishesTextures: 'Textures',
     colorsTitle: 'Couleurs',

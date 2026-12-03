@@ -52,8 +52,7 @@ const basePage = {
     stepsTitle: 'How it is applied',
     stepTime: 'Time',
     finishesTitle: 'Finishes',
-    finishesText:
-      'Real surfaces made with microcement: smooth, clouded, in relief or metallic.',
+    finishesText: 'Real surfaces made with microcement: smooth, clouded, in relief or metallic.',
     finishesWork: 'On site',
     finishesTextures: 'Textures',
     colorsTitle: 'Colours',

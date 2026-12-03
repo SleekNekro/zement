@@ -272,8 +272,7 @@ const de: Translation = {
     stepsTitle: 'So wird es verarbeitet',
     stepTime: 'Zeit',
     finishesTitle: 'Oberflächen',
-    finishesText:
-      'Echte Oberflächen aus Mikrozement: glatt, wolkig, mit Relief oder metallisch.',
+    finishesText: 'Echte Oberflächen aus Mikrozement: glatt, wolkig, mit Relief oder metallisch.',
     finishesWork: 'Im Einsatz',
     finishesTextures: 'Texturen',
     colorsTitle: 'Farben',

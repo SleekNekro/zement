@@ -273,8 +273,7 @@ const it: Translation = {
     stepsTitle: 'Come si applica',
     stepTime: 'Tempo',
     finishesTitle: 'Finiture',
-    finishesText:
-      'Superfici reali in microcemento: lisce, velate, a rilievo o metallizzate.',
+    finishesText: 'Superfici reali in microcemento: lisce, velate, a rilievo o metallizzate.',
     finishesWork: 'In cantiere',
     finishesTextures: 'Texture',
     colorsTitle: 'Colori',

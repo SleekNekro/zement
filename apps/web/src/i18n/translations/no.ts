@@ -271,8 +271,7 @@ const no: Translation = {
     stepsTitle: 'Slik påføres det',
     stepTime: 'Tid',
     finishesTitle: 'Overflater',
-    finishesText:
-      'Ekte overflater i mikrosement: glatte, skyete, med relieff eller metalliske.',
+    finishesText: 'Ekte overflater i mikrosement: glatte, skyete, med relieff eller metalliske.',
     finishesWork: 'I bruk',
     finishesTextures: 'Teksturer',
     colorsTitle: 'Farger',
