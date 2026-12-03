@@ -42,22 +42,14 @@ class ZementHome extends Module
      * de marca (apps/web: data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla.
      */
     private const STRINGS = [
-        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'pro' => 'Solicitar acceso profesional', 'system' => 'Ver el sistema',
-            'proof' => ['Fichas técnicas en 8 idiomas', 'Normas EN 13813 y EN 13501-1', 'Sistema por capas Z.01–Z.04', 'Asesoramiento técnico']],
-        'en' => ['title' => ['Material', 'transforms everything.'], 'pro' => 'Request professional access', 'system' => 'See the system',
-            'proof' => ['Technical data sheets in 8 languages', 'EN 13813 and EN 13501-1 standards', 'Layered system Z.01–Z.04', 'Technical advice']],
-        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'pro' => 'Profi-Zugang beantragen', 'system' => 'Das System ansehen',
-            'proof' => ['Technische Datenblätter in 8 Sprachen', 'Normen EN 13813 und EN 13501-1', 'Schichtsystem Z.01–Z.04', 'Technische Beratung']],
-        'fr' => ['title' => ['La matière', 'transforme tout.'], 'pro' => 'Demander un accès professionnel', 'system' => 'Voir le système',
-            'proof' => ['Fiches techniques en 8 langues', 'Normes EN 13813 et EN 13501-1', 'Système par couches Z.01–Z.04', 'Conseil technique']],
-        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'pro' => 'Richiedi l’accesso professionale', 'system' => 'Scopri il sistema',
-            'proof' => ['Schede tecniche in 8 lingue', 'Norme EN 13813 ed EN 13501-1', 'Sistema a strati Z.01–Z.04', 'Consulenza tecnica']],
-        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'pro' => 'Poproś o dostęp profesjonalny', 'system' => 'Zobacz system',
-            'proof' => ['Karty techniczne w 8 językach', 'Normy EN 13813 i EN 13501-1', 'System warstwowy Z.01–Z.04', 'Doradztwo techniczne']],
-        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'pro' => 'Be om profesjonell tilgang', 'system' => 'Se systemet',
-            'proof' => ['Tekniske datablad på 8 språk', 'Standardene EN 13813 og EN 13501-1', 'Lagvis system Z.01–Z.04', 'Teknisk rådgivning']],
-        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'system' => 'Tutustu järjestelmään',
-            'proof' => ['Tekniset tuotekortit 8 kielellä', 'Standardit EN 13813 ja EN 13501-1', 'Kerroksittainen järjestelmä Z.01–Z.04', 'Tekninen neuvonta']],
+        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'pro' => 'Solicitar acceso profesional', 'system' => 'Ver el sistema'],
+        'en' => ['title' => ['Material', 'transforms everything.'], 'pro' => 'Request professional access', 'system' => 'See the system'],
+        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'pro' => 'Profi-Zugang beantragen', 'system' => 'Das System ansehen'],
+        'fr' => ['title' => ['La matière', 'transforme tout.'], 'pro' => 'Demander un accès professionnel', 'system' => 'Voir le système'],
+        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'pro' => 'Richiedi l’accesso professionale', 'system' => 'Scopri il sistema'],
+        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'pro' => 'Poproś o dostęp profesjonalny', 'system' => 'Zobacz system'],
+        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'pro' => 'Be om profesjonell tilgang', 'system' => 'Se systemet'],
+        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'system' => 'Tutustu järjestelmään'],
     ];
 
     /**
@@ -176,9 +168,6 @@ class ZementHome extends Module
             $families = $this->homeOrder($this->getFamilies((int) $this->context->language->id));
             $iso = $this->context->language->iso_code;
             $strings = self::STRINGS[$iso] ?? self::STRINGS['en'];
-            $company = json_decode((string) Configuration::get('ZEMENT_COMPANY'), true) ?: [];
-            $phone = (string) ($company['phone'] ?? '');
-
             $this->context->smarty->assign([
                 // Todas las familias con productos, una fila cada una.
                 'zementFamilies' => $families,
@@ -190,12 +179,6 @@ class ZementHome extends Module
                     'pro' => ['label' => $strings['pro'], 'url' => $this->context->link->getPageLink('registration')],
                     // Página del sistema de microcemento en la web, en este idioma (setup-home.php).
                     'system' => ['label' => $strings['system'], 'url' => (string) Configuration::get('ZEMENT_SYSTEM_URL', (int) $this->context->language->id)],
-                ],
-                'zementProof' => [
-                    'items' => array_slice($strings['proof'], 0, 3),
-                    'advice' => $strings['proof'][3],
-                    'phone' => $phone,
-                    'tel' => preg_replace('/[^0-9+]/', '', $phone),
                 ],
             ]);
         }

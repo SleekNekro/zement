@@ -1,7 +1,6 @@
 {**
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
- *    debajo, una franja de pruebas (fichas, normas, sistema por capas y asesoramiento);
  * 2. una fila de productos de cuatro familias: Microcemento, Imprimaciones y Barnices primero
  *    (ZementHome::HOME_FIRST) y después las demás en el orden del catálogo (el resto, en el menú),
  *    con las miniaturas del tema y un enlace a todos los productos de la familia. La fila lleva
@@ -29,21 +28,6 @@
             </div>
         </div>
     </section>
-
-    {* Pruebas, no adjetivos: lo que cualquier comprador puede comprobar. *}
-    <div class="container">
-        <ul class="zm-proof">
-            {foreach from=$zementProof.items item=item}
-                <li class="zm-proof__item">{$item}</li>
-            {/foreach}
-            {if $zementProof.phone}
-                <li class="zm-proof__item">
-                    {$zementProof.advice}
-                    <a class="zm-proof__phone" href="tel:{$zementProof.tel}">{$zementProof.phone}</a>
-                </li>
-            {/if}
-        </ul>
-    </div>
 {/if}
 
 {if $zementFamilies}
