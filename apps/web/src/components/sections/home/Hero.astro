@@ -12,7 +12,7 @@ interface Props {
   hero: HomeContent['hero'];
   shopStrip: HomeContent['shopStrip'];
   /** Capas del sistema (código y nombre) para la franja de la tienda. */
-  layers: { code: string; name: string }[];
+  layers: { name: string }[];
 }
 
 const { locale, hero, shopStrip, layers } = Astro.props;
@@ -62,9 +62,7 @@ const { locale, hero, shopStrip, layers } = Astro.props;
           aria-hidden="true"
         >
           {layers.map((layer) => (
-            <span>
-              {layer.code} {layer.name}
-            </span>
+            <span>{layer.name}</span>
           ))}
         </span>
       </span>

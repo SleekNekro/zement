@@ -27,7 +27,7 @@ if (!system) throw new Error('No hay ningún sistema en src/content/systems.json
   locale={locale}
   hero={content.hero}
   shopStrip={content.shopStrip}
-  layers={system.products.map((product) => ({ code: product.code, name: product.layer }))}
+  layers={system.products.map((product) => ({ name: product.layer }))}
 />
 <!--
   Orden: portada → un material, dos maneras (presentación breve) → materiales de cada capa → el

@@ -2,7 +2,7 @@ import type { Translation } from './types';
 
 const it: Translation = {
   ui: {
-    'nav.system': 'Sistema',
+    'nav.system': 'Sistemi',
     'nav.professionals': 'Professionisti',
     'nav.project': 'Il tuo progetto',
     'nav.contact': 'Contatti',
@@ -116,7 +116,7 @@ const it: Translation = {
     intro: {
       title: ['Un materiale.', 'Due modi', 'di trasformare.'],
       paragraphs: [
-        'Zement è un sistema di microcemento a strati: preparazione, base, finitura e protezione. Lo vendiamo nel nostro negozio online, con spedizioni in Spagna e in Europa, e lo applichiamo in cantiere in Spagna.',
+        'Zement è un sistema di microcemento a strati: preparazione, base, finitura e protezione. Lo vendiamo nel nostro negozio online, con spedizioni in Spagna e in Europa, e lo applichiamo in cantiere, in Spagna e all’estero.',
         'Ogni strato ha un prodotto con una funzione precisa e la sua scheda tecnica. I professionisti acquistano con il proprio listino; se hai un progetto, puoi affidarci l’applicazione o realizzarla tu stesso.',
       ],
       link: 'Scopri come si costruisce',

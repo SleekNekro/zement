@@ -2,7 +2,7 @@ import type { Translation } from './types';
 
 const fr: Translation = {
   ui: {
-    'nav.system': 'Système',
+    'nav.system': 'Systèmes',
     'nav.professionals': 'Professionnels',
     'nav.project': 'Votre projet',
     'nav.contact': 'Contact',
@@ -119,7 +119,7 @@ const fr: Translation = {
     intro: {
       title: ['Un matériau.', 'Deux façons', 'de transformer.'],
       paragraphs: [
-        'Zement est un système de microciment multicouche : préparation, base, finition et protection. Nous le vendons dans notre boutique en ligne, avec livraison en Espagne et en Europe, et nous l’appliquons sur chantier en Espagne.',
+        'Zement est un système de microciment multicouche : préparation, base, finition et protection. Nous le vendons dans notre boutique en ligne, avec livraison en Espagne et en Europe, et nous l’appliquons sur chantier, en Espagne et à l’étranger.',
         'Chaque couche correspond à un produit au rôle précis, avec sa fiche technique. Les professionnels achètent à leurs propres tarifs ; si vous avez un projet, vous pouvez nous confier l’application ou la réaliser vous-même.',
       ],
       link: 'Voir comment il se construit',
