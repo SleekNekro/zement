@@ -11,11 +11,9 @@ interface Props {
   locale: Locale;
   hero: HomeContent['hero'];
   shopStrip: HomeContent['shopStrip'];
-  /** Capas del sistema (código y nombre) para la franja de la tienda. */
-  layers: { name: string }[];
 }
 
-const { locale, hero, shopStrip, layers } = Astro.props;
+const { locale, hero, shopStrip } = Astro.props;
 ---
 
 <section
@@ -56,14 +54,6 @@ const { locale, hero, shopStrip, layers } = Astro.props;
       <span class="flex items-center gap-8">
         <span class="label text-sand group-hover:text-night transition-colors duration-(--zm-duration)">
           {shopStrip.label}
-        </span>
-        <span
-          class="label text-paper/60 group-hover:text-night/70 hidden gap-6 transition-colors duration-(--zm-duration) lg:flex"
-          aria-hidden="true"
-        >
-          {layers.map((layer) => (
-            <span>{layer.name}</span>
-          ))}
         </span>
       </span>
       <span class="label flex shrink-0 items-center gap-3">
