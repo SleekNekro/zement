@@ -45,7 +45,8 @@ services:
       ADMIN_MAIL: ${ADMIN_MAIL}
       ADMIN_PASSWD: ${ADMIN_PASSWD}
     ports:
-      - '127.0.0.1:8090:80'
+      # TIENDA_HOST=0.0.0.0 la abre a la red local (pnpm tienda:lan); por defecto solo este equipo.
+      - '${TIENDA_HOST:-127.0.0.1}:8090:80'
     volumes:
       - prestashop-data:/var/www/html
       # Tema hijo versionado en Git (se edita en apps/tienda/theme/zement).
