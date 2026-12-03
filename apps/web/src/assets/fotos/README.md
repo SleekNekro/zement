@@ -10,6 +10,13 @@ obligatoria), elegidas por mostrar superficies continuas de microcemento. Se gua
 | `arco-microcemento.jpg`      | Muestra del sistema: fondo del acabado                       | `pexels-thisispav-30059657.jpg`               |
 | `encimera-microcemento.jpg`  | Muestra del sistema: protección                              | `pexels-isabeu-18556925.jpg`                  |
 
+`fase-reparacion.jpg` es propia: fotograma del segundo 0,8 (grietas y mortero recién extendido, nítido) de
+`video reparacion.MOV` (Descargas, vertical 2160 × 3840): franja central en 2:1, 2160 × 1080.
+Fondo de la reparación en la muestra del sistema.
+
+`fase-preparacion.jpg` es propia: `malla.jpg` (Descargas, 1206 × 2128) girada 90° a horizontal y
+recortada a 2:1 (2128 × 1064): la malla marcada bajo la capa. Fondo de la preparación.
+
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
 | Archivo                      | Uso                                                                                  | Original                    |
