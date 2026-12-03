@@ -3,22 +3,21 @@
  *
  * - Bloque de compra (Zement): título, subtítulo y normas, precio (product-prices.tpl), envase
  *   (product-variants.tpl), aviso de palé con «+ 1 palé» (product-discounts.tpl), cantidad y compra;
- *   debajo, enlace discreto a la ficha técnica en PDF del idioma de la página. En móvil, barra fija
- *   de compra (zementcommerce, views/js/product-bar.js).
+ *   debajo, la ficha técnica en PDF del idioma de la página y enlaces a los demás idiomas. En móvil,
+ *   barra fija de compra (zementcommerce, views/js/product-bar.js).
  * - Mientras el producto no se vende (sin precio: TODO en el catálogo) no hay cantidad ni
  *   «Añadir al carrito» desactivado: en su lugar, «Solicitar presupuesto» (zementcommerce), que
  *   abre el formulario de contacto con el producto y las cantidades calculadas ya escritos.
- * - En «Detalles», la ficha en PDF y enlaces a los demás idiomas (adjuntos «<clave>-<iso>.pdf»).
  * - Módulo zementcommerce: normas de la ficha bajo el resumen (displayZementProductBadges) y,
  *   tras la compra, calculadora y «Complete su sistema» (displayZementProductTools).
  * - Encima de la ficha, «Volver a <familia>»: vuelve a la página anterior si era de la tienda
  *   (conserva filtros y posición) y, si no, abre la familia del producto (si es una subfamilia,
  *   su familia con el filtro aplicado).
- * - «Sobre el producto»: la descripción larga (apartados de la ficha técnica) a la vista, con las
- *   cifras destacadas y lo que se lee (descripción, usos, ventajas, aplicación, consumo…) en dos
- *   columnas; lo que se consulta (características, normas, precauciones, envase, conservación)
- *   va al final en desplegables. Qué apartado es cada cosa lo marca la importación del catálogo
- *   (catalog/scripts/ZementSheetHtml.php).
+ * - «Sobre el producto»: desplegable cerrado con la descripción larga (apartados de la ficha
+ *   técnica): cifras destacadas y lo que se lee (descripción, usos, ventajas, aplicación,
+ *   consumo…) en dos columnas; lo que se consulta (características, normas, precauciones, envase,
+ *   conservación) va al final en desplegables. Qué apartado es cada cosa lo marca la importación
+ *   del catálogo (catalog/scripts/ZementSheetHtml.php).
  *}
 {extends file='parent:catalog/product.tpl'}
 
@@ -44,12 +43,15 @@
 
 {block name='product_description'}
     {if $product.description}
-        <section class="zm-info" id="product_description" aria-labelledby="product_description_heading">
-            <h2 class="zm-info__title" id="product_description_heading">{l s='About this product' d='Shop.Theme.Catalog'}</h2>
+        {* Plegado: la ficha completa es larga; se abre al pedirla. *}
+        <details class="zm-info" id="product_description">
+            <summary class="zm-info__summary">
+                <h2 class="zm-info__title">{l s='About this product' d='Shop.Theme.Catalog'}</h2>
+            </summary>
             <div class="product__description rich-text" data-zm-sections>
                 {$product.description nofilter}
             </div>
-        </section>
+        </details>
         <script>
             {* Los apartados de consulta (zm-sheet__section--detail) pasan a desplegables cerrados; sin JavaScript, a la vista. *}
             (function () {
@@ -93,32 +95,10 @@
         {* Sin precio todavía: «Solicitar presupuesto» con el pedido escrito (módulo zementcommerce). *}
         {hook h='displayZementQuote' product=$product}
     {/if}
-    {* Una sola acción de descarga destacada: aquí, un enlace discreto; los 8 idiomas, en «Ficha técnica». *}
-    {include file='catalog/_partials/zement-sheet.tpl' variant='link'}
+    {* Ficha técnica justo bajo la compra: el PDF del idioma de la página y los demás idiomas. *}
+    {include file='catalog/_partials/zement-sheet.tpl' withLanguages=true buttonClass='btn-outline-primary'}
     {hook h='displayZementProductTools' product=$product}
 {/block}
 
-{block name='product_attachments'}
-    {if $product.attachments}
-        {assign var='sheetHeading' value=$product.attachments[0].name|regex_replace:'/\s*\([A-Z]{2}\)$/':''}
-        {foreach from=$product.attachments item=attachment}
-            {if $attachment.file_name|regex_replace:'/^.*-([a-z]{2})\.pdf$/':'$1' == $language.iso_code}
-                {assign var='sheetHeading' value=$attachment.name|regex_replace:'/\s*\([A-Z]{2}\)$/':''}
-            {/if}
-        {/foreach}
-
-        <div class="info accordion-item" id="product_attachments">
-            <h2 class="accordion-header" id="product_attachments_heading">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#product_attachments_collapse" aria-expanded="true" aria-controls="product_attachments_collapse">
-                    {$sheetHeading}
-                </button>
-            </h2>
-
-            <div id="product_attachments_collapse" class="accordion-collapse collapse show" aria-labelledby="product_attachments_heading">
-                <div class="accordion-body">
-                    {include file='catalog/_partials/zement-sheet.tpl' withLanguages=true}
-                </div>
-            </div>
-        </div>
-    {/if}
-{/block}
+{* La ficha técnica ya está bajo la compra: sin bloque «Ficha técnica» al final. *}
+{block name='product_attachments'}{/block}
