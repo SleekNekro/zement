@@ -277,8 +277,15 @@ const sides = ['front', 'right'] as const;
               </p>
               <p class="display-md text-navy mt-2">{phase.name}</p>
             </div>
-            <p class="text-muted md:col-span-4 md:self-end">{phase.text}</p>
-            {phase.note && <p class="text-navy md:col-span-4 md:self-end">{phase.note}</p>}
+            {/* Con nota: texto y nota empiezan a la misma altura aunque midan distinto */}
+            {phase.note ? (
+              <div class="grid gap-3 md:col-span-8 md:grid-cols-2 md:items-start md:gap-8 md:self-end">
+                <p class="text-muted">{phase.text}</p>
+                <p class="text-navy">{phase.note}</p>
+              </div>
+            ) : (
+              <p class="text-muted md:col-span-4 md:self-end">{phase.text}</p>
+            )}
             <dl
               class:list={[
                 'grid grid-cols-2 gap-x-6 gap-y-2 md:col-span-4 md:self-end',
