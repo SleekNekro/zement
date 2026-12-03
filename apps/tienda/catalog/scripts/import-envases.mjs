@@ -80,11 +80,13 @@ for (const kg of ['2', '5']) {
     PHOTOS[`Metallic-${color}-${kg}-kg`] = `zement-metallic--bote-${kg}-kg--${color.toLowerCase()}`;
   }
   for (const color of ['Bronze', 'Copper', 'Gold', 'Silver']) {
-    PHOTOS[`Metallic-Lasur-${color}-${kg}-kg`] = `metallic-lasur--bote-${kg}-kg--${color.toLowerCase()}`;
+    PHOTOS[`Metallic-Lasur-${color}-${kg}-kg`] =
+      `metallic-lasur--bote-${kg}-kg--${color.toLowerCase()}`;
   }
 }
 for (const finish of ['Gloss', 'Matt', 'Satin']) {
-  PHOTOS[`Protect-Aqua-2K-${finish}-3+1-kg`] = `protect-aqua-2k--kit-3-1-kg--${finish.toLowerCase()}`;
+  PHOTOS[`Protect-Aqua-2K-${finish}-3+1-kg`] =
+    `protect-aqua-2k--kit-3-1-kg--${finish.toLowerCase()}`;
 }
 
 // Con fotos por color, la del formato sin color sobra (import-catalog.php la usaría de portada).
