@@ -4553,3 +4553,43 @@ a.zm-chip {
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Ventanas y avisos según el fondo: el aviso de «añadido» (.zm-added) y la ventana de cantidad
+ * (.zm-qty) son claros; sobre un fondo claro, zement-cart.js (zementDarkBehind) les pone
+ * data-tone="dark" y salen en marino para distinguirse. Se invierten papel y marino; los grises
+ * pasan a arena y los filetes y la piedra a sus versiones para fondo oscuro.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  /* Valores fijos: se resuelven aquí, así que no les afecta el intercambio de dentro. */
+  --zm-tone-navy: var(--zm-color-navy);
+  --zm-tone-paper: var(--zm-color-paper);
+  --zm-tone-sand: var(--zm-color-sand);
+  --zm-tone-line-dark: var(--zm-color-line-dark);
+  --zm-tone-navy-soft: var(--zm-color-navy-soft);
+}
+
+:is(.zm-added, .zm-qty)[data-tone='dark'] {
+  --zm-color-navy: var(--zm-tone-paper);
+  --zm-color-paper: var(--zm-tone-navy);
+  --zm-color-muted: var(--zm-tone-sand);
+  --zm-color-line: var(--zm-tone-line-dark);
+  --zm-color-stone: var(--zm-tone-navy-soft);
+
+  color: var(--zm-tone-paper);
+}
+
+.zm-added[data-tone='dark'] {
+  border-color: var(--zm-tone-line-dark);
+}
+
+/* Aspa de Bootstrap (dibujo negro): en blanco sobre marino. */
+.zm-added[data-tone='dark'] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* «Añadir»: botón papel con texto marino; al pasar el ratón, el barrido crema de siempre. */
+.zm-qty[data-tone='dark'] .btn-primary {
+  --bs-btn-color: var(--zm-tone-navy);
+  --bs-btn-disabled-color: var(--zm-tone-navy);
+}

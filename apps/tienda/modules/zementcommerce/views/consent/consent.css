@@ -138,3 +138,36 @@
 .zm-consent-dialog__desc {
   color: var(--zm-color-sand, #c9bba5);
 }
+
+/*
+ * Sobre un fondo oscuro, el aviso y el panel salen en claro para distinguirse (consent.js pone
+ * data-tone="light" mirando lo que hay detrás; el aviso lo vuelve a mirar al desplazarse).
+ */
+:is(.zm-consent, .zm-consent-dialog)[data-tone='light'] {
+  border-color: var(--zm-color-line, rgb(23 43 59 / 16%));
+  background: var(--zm-color-paper, #f6f5f1);
+  color: var(--zm-color-navy, #172b3b);
+}
+
+:is(.zm-consent, .zm-consent-dialog)[data-tone='light'] :is(
+    .zm-consent__button,
+    .zm-consent__policy,
+    .zm-consent-dialog__check
+  ):focus-visible {
+  outline-color: var(--zm-color-navy, #172b3b);
+}
+
+@media (hover: hover) {
+  :is(.zm-consent, .zm-consent-dialog)[data-tone='light'] .zm-consent__button:hover {
+    background: var(--zm-color-navy, #172b3b);
+    color: var(--zm-color-paper, #f6f5f1);
+  }
+}
+
+.zm-consent-dialog[data-tone='light'] .zm-consent-dialog__row {
+  border-top-color: var(--zm-color-line, rgb(23 43 59 / 16%));
+}
+
+.zm-consent-dialog[data-tone='light'] :is(.zm-consent-dialog__always, .zm-consent-dialog__desc) {
+  color: var(--zm-color-muted, #6b7075);
+}

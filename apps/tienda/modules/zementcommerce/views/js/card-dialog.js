@@ -161,6 +161,9 @@
     input.min = String(data.min);
     input.value = String(data.min);
     render();
+    // Tono contrario al fondo del centro de la pantalla (zement-cart.js; estilos en zement.css).
+    const dark = window.zementDarkBehind?.(window.innerWidth / 2, window.innerHeight / 2, dialog);
+    dialog.dataset.tone = dark ? 'light' : 'dark';
     dialog.showModal();
     input.focus();
   };
