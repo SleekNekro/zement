@@ -1230,8 +1230,10 @@ img[src*='/img/p/'][src*='-default-'] {
   position: relative;
   isolation: isolate;
   display: flex;
-  align-items: flex-end;
-  min-height: clamp(15rem, 38vh, 26rem);
+
+  /* Contenido centrado en vertical: el mismo espacio por arriba que por abajo. */
+  align-items: center;
+  min-height: clamp(12rem, 30vh, 20rem);
   margin-inline: calc(50% - 50vw);
   margin-bottom: 0;
   overflow: hidden;
@@ -1244,12 +1246,13 @@ img[src*='/img/p/'][src*='-default-'] {
   inset: 0;
   z-index: -1;
 
-  /* Oscurece la izquierda, donde va el titular; la derecha (la escultura) queda con su color. */
+  /* Oscurece la izquierda, donde va el titular; la derecha (las placas) queda con su color. */
   background: linear-gradient(
     90deg,
-    rgb(15 28 38 / 82%) 0%,
-    rgb(15 28 38 / 55%) 45%,
-    rgb(15 28 38 / 12%) 100%
+    rgb(15 28 38 / 80%) 0%,
+    rgb(15 28 38 / 60%) 22%,
+    rgb(15 28 38 / 40%) 45%,
+    rgb(15 28 38 / 6%) 100%
   );
   content: '';
 }
@@ -1262,9 +1265,11 @@ img[src*='/img/p/'][src*='-default-'] {
   height: 100%;
   object-fit: cover;
 
-  /* Foto de portada (assets/img/portada/hero.jpg): encuadre a la derecha, donde está el corazón
-     rojo de la escultura, para que se vea también en móvil. */
-  object-position: 100% 70%;
+  /* Foto de portada (assets/img/portada/hero.jpg): placas de microcemento con remaches, entera
+     (2000 × 1333), girada 0,8° en el propio archivo para que la junta de arriba, la que se ve a
+     la derecha del titular, quede recta. Encuadre hacia arriba, para que se vea la primera fila
+     de remaches. */
+  object-position: 50% 10%;
 }
 
 .zm-home-hero__content {
