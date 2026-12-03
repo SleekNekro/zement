@@ -100,6 +100,16 @@
 
     /* Color del contorno de foco por defecto (fondos claros); en fondos oscuros pasa a dorado. */
     --focus-ring: var(--zm-color-navy);
+
+    /*
+     * Colores fijos para la versión clara de las ventanas (.site-dialog[data-tone='light']): allí se
+     * intercambian los tokens de marca, y estos conservan el valor original porque se resuelven aquí.
+     */
+    --tone-navy: var(--zm-color-navy);
+    --tone-paper: var(--zm-color-paper);
+    --tone-muted: var(--zm-color-muted);
+    --tone-line: var(--zm-color-line);
+    --tone-danger: var(--zm-color-danger);
   }
 
   html {
@@ -223,6 +233,39 @@
   .field:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  /*
+   * Ventanas del menú en claro: dialogs.ts pone data-tone="light" al abrirlas sobre un fondo oscuro,
+   * para que no se confundan con él. Se invierten papel y marino (bg-navy pasa a papel, text-paper a
+   * marino), las etiquetas arena pasan a gris y los filetes claros a los de fondo claro.
+   */
+  .site-dialog[data-tone='light'] {
+    --zm-color-navy: var(--tone-paper);
+    --zm-color-paper: var(--tone-navy);
+    --zm-color-sand: var(--tone-muted);
+    --zm-color-line-dark: var(--tone-line);
+    --focus-ring: var(--tone-navy);
+  }
+
+  /* Botón lleno: marino con texto papel (el color del texto no sale de los tokens intercambiados). */
+  .site-dialog[data-tone='light'] .btn-solid-light {
+    color: var(--tone-paper);
+  }
+
+  /* Botón de contorno: se rellena de marino al pasar el ratón; el texto, en papel. */
+  .site-dialog[data-tone='light'] .btn-outline-light {
+    --btn-hover-color: var(--tone-paper);
+  }
+
+  /* Sobre papel, el campo crema necesita borde para verse. */
+  .site-dialog[data-tone='light'] .field:not(:focus) {
+    border-color: color-mix(in srgb, var(--tone-navy) 35%, transparent);
+  }
+
+  /* Errores: el dorado no se lee sobre papel; en rojo de aviso. */
+  .site-dialog[data-tone='light'] [data-error-for] {
+    --zm-color-gold: var(--tone-danger);
   }
 
   /* Textos largos (páginas legales): medida, ritmo y jerarquía legibles. */
