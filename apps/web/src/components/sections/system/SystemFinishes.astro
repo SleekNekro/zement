@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import type { SystemPageText } from '../../../data/systemPage';
+import { finishTextures, finishWork } from '../../../data/systemFinishes';
+import type { Locale } from '../../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  text: SystemPageText;
+}
+
+const { locale, text } = Astro.props;
+---
+
+<!--
+  Acabados: fotos propias (data/systemFinishes.ts). Arriba, tres obras en 3:2; debajo, las texturas
+  en recortes verticales, 2 columnas en móvil y 4 en escritorio. Sin pie de foto: el nombre de cada
+  una solo queda en el texto alternativo. Al pasar el ratón la foto se amplía un poco
+  dentro de su recuadro.
+-->
+<section
+  id="acabados"
+  class="bg-stone py-14 md:py-16"
+>
+  <div class="container-site">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <h2 class="display-lg text-navy lg:col-span-5">{text.finishesTitle}</h2>
+      <p class="text-muted lg:col-span-6 lg:col-start-7">{text.finishesText}</p>
+    </div>
+
+    <h3 class="label text-muted border-navy mt-8 border-t pt-5">{text.finishesWork}</h3>
+    <ul class="mt-5 grid gap-4 md:grid-cols-3 md:gap-6">
+      {finishWork.map((photo, index) => (
+        <li
+          data-reveal
+          style={`--reveal-index: ${index}`}
+        >
+          <figure class="group">
+            <div class="bg-night aspect-3/2 overflow-hidden">
+              <Image
+                src={photo.src}
+                alt={photo.label[locale]}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+                class="size-full object-cover transition-transform duration-(--zm-duration-slow) motion-safe:group-hover:scale-105"
+              />
+            </div>
+          </figure>
+        </li>
+      ))}
+    </ul>
+
+    <h3 class="label text-muted border-line mt-12 border-t pt-5">{text.finishesTextures}</h3>
+    <ul class="mt-5 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+      {finishTextures.map((photo, index) => (
+        <li
+          data-reveal
+          style={`--reveal-index: ${index % 4}`}
+        >
+          <figure class="group">
+            <div class="bg-night aspect-4/5 overflow-hidden">
+              <Image
+                src={photo.src}
+                alt={photo.label[locale]}
+                widths={[400, 640, 960]}
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                style={photo.position ? `object-position: ${photo.position}` : undefined}
+                class="size-full object-cover transition-transform duration-(--zm-duration-slow) motion-safe:group-hover:scale-105"
+              />
+            </div>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

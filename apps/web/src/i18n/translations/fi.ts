@@ -270,6 +270,11 @@ const fi: Translation = {
     specsText: 'Kunkin tuotteen viitearvot vertailuun ja työn suunnitteluun.',
     stepsTitle: 'Näin se levitetään',
     stepTime: 'Aika',
+    finishesTitle: 'Pinnat',
+    finishesText:
+      'Todellisia mikrosementtipintoja: sileitä, pilvimäisiä, reliefipintaisia tai metallisia.',
+    finishesWork: 'Kohteissa',
+    finishesTextures: 'Pintakuviot',
     colorsTitle: 'Värit',
     faqTitle: 'Usein kysytyt kysymykset',
     ctaTitle: ['Puhutaanko', 'projektistasi?'],

@@ -272,6 +272,11 @@ const it: Translation = {
     specsText: 'I valori di riferimento di ogni prodotto, per confrontare e calcolare il lavoro.',
     stepsTitle: 'Come si applica',
     stepTime: 'Tempo',
+    finishesTitle: 'Finiture',
+    finishesText:
+      'Superfici reali in microcemento: lisce, velate, a rilievo o metallizzate.',
+    finishesWork: 'In cantiere',
+    finishesTextures: 'Texture',
     colorsTitle: 'Colori',
     faqTitle: 'Domande frequenti',
     ctaTitle: ['Parliamo', 'del tuo progetto?'],

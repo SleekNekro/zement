@@ -1,8 +1,15 @@
 /**
- * Carta de colores NCS para bases cementicias (Zement Color Lab): los 50 colores y sus notas, en
- * los 8 idiomas. Fuente: la ficha técnica de Zement Color Lab, ya extraída en
- * apps/tienda/catalog/products/zement-color-lab.json. Los hex son una aproximación en pantalla del
- * color NCS (datos de producto, no colores de la interfaz).
+ * Carta de colores NCS para bases cementicias (Zement Color Lab): 100 colores y sus notas, en los
+ * 8 idiomas. Los 50 primeros son los de la ficha técnica de Zement Color Lab, ya extraída en
+ * apps/tienda/catalog/products/zement-color-lab.json (los mismos que elige la tienda); los 50
+ * siguientes, una selección ampliada (03/12/2026) de tonos NCS habituales en microcemento: grises,
+ * grises cálidos, piedras, arenas, tierras y algún verde o azul apagado. Todos se fabrican bajo
+ * pedido (primera nota).
+ *
+ * Los hex son una aproximación en pantalla del color NCS (datos de producto, no colores de la
+ * interfaz). Los de la selección ampliada se calcularon: los grises (-N), interpolando entre los
+ * grises de la ficha; el resto, con la conversión NCS → RGB de w3color corregida con el error que
+ * esa conversión da en los 4 colores de la ficha más cercanos.
  */
 import type { Locale } from '../i18n/locales';
 
@@ -64,6 +71,57 @@ export const colorChart: ColorSwatch[] = [
   { code: 'S 1080-R', hex: '#b41f2b' },
   { code: 'S 1060-R30B', hex: '#c85d97' },
   { code: 'S 2040-R30B', hex: '#b67597' },
+  // Selección ampliada (no está en la ficha ni en la tienda).
+  { code: 'S 1000-N', hex: '#e2dfda' },
+  { code: 'S 1500-N', hex: '#d4d1cd' },
+  { code: 'S 2000-N', hex: '#c6c4bf' },
+  { code: 'S 2500-N', hex: '#b8b6b2' },
+  { code: 'S 3500-N', hex: '#9f9e9a' },
+  { code: 'S 4000-N', hex: '#949390' },
+  { code: 'S 4500-N', hex: '#8a8985' },
+  { code: 'S 5000-N', hex: '#7f7e7b' },
+  { code: 'S 5500-N', hex: '#747370' },
+  { code: 'S 6000-N', hex: '#696866' },
+  { code: 'S 6500-N', hex: '#5f5e5b' },
+  { code: 'S 7000-N', hex: '#545351' },
+  { code: 'S 8000-N', hex: '#3a3836' },
+  { code: 'S 0502-Y', hex: '#f4f2e5' },
+  { code: 'S 1002-Y', hex: '#e0ddd4' },
+  { code: 'S 2002-Y', hex: '#c4c2b9' },
+  { code: 'S 3502-Y', hex: '#a49d95' },
+  { code: 'S 4502-Y', hex: '#88807a' },
+  { code: 'S 5502-Y', hex: '#74736f' },
+  { code: 'S 6502-Y', hex: '#605d58' },
+  { code: 'S 7502-Y', hex: '#4d4a46' },
+  { code: 'S 1005-Y20R', hex: '#e1dac7' },
+  { code: 'S 2005-Y20R', hex: '#c7bdaf' },
+  { code: 'S 3005-Y20R', hex: '#b2a597' },
+  { code: 'S 5005-Y20R', hex: '#80786f' },
+  { code: 'S 7005-Y20R', hex: '#57524b' },
+  { code: 'S 2010-Y30R', hex: '#c7b79e' },
+  { code: 'S 3005-Y50R', hex: '#b2a095' },
+  { code: 'S 5010-Y30R', hex: '#83705f' },
+  { code: 'S 6010-Y30R', hex: '#705e4f' },
+  { code: 'S 0510-Y30R', hex: '#f3e1bf' },
+  { code: 'S 1015-Y20R', hex: '#eacfa8' },
+  { code: 'S 2020-Y30R', hex: '#d3a985' },
+  { code: 'S 2010-Y10R', hex: '#c6b99c' },
+  { code: 'S 3020-Y40R', hex: '#bb9073' },
+  { code: 'S 4020-Y60R', hex: '#9e7d68' },
+  { code: 'S 5020-Y50R', hex: '#856850' },
+  { code: 'S 5030-Y70R', hex: '#845743' },
+  { code: 'S 6020-Y70R', hex: '#6d4b3d' },
+  { code: 'S 1502-B', hex: '#c8cecc' },
+  { code: 'S 2502-B', hex: '#b1b8b7' },
+  { code: 'S 3502-B', hex: '#9c9f9f' },
+  { code: 'S 4502-B', hex: '#838384' },
+  { code: 'S 7502-B', hex: '#4a4b4a' },
+  { code: 'S 1502-G', hex: '#c9cdc3' },
+  { code: 'S 3502-G', hex: '#9b9f98' },
+  { code: 'S 3010-G50Y', hex: '#aaaa88' },
+  { code: 'S 5010-G50Y', hex: '#78775e' },
+  { code: 'S 4010-B10G', hex: '#7a8d90' },
+  { code: 'S 5010-R90B', hex: '#656c80' },
 ];
 
 /** Notas de la carta: otros colores bajo pedido y aviso de diferencias de tono. */

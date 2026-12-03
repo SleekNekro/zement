@@ -270,6 +270,11 @@ const no: Translation = {
     specsText: 'Referanseverdiene for hvert produkt, for å sammenligne og planlegge jobben.',
     stepsTitle: 'Slik påføres det',
     stepTime: 'Tid',
+    finishesTitle: 'Overflater',
+    finishesText:
+      'Ekte overflater i mikrosement: glatte, skyete, med relieff eller metalliske.',
+    finishesWork: 'I bruk',
+    finishesTextures: 'Teksturer',
     colorsTitle: 'Farger',
     faqTitle: 'Ofte stilte spørsmål',
     ctaTitle: ['Skal vi snakke', 'om prosjektet ditt?'],

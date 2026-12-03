@@ -275,6 +275,11 @@ const fr: Translation = {
     specsText: 'Les valeurs de référence de chaque produit, pour comparer et calculer le chantier.',
     stepsTitle: 'Comment l’appliquer',
     stepTime: 'Temps',
+    finishesTitle: 'Finitions',
+    finishesText:
+      'De vraies surfaces en microciment : lisses, nuagées, en relief ou métallisées.',
+    finishesWork: 'Sur chantier',
+    finishesTextures: 'Textures',
     colorsTitle: 'Couleurs',
     faqTitle: 'Questions fréquentes',
     ctaTitle: ['Parlons', 'de votre chantier ?'],

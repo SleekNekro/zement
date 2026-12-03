@@ -18,6 +18,11 @@ const basePage = {
     specsText: 'Los valores de referencia de cada producto, para comparar y calcular la obra.',
     stepsTitle: 'Cómo se aplica',
     stepTime: 'Tiempo',
+    finishesTitle: 'Acabados',
+    finishesText:
+      'Superficies reales hechas con microcemento: lisas, con veladuras, con relieve o metálicas.',
+    finishesWork: 'En obra',
+    finishesTextures: 'Texturas',
     colorsTitle: 'Colores',
     faqTitle: 'Preguntas frecuentes',
     ctaTitle: ['¿Hablamos', 'de tu obra?'],
@@ -46,6 +51,11 @@ const basePage = {
     specsText: 'Reference values for each product, to compare and plan the job.',
     stepsTitle: 'How it is applied',
     stepTime: 'Time',
+    finishesTitle: 'Finishes',
+    finishesText:
+      'Real surfaces made with microcement: smooth, clouded, in relief or metallic.',
+    finishesWork: 'On site',
+    finishesTextures: 'Textures',
     colorsTitle: 'Colours',
     faqTitle: 'Frequently asked questions',
     ctaTitle: ['Shall we talk', 'about your project?'],
