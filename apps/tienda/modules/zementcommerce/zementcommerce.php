@@ -344,11 +344,8 @@ class ZementCommerce extends Module
             return '';
         }
 
-        $this->context->smarty->assign([
-            'zementNorms' => $info['norms'],
-            // En la tarjeta, solo el nombre de la norma, sobre la foto; en la ficha, con su valor.
-            'zementNormsCompact' => ($params['variant'] ?? 'product') === 'card',
-        ]);
+        // Solo en la ficha (con su valor); las tarjetas no las llevan sobre la foto.
+        $this->context->smarty->assign(['zementNorms' => $info['norms']]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/badges.tpl');
     }

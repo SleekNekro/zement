@@ -1,6 +1,7 @@
 {**
  * Miniatura de producto de Hummingbird, como tarjeta de escaparate (Zement):
- * - arriba, la foto cuadrada con las insignias (novedad, descuento) y las normas de la ficha;
+ * - arriba, la foto cuadrada con las insignias (novedad, descuento); las normas de la ficha
+ *   (EN 13813…) no van sobre la foto, solo en la ficha del producto;
  * - el nombre y, debajo, para qué sirve en una línea (zementcommerce, displayProductListReviews);
  * - precio («desde» con varios envases), envases y botón de compra a todo el ancho
  *   (zementcommerce, displayZementCardBuy). «IVA incl.» o «sin IVA» según la cuenta.
@@ -14,8 +15,6 @@
     {include file='catalog/_partials/product-flags.tpl'}
 
     {include file='catalog/_partials/miniatures/product-image.tpl'}
-
-    {hook h='displayZementProductBadges' product=$product variant='card'}
   </div>
 {/block}
 

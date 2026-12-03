@@ -1981,31 +1981,13 @@ button.zm-buy__format {
   font-size: 1.125rem;
 }
 
-/* Normas sobre la foto de la tarjeta: solo el nombre, arriba a la derecha (las insignias, a la izquierda). */
+/* Las insignias (novedad, descuento) van sobre la foto de la tarjeta, arriba a la izquierda. */
 .product-miniature__top {
   position: relative;
 }
 
-.zm-norms--card {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  justify-content: flex-end;
-  max-width: 70%;
-  z-index: 1;
-  gap: 0.25rem;
-  margin: 0;
-  pointer-events: none;
-}
-
-.zm-norms--card .zm-norms__norm {
-  padding: 0.2rem 0.4rem;
-  font-size: 0.625rem;
-}
-
-/* En móvil (dos tarjetas por fila) no caben: las normas quedan en la ficha y el botón, sin icono. */
+/* En móvil (dos tarjetas por fila), el botón de compra va sin icono para que quepa el texto. */
 @media (width < 576px) {
-  .zm-norms.zm-norms--card,
   .zm-buy__button .material-icons {
     display: none;
   }
