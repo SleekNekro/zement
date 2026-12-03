@@ -2793,10 +2793,13 @@ a.zm-chip {
 }
 
 /* ---------------------------------------------------------------------------------------------
- * Respuesta al ratón (solo con ratón y sin «reducir movimiento»).
+ * Respuesta al ratón (solo con ratón y sin «reducir movimiento»). La foto de las tarjetas va sin
+ * recuadro (la placa sin foto lleva el suyo; --zm-photo-bg, en la sección «Color»); el filete oro
+ * del precio, en .zm-buy__price.
  * ------------------------------------------------------------------------------------------- */
 .product-miniature__image-container {
   overflow: hidden;
+  background: var(--zm-photo-bg);
 }
 
 .product-miniature__image,
@@ -3905,6 +3908,14 @@ a.zm-chip {
  * ------------------------------------------------------------------------------------------- */
 :root {
   --zm-photo-bg: transparent;
+
+  /* Para «Ventanas y avisos según el fondo» (más abajo): valores fijos, que se resuelven aquí,
+     así que no les afecta el intercambio de dentro de cada ventana. */
+  --zm-tone-navy: var(--zm-color-navy);
+  --zm-tone-paper: var(--zm-color-paper);
+  --zm-tone-sand: var(--zm-color-sand);
+  --zm-tone-line-dark: var(--zm-color-line-dark);
+  --zm-tone-navy-soft: var(--zm-color-navy-soft);
 }
 
 .zm-home-band {
@@ -3957,12 +3968,6 @@ a.zm-chip {
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
-}
-
-/* Tarjetas: la foto, sin recuadro (la placa sin foto lleva el suyo); el filete oro del precio,
-   en .zm-buy__price. */
-.product-miniature__image-container {
-  background: var(--zm-photo-bg);
 }
 
 /*
@@ -4591,17 +4596,9 @@ a.zm-chip {
  * Ventanas y avisos según el fondo: el aviso de «añadido» (.zm-added) y la ventana de cantidad
  * (.zm-qty) son claros; sobre un fondo claro, zement-cart.js (zementDarkBehind) les pone
  * data-tone="dark" y salen en marino para distinguirse. Se invierten papel y marino; los grises
- * pasan a arena y los filetes y la piedra a sus versiones para fondo oscuro.
+ * pasan a arena y los filetes y la piedra a sus versiones para fondo oscuro. Los valores fijos
+ * (--zm-tone-*) están en el :root de la sección «Color».
  * ------------------------------------------------------------------------------------------- */
-:root {
-  /* Valores fijos: se resuelven aquí, así que no les afecta el intercambio de dentro. */
-  --zm-tone-navy: var(--zm-color-navy);
-  --zm-tone-paper: var(--zm-color-paper);
-  --zm-tone-sand: var(--zm-color-sand);
-  --zm-tone-line-dark: var(--zm-color-line-dark);
-  --zm-tone-navy-soft: var(--zm-color-navy-soft);
-}
-
 :is(.zm-added, .zm-qty)[data-tone='dark'] {
   --zm-color-navy: var(--zm-tone-paper);
   --zm-color-paper: var(--zm-tone-navy);

@@ -149,11 +149,8 @@
   color: var(--zm-color-navy, #172b3b);
 }
 
-:is(.zm-consent, .zm-consent-dialog)[data-tone='light'] :is(
-    .zm-consent__button,
-    .zm-consent__policy,
-    .zm-consent-dialog__check
-  ):focus-visible {
+:is(.zm-consent, .zm-consent-dialog)[data-tone='light']
+  :is(.zm-consent__button, .zm-consent__policy, .zm-consent-dialog__check):focus-visible {
   outline-color: var(--zm-color-navy, #172b3b);
 }
 
