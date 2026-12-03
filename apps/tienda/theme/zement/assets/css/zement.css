@@ -1713,84 +1713,111 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * Cada fila lleva todos los productos de la familia y se desliza en horizontal: 4 a la vista en
- * escritorio, 3 en tableta y 2 (y un poco del siguiente) en móvil. Flechas en la cabecera.
+ * Catálogo de la portada (zementhome): todos los productos en una rejilla, 4 columnas en
+ * escritorio, 3 en tableta y 2 en móvil. Cada familia va en su propio bloque (para el filtro),
+ * pero los bloques no rompen la rejilla: `display: contents` deja las tarjetas en la misma.
  */
-.zm-home-row__nav {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.zm-home-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
 }
 
-.zm-home-row__nav .zm-home-row__all {
-  margin-right: 0.75rem;
+.zm-home-catalog__family,
+.zm-home-catalog__family > .products {
+  display: contents;
 }
 
-.zm-home-row__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: var(--zm-hairline) solid var(--zm-color-navy);
-  background: transparent;
-  color: var(--zm-color-navy);
-  transition:
-    background-color var(--zm-duration-fast) var(--zm-ease),
-    color var(--zm-duration-fast) var(--zm-ease),
-    opacity var(--zm-duration-fast) var(--zm-ease);
-}
-
-.zm-home-row__arrow[hidden] {
+.zm-home-catalog__family[hidden] {
   display: none;
 }
 
-.zm-home-row__arrow:not(:disabled):hover,
-.zm-home-row__arrow:focus-visible {
-  background: var(--zm-color-navy);
-  color: var(--zm-color-paper);
-}
-
-.zm-home-row__arrow:disabled {
-  opacity: 0.3;
-}
-
-.zm-home-row .products {
-  display: grid;
-  grid-auto-columns: calc((100% - 3 * 1.5rem) / 4);
-  grid-auto-flow: column;
-  grid-template-columns: none;
-  gap: 1.5rem;
-  margin: 0;
-  padding-bottom: 0.75rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-color: var(--zm-color-line) transparent;
-  scrollbar-width: thin;
-}
-
-.zm-home-row .products > * {
+.zm-home-catalog__family > .products > * {
   width: auto;
   max-width: none;
   padding: 0;
-  scroll-snap-align: start;
 }
 
 @media (width < 992px) {
-  .zm-home-row .products {
-    grid-auto-columns: calc((100% - 2 * 1.25rem) / 3);
-    gap: 1.25rem;
+  .zm-home-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
   }
 }
 
 @media (width < 768px) {
-  .zm-home-row .products {
-    grid-auto-columns: 46%;
-    gap: 1rem;
+  .zm-home-catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+}
+
+/* «Todos los productos» de la familia elegida: con «Todos» guarda su sitio, sin mover nada. */
+.zm-home-catalog [data-zm-catalog-all][data-zm-off] {
+  visibility: hidden;
+}
+
+/*
+ * Filtro rápido por familia: botones rectos con filete, el elegido relleno de azul marino. En
+ * escritorio pasan a otra línea si no caben; en móvil, una sola línea que se desliza.
+ */
+.zm-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.zm-filter[hidden] {
+  display: none;
+}
+
+.zm-filter__chip {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  background: transparent;
+  color: var(--zm-color-navy);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  transition:
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-filter__count {
+  opacity: 0.6;
+}
+
+.zm-filter__chip[aria-pressed='true'] {
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+.zm-filter__chip:focus-visible {
+  outline: 2px solid var(--zm-color-gold);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .zm-filter__chip[aria-pressed='false']:hover {
+    background: var(--zm-color-stone);
+  }
+}
+
+@media (width < 768px) {
+  .zm-filter {
+    flex-wrap: nowrap;
     margin-inline: calc(var(--bs-gutter-x, 1.5rem) * -0.5);
     padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
     scroll-padding-inline: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
     scrollbar-width: none;
   }

@@ -105,8 +105,20 @@ class ZementHome extends Module
             'account' => 'Oma tili', 'signIn' => 'Kirjaudu sisään', 'register' => 'Luo tili', 'myAccount' => 'Tilin tiedot', 'orders' => 'Omat tilaukset', 'addresses' => 'Omat osoitteet', 'cart' => 'Ostoskori', 'pro' => 'Ammattilaistili'],
     ];
 
-    /** Tras cuántas familias va la banda «¿Eres profesional?» en la portada. */
-    private const PRO_BAND_AFTER = 2;
+    /**
+     * Catálogo de la portada: título, filtro «Todos» y nombre del grupo de filtros (para lectores
+     * de pantalla).
+     */
+    private const CATALOG_STRINGS = [
+        'es' => ['title' => 'Productos', 'all' => 'Todos', 'filter' => 'Filtrar por familia'],
+        'en' => ['title' => 'Products', 'all' => 'All', 'filter' => 'Filter by family'],
+        'de' => ['title' => 'Produkte', 'all' => 'Alle', 'filter' => 'Nach Produktfamilie filtern'],
+        'fr' => ['title' => 'Produits', 'all' => 'Tous', 'filter' => 'Filtrer par famille'],
+        'it' => ['title' => 'Prodotti', 'all' => 'Tutti', 'filter' => 'Filtra per famiglia'],
+        'pl' => ['title' => 'Produkty', 'all' => 'Wszystkie', 'filter' => 'Filtruj według rodziny'],
+        'no' => ['title' => 'Produkter', 'all' => 'Alle', 'filter' => 'Filtrer etter familie'],
+        'fi' => ['title' => 'Tuotteet', 'all' => 'Kaikki', 'filter' => 'Suodata tuoteperheen mukaan'],
+    ];
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
 
@@ -169,10 +181,12 @@ class ZementHome extends Module
             $iso = $this->context->language->iso_code;
             $strings = self::STRINGS[$iso] ?? self::STRINGS['en'];
             $this->context->smarty->assign([
-                // Todas las familias con productos, una fila cada una.
+                // Todas las familias con productos, en una sola rejilla con filtro por familia.
                 'zementFamilies' => $families,
+                'zementCatalog' => (self::CATALOG_STRINGS[$iso] ?? self::CATALOG_STRINGS['en']) + [
+                    'count' => array_sum(array_column($families, 'count')),
+                ],
                 'zementProBand' => $this->proBand($isPro),
-                'zementProBandAfter' => self::PRO_BAND_AFTER,
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
                     'title' => $strings['title'],
@@ -405,6 +419,8 @@ class ZementHome extends Module
 
             $families[] = [
                 'id' => (int) $category->id,
+                // Identificador del filtro de la portada y de la dirección (#microcemento).
+                'slug' => (string) $category->link_rewrite,
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),
