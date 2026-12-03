@@ -311,14 +311,14 @@
       "key": "direkt-1k",
       "parent": "microcemento",
       "name": {
-        "es": "Listo al uso (Direkt 1K)",
-        "en": "Ready to use (Direkt 1K)",
-        "de": "Gebrauchsfertig (Direkt 1K)",
-        "fr": "Prêt à l’emploi (Direkt 1K)",
-        "it": "Pronto all’uso (Direkt 1K)",
-        "pl": "Gotowy do użycia (Direkt 1K)",
-        "no": "Bruksklar (Direkt 1K)",
-        "fi": "Käyttövalmis (Direkt 1K)"
+        "es": "Listo al uso 1K (Direkt 1K)",
+        "en": "Ready to use 1K (Direkt 1K)",
+        "de": "Gebrauchsfertig 1K (Direkt 1K)",
+        "fr": "Prêt à l’emploi 1K (Direkt 1K)",
+        "it": "Pronto all’uso 1K (Direkt 1K)",
+        "pl": "Gotowy do użycia 1K (Direkt 1K)",
+        "no": "Bruksklar 1K (Direkt 1K)",
+        "fi": "Käyttövalmis 1K (Direkt 1K)"
       },
       "description": {
         "lead": {
