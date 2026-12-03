@@ -9,6 +9,39 @@
  * - «Eliminar» quita la línea sin salir de la página y redibuja el panel abierto cuando
  *   ps_shoppingcart.js trae el carrito nuevo (sustituye .blockcart, con su <template> al día).
  */
+/**
+ * ¿Es oscuro lo que hay detrás del punto (x, y), sin contar `skip` (la propia ventana o aviso)?
+ * Sube por los elementos hasta el primero con color de fondo; una foto o una textura sin color
+ * cuenta como oscura. La usan el aviso de «añadido» (aquí) y la ventana de cantidad
+ * (zementcommerce, card-dialog.js) para salir en el tono contrario al fondo.
+ */
+window.zementDarkBehind = (x, y, skip) => {
+  const luminance = (color) => {
+    const [r, g, b, a = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+    if (b === undefined || a < 0.5) {
+      return null;
+    }
+    const channel = (value) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  };
+  let element = document.elementsFromPoint(x, y).find((el) => !skip?.contains(el));
+  while (element) {
+    const style = getComputedStyle(element);
+    const value = luminance(style.backgroundColor);
+    if (value !== null) {
+      return value < 0.2;
+    }
+    if (style.backgroundImage !== 'none' || element instanceof HTMLImageElement) {
+      return true;
+    }
+    element = element.parentElement;
+  }
+  return false;
+};
+
 (() => {
   const template = () => document.querySelector('.blockcart [data-zm-cart-template]');
   const openDrawer = () => document.querySelector('.zm-cart.show');
@@ -86,6 +119,10 @@
     }
     toast = content;
     document.body.appendChild(toast);
+    // Tono contrario al fondo de la esquina donde aparece (estilos al final de zement.css).
+    const box = toast.getBoundingClientRect();
+    const dark = window.zementDarkBehind(box.left + box.width / 2, box.top + box.height / 2, toast);
+    toast.dataset.tone = dark ? 'light' : 'dark';
     requestAnimationFrame(() => toast?.classList.add('is-shown'));
     toast.addEventListener('mouseenter', () => clearTimeout(timer));
     toast.addEventListener('mouseleave', armTimer);

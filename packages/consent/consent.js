@@ -104,6 +104,43 @@
   };
 
   let banner = null;
+
+  /**
+   * ¿Es oscuro lo que hay detrás del punto (x, y), sin contar `skip` (el propio aviso o panel)?
+   * Sube por los elementos hasta el primero con color de fondo; una foto o una textura sin color
+   * cuenta como oscura.
+   */
+  const darkBehind = (x, y, skip) => {
+    const luminance = (color) => {
+      const [r, g, b, a = 1] = (color.match(/[\d.]+/g) ?? []).map(Number);
+      if (b === undefined || a < 0.5) {
+        return null;
+      }
+      const channel = (value) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    let node = document.elementsFromPoint(x, y).find((el) => !skip.contains(el));
+    while (node) {
+      const style = getComputedStyle(node);
+      const value = luminance(style.backgroundColor);
+      if (value !== null) {
+        return value < 0.2;
+      }
+      if (style.backgroundImage !== 'none' || node instanceof HTMLImageElement) {
+        return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  };
+
+  // Tono contrario al fondo: claro sobre oscuro, oscuro (el de siempre) sobre claro.
+  const setTone = (box, x, y) => {
+    box.dataset.tone = darkBehind(x, y, box) ? 'light' : 'dark';
+  };
   let dialog = null;
 
   const closeBanner = () => {
@@ -204,6 +241,7 @@
     for (const key of categories) {
       dialog.querySelector(`[name="${key}"]`).checked = Boolean(current[key]);
     }
+    setTone(dialog, window.innerWidth / 2, window.innerHeight / 2);
     dialog.showModal();
   };
 
@@ -228,6 +266,26 @@
     actions.append(reject, settings, accept);
     banner.append(actions);
     document.body.append(banner);
+
+    // El aviso está fijo en la esquina: al desplazarse cambia lo que tiene detrás.
+    let pending = false;
+    const retone = () => {
+      pending = false;
+      if (!banner) {
+        window.removeEventListener('scroll', onScroll);
+        return;
+      }
+      const rect = banner.getBoundingClientRect();
+      setTone(banner, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
+    const onScroll = () => {
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(retone);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    retone();
   };
 
   document.addEventListener('click', (event) => {
