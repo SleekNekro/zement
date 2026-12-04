@@ -100,5 +100,8 @@
     {hook h='displayZementProductTools' product=$product}
 {/block}
 
-{* La ficha técnica ya está bajo la compra: sin bloque «Ficha técnica» al final. *}
-{block name='product_attachments'}{/block}
+{* La ficha técnica ya está bajo la compra: sin bloque «Ficha técnica» al final. Aquí, fuera del
+   formulario de compra, va el formulario de «Enviar por correo» (zementcommerce). *}
+{block name='product_attachments'}
+    {if $product.attachments}{hook h='displayZementSheetShare' product=$product part='form'}{/if}
+{/block}

@@ -58,6 +58,7 @@ class ZementCommerce extends Module
         'displayProductActions',
         'displayZementPallet',
         'displayCartExtraProductInfo',
+        'displayZementSheetShare',
         'actionFrontControllerInitBefore',
         'actionFrontControllerSetVariables',
         'actionApplyCartRule',
@@ -334,6 +335,16 @@ class ZementCommerce extends Module
                 'modules/' . $this->name . '/views/js/product-bar.js',
                 ['position' => 'bottom', 'priority' => 210]
             );
+            $this->context->controller->registerStylesheet(
+                'zementcommerce-sheet-share',
+                'modules/' . $this->name . '/views/css/sheet-share.css',
+                ['media' => 'all', 'priority' => 210]
+            );
+            $this->context->controller->registerJavascript(
+                'zementcommerce-sheet-share',
+                'modules/' . $this->name . '/views/js/sheet-share.js',
+                ['position' => 'bottom', 'priority' => 210]
+            );
         }
     }
 
@@ -449,6 +460,35 @@ class ZementCommerce extends Module
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/nav.tpl');
+    }
+
+    /**
+     * «Enviar por correo» junto a «Descargar ficha técnica» (catalog/_partials/zement-sheet.tpl):
+     * la tienda manda el PDF adjunto a otra dirección (ZementSheetMail, controllers/front/sheet.php).
+     */
+    public function hookDisplayZementSheetShare(array $params): string
+    {
+        $part = ($params['part'] ?? '') === 'form' ? 'form' : 'panel';
+        $idAttachment = (int) ($params['id_attachment'] ?? 0);
+        if ($part === 'panel' && $idAttachment <= 0) {
+            return '';
+        }
+
+        require_once __DIR__ . '/ZementSheetMail.php';
+        $strings = ZementSheetMail::strings($this->context->language->iso_code);
+        $result = (string) Tools::getValue('zm_sheet');
+        $result = in_array($result, ['sent', 'invalid', 'limit', 'error'], true) ? $result : '';
+
+        $this->context->smarty->assign([
+            'zementSheetPart' => $part,
+            'zementSheetStrings' => $strings,
+            'zementSheetAction' => $this->context->link->getModuleLink($this->name, 'sheet'),
+            'zementSheetAttachment' => $idAttachment,
+            'zementSheetResult' => $result,
+            'zementSheetMessage' => $result === '' ? '' : $strings[$result === 'sent' ? 'sentShort' : $result],
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/sheet-share.tpl');
     }
 
     /**

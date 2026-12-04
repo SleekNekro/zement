@@ -12,6 +12,7 @@
  * - Fase 2: datos de empresa para la barra de confianza (config/company.php → ZEMENT_COMPANY)
  *   y grupos profesionales Aplicador y Distribuidor con precio sin IVA (ver ZEMENT_PRO_GROUPS).
  * - Presupuestos de la calculadora: tabla zm_zement_quote y pestaña Pedidos → Presupuestos.
+ * - Fichas técnicas por correo: tabla zm_zement_sheet_mail (límite de envíos por visitante).
  *
  * Antes: python3 apps/tienda/catalog/scripts/build_commerce.py (lo hace pnpm tienda:commerce).
  * Uso: pnpm tienda:commerce   (ZEMENT_WEB_URL=https://… para otra dirección de la web)
@@ -165,6 +166,11 @@ foreach (Language::getLanguages(false) as $language) {
 }
 $tab->save();
 echo ($tabId ? '= ' : '+ ') . "pestaña Pedidos → Presupuestos\n";
+
+// «Enviar por correo» de la ficha técnica (ZementSheetMail): registro de envíos para el límite.
+require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementSheetMail.php';
+ZementSheetMail::ensureTable();
+echo "= registro de fichas enviadas por correo\n";
 
 Tools::clearSf2Cache();
 Tools::clearSmartyCache();

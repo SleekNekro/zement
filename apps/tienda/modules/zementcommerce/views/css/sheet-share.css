@@ -1,0 +1,91 @@
+/*
+ * «Enviar por correo» junto a «Descargar ficha técnica» (hook displayZementSheetShare). Cerrado
+ * es un enlace discreto al lado de los idiomas; abierto ocupa toda la fila con el formulario.
+ */
+
+.zm-sheet-share {
+  margin: 0;
+}
+
+.zm-sheet-share[open] {
+  flex-basis: 100%;
+}
+
+.zm-sheet-share__toggle {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  padding-block: 0.5rem;
+  border-bottom: var(--zm-hairline) solid currentcolor;
+  color: var(--zm-color-navy);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  list-style: none;
+  cursor: pointer;
+}
+
+.zm-sheet-share__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.zm-sheet-share__toggle .material-icons {
+  font-size: 1rem;
+}
+
+.zm-sheet-share__toggle:hover {
+  border-bottom-color: transparent;
+}
+
+.zm-sheet-share__form {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  background: var(--zm-color-white);
+}
+
+.zm-sheet-share__label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: var(--zm-weight-ui);
+}
+
+.zm-sheet-share__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.zm-sheet-share__row .form-control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.zm-sheet-share__row .btn {
+  flex: 0 0 auto;
+}
+
+.zm-sheet-share__hint,
+.zm-sheet-share__status {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+}
+
+.zm-sheet-share__hint {
+  color: var(--zm-color-muted);
+}
+
+.zm-sheet-share__status:empty {
+  display: none;
+}
+
+.zm-sheet-share__status--error {
+  color: var(--zm-color-danger);
+}
+
+@media (width < 576px) {
+  .zm-sheet-share__row {
+    flex-direction: column;
+  }
+}

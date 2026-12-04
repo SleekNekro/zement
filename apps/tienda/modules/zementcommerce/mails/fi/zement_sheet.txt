@@ -1,0 +1,7 @@
+{intro}
+
+{product_text}: {product_url}
+
+{ignore}
+
+{shop_name} · {shop_url}

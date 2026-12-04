@@ -1,0 +1,53 @@
+<?php
+
+/**
+ * «Enviar por correo» de la ficha técnica (ZementSheetMail). Con JavaScript
+ * (views/js/sheet-share.js) responde en JSON; sin él, vuelve a la ficha del producto con el
+ * resultado (?zm_sheet=…), que muestra el gancho displayZementSheetShare.
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/../../ZementSheetMail.php';
+
+class ZementCommerceSheetModuleFrontController extends ModuleFrontController
+{
+    public function postProcess(): void
+    {
+        $strings = ZementSheetMail::strings($this->context->language->iso_code);
+        $json = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
+        $idAttachment = (int) Tools::getValue('id_attachment');
+        $email = trim((string) Tools::getValue('email'));
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || Tools::getValue('token') !== Tools::getToken(false)) {
+            $result = 'error';
+        } else {
+            try {
+                $result = (new ZementSheetMail($this->context))->send($idAttachment, $email);
+            } catch (Throwable $error) {
+                PrestaShopLogger::addLog('Ficha por correo: ' . $error->getMessage(), 2, null, 'ZementSheetMail', $idAttachment);
+                $result = 'error';
+            }
+        }
+
+        $message = $result === 'sent'
+            ? str_replace('%s', $email, $strings['sent'])
+            : $strings[$result];
+
+        if ($json) {
+            http_response_code($result === 'sent' ? 200 : ($result === 'error' ? 500 : 422));
+            header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store');
+            echo json_encode(['result' => $result, 'message' => $message], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $productId = (int) Db::getInstance()->getValue(
+            'SELECT id_product FROM `' . _DB_PREFIX_ . 'product_attachment` WHERE id_attachment = ' . $idAttachment
+        );
+        $back = $productId > 0
+            ? $this->context->link->getProductLink($productId)
+            : $this->context->link->getPageLink('index');
+        Tools::redirect($back . (str_contains($back, '?') ? '&' : '?') . 'zm_sheet=' . $result . '#zm-sheet-share');
+    }
+}
