@@ -1,0 +1,10 @@
+{hello}
+
+{intro}
+
+{order_text}
+{order_url}
+
+{help}
+
+{shop_name} · {shop_url}

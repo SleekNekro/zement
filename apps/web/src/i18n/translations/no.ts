@@ -5,6 +5,7 @@ const no: Translation = {
     'nav.system': 'Systemer',
     'nav.professionals': 'Fagfolk',
     'nav.project': 'Ditt prosjekt',
+    'nav.planner': 'Beregn prosjektet ditt',
     'nav.contact': 'Kontakt',
     'brand.tagline': 'Mikrosement & Materialer',
     'a11y.skip': 'Gå til innholdet',

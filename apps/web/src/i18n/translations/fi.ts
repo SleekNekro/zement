@@ -5,6 +5,7 @@ const fi: Translation = {
     'nav.system': 'Järjestelmät',
     'nav.professionals': 'Ammattilaiset',
     'nav.project': 'Projektisi',
+    'nav.planner': 'Laske projektisi',
     'nav.contact': 'Yhteystiedot',
     'brand.tagline': 'Mikrosementti & Materiaalit',
     'a11y.skip': 'Siirry sisältöön',

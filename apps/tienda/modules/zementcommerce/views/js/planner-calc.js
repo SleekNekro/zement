@@ -1,0 +1,354 @@
+/**
+ * Cálculo de «Calcula tu proyecto», sin interfaz (la monta planner.js).
+ *
+ * Por zona: la secuencia del sistema (preparación, regularización, acabado, decorativo y
+ * protección) con la cantidad teórica de cada producto: m² × capas × consumo por capa.
+ * Lista de compra: se suman las referencias idénticas (producto y color o acabado), se aplica
+ * el margen, Q = teórico × (1 + margen/100), y se redondea a envases completos buscando el
+ * menor importe. El agua de obra se calcula sobre Q y se informa aparte. Reglas y consumos:
+ * data/commerce.json → planner (apps/tienda/catalog/planner.json).
+ */
+(() => {
+  const REVIEW_SUPPORTS = new Set(['board', 'unknown']);
+
+  /** Línea de producto: cantidad teórica [mín, máx] por m² y capa × capas × m². */
+  const line = (step, key, area, rate, coats, extra = {}) => {
+    const [min, max] = Array.isArray(rate) ? rate : [rate, rate];
+
+    return {
+      step,
+      key,
+      coats,
+      unit: 'kg',
+      variant: null,
+      water: null,
+      qty: [area * coats * min, area * coats * max],
+      ...extra,
+    };
+  };
+
+  const layerLine = (rules, step, key, coats, area) => {
+    const layer = rules.layers[key] ?? {};
+
+    return line(step, key, area, layer.rate ?? 0, coats, { water: layer.water ?? null });
+  };
+
+  const meshLines = (rules, zone, area, layers) => {
+    if (layers <= 0) {
+      return [];
+    }
+    const crossed = zone.mesh === '160x2';
+    const key = rules.prep.mesh.products[zone.mesh === '80' ? '80' : '160'];
+
+    return [line('reinforce', key, area, 1, layers * (crossed ? 2 : 1), { unit: 'm2' })];
+  };
+
+  const aquaLine = (rules, zone, area) => {
+    const aqua = rules.protection.aqua;
+    const method = aqua.methods[zone.method] ?? aqua.methods.squeegee;
+    const coats = method.coats.includes(zone.coats) ? zone.coats : method.default;
+
+    return line('protect', aqua.product, area, method.rate, coats, {
+      variant: zone.gloss,
+      water: [aqua.water, aqua.water],
+      split: aqua.split,
+      method: zone.method,
+    });
+  };
+
+  const poolLines = (rules, zone, area) => {
+    const lines = [];
+    const notes = ['notePool'];
+    const pending = [];
+
+    if (zone.poolSystem === 'h2') {
+      const h2 = rules.pool.h2;
+      const layers = Math.max(1, Math.round(zone.h2Layers || h2.layers));
+      const mm = zone.h2Mm > 0 ? zone.h2Mm : h2.thickness;
+      lines.push(
+        line('finish', h2.product, area, h2.ratePerMm * mm, layers, {
+          water: [h2.water, h2.water],
+          thickness: mm,
+        }),
+      );
+      const meshLayers = { first: 1, second: 1, both: 2 }[zone.h2Mesh] ?? 0;
+      lines.push(...meshLines(rules, zone, area, meshLayers));
+      notes.push('noteH2');
+      if (zone.poolVarnish) {
+        pending.push({ id: 'poolVarnish', key: rules.protection.pool.product });
+      }
+    } else {
+      const layers = rules.pool.h1.layers;
+      layers.forEach(([key, coats], i) => {
+        lines.push(layerLine(rules, i === layers.length - 1 ? 'finish' : 'base', key, coats, area));
+      });
+      pending.push({ id: 'poolVarnish', key: rules.protection.pool.product });
+    }
+
+    return { lines, notes, pending, review: false };
+  };
+
+  const prepLines = (rules, zone, area, config) => {
+    const lines = [];
+    const notes = [];
+
+    if (zone.support === 'tile') {
+      notes.push('noteTile');
+    }
+    if (zone.support === 'mineral' || zone.support === 'weak') {
+      const prime = rules.prep.prime;
+      lines.push(
+        line('prep', prime.product, area, prime.rate, 1, { water: prime.dilution, dilution: true }),
+      );
+    }
+    if (zone.support === 'weak') {
+      notes.push('noteWeak');
+      const route =
+        zone.reinforce === 'repair' || zone.reinforce === 'prime2k'
+          ? zone.reinforce
+          : config.reinforce;
+      if (route === 'repair') {
+        const repair = rules.prep.repair;
+        const water = (repair.water[0] + repair.water[1]) / 2;
+        lines.push(
+          line('reinforce', repair.product, area, repair.rate, repair.coats, {
+            water: [water, water],
+          }),
+          line('reinforce', repair.resin.product, area, repair.resin.rate, repair.coats, {
+            density: repair.resin.density,
+          }),
+        );
+      } else {
+        const prime2k = rules.prep.prime2k;
+        lines.push(line('reinforce', prime2k.product, area, prime2k.rate, prime2k.coats));
+      }
+      lines.push(...meshLines(rules, zone, area, 1));
+      if (zone.extraLayer) {
+        lines.push(layerLine(rules, 'base', rules.prep.coverMesh.product, 1, area));
+      } else if (zone.mesh !== '80') {
+        notes.push('noteMeshLayer');
+      }
+    }
+    if (REVIEW_SUPPORTS.has(zone.support)) {
+      notes.push('noteReview');
+    }
+
+    return { lines, notes };
+  };
+
+  /** Secuencia y cantidades teóricas de una zona (sin margen). */
+  const zonePlan = (rules, zone) => {
+    const area = zone.area > 0 ? zone.area : 0;
+    const config = rules.zones[zone.type] ?? rules.zones.floor;
+
+    if (config.pool) {
+      return poolLines(rules, zone, area);
+    }
+
+    const { lines, notes } = prepLines(rules, zone, area, config);
+    const pending = [];
+    const base = zone.support === 'tile' && config.baseTile ? config.baseTile : config.base;
+    const finish = config.finishes.includes(zone.finish) ? zone.finish : config.finish;
+    const finishLayer = rules.layers[finish] ?? {};
+
+    for (const [key, coats] of base) {
+      lines.push(layerLine(rules, 'base', key, coats, area));
+    }
+    lines.push(layerLine(rules, 'finish', finish, 2, area));
+
+    const decor = config.decor ? rules.decor[zone.decor] : null;
+    const isDirekt = decor && zone.decor === 'metallic-direkt';
+    if (decor && (!isDirekt || decor.over.includes(finish))) {
+      lines.push(
+        line('decor', zone.decor, area, decor.rate, decor.coats, {
+          variant: zone.decorColor,
+          unit: decor.unit === 'L' ? 'L' : 'kg',
+          density: decor.density,
+        }),
+      );
+      notes.push(isDirekt ? 'noteMetallicDirekt' : 'noteLasur');
+    }
+
+    if (config.facade) {
+      notes.push('noteFacade');
+      if (zone.facadeProtection === 'seal') {
+        const seal = rules.protection.sealPore;
+        lines.push(line('seal', seal.product, area, seal.rate, 1, { density: seal.density }));
+      } else {
+        const repel = rules.protection.repel;
+        const coats = repel.coats.includes(zone.repelCoats) ? zone.repelCoats : repel.coats[0];
+        lines.push(line('protect', repel.product, area, repel.rate, coats));
+      }
+    } else if (isDirekt && decor.over.includes(finish)) {
+      pending.push({ id: 'metallicProtection', key: null });
+    } else {
+      if (finishLayer.basis === 'powder') {
+        const seal = rules.protection.sealPore;
+        lines.push(line('seal', seal.product, area, seal.rate, 1, { density: seal.density }));
+      }
+      lines.push(aquaLine(rules, zone, area));
+    }
+
+    if (zone.type === 'bath-floor') {
+      notes.push('noteSlip');
+    }
+    if (zone.type === 'bath-wall' || zone.type === 'bath-floor') {
+      notes.push('noteBath');
+    }
+    if (zone.type === 'floor-out') {
+      notes.push('noteExterior');
+    }
+
+    return { lines, notes, pending, review: REVIEW_SUPPORTS.has(zone.support) };
+  };
+
+  /** Pasa una cantidad a la unidad del envase (kg ↔ L con la densidad de la línea). */
+  const toPackUnit = (amount, unit, packUnit, density = 1) => {
+    if (unit === 'kg' && packUnit === 'L') {
+      return amount / density;
+    }
+    if (unit === 'L' && packUnit === 'kg') {
+      return amount * density;
+    }
+
+    return amount;
+  };
+
+  /** Comparación por orden: el primer criterio distinto decide (redondeo a céntimos). */
+  const isBetter = (score, current) => {
+    for (let i = 0; i < score.length; i += 1) {
+      const a = Math.round(score[i] * 100);
+      const b = Math.round(current[i] * 100);
+      if (a !== b) {
+        return a < b;
+      }
+    }
+
+    return false;
+  };
+
+  /**
+   * Envases completos para cubrir `need`: la combinación de formatos más barata (sin precio,
+   * la que menos sobra); a igualdad, la que menos sobra y con menos envases.
+   */
+  const choosePacks = (need, packs) => {
+    const sorted = [...packs].sort((a, b) => b.size - a.size);
+    const priced = sorted.every((pack) => pack.price > 0);
+    let best = null;
+
+    const visit = (index, counts, supplied, cost) => {
+      if (index === sorted.length) {
+        if (supplied + 1e-9 < need) {
+          return;
+        }
+        const total = counts.reduce((sum, count) => sum + count, 0);
+        const score = [priced ? cost : supplied, supplied, total];
+        if (best === null || isBetter(score, best.score)) {
+          best = { score, counts: [...counts], supplied, cost };
+        }
+        return;
+      }
+      const pack = sorted[index];
+      const missing = Math.max(0, need - supplied);
+      const max =
+        index === sorted.length - 1
+          ? Math.ceil(missing / pack.size - 1e-9)
+          : Math.ceil(need / pack.size - 1e-9);
+      const min = index === sorted.length - 1 ? max : 0;
+      for (let count = min; count <= max; count += 1) {
+        counts[index] = count;
+        visit(index + 1, counts, supplied + count * pack.size, cost + count * pack.price);
+      }
+    };
+
+    if (sorted.length === 0 || need <= 0) {
+      return { items: [], supplied: 0, cost: 0 };
+    }
+    visit(0, [], 0, 0);
+
+    return {
+      items: sorted
+        .map((pack, i) => ({ pack, count: best.counts[i] }))
+        .filter((item) => item.count > 0),
+      supplied: best.supplied,
+      cost: best.cost,
+    };
+  };
+
+  /** Envases del producto para el color o acabado pedido (o el primero que tenga). */
+  const packsFor = (product, variant) => {
+    const packs = product?.packs ?? [];
+    const variants = [...new Set(packs.map((pack) => pack.variant).filter(Boolean))];
+    if (variants.length === 0) {
+      return { packs, variant: null };
+    }
+    const chosen = variants.includes(variant) ? variant : variants[0];
+
+    return { packs: packs.filter((pack) => pack.variant === chosen), variant: chosen };
+  };
+
+  /**
+   * Lista de compra de todas las zonas: referencias idénticas sumadas, margen, envases, agua y
+   * sobrante. Quartz Sand: un saco por cada 25 kg de Zement Prime 2K previstos.
+   */
+  const shoppingList = (rules, products, plans, margin) => {
+    const factor = 1 + Math.max(0, margin) / 100;
+    const rows = new Map();
+
+    for (const plan of plans) {
+      for (const item of plan.lines) {
+        const id = `${item.key}|${item.variant ?? ''}`;
+        const row = rows.get(id) ?? { ...item, qty: [0, 0], waterQty: [0, 0] };
+        row.qty = [row.qty[0] + item.qty[0] * factor, row.qty[1] + item.qty[1] * factor];
+        if (item.water) {
+          row.waterQty = [
+            row.waterQty[0] + item.qty[0] * factor * item.water[0],
+            row.waterQty[1] + item.qty[1] * factor * item.water[1],
+          ];
+        }
+        rows.set(id, row);
+      }
+    }
+
+    const sand = rules.prep.prime2k.sand;
+    const resin = [...rows.values()].find((row) => row.key === rules.prep.prime2k.product);
+    if (resin) {
+      const sacks = Math.ceil(resin.qty[1] / sand.resinKgPerSack - 1e-9);
+      const sackSize = products[sand.product]?.packs[0]?.size ?? sand.resinKgPerSack;
+      rows.set(`${sand.product}|`, {
+        step: 'reinforce',
+        key: sand.product,
+        unit: 'kg',
+        variant: null,
+        qty: [sacks * sackSize, sacks * sackSize],
+        waterQty: [0, 0],
+        derived: true,
+      });
+    }
+
+    const order = ['prep', 'reinforce', 'base', 'finish', 'decor', 'seal', 'protect'];
+
+    return [...rows.values()]
+      .sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step))
+      .map((row) => {
+        const product = products[row.key];
+        const { packs, variant } = packsFor(product, row.variant);
+        const packUnit = packs[0]?.unit ?? (row.unit === 'm2' ? 'm²' : row.unit);
+        const need = toPackUnit(row.qty[1], row.unit, packUnit, row.density);
+        const needMin = toPackUnit(row.qty[0], row.unit, packUnit, row.density);
+        const purchase = product ? choosePacks(need, packs) : { items: [], supplied: 0, cost: 0 };
+
+        return {
+          ...row,
+          variant,
+          product,
+          packUnit,
+          need: [needMin, need],
+          purchase,
+          leftover: Math.max(0, purchase.supplied - need),
+        };
+      });
+  };
+
+  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks };
+})();

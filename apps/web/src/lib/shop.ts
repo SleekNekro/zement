@@ -4,6 +4,17 @@ const DEFAULT_SHOP_URL = 'http://localhost:8090';
 
 /** Rutas de la tienda que dependen del idioma (URLs amigables de PrestaShop). */
 const shopRoutes = {
+  // «Calcula tu proyecto» (módulo zementcommerce, controlador planner): la misma ruta en todos los idiomas.
+  planner: {
+    es: 'calculadora',
+    en: 'calculadora',
+    de: 'calculadora',
+    fr: 'calculadora',
+    it: 'calculadora',
+    pl: 'calculadora',
+    no: 'calculadora',
+    fi: 'calculadora',
+  },
   login: {
     es: 'iniciar-sesion',
     en: 'login',
