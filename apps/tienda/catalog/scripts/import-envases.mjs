@@ -69,9 +69,6 @@ const PHOTOS = {
   'Dune-2K-20-kg': 'zement-dune--kit-20-kg',
   'Dune-3K-20-kg': 'zement-dune-3k--kit-20-kg',
   'Color-Lab-250-ml': 'zement-color-lab--bote-250-ml',
-  // Metallic Direkt no tiene colores en la tienda: una foto por formato, la del Gold.
-  'Metallic-Direkt-Gold-2-kg': 'metallic-direkt--bote-2-kg',
-  'Metallic-Direkt-Gold-5-kg': 'metallic-direkt--bote-5-kg',
 };
 
 // Una foto por color o acabado.
@@ -82,6 +79,10 @@ for (const kg of ['2', '5']) {
   for (const color of ['Bronze', 'Copper', 'Gold', 'Silver']) {
     PHOTOS[`Metallic-Lasur-${color}-${kg}-kg`] =
       `metallic-lasur--bote-${kg}-kg--${color.toLowerCase()}`;
+  }
+  for (const color of ['Bronze', 'Copper', 'Gold', 'Silver']) {
+    PHOTOS[`Metallic-Direkt-${color}-${kg}-kg`] =
+      `metallic-direkt--bote-${kg}-kg--${color.toLowerCase()}`;
   }
 }
 for (const finish of ['Gloss', 'Matt', 'Satin']) {
@@ -95,6 +96,8 @@ const REPLACED_BY_VARIANTS = [
   'zement-metallic--bote-5-kg',
   'metallic-lasur--bote-2-kg',
   'metallic-lasur--bote-5-kg',
+  'metallic-direkt--bote-2-kg',
+  'metallic-direkt--bote-5-kg',
   'protect-aqua-2k--kit-3-1-kg',
 ];
 
