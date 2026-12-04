@@ -2,7 +2,9 @@
  * Cálculo de «Calcula tu proyecto», sin interfaz (la monta planner.js).
  *
  * Por zona: la secuencia del sistema (preparación, regularización, acabado, decorativo y
- * protección) con la cantidad teórica de cada producto: m² × capas × consumo por capa.
+ * protección) con la cantidad teórica de cada producto: m² × capas × consumo por capa. Las manos
+ * las fija el manual (no las elige el cliente): barniz, las de su forma de aplicar; hidrorrepelente,
+ * la primera de su lista; piscina H2, las capas del sistema.
  * Lista de compra: se suman las referencias idénticas (producto y color o acabado), se aplica
  * el margen, Q = teórico × (1 + margen/100), y se redondea a envases completos buscando el
  * menor importe. El agua de obra se calcula sobre Q y se informa aparte. Reglas y consumos:
@@ -46,9 +48,8 @@
   const aquaLine = (rules, zone, area) => {
     const aqua = rules.protection.aqua;
     const method = aqua.methods[zone.method] ?? aqua.methods.squeegee;
-    const coats = method.coats.includes(zone.coats) ? zone.coats : method.default;
 
-    return line('protect', aqua.product, area, method.rate, coats, {
+    return line('protect', aqua.product, area, method.rate, method.default, {
       variant: zone.gloss,
       water: [aqua.water, aqua.water],
       split: aqua.split,
@@ -63,7 +64,7 @@
 
     if (zone.poolSystem === 'h2') {
       const h2 = rules.pool.h2;
-      const layers = Math.max(1, Math.round(zone.h2Layers || h2.layers));
+      const layers = h2.layers;
       const mm = zone.h2Mm > 0 ? zone.h2Mm : h2.thickness;
       lines.push(
         line('finish', h2.product, area, h2.ratePerMm * mm, layers, {
@@ -176,8 +177,7 @@
         lines.push(line('seal', seal.product, area, seal.rate, 1, { density: seal.density }));
       } else {
         const repel = rules.protection.repel;
-        const coats = repel.coats.includes(zone.repelCoats) ? zone.repelCoats : repel.coats[0];
-        lines.push(line('protect', repel.product, area, repel.rate, coats));
+        lines.push(line('protect', repel.product, area, repel.rate, repel.coats[0]));
       }
     } else if (isDirekt && decor.over.includes(finish)) {
       pending.push({ id: 'metallicProtection', key: null });

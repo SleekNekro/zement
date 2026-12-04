@@ -393,6 +393,61 @@
   color: var(--zm-color-danger);
 }
 
+/* «¿Por qué este sistema?»: botón de texto con icono de información y razones en caja blanca. */
+.zm-pz__why {
+  margin-top: 1rem;
+}
+
+.zm-pz__why-toggle {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: -0.5rem 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--zm-color-navy);
+  font-size: 0.875rem;
+  font-weight: var(--zm-weight-ui);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--zm-color-navy) 35%, transparent);
+  text-decoration-thickness: var(--zm-hairline);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.zm-pz__why-toggle:hover,
+.zm-pz__why-toggle[aria-expanded='true'] {
+  text-decoration-color: currentcolor;
+}
+
+.zm-pz__why-toggle:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 4px;
+}
+
+.zm-pz__why-icon {
+  flex: none;
+}
+
+.zm-pz__why-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 1rem;
+  border: var(--zm-hairline) solid var(--zm-color-line);
+  background: var(--zm-color-white);
+  color: var(--zm-color-ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.zm-pz__why-list[hidden] {
+  display: none;
+}
+
 /* Lista de compra: caja de piedra, como el resumen del carrito ---------------------------- */
 
 .zm-planner__result {
@@ -694,6 +749,7 @@
   .zm-planner__add,
   .zm-quote,
   .zm-pz__remove,
+  .zm-pz__why-toggle,
   .zm-planner__actions,
   .zm-planner__margin input {
     display: none;
