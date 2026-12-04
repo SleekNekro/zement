@@ -44,5 +44,9 @@
                 {/foreach}
             </ul>
         {/if}
+
+        {if $withLanguages|default:false}
+            {hook h='displayZementSheetShare' product=$product id_attachment=$sheetCurrent.id_attachment}
+        {/if}
     </div>
 {/if}

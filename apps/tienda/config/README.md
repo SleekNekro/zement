@@ -87,7 +87,12 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - Portada (`zementhome` 0.3.0), al estilo de una tienda clásica:
   - Contenido: bloque principal compacto y una fila de productos por familia para cuatro familias, con la tarjeta de escaparate. Orden de las filas: Microcemento, Imprimaciones y Barnices y tapaporos primero (`ZementHome::HOME_FIRST`), después las demás en el orden del catálogo; el menú «Compra por familia» mantiene el orden del catálogo.
   - Caché: por idioma. `pnpm tienda:home` registra los ganchos que la vacían.
-- Correo de la tienda: info@zement.es (`config/company.php`) como remitente, contacto «Servicio al cliente» y destino de los avisos (solicitudes profesionales). Para que los correos salgan de verdad hay que configurar el SMTP de ese buzón en el panel: Parámetros avanzados → Correo electrónico.
+- Correo de la tienda: info@zement.es (`config/company.php`) como remitente, contacto «Servicio al cliente» y destino de los avisos (solicitudes profesionales). Para que los correos salgan de verdad (pedidos, fichas técnicas, presupuestos) hay que configurar el SMTP de ese buzón en el panel de IONOS:
+  1. Parámetros avanzados → Correo electrónico → «Configurar manualmente los parámetros SMTP».
+  2. Servidor `smtp.ionos.es`, usuario `info@zement.es`, la contraseña del buzón (se escribe a mano en el panel, no se guarda en el repositorio), cifrado SSL y puerto 465 (o TLS y 587).
+  3. Guardar y «Enviar un correo de prueba» a una dirección propia.
+  4. Probar una ficha técnica («Enviar por correo» en un producto) y un presupuesto de `/calculadora`, y mirar también la carpeta de spam. Si llegan como spam, revisar SPF y DKIM del dominio en IONOS.
+- En local (Docker) no hay servidor de correo: los envíos fallan con «Mailer Error … sendmail» en el registro, y eso es lo esperado.
 
 ## Cuentas profesionales
 
@@ -229,3 +234,10 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
 - Tabla y pestaña: `pnpm tienda:commerce` (`setup-commerce.php`). IONOS: subir `zementcommerce` y ejecutar ese script.
 - El emisor del PDF de Zement sale de «Parámetros de la tienda → Contacto → Tiendas» (nombre, dirección, datos de registro) y de `config/company.php`. TODO: razón social, CIF y domicilio (los mismos que faltan en `apps/web/src/data/company.ts`); hasta entonces el PDF solo lleva nombre, teléfono y correo.
 - En local no salen correos (el contenedor no tiene servidor de correo): el aviso «No se ha podido enviar el correo» es lo esperado.
+
+## Fichas técnicas por correo (04/12/2026)
+
+- En la ficha del producto, junto a «Descargar ficha técnica», «Enviar por correo» abre un campo de correo: la tienda envía el PDF del idioma de la página como adjunto, desde la dirección de la tienda (`mails/<iso>/zement_sheet`, con enlace al producto). No guarda la dirección del destinatario.
+- Límites por visitante (huella de IP cifrada, tabla `zm_zement_sheet_mail`): 5 por hora y 20 al día; y 300 al día en toda la tienda (`ZementSheetMail::LIMITS` y `SHOP_DAILY_LIMIT`).
+- Gancho `displayZementSheetShare` (en `catalog/_partials/zement-sheet.tpl`). El formulario va fuera del de compra (bloque `product_attachments` de `catalog/product.tpl`) y los campos apuntan a él con `form="…"`. Funciona sin JavaScript.
+- Tabla y gancho: `pnpm tienda:commerce` (`setup-commerce.php`). En local no salen correos, así que el aviso «No se ha podido enviar la ficha» es lo esperado.
