@@ -1,34 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{shop_name}</title>
-</head>
-<body style="margin:0;padding:0;background-color:#f6f5f1;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f6f5f1;">
-    <tr>
-      <td align="center" style="padding:32px 16px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#fffefb;border:1px solid #172b3b;font-family:Arial,Helvetica,sans-serif;color:#1b2329;">
-          <tr>
-            <td style="background-color:#172b3b;padding:20px 28px;">
-              <a href="{shop_url}" style="color:#f6f5f1;font-size:22px;text-decoration:none;">{shop_name}</a>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:28px;font-size:15px;line-height:1.55;">
-              <p style="margin:0 0 12px;">{hello}</p>
-              <p style="margin:0 0 20px;">{intro}</p>
-              <p style="margin:0 0 12px;color:#6b7075;font-size:14px;">{order_text}</p>
-              <p style="margin:0 0 24px;">
-                <a href="{order_url}" style="display:inline-block;background-color:#172b3b;color:#f6f5f1;padding:12px 22px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;">{order_button}</a>
-              </p>
-              <p style="margin:0;color:#6b7075;font-size:13px;">{help}</p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
+  <head>
+    <meta
+      http-equiv="Content-Type"
+      content="text/html; charset=UTF-8"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{shop_name}</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f6f5f1">
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      style="background-color: #f6f5f1"
+    >
+      <tr>
+        <td
+          align="center"
+          style="padding: 32px 16px"
+        >
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            style="
+              max-width: 560px;
+              background-color: #fffefb;
+              border: 1px solid #172b3b;
+              font-family: Arial, Helvetica, sans-serif;
+              color: #1b2329;
+            "
+          >
+            <tr>
+              <td style="background-color: #172b3b; padding: 20px 28px">
+                <a
+                  href="{shop_url}"
+                  style="color: #f6f5f1; font-size: 22px; text-decoration: none"
+                  >{shop_name}</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 28px; font-size: 15px; line-height: 1.55">
+                <p style="margin: 0 0 12px">{hello}</p>
+                <p style="margin: 0 0 20px">{intro}</p>
+                <p style="margin: 0 0 12px; color: #6b7075; font-size: 14px">{order_text}</p>
+                <p style="margin: 0 0 24px">
+                  <a
+                    href="{order_url}"
+                    style="
+                      display: inline-block;
+                      background-color: #172b3b;
+                      color: #f6f5f1;
+                      padding: 12px 22px;
+                      font-size: 13px;
+                      letter-spacing: 1px;
+                      text-transform: uppercase;
+                      text-decoration: none;
+                    "
+                    >{order_button}</a
+                  >
+                </p>
+                <p style="margin: 0; color: #6b7075; font-size: 13px">{help}</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
 </html>
