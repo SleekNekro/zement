@@ -1,5 +1,6 @@
 /**
- * Interfaz de «Calcula tu proyecto»: zonas (formulario por zona con su secuencia de sistema) y
+ * Interfaz de «Calcula tu proyecto»: zonas (formulario por zona con su secuencia de sistema y
+ * «¿Por qué este sistema?», con las manos que fija el manual) y
  * lista de compra con envases, agua de obra, importe, partidas pendientes y «Añadir todo al
  * carrito». El cálculo está en planner-calc.js; datos y textos en #zm-planner-data. El
  * proyecto se guarda en este navegador (localStorage) para no perderlo al recargar.
@@ -58,23 +59,28 @@
     decor: 'none',
     decorColor: null,
     method: null,
-    coats: null,
     gloss: 'Matt',
     facadeProtection: 'repel',
-    repelCoats: 1,
     poolSystem: 'h1',
-    h2Layers: rules.pool.h2.layers,
     h2Mm: rules.pool.h2.thickness,
     h2Mesh: 'none',
     poolVarnish: false,
     seqOpen: false,
+    whyOpen: false,
   });
 
   const load = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE) ?? 'null');
       if (saved && Array.isArray(saved.zones) && saved.zones.length > 0) {
-        const zones = saved.zones.map((zone) => ({ ...newZone(), ...zone, id: nextId++ }));
+        // Proyectos guardados antes de fijar las manos: se descartan las que eligió el cliente.
+        const zones = saved.zones.map((zone) => {
+          const fresh = { ...newZone(), ...zone, id: nextId++ };
+          delete fresh.coats;
+          delete fresh.repelCoats;
+          delete fresh.h2Layers;
+          return fresh;
+        });
         return {
           zones,
           margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
@@ -132,7 +138,7 @@
     }
   };
 
-  /** Zona con los valores por defecto de su tipo (acabado, método de barniz, manos, refuerzo). */
+  /** Zona con los valores por defecto de su tipo (acabado, método de barniz, refuerzo). */
   const resolved = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     if (type.pool) {
@@ -147,20 +153,13 @@
     const method = rules.protection.aqua.methods[zone.method]
       ? zone.method
       : (type.method ?? 'squeegee');
-    const methodRules = rules.protection.aqua.methods[method];
-    const coats = methodRules.coats.includes(Number(zone.coats))
-      ? Number(zone.coats)
-      : methodRules.default;
 
     return {
       ...zone,
       area: Number(zone.area) || 0,
       finish,
       method,
-      coats,
       reinforce: zone.reinforce ?? type.reinforce,
-      repelCoats: Number(zone.repelCoats) || 1,
-      h2Layers: Number(zone.h2Layers) || rules.pool.h2.layers,
       h2Mm: Number(zone.h2Mm) || rules.pool.h2.thickness,
     };
   };
@@ -196,6 +195,10 @@
     const basis = rules.layers[key]?.basis;
     return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
   };
+
+  /** Metallic Direkt sobre un acabado admitido: lleva su propia protección (pendiente). */
+  const isMetallicDirekt = (zone) =>
+    zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish);
 
   const surfaceFields = (zone, type) => {
     const fields = [
@@ -297,19 +300,7 @@
           zone.facadeProtection,
         ),
       );
-      if (zone.facadeProtection !== 'seal') {
-        fields.push(
-          select(
-            'repelCoats',
-            S.coats,
-            rules.protection.repel.coats.map((c) => [c, coatsText(c)]),
-            zone.repelCoats,
-          ),
-        );
-      }
-    } else if (!(
-      zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish)
-    )) {
+    } else if (!isMetallicDirekt(zone)) {
       const methods = rules.protection.aqua.methods;
       const aquaVariants = variantsOf(rules.protection.aqua.product);
       fields.push(
@@ -318,13 +309,6 @@
           t('varnishMethod', nameOf(rules.protection.aqua.product)),
           Object.keys(methods).map((m) => [m, S[`method_${m}`]]),
           zone.method,
-          S[`methodHint_${zone.method}`],
-        ),
-        select(
-          'coats',
-          S.coats,
-          methods[zone.method].coats.map((c) => [c, coatsText(c)]),
-          zone.coats,
         ),
       );
       if (aquaVariants.length > 0) {
@@ -357,7 +341,6 @@
 
     if (zone.poolSystem === 'h2') {
       fields.push(
-        numberField('h2Layers', S.h2Layers, zone.h2Layers, 'min="1" max="4" step="1"'),
         numberField('h2Mm', S.h2Mm, zone.h2Mm, 'min="1" max="10" step="0.5"'),
         select(
           'h2Mesh',
@@ -418,6 +401,81 @@
       ? ''
       : `<ul class="zm-pz__notes">${plan.notes.map((note) => `<li class="zm-pz__note${note === 'noteReview' ? ' zm-pz__note--warn' : ''}">${esc(S[note])}</li>`).join('')}</ul>`;
 
+  // «¿Por qué este sistema?»: una razón por decisión (zona, soporte, acabado y protección), al pie
+  // del manual y con las manos que fija.
+  const whyReasons = (zone) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    if (type.pool) {
+      return zone.poolSystem === 'h2'
+        ? [t('why_pool_h2', rules.pool.h2.layers, fmt(zone.h2Mm))]
+        : [S.why_pool_h1];
+    }
+    const tile = zone.support === 'tile' && type.baseTile;
+    const support = ['board', 'unknown'].includes(zone.support) ? 'review' : zone.support;
+    const reasons = [S[`why_${zone.type}${tile ? '_tile' : ''}`], S[`whySupport_${support}`]];
+    reasons.push(S.whyFinish);
+    if (type.facade) {
+      reasons.push(zone.facadeProtection === 'seal' ? S.whyFacadeSeal : S.whyRepel);
+    } else if (isMetallicDirekt(zone)) {
+      reasons.push(S.whyMetallicDirekt);
+    } else {
+      if (rules.layers[zone.finish]?.basis === 'powder') {
+        reasons.push(S.whySeal);
+      }
+      const method = rules.protection.aqua.methods[zone.method];
+      reasons.push(t(`whyAqua_${zone.method}`, method.default));
+    }
+
+    return reasons.filter(Boolean);
+  };
+
+  const INFO =
+    '<svg class="zm-pz__why-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="7.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="5.5" r="1" fill="currentColor"/></svg>';
+
+  // «Y por qué no otros productos»: solo lo que dice el manual. Los acabados que no se ofrecen
+  // salen de las reglas de la zona (rules.zones[tipo].finishes).
+  const FINISHES = [...new Set(Object.values(rules.zones).flatMap((z) => z.finishes ?? []))];
+  const listFormat = new Intl.ListFormat(config.locale, { type: 'conjunction' });
+
+  const whyNotReasons = (zone) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    if (type.pool) {
+      // Piscina: el sistema ya dice lo que no lleva (sin imprimación ni tapaporos).
+      return [];
+    }
+    const reasons = [];
+    const excluded = FINISHES.filter((key) => products[key] && !type.finishes.includes(key));
+    const finishKey = `whyNotFinish_${zone.type === 'bath-wall' ? 'wall' : zone.type}`;
+    if (excluded.length > 0 && S[finishKey]) {
+      reasons.push(t(finishKey, listFormat.format(excluded.map(nameOf))));
+    }
+    if (type.facade) {
+      reasons.push(t('whyNot_facadeVarnish', nameOf(rules.protection.aqua.product)));
+    } else if (!isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis !== 'powder') {
+      reasons.push(S.whyNot_seal);
+    }
+    if (products['basis-direkt-1k'] || products['basis-direkt-2k']) {
+      reasons.push(S.whyNot_pasteBase);
+    }
+
+    return reasons.filter(Boolean);
+  };
+
+  const reasonList = (reasons) =>
+    `<ul class="zm-pz__why-list">${reasons.map((reason) => `<li>${esc(reason)}</li>`).join('')}</ul>`;
+
+  const whyHtml = (zone) => {
+    const not = whyNotReasons(zone);
+
+    return `<div class="zm-pz__why">
+      <button type="button" class="zm-pz__why-toggle" data-zm-why aria-expanded="${zone.whyOpen ? 'true' : 'false'}" aria-controls="zm-why-${zone.id}">${INFO}<span>${esc(S.whyButton)}</span></button>
+      <div class="zm-pz__why-panel" id="zm-why-${zone.id}"${zone.whyOpen ? '' : ' hidden'}>
+        ${reasonList(whyReasons(zone))}
+        ${not.length > 0 ? `<p class="zm-pz__why-title">${esc(S.whyNotTitle)}</p>${reasonList(not)}` : ''}
+      </div>
+    </div>`;
+  };
+
   const areaText = (zone) => (zone.area > 0 ? words(fmt(zone.area), 'm²') : '');
 
   // Secuencia plegable (cerrada de entrada): el estado se guarda en la zona para que no se cierre
@@ -460,7 +518,7 @@
           ${type.pool ? poolFields(zone) : surfaceFields(zone, type)}
         </div>
         <div class="zm-pz__seq">
-          ${zone.area > 0 ? seqHtml(zone, plan) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
+          ${zone.area > 0 ? seqHtml(zone, plan) + whyHtml(zone) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
           ${notesHtml(plan)}
         </div>
       </fieldset>
@@ -750,7 +808,7 @@
     if (input.type === 'checkbox') {
       return input.checked;
     }
-    return ['coats', 'repelCoats'].includes(input.name) ? Number(input.value) : input.value;
+    return input.value;
   };
 
   list.addEventListener('input', (event) => {
@@ -772,13 +830,9 @@
       Object.assign(zone, {
         finish: null,
         method: null,
-        coats: null,
         reinforce: null,
         decor: 'none',
       });
-    }
-    if (name === 'method') {
-      zone.coats = null;
     }
     if (name === 'decor') {
       zone.decorColor = null;
@@ -801,6 +855,15 @@
   );
 
   list.addEventListener('click', (event) => {
+    const why = event.target.closest('[data-zm-why]');
+    if (why) {
+      const zone = zoneOf(why);
+      zone.whyOpen = !zone.whyOpen;
+      why.setAttribute('aria-expanded', String(zone.whyOpen));
+      document.getElementById(why.getAttribute('aria-controls')).hidden = !zone.whyOpen;
+      save();
+      return;
+    }
     if (!event.target.closest('[data-zm-remove]')) {
       return;
     }
