@@ -5,6 +5,7 @@ const de: Translation = {
     'nav.system': 'Systeme',
     'nav.professionals': 'Profis',
     'nav.project': 'Ihr Projekt',
+    'nav.planner': 'Projekt berechnen',
     'nav.contact': 'Kontakt',
     'brand.tagline': 'Mikrozement & Materialien',
     'a11y.skip': 'Zum Inhalt springen',

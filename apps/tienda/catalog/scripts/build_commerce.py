@@ -7,6 +7,9 @@ subtítulo, formato, dato clave y normas (EN 13813, EN 13501-1), en los 8 idioma
 Formatos: los de la tarifa (catalog.json → formats, con los nombres de formatNames) mandan sobre
 la presentación de la ficha; también dan los envases de la calculadora.
 
+Calculadora de proyecto: planner.json (consumos y recetas del manual técnico) va tal cual a
+«planner».
+
 Uso: python3 apps/tienda/catalog/scripts/build_commerce.py
 Salida: apps/tienda/modules/zementcommerce/data/commerce.json
 """
@@ -190,6 +193,29 @@ def info_without_sheet(entry: dict, format_names: dict, languages: list[str]) ->
     return info
 
 
+def planner_products(planner: dict) -> set[str]:
+    """Claves de producto que cita planner.json (capas, «product», recetas y acabados)."""
+    found = set(planner["layers"]) | set(planner["decor"])
+    pending = [planner]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            for name, value in node.items():
+                if name in ("product", "finish") and isinstance(value, str):
+                    found.add(value)
+                elif name in ("base", "baseTile", "layers") and isinstance(value, list):
+                    found.update(step[0] for step in value)
+                elif name in ("finishes", "over"):
+                    found.update(value)
+                elif name == "products" and isinstance(value, dict):
+                    found.update(value.values())
+                else:
+                    pending.append(value)
+        elif isinstance(node, list):
+            pending.extend(node)
+    return found
+
+
 def main() -> None:
     commerce = json.loads((CATALOG / "commerce.json").read_text(encoding="utf-8"))
     catalog = json.loads((CATALOG / "catalog.json").read_text(encoding="utf-8"))
@@ -258,6 +284,12 @@ def main() -> None:
     if missing:
         raise SystemExit(f"commerce.json cita familias que no existen: {', '.join(missing)}")
 
+    # Calculadora de proyecto (planner.json): todas las claves que cita deben existir.
+    planner = json.loads((CATALOG / "planner.json").read_text(encoding="utf-8"))
+    unknown_planner = sorted(planner_products(planner) - keys)
+    if unknown_planner:
+        raise SystemExit(f"planner.json cita productos que no existen: {', '.join(unknown_planner)}")
+
     data = {
         "categories": categories,
         "products": products,
@@ -268,6 +300,7 @@ def main() -> None:
         "systems": commerce["systems"],
         "related": related,
         "projects": commerce["projects"],
+        "planner": {k: v for k, v in planner.items() if not k.startswith("$")},
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

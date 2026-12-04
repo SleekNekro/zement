@@ -1,0 +1,293 @@
+{
+  "$comment": "Calculadora de proyecto de la tienda (página «Calcula tu proyecto», módulo zementcommerce). Consumos, mezclas y recetas del manual técnico y comercial del sistema (edición del 04/12/2026); «source» cita el apartado. Cifras en kg por m² y capa salvo que se diga otra cosa. Lo que el manual deja abierto no lleva cantidad (partidas pendientes). Tras cambiarlo: python3 apps/tienda/catalog/scripts/build_commerce.py (lo copia a data/commerce.json → planner).",
+  "margin": {
+    "default": 10,
+    "max": 30,
+    "source": "Manual, «Cómo leer las cantidades»: un margen del 10 % es una hipótesis de planificación, no un consumo oficial"
+  },
+  "layers": {
+    "basis-grob-0-6-aqua-mix": {
+      "rate": 1.2,
+      "basis": "powder",
+      "water": [0.25, 0.25],
+      "source": "Apdo. 2: Base Xtreme (polvo) 1,200 kg/m²/capa; agua ≈25 %"
+    },
+    "basis-0-4-aqua-mix": {
+      "rate": 0.9,
+      "basis": "powder",
+      "water": [0.3, 0.3],
+      "source": "Apdo. 2: Base (polvo) 0,900 kg/m²/capa; agua ≈30 %"
+    },
+    "mittel-0-2-aqua-mix": {
+      "rate": 0.6,
+      "basis": "powder",
+      "water": [0.35, 0.35],
+      "source": "Apdo. 2: Medium (polvo) 0,600 kg/m²/capa; agua ≈35 %"
+    },
+    "fein-0-02-0-06-aqua-mix": {
+      "rate": 0.3,
+      "basis": "powder",
+      "water": [0.4, 0.5],
+      "source": "Apdo. 2: Fino (polvo) 0,300 kg/m²/capa; agua ≈40-50 %"
+    },
+    "basis-direkt-1k": {
+      "rate": 0.9,
+      "basis": "paste",
+      "source": "Apdo. 2: Base (pasta lista al uso) 0,900 kg/m²/capa"
+    },
+    "mittel-direkt-1k": {
+      "rate": 0.6,
+      "basis": "paste",
+      "source": "Apdo. 2: Medium (pasta lista al uso) 0,600 kg/m²/capa"
+    },
+    "fein-direkt-1k": {
+      "rate": 0.3,
+      "basis": "paste",
+      "source": "Apdo. 2: Fino (pasta lista al uso) 0,300 kg/m²/capa"
+    },
+    "basis-direkt-2k": {
+      "rate": 0.9,
+      "basis": "ab",
+      "split": [19, 1],
+      "source": "Apdo. 2: Base (A+B) 0,900 kg/m²/capa; kit 19 kg A + 1 kg B"
+    },
+    "mittel-direkt-2k": {
+      "rate": 0.6,
+      "basis": "ab",
+      "split": [19, 1],
+      "source": "Apdo. 2: Medium (A+B) 0,600 kg/m²/capa; kit 19 kg A + 1 kg B"
+    },
+    "fein-direkt-2k": {
+      "rate": 0.5,
+      "basis": "ab",
+      "split": [14, 1],
+      "source": "Apdo. 2: Fino (A+B) 0,500 kg/m²/capa, árido 0,08-0,125 mm; kit 14 kg A + 1 kg B"
+    }
+  },
+  "prep": {
+    "prime": {
+      "product": "zement-prime",
+      "rate": 0.05,
+      "dilution": [3, 5],
+      "source": "Apdo. 4 (P1): 50 g de concentrado por m²; 1 parte de producto por 3 a 5 de agua, según porosidad"
+    },
+    "prime2k": {
+      "product": "zement-prime-2k",
+      "rate": 1,
+      "coats": 1,
+      "sand": {
+        "product": "zement-quartz-sand",
+        "resinKgPerSack": 25,
+        "source": "Apdo. 4 (P2): sílice 0,6, un saco por cada cubo de resina de 25 kg A+B"
+      },
+      "source": "Apdo. 4 (P2): ≈1 kg/m² por capa de A+B, malla de 160 g/m²"
+    },
+    "repair": {
+      "product": "zement-repair-10",
+      "rate": 1.5625,
+      "coats": 2,
+      "water": [0.24, 0.2],
+      "resin": {
+        "product": "zement-latex-flex",
+        "rate": 0.3125,
+        "density": 1.03,
+        "source": "Apdo. 4 (P3): resina 0,3125 kg/m²/capa (5 kg por kit de 25 kg de polvo); densidad 1,03-1,06 g/cm³ (ficha)"
+      },
+      "source": "Apdo. 4 (P3): polvo 1,5625 kg/m²/capa (kit de 25 + 5 kg cubre ≈16 m²); agua 6 kg por kit en la primera mano y 5 kg en la segunda; dos manos"
+    },
+    "mesh": {
+      "products": {
+        "160": "malla-160g",
+        "80": "malla-80g"
+      },
+      "source": "Apdo. 4: malla preferente de 160 g/m², 80 g/m² con exigencia mínima, doble malla cruzada si el diagnóstico lo justifica; solape ≈10 cm y un 10 % como orientación inicial"
+    },
+    "coverMesh": {
+      "product": "basis-0-4-aqua-mix",
+      "source": "Apdo. 4: la malla de 160 g/m² puede exigir una capa adicional de preparación antes del Medium o Fino"
+    }
+  },
+  "protection": {
+    "sealPore": {
+      "product": "zement-seal-pore",
+      "rate": 0.05,
+      "density": 1.03,
+      "source": "Apdo. 7: tapaporos puro, 50 g de concentrado por m², solo cuando la última capa es de polvo (Aqua Mix); peso específico 1,03 g/cm³ (ficha)"
+    },
+    "aqua": {
+      "product": "protect-aqua-2k",
+      "split": [3, 1],
+      "water": 0.25,
+      "methods": {
+        "squeegee": {
+          "rate": [0.05, 0.07],
+          "coats": [3, 4, 5],
+          "default": 3
+        },
+        "roller": {
+          "rate": [0.07, 0.09],
+          "coats": [2, 3],
+          "default": 3
+        },
+        "spray": {
+          "rate": [0.09, 0.12],
+          "coats": [2, 3],
+          "default": 3
+        }
+      },
+      "source": "Apdo. 8: A+B sin agua por m² y mano: quitaguas 50-70 g (mínimo 3 manos), rodillo 70-90 g (2 o 3), pistola 90-120 g; mezcla 3 A + 1 B + 1 de agua. El pedido toma el extremo alto"
+    },
+    "repel": {
+      "product": "protect-repel",
+      "rate": 0.05,
+      "coats": [1, 2],
+      "source": "Apdo. 7: hidrorrepelente de fachada puro ≈50 g/m² por mano; una mano puede bastar, dos si el acabado lo requiere"
+    },
+    "pool": {
+      "product": "protect-aqua-2k",
+      "source": "Apdos. 6 y 8: piscina, una mano a 3 A + 1 B + 4 de agua; consumo específico sin confirmar"
+    }
+  },
+  "decor": {
+    "metallic-direkt": {
+      "rate": 1,
+      "coats": 2,
+      "over": [
+        "mittel-0-2-aqua-mix",
+        "fein-0-02-0-06-aqua-mix",
+        "mittel-direkt-1k",
+        "fein-direkt-1k"
+      ],
+      "source": "Apdo. 9: metálico decorativo, dos manos de 1 kg/m²; fondo Medium o Fino de polvo o pasta, preferentemente oscuro"
+    },
+    "zement-metallic": {
+      "rate": 0.05,
+      "unit": "L",
+      "density": 1,
+      "coats": 1,
+      "source": "Ficha: 50 ml/m² de producto, según soporte; densidad (ISO 8962) aprox. 1 g/cm³"
+    },
+    "metallic-lasur": {
+      "rate": 0.05,
+      "unit": "L",
+      "density": 1,
+      "coats": 1,
+      "source": "Ficha: 50 ml/m² de producto, según soporte; densidad (ISO 8962) aprox. 1 g/cm³"
+    }
+  },
+  "pool": {
+    "h1": {
+      "layers": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1],
+        ["mittel-0-2-aqua-mix", 2]
+      ],
+      "source": "Apdo. 6 (H1): Base Xtreme 2 + Base 1 + Medium 2, todo de polvo; sin tapaporos ni imprimación inicial"
+    },
+    "h2": {
+      "product": "zement-repair-10",
+      "ratePerMm": 1.5,
+      "layers": 2,
+      "thickness": 6,
+      "water": 0.24,
+      "source": "Apdo. 6 (H2): 1,5 kg de polvo por mm y m²; dos capas de unos 6 mm; agua 6 kg por saco de 25 kg (0,24); malla opcional"
+    }
+  },
+  "zones": {
+    "floor": {
+      "base": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": [
+        "mittel-direkt-1k",
+        "fein-direkt-1k",
+        "mittel-direkt-2k",
+        "fein-direkt-2k",
+        "mittel-0-2-aqua-mix",
+        "fein-0-02-0-06-aqua-mix"
+      ],
+      "finish": "mittel-direkt-1k",
+      "method": "squeegee",
+      "reinforce": "prime2k",
+      "decor": true,
+      "source": "Apdos. 3 y 6 (A, B): preparación de polvo (Xtreme 2 + Base 1); acabado de pasta, A+B o polvo, 2 capas"
+    },
+    "wall": {
+      "base": [["basis-0-4-aqua-mix", 2]],
+      "baseTile": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": [
+        "fein-direkt-1k",
+        "mittel-direkt-1k",
+        "fein-0-02-0-06-aqua-mix",
+        "mittel-0-2-aqua-mix"
+      ],
+      "finish": "fein-direkt-1k",
+      "method": "spray",
+      "reinforce": "repair",
+      "decor": true,
+      "source": "Apdos. 3 y 6 (C, D): Base 2 + acabado 2; sobre azulejo, Xtreme 2 + Base 1 + acabado 2"
+    },
+    "bath-wall": {
+      "base": [["basis-0-4-aqua-mix", 2]],
+      "baseTile": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": [
+        "fein-direkt-1k",
+        "mittel-direkt-1k",
+        "fein-0-02-0-06-aqua-mix",
+        "mittel-0-2-aqua-mix"
+      ],
+      "finish": "fein-direkt-1k",
+      "method": "spray",
+      "reinforce": "repair",
+      "decor": true,
+      "source": "Apdo. 6 (D): baño, acabado de pasta preferente; paredes, suelo y ducha se calculan por separado"
+    },
+    "bath-floor": {
+      "base": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": ["fein-direkt-1k", "mittel-direkt-1k", "mittel-direkt-2k", "fein-direkt-2k"],
+      "finish": "fein-direkt-1k",
+      "method": "squeegee",
+      "reinforce": "prime2k",
+      "decor": false,
+      "source": "Apdos. 3 y 6 (D): baño y ducha, acabado de pasta preferente (pasta o A+B en suelos); validar deslizamiento"
+    },
+    "floor-out": {
+      "base": [
+        ["basis-grob-0-6-aqua-mix", 2],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": ["mittel-0-2-aqua-mix", "mittel-direkt-2k"],
+      "finish": "mittel-0-2-aqua-mix",
+      "method": "squeegee",
+      "reinforce": "prime2k",
+      "decor": false,
+      "source": "Apdo. 6 (E, F): todo de polvo, o preparación de polvo con acabado A+B"
+    },
+    "facade": {
+      "base": [
+        ["basis-grob-0-6-aqua-mix", 1],
+        ["basis-0-4-aqua-mix", 1]
+      ],
+      "finishes": ["mittel-0-2-aqua-mix", "fein-0-02-0-06-aqua-mix"],
+      "finish": "mittel-0-2-aqua-mix",
+      "facade": true,
+      "reinforce": "repair",
+      "decor": false,
+      "source": "Apdo. 6 (G): Xtreme 1 + Base 1 + Medium 2 de polvo; hidrorrepelente o tapaporos según el protocolo de fachada"
+    },
+    "pool": {
+      "pool": true,
+      "source": "Apdo. 6 (H1, H2)"
+    }
+  }
+}

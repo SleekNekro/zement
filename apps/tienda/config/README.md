@@ -219,3 +219,13 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   5. Probar un pago con las tarjetas de prueba de Stripe (por ejemplo, 4242 4242 4242 4242) cuando haya productos con precio.
   6. En producción, repetir con las claves reales. Los webhooks los da de alta el propio módulo, pero Stripe no llega a `localhost`. En local, los avisos que dependen de webhooks necesitan `stripe listen --forward-to` (Stripe CLI) o un túnel.
 - Si el módulo oficial no admite PrestaShop 9.2, hay módulos de pago que sí lo declaran (PresTeamShop «PTS Stripe», Webkul). Habría que decidir cuál.
+
+## Presupuestos de la calculadora (04/12/2026)
+
+- En «Calcula tu proyecto» (`/calculadora`), «Crear presupuesto» genera un PDF numerado (`Z<año>-<n.º>`) de dos tipos: **de Zement** (precios de la tienda con la tarifa y los descuentos por cantidad del cliente, base, IVA y total; válido 30 días, `ZementQuote::VALID_DAYS`) o **para el cliente de un profesional** (sus datos, su margen sobre materiales, su mano de obra por m² y zona y su IVA; su precio de compra no aparece).
+- Se descarga al momento y, si se da un correo, se envía con el PDF adjunto (`mails/<iso>/zement_quote`). Los de Zement llevan copia oculta a `PS_SHOP_EMAIL`; los de profesionales no. Límites por visitante: 10 presupuestos por hora y 3 correos por hora.
+- Cada presupuesto queda guardado (tabla `zm_zement_quote`) con un enlace secreto: `/presupuesto?q=…` abre el PDF y `&cart=1` pone los materiales en el carrito («Pasar a pedido»). Panel: **Pedidos → Presupuestos**.
+- Los precios se calculan en el servidor; el navegador solo manda productos, envases y cantidades.
+- Tabla y pestaña: `pnpm tienda:commerce` (`setup-commerce.php`). IONOS: subir `zementcommerce` y ejecutar ese script.
+- El emisor del PDF de Zement sale de «Parámetros de la tienda → Contacto → Tiendas» (nombre, dirección, datos de registro) y de `config/company.php`. TODO: razón social, CIF y domicilio (los mismos que faltan en `apps/web/src/data/company.ts`); hasta entonces el PDF solo lleva nombre, teléfono y correo.
+- En local no salen correos (el contenedor no tiene servidor de correo): el aviso «No se ha podido enviar el correo» es lo esperado.

@@ -24,6 +24,8 @@ const systemsCurrent: 'page' | undefined = Astro.url.pathname === systemsPath ? 
 // su sección de la portada.
 const links = [
   { href: systemsPath, label: t(locale, 'nav.system'), current: systemsCurrent },
+  // Calculadora de proyecto de la tienda (zonas, sistema y lista de compra).
+  { href: shopUrl(locale, 'planner'), label: t(locale, 'nav.planner'), isExternal: true },
   {
     href: localePath(locale, '/#profesionales'),
     label: t(locale, 'nav.professionals'),
@@ -98,6 +100,7 @@ const links = [
               data-dialog-open={link.dialog}
             >
               {link.label}
+              {link.isExternal && <span class="sr-only"> {t(locale, 'nav.external')}</span>}
             </a>
           </li>
         ))}
@@ -145,6 +148,7 @@ const links = [
                     data-dialog-open={link.dialog}
                   >
                     {link.label}
+                    {link.isExternal && <span class="sr-only"> {t(locale, 'nav.external')}</span>}
                   </a>
                 </li>
               ))}

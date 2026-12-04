@@ -11,6 +11,7 @@
  *   disolvente, imprimación, resina… (apps/tienda/catalog/commerce.json → related).
  * - Fase 2: datos de empresa para la barra de confianza (config/company.php → ZEMENT_COMPANY)
  *   y grupos profesionales Aplicador y Distribuidor con precio sin IVA (ver ZEMENT_PRO_GROUPS).
+ * - Presupuestos de la calculadora: tabla zm_zement_quote y pestaña Pedidos → Presupuestos.
  *
  * Antes: python3 apps/tienda/catalog/scripts/build_commerce.py (lo hace pnpm tienda:commerce).
  * Uso: pnpm tienda:commerce   (ZEMENT_WEB_URL=https://… para otra dirección de la web)
@@ -148,6 +149,22 @@ foreach (ZEMENT_PRO_GROUPS as $esName => $names) {
 
     echo ($id ? '= ' : '+ ') . "grupo {$esName} (id {$groupId}, precio sin IVA)\n";
 }
+
+// Presupuestos de la calculadora (ZementQuote): tabla y pestaña Pedidos → Presupuestos.
+require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementQuote.php';
+ZementQuote::ensureTable();
+$tabId = (int) Tab::getIdFromClassName('AdminZementQuotes');
+$tab = new Tab($tabId ?: null);
+$tab->class_name = 'AdminZementQuotes';
+$tab->module = 'zementcommerce';
+$tab->id_parent = (int) Tab::getIdFromClassName('AdminParentOrders');
+$tab->active = true;
+$tabNames = ZementQuoteStrings::adminTab();
+foreach (Language::getLanguages(false) as $language) {
+    $tab->name[(int) $language['id_lang']] = $tabNames[$language['iso_code']] ?? $tabNames['en'];
+}
+$tab->save();
+echo ($tabId ? '= ' : '+ ') . "pestaña Pedidos → Presupuestos\n";
 
 Tools::clearSf2Cache();
 Tools::clearSmartyCache();

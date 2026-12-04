@@ -1,0 +1,1002 @@
+/**
+ * Interfaz de «Calcula tu proyecto»: zonas (formulario por zona con su secuencia de sistema) y
+ * lista de compra con envases, agua de obra, importe, partidas pendientes y «Añadir todo al
+ * carrito». El cálculo está en planner-calc.js; datos y textos en #zm-planner-data. El
+ * proyecto se guarda en este navegador (localStorage) para no perderlo al recargar.
+ */
+(() => {
+  const root = document.querySelector('[data-zm-planner]');
+  const source = document.getElementById('zm-planner-data');
+  const calc = window.ZementPlannerCalc;
+
+  if (!root || !source || !calc) {
+    return;
+  }
+
+  const config = JSON.parse(source.textContent);
+  const { rules, products, strings: S } = config;
+  const STORAGE = 'zm-planner-v1';
+  const ZONE_TYPES = ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'pool'];
+  const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
+  const DECORS = ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'];
+  const GLOSS = ['Matt', 'Satin', 'Gloss'];
+  const number = new Intl.NumberFormat(config.locale, { maximumFractionDigits: 2 });
+  const money = new Intl.NumberFormat(config.locale, {
+    style: 'currency',
+    currency: config.currency,
+  });
+  const list = root.querySelector('[data-zm-zones]');
+  const addButton = root.querySelector('[data-zm-add]');
+  const result = root.querySelector('[data-zm-result]');
+  const resultBody = root.querySelector('[data-zm-result-body]');
+
+  const esc = (value) =>
+    String(value ?? '').replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    );
+  const fmt = (value) => number.format(value);
+  const unitLabel = (unit) => (unit === 'm2' ? 'm²' : unit);
+  // Texto con espacios entre piezas: el minificador de la tienda (CCC) quita el espacio entre
+  // dos expresiones de una plantilla anidada, así que se une con join.
+  const words = (...parts) => parts.filter((part) => part !== '').join(' ');
+  const nameOf = (key) => products[key]?.name ?? key;
+  const t = (key, ...values) =>
+    values.reduce((text, value) => text.replace('%s', value), S[key] ?? key);
+  const coatsText = (count) => (Number(count) === 1 ? S.coatsOne : t('coatsN', count));
+
+  let nextId = 1;
+  const newZone = (type = 'floor') => ({
+    id: nextId++,
+    type,
+    area: '',
+    support: 'mineral',
+    reinforce: null,
+    mesh: '160',
+    extraLayer: false,
+    finish: null,
+    decor: 'none',
+    decorColor: null,
+    method: null,
+    coats: null,
+    gloss: 'Matt',
+    facadeProtection: 'repel',
+    repelCoats: 1,
+    poolSystem: 'h1',
+    h2Layers: rules.pool.h2.layers,
+    h2Mm: rules.pool.h2.thickness,
+    h2Mesh: 'none',
+    poolVarnish: false,
+    seqOpen: false,
+  });
+
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE) ?? 'null');
+      if (saved && Array.isArray(saved.zones) && saved.zones.length > 0) {
+        const zones = saved.zones.map((zone) => ({ ...newZone(), ...zone, id: nextId++ }));
+        return {
+          zones,
+          margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
+        };
+      }
+    } catch {
+      // Proyecto guardado ilegible: se empieza de cero.
+    }
+
+    return { zones: [newZone()], margin: rules.margin.default };
+  };
+
+  const state = load();
+
+  const save = () => {
+    try {
+      localStorage.setItem(STORAGE, JSON.stringify({ zones: state.zones, margin: state.margin }));
+    } catch {
+      // Sin almacenamiento (modo privado): el cálculo funciona igual.
+    }
+  };
+
+  // Creador de presupuestos: tipo, datos del cliente o del profesional y mano de obra por zona
+  // (por posición). Se guarda aparte para reutilizar los datos del profesional en otro proyecto.
+  const QUOTE_STORAGE = 'zm-planner-quote-v1';
+  const quoteDefaults = () => {
+    const customer = config.quote?.customer;
+    return {
+      open: false,
+      mode: customer?.pro ? 'pro' : 'shop',
+      name: customer?.name ?? '',
+      email: customer?.email ?? '',
+      company: customer?.company ?? '',
+      taxId: customer?.taxId ?? '',
+      contact: customer?.email ?? '',
+      client: '',
+      site: '',
+      markup: 0,
+      vat: 21,
+      labour: [],
+    };
+  };
+  const quote = (() => {
+    try {
+      return { ...quoteDefaults(), ...JSON.parse(localStorage.getItem(QUOTE_STORAGE) ?? '{}') };
+    } catch {
+      return quoteDefaults();
+    }
+  })();
+  const saveQuote = () => {
+    try {
+      localStorage.setItem(QUOTE_STORAGE, JSON.stringify(quote));
+    } catch {
+      // Sin almacenamiento: el formulario funciona igual.
+    }
+  };
+
+  /** Zona con los valores por defecto de su tipo (acabado, método de barniz, manos, refuerzo). */
+  const resolved = (zone) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    if (type.pool) {
+      return { ...zone, area: Number(zone.area) || 0 };
+    }
+    const available = type.finishes.filter((key) => products[key]);
+    const finish = available.includes(zone.finish)
+      ? zone.finish
+      : available.includes(type.finish)
+        ? type.finish
+        : (available[0] ?? type.finish);
+    const method = rules.protection.aqua.methods[zone.method]
+      ? zone.method
+      : (type.method ?? 'squeegee');
+    const methodRules = rules.protection.aqua.methods[method];
+    const coats = methodRules.coats.includes(Number(zone.coats))
+      ? Number(zone.coats)
+      : methodRules.default;
+
+    return {
+      ...zone,
+      area: Number(zone.area) || 0,
+      finish,
+      method,
+      coats,
+      reinforce: zone.reinforce ?? type.reinforce,
+      repelCoats: Number(zone.repelCoats) || 1,
+      h2Layers: Number(zone.h2Layers) || rules.pool.h2.layers,
+      h2Mm: Number(zone.h2Mm) || rules.pool.h2.thickness,
+    };
+  };
+
+  const variantsOf = (key) => [
+    ...new Set((products[key]?.packs ?? []).map((pack) => pack.variant).filter(Boolean)),
+  ];
+
+  const WIDE = new Set(['support', 'reinforce', 'poolSystem']);
+
+  const select = (name, label, options, value, hint = '') => `
+    <label class="zm-pz__field${WIDE.has(name) ? ' zm-pz__field--wide' : ''}">
+      <span class="zm-pz__label">${esc(label)}</span>
+      <select class="form-select" name="${name}">
+        ${options.map(([v, text]) => `<option value="${esc(v)}"${String(v) === String(value) ? ' selected' : ''}>${esc(text)}</option>`).join('')}
+      </select>
+      ${hint ? `<span class="zm-pz__hint">${esc(hint)}</span>` : ''}
+    </label>`;
+
+  const numberField = (name, label, value, attrs) => `
+    <label class="zm-pz__field">
+      <span class="zm-pz__label">${esc(label)}</span>
+      <input class="form-control" type="number" inputmode="decimal" name="${name}" value="${esc(value)}" ${attrs}>
+    </label>`;
+
+  const checkbox = (name, label, checked) => `
+    <label class="zm-pz__check">
+      <input class="form-check-input" type="checkbox" name="${name}"${checked ? ' checked' : ''}>
+      <span>${esc(label)}</span>
+    </label>`;
+
+  const finishLabel = (key) => {
+    const basis = rules.layers[key]?.basis;
+    return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
+  };
+
+  const surfaceFields = (zone, type) => {
+    const fields = [
+      select(
+        'support',
+        S.support,
+        SUPPORTS.map((s) => [s, S[`support_${s}`]]),
+        zone.support,
+        S[`supportHint_${zone.support}`],
+      ),
+    ];
+
+    if (zone.support === 'weak') {
+      fields.push(
+        select(
+          'reinforce',
+          S.reinforce,
+          [
+            ['prime2k', t('reinforcePrime2k', nameOf(rules.prep.prime2k.product))],
+            [
+              'repair',
+              t(
+                'reinforceRepair',
+                nameOf(rules.prep.repair.product),
+                nameOf(rules.prep.repair.resin.product),
+              ),
+            ],
+          ],
+          zone.reinforce,
+        ),
+        select(
+          'mesh',
+          S.mesh,
+          [
+            ['160', t('mesh160', nameOf(rules.prep.mesh.products['160']))],
+            ['80', t('mesh80', nameOf(rules.prep.mesh.products['80']))],
+            ['160x2', S.mesh160x2],
+          ],
+          zone.mesh,
+        ),
+        checkbox(
+          'extraLayer',
+          t('extraLayer', nameOf(rules.prep.coverMesh.product)),
+          zone.extraLayer,
+        ),
+      );
+    }
+
+    fields.push(
+      select(
+        'finish',
+        S.finish,
+        type.finishes.filter((key) => products[key]).map((key) => [key, finishLabel(key)]),
+        zone.finish,
+      ),
+    );
+
+    if (type.decor) {
+      const allowed = DECORS.filter(
+        (key) =>
+          key === 'none' ||
+          (products[key] &&
+            (key !== 'metallic-direkt' || rules.decor[key].over.includes(zone.finish))),
+      );
+      const decor = allowed.includes(zone.decor) ? zone.decor : 'none';
+      fields.push(
+        select(
+          'decor',
+          S.decor,
+          allowed.map((key) => [key, key === 'none' ? S.decorNone : nameOf(key)]),
+          decor,
+          decor === 'none' ? '' : S[`decorHint_${decor}`],
+        ),
+      );
+      if (decor !== 'none') {
+        const colors = variantsOf(decor);
+        if (colors.length > 0) {
+          fields.push(
+            select(
+              'decorColor',
+              S.color,
+              colors.map((c) => [c, c]),
+              zone.decorColor ?? colors[0],
+            ),
+          );
+        }
+      }
+    }
+
+    if (type.facade) {
+      fields.push(
+        select(
+          'facadeProtection',
+          S.protection,
+          [
+            ['repel', nameOf(rules.protection.repel.product)],
+            ['seal', nameOf(rules.protection.sealPore.product)],
+          ],
+          zone.facadeProtection,
+        ),
+      );
+      if (zone.facadeProtection !== 'seal') {
+        fields.push(
+          select(
+            'repelCoats',
+            S.coats,
+            rules.protection.repel.coats.map((c) => [c, coatsText(c)]),
+            zone.repelCoats,
+          ),
+        );
+      }
+    } else if (!(
+      zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish)
+    )) {
+      const methods = rules.protection.aqua.methods;
+      const aquaVariants = variantsOf(rules.protection.aqua.product);
+      fields.push(
+        select(
+          'method',
+          t('varnishMethod', nameOf(rules.protection.aqua.product)),
+          Object.keys(methods).map((m) => [m, S[`method_${m}`]]),
+          zone.method,
+          S[`methodHint_${zone.method}`],
+        ),
+        select(
+          'coats',
+          S.coats,
+          methods[zone.method].coats.map((c) => [c, coatsText(c)]),
+          zone.coats,
+        ),
+      );
+      if (aquaVariants.length > 0) {
+        fields.push(
+          select(
+            'gloss',
+            S.gloss,
+            GLOSS.filter((g) => aquaVariants.includes(g)).map((g) => [g, S[`gloss_${g}`] ?? g]),
+            zone.gloss,
+          ),
+        );
+      }
+    }
+
+    return fields.join('');
+  };
+
+  const poolFields = (zone) => {
+    const fields = [
+      select(
+        'poolSystem',
+        S.poolSystem,
+        [
+          ['h1', S.pool_h1],
+          ['h2', t('pool_h2', nameOf(rules.pool.h2.product))],
+        ],
+        zone.poolSystem,
+      ),
+    ];
+
+    if (zone.poolSystem === 'h2') {
+      fields.push(
+        numberField('h2Layers', S.h2Layers, zone.h2Layers, 'min="1" max="4" step="1"'),
+        numberField('h2Mm', S.h2Mm, zone.h2Mm, 'min="1" max="10" step="0.5"'),
+        select(
+          'h2Mesh',
+          S.h2Mesh,
+          ['none', 'first', 'second', 'both'].map((m) => [m, S[`h2Mesh_${m}`]]),
+          zone.h2Mesh,
+        ),
+      );
+      if (zone.h2Mesh !== 'none') {
+        fields.push(
+          select(
+            'mesh',
+            S.mesh,
+            [
+              ['160', t('mesh160', nameOf(rules.prep.mesh.products['160']))],
+              ['80', t('mesh80', nameOf(rules.prep.mesh.products['80']))],
+            ],
+            zone.mesh === '80' ? '80' : '160',
+          ),
+        );
+      }
+      fields.push(
+        checkbox(
+          'poolVarnish',
+          t('poolVarnish', nameOf(rules.protection.pool.product)),
+          zone.poolVarnish,
+        ),
+      );
+    }
+
+    return fields.join('');
+  };
+
+  const stepsHtml = (plan) => {
+    const rows = plan.lines.map((item) => {
+      const qty =
+        item.qty[0] === item.qty[1] ? fmt(item.qty[1]) : `${fmt(item.qty[0])}–${fmt(item.qty[1])}`;
+      const coats = item.unit === 'm2' ? '' : coatsText(item.coats);
+      const variant = item.variant ? ' ' + item.variant : '';
+
+      return `<li class="zm-pz__step"><span class="zm-pz__step-text"><span class="zm-pz__step-code">${esc(S[`step_${item.step}`])}</span>
+        <span class="zm-pz__step-name">${esc(nameOf(item.key) + variant)}</span>
+        ${coats ? `<span class="zm-pz__step-coats">${esc(coats)}</span>` : ''}</span>
+        <span class="zm-pz__step-qty">${esc(words(qty, unitLabel(item.unit)))}</span></li>`;
+    });
+    const pending = plan.pending.map(
+      (
+        item,
+      ) => `<li class="zm-pz__step zm-pz__step--pending"><span class="zm-pz__step-text"><span class="zm-pz__step-code">${esc(S.step_protect)}</span>
+      <span class="zm-pz__step-name">${esc(S[`pending_${item.id}`])}</span></span><span class="zm-pz__step-qty">${esc(S.pendingShort)}</span></li>`,
+    );
+
+    return `<ol class="zm-pz__steps">${rows.concat(pending).join('')}</ol>`;
+  };
+
+  const notesHtml = (plan) =>
+    plan.notes.length === 0
+      ? ''
+      : `<ul class="zm-pz__notes">${plan.notes.map((note) => `<li class="zm-pz__note${note === 'noteReview' ? ' zm-pz__note--warn' : ''}">${esc(S[note])}</li>`).join('')}</ul>`;
+
+  const areaText = (zone) => (zone.area > 0 ? words(fmt(zone.area), 'm²') : '');
+
+  // Secuencia plegable (cerrada de entrada): el estado se guarda en la zona para que no se cierre
+  // al recalcular mientras se escribe.
+  const CHEVRON =
+    '<svg class="zm-pz__chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  const seqHtml = (zone, plan) => {
+    const count = plan.lines.length + plan.pending.length;
+
+    return `<details class="zm-pz__details" data-zm-seq${zone.seqOpen ? ' open' : ''}>
+      <summary class="zm-pz__summary"><span class="zm-pz__seq-title">${esc(S.sequence)}</span>
+        <span class="zm-pz__seq-count">${esc(t('stepsCount', count))}</span>${CHEVRON}</summary>
+      ${stepsHtml(plan)}
+    </details>`;
+  };
+
+  const zoneHtml = (zone, index) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    const plan = calc.zonePlan(rules, zone);
+    const removable = state.zones.length > 1;
+
+    return `<li class="zm-pz${removable ? ' zm-pz--removable' : ''}" data-zone="${zone.id}">
+      <fieldset class="zm-pz__box">
+        <legend class="zm-pz__legend">
+          <span class="visually-hidden">${esc(t('zoneN', index + 1))}</span>
+          <span class="zm-pz__num" aria-hidden="true">${index + 1}</span>
+          <span class="zm-pz__kind">${esc(S[`zone_${zone.type}`])}</span>
+          <span class="zm-pz__area" data-zm-area>${esc(areaText(zone))}</span>
+        </legend>
+        ${removable ? `<button type="button" class="zm-pz__remove" data-zm-remove>${esc(S.removeZone)}</button>` : ''}
+        <div class="zm-pz__grid">
+          ${select(
+            'type',
+            S.zoneType,
+            ZONE_TYPES.map((z) => [z, S[`zone_${z}`]]),
+            zone.type,
+          )}
+          ${numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required')}
+          ${type.pool ? poolFields(zone) : surfaceFields(zone, type)}
+        </div>
+        <div class="zm-pz__seq">
+          ${zone.area > 0 ? seqHtml(zone, plan) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
+          ${notesHtml(plan)}
+        </div>
+      </fieldset>
+    </li>`;
+  };
+
+  const packText = (row) =>
+    row.purchase.items.map((item) => words(String(item.count), '×', item.pack.label)).join(' + ');
+
+  const waterText = (row) => {
+    const [min, max] = row.waterQty;
+    if (max <= 0) {
+      return '';
+    }
+    const range = Math.abs(max - min) < 0.005 ? fmt(max) : `${fmt(min)}–${fmt(max)}`;
+    if (row.dilution) {
+      return t('waterDilution', range);
+    }
+    if (row.split) {
+      return t('waterAqua', range);
+    }
+
+    return t('waterMix', range);
+  };
+
+  const resultRowHtml = (row) => {
+    const product = row.product;
+    const unit = unitLabel(row.packUnit);
+    const need =
+      Math.abs(row.need[1] - row.need[0]) < 0.005
+        ? words(fmt(row.need[1]), unit)
+        : t('needRange', words(`${fmt(row.need[0])}–${fmt(row.need[1])}`, unit));
+    const variant = row.variant ? ' · ' + (S[`gloss_${row.variant}`] ?? row.variant) : '';
+    const image = product?.image
+      ? `<img src="${esc(product.image)}" alt="" width="64" height="64" loading="lazy">`
+      : '';
+    const details = [];
+
+    if (!product) {
+      details.push(`<span class="zm-pr__warn">${esc(S.unavailable)}</span>`);
+    } else if (row.purchase.items.length > 0) {
+      details.push(`<span class="zm-pr__packs">${esc(packText(row))}</span>`);
+      if (row.leftover >= 0.01) {
+        details.push(`<span>${esc(t('leftover', words(fmt(row.leftover), unit)))}</span>`);
+      }
+    }
+    const water = waterText(row);
+    if (water) {
+      details.push(`<span>${esc(water)}</span>`);
+    }
+    if (row.split && row.need[1] > 0) {
+      details.push(
+        `<span>${esc(t('aquaSplit', fmt(row.need[1] * 0.75), fmt(row.need[1] * 0.25)))}</span>`,
+      );
+    }
+    if (row.derived) {
+      details.push(`<span>${esc(S.sandRule)}</span>`);
+    }
+    const price =
+      product?.orderable && row.purchase.cost > 0
+        ? money.format(row.purchase.cost)
+        : product
+          ? S.quoteOnly
+          : '';
+
+    return `<li class="zm-pr">
+      <span class="zm-pr__media">${image}</span>
+      <span class="zm-pr__text">
+        ${product ? `<a class="zm-pr__name" href="${esc(product.url)}">${esc(product.name + variant)}</a>` : `<span class="zm-pr__name">${esc(nameOf(row.key) + variant)}</span>`}
+        <span class="zm-pr__need">${esc(t('need', need))}</span>
+        ${details.map((d) => `<span class="zm-pr__detail">${d}</span>`).join('')}
+      </span>
+      <span class="zm-pr__price">${esc(price)}</span>
+    </li>`;
+  };
+
+  const quoteUrl = (rows) => {
+    const lines = [
+      S.quoteTitle,
+      ...rows.map(
+        (row) =>
+          `${words(nameOf(row.key), row.variant ?? '')}: ${packText(row) || words(fmt(row.need[1]), unitLabel(row.packUnit))}`,
+      ),
+    ];
+    return `${config.contactUrl}${config.contactUrl.includes('?') ? '&' : '?'}message=${encodeURIComponent(lines.join(' | '))}`;
+  };
+
+  const quoteField = (name, label, value, attrs = 'type="text"', hint = '') => `
+    <label class="zm-pz__field">
+      <span class="zm-pz__label">${esc(label)}</span>
+      <input class="form-control" name="${name}" value="${esc(value)}" ${attrs} data-zm-q>
+      ${hint ? `<span class="zm-pz__hint">${esc(hint)}</span>` : ''}
+    </label>`;
+
+  const zoneLabel = (zone) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    return type.pool
+      ? S[`zone_${zone.type}`]
+      : words(S[`zone_${zone.type}`], '·', nameOf(zone.finish));
+  };
+
+  const quoteHtml = () => {
+    if (!config.quote) {
+      return '';
+    }
+    const isPro = quote.mode === 'pro';
+    const zones = state.zones.map(resolved);
+    const modes = ['shop', 'pro']
+      .map(
+        (mode) => `<label class="zm-quote__mode">
+          <input class="form-check-input" type="radio" name="mode" value="${mode}"${quote.mode === mode ? ' checked' : ''} data-zm-q>
+          <span><strong>${esc(S[`quoteMode_${mode}`])}</strong>
+          <span class="zm-pz__hint">${esc(mode === 'shop' ? t('quoteModeHint_shop', config.quote.validDays) : S.quoteModeHint_pro)}</span></span>
+        </label>`,
+      )
+      .join('');
+    const fields = isPro
+      ? [
+          quoteField(
+            'company',
+            S.proCompany,
+            quote.company,
+            'type="text" maxlength="120" autocomplete="organization"',
+          ),
+          quoteField('taxId', S.proTaxId, quote.taxId, 'type="text" maxlength="40"'),
+          quoteField('contact', S.proContact, quote.contact, 'type="text" maxlength="120"'),
+          quoteField('client', S.proClient, quote.client, 'type="text" maxlength="120"'),
+          quoteField('site', S.proSite, quote.site, 'type="text" maxlength="200"'),
+          quoteField(
+            'markup',
+            S.proMarkup,
+            quote.markup,
+            'type="number" inputmode="decimal" min="0" max="500" step="1"',
+          ),
+          quoteField(
+            'vat',
+            S.proVat,
+            quote.vat,
+            'type="number" inputmode="decimal" min="0" max="50" step="1"',
+          ),
+          `<fieldset class="zm-quote__labour"><legend class="zm-pz__label">${esc(S.proLabour)}</legend>
+            ${zones
+              .map((zone, i) =>
+                zone.area > 0
+                  ? quoteField(
+                      `labour-${i}`,
+                      t('proLabourZone', i + 1, zoneLabel(zone), fmt(zone.area)),
+                      quote.labour[i] ?? '',
+                      'type="number" inputmode="decimal" min="0" step="0.5"',
+                    )
+                  : '',
+              )
+              .join('')}
+          </fieldset>`,
+          quoteField(
+            'email',
+            S.quoteEmail,
+            quote.email,
+            'type="email" maxlength="255" autocomplete="email"',
+            S.quoteEmailHint,
+          ),
+        ]
+      : [
+          quoteField(
+            'name',
+            S.quoteName,
+            quote.name,
+            'type="text" maxlength="120" autocomplete="name"',
+          ),
+          quoteField(
+            'email',
+            S.quoteEmail,
+            quote.email,
+            'type="email" maxlength="255" autocomplete="email"',
+            S.quoteEmailHint,
+          ),
+        ];
+
+    return `<details class="zm-quote" data-zm-quote${quote.open ? ' open' : ''}>
+      <summary class="btn btn-outline-primary zm-quote__toggle">${esc(S.quoteBuild)}</summary>
+      <div class="zm-quote__body">
+        <fieldset class="zm-quote__modes"><legend class="zm-pz__label">${esc(S.quoteMode)}</legend>${modes}</fieldset>
+        <div class="zm-quote__fields">${fields.join('')}</div>
+        <div class="zm-quote__actions">
+          <button type="button" class="btn btn-primary" data-zm-quote-go="download">${esc(S.quoteDownload)}</button>
+          <button type="button" class="btn btn-outline-primary" data-zm-quote-go="send">${esc(S.quoteSend)}</button>
+        </div>
+        <p class="zm-quote__status" role="status" data-zm-quote-status></p>
+      </div>
+    </details>`;
+  };
+
+  let current = [];
+
+  const renderResult = (plans) => {
+    const zones = state.zones.map(resolved);
+    const total = zones.reduce((sum, zone) => sum + zone.area, 0);
+    result.hidden = false;
+
+    if (total <= 0) {
+      resultBody.innerHTML = `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`;
+      current = [];
+      return;
+    }
+
+    const rows = calc.shoppingList(rules, products, plans, state.margin);
+    current = rows;
+    const cost = rows.reduce(
+      (sum, row) => sum + (row.product?.orderable ? row.purchase.cost : 0),
+      0,
+    );
+    const orderable = rows.some((row) => row.product?.orderable && row.purchase.items.length > 0);
+    const hasQuote = rows.some((row) => !row.product || !row.product.orderable);
+    const pending = [
+      ...new Map(plans.flatMap((plan) => plan.pending).map((item) => [item.id, item])).values(),
+    ];
+    const review = plans.some((plan) => plan.review);
+
+    resultBody.innerHTML = `
+      <label class="zm-pz__field zm-planner__margin">
+        <span class="zm-pz__label">${esc(S.margin)}</span>
+        <input class="form-control" type="number" inputmode="decimal" name="margin" min="0" max="${rules.margin.max}" step="1" value="${esc(state.margin)}" data-zm-margin>
+        <span class="zm-pz__hint">${esc(S.marginHint)}</span>
+      </label>
+      <p class="zm-planner__summary">${esc(t('summary', fmt(total), state.zones.length))}</p>
+      <ul class="zm-planner__rows">${rows.map(resultRowHtml).join('')}</ul>
+      ${
+        cost > 0
+          ? `<p class="zm-planner__total"><span>${esc(S.total)}</span> <strong>${esc(money.format(cost))}</strong></p>
+        <p class="zm-pz__hint">${esc(words(config.taxLabel === 'incl' ? S.taxIncl : S.taxExcl, S.discountsInCart))}</p>`
+          : ''
+      }
+      ${review ? `<p class="zm-pz__note zm-pz__note--warn">${esc(S.reviewResult)}</p>` : ''}
+      ${
+        pending.length > 0 || config.colorUrl
+          ? `<h3 class="zm-planner__subtitle">${esc(S.pendingTitle)}</h3><ul class="zm-pz__notes">
+        ${pending.map((item) => `<li class="zm-pz__note">${esc(S[`pendingText_${item.id}`])}</li>`).join('')}
+        ${config.colorUrl ? `<li class="zm-pz__note">${esc(S.colorNote)}&nbsp;<a href="${esc(config.colorUrl)}">${esc(nameOf('zement-color-lab'))}</a></li>` : ''}
+      </ul>`
+          : ''
+      }
+      <div class="zm-planner__actions">
+        ${orderable ? `<button type="button" class="btn btn-primary" data-zm-cart>${esc(S.addAll)}</button>` : ''}
+        ${quoteHtml()}
+        ${hasQuote || review || pending.length > 0 ? `<a class="btn btn-link zm-planner__print" href="${esc(quoteUrl(rows))}">${esc(S.quoteContact)}</a>` : ''}
+        <button type="button" class="btn btn-link zm-planner__print" data-zm-print>${esc(S.print)}</button>
+      </div>
+      <p class="zm-planner__status" role="status" data-zm-status></p>`;
+  };
+
+  const render = () => {
+    const plans = state.zones.map((zone) => calc.zonePlan(rules, resolved(zone)));
+    list.innerHTML = state.zones.map((zone, i) => zoneHtml(resolved(zone), i)).join('');
+    addButton.hidden = false;
+    renderResult(plans);
+    save();
+  };
+
+  /** Solo números (m², margen): se recalcula sin rehacer el campo, para no perder el foco. */
+  const refresh = () => {
+    const plans = state.zones.map((zone) => calc.zonePlan(rules, resolved(zone)));
+    state.zones.forEach((zone, i) => {
+      const item = list.querySelector(`[data-zone="${zone.id}"]`);
+      const box = item?.querySelector('.zm-pz__box');
+      if (!box) {
+        return;
+      }
+      const fresh = document.createElement('div');
+      fresh.innerHTML = zoneHtml(resolved(zone), i);
+      box.querySelector(':scope > .zm-pz__seq').replaceWith(fresh.querySelector('.zm-pz__seq'));
+      box.querySelector('[data-zm-area]').textContent = areaText(resolved(zone));
+    });
+    const focused = document.activeElement?.matches('[data-zm-margin]');
+    renderResult(plans);
+    if (focused) {
+      const margin = resultBody.querySelector('[data-zm-margin]');
+      margin.focus();
+      margin.setSelectionRange?.(margin.value.length, margin.value.length);
+    }
+    save();
+  };
+
+  const zoneOf = (target) =>
+    state.zones.find((zone) => String(zone.id) === target.closest('[data-zone]')?.dataset.zone);
+
+  const valueOf = (input) => {
+    if (input.type === 'checkbox') {
+      return input.checked;
+    }
+    return ['coats', 'repelCoats'].includes(input.name) ? Number(input.value) : input.value;
+  };
+
+  list.addEventListener('input', (event) => {
+    const zone = zoneOf(event.target);
+    if (zone && event.target.type === 'number') {
+      zone[event.target.name] = event.target.value;
+      refresh();
+    }
+  });
+
+  list.addEventListener('change', (event) => {
+    const zone = zoneOf(event.target);
+    if (!zone || event.target.type === 'number') {
+      return;
+    }
+    const { name } = event.target;
+    zone[name] = valueOf(event.target);
+    if (name === 'type') {
+      Object.assign(zone, {
+        finish: null,
+        method: null,
+        coats: null,
+        reinforce: null,
+        decor: 'none',
+      });
+    }
+    if (name === 'method') {
+      zone.coats = null;
+    }
+    if (name === 'decor') {
+      zone.decorColor = null;
+    }
+    render();
+    list.querySelector(`[data-zone="${zone.id}"] [name="${name}"]`)?.focus();
+  });
+
+  // «toggle» no burbujea: se escucha en captura.
+  list.addEventListener(
+    'toggle',
+    (event) => {
+      const zone = event.target.matches?.('[data-zm-seq]') ? zoneOf(event.target) : null;
+      if (zone) {
+        zone.seqOpen = event.target.open;
+        save();
+      }
+    },
+    true,
+  );
+
+  list.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-zm-remove]')) {
+      return;
+    }
+    const zone = zoneOf(event.target);
+    state.zones = state.zones.filter((z) => z !== zone);
+    render();
+    addButton.focus();
+  });
+
+  addButton.addEventListener('click', () => {
+    const zone = newZone(state.zones.at(-1)?.type === 'bath-wall' ? 'bath-floor' : 'wall');
+    state.zones.push(zone);
+    render();
+    list.querySelector(`[data-zone="${zone.id}"] [name="area"]`)?.focus();
+  });
+
+  resultBody.addEventListener('input', (event) => {
+    if (event.target.matches('[data-zm-margin]')) {
+      const value = Number(event.target.value);
+      state.margin = Number.isFinite(value) ? Math.min(rules.margin.max, Math.max(0, value)) : 0;
+      refresh();
+    }
+  });
+
+  const addAllToCart = async (button) => {
+    const status = resultBody.querySelector('[data-zm-status]');
+    const token = window.prestashop?.static_token ?? '';
+    const items = current.flatMap((row) =>
+      row.product?.orderable
+        ? row.purchase.items.map((item) => ({ product: row.product, item }))
+        : [],
+    );
+    button.disabled = true;
+    status.textContent = S.adding;
+
+    try {
+      for (const { product, item } of items) {
+        const body = new URLSearchParams({
+          token,
+          id_product: String(product.id),
+          id_product_attribute: String(item.pack.id),
+          qty: String(Math.max(item.count, product.minimal)),
+          add: '1',
+          action: 'update',
+          ajax: '1',
+        });
+        const response = await fetch(config.cartUrl, {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+          body,
+        });
+        const data = await response.json();
+        if (!response.ok || data.hasError) {
+          throw new Error((data.errors ?? []).join(' ') || response.statusText);
+        }
+      }
+      window.location.href = config.cartShowUrl;
+    } catch (error) {
+      status.textContent = words(S.cartError, error.message);
+      button.disabled = false;
+    }
+  };
+
+  const quotePayload = (send) => {
+    const zones = state.zones.map(resolved);
+    const plans = zones.map((zone) => calc.zonePlan(rules, zone));
+    const pending = [...new Set(plans.flatMap((plan) => plan.pending).map((item) => item.id))];
+
+    return {
+      token: window.prestashop?.static_token ?? '',
+      mode: quote.mode,
+      name: quote.name,
+      email: quote.email.trim(),
+      send,
+      margin: state.margin,
+      lines: current.flatMap((row) =>
+        row.product
+          ? row.purchase.items.map((item) => ({
+              product: row.product.id,
+              attribute: item.pack.id,
+              qty: Math.max(item.count, row.product.minimal),
+            }))
+          : [],
+      ),
+      zones: zones
+        .filter((zone) => zone.area > 0)
+        .map((zone) => ({ label: zoneLabel(zone), area: zone.area })),
+      pending: [
+        ...pending.map((id) => S[`pendingText_${id}`]),
+        ...(plans.some((plan) => plan.review) ? [S.reviewResult] : []),
+      ],
+      pro:
+        quote.mode === 'pro'
+          ? {
+              company: quote.company,
+              taxId: quote.taxId,
+              contact: quote.contact,
+              client: quote.client,
+              site: quote.site,
+              markup: Number(quote.markup) || 0,
+              vat: Number(quote.vat) || 0,
+              labour: zones.map((zone, i) => ({
+                label: zoneLabel(zone),
+                area: zone.area,
+                rate: Number(quote.labour[i]) || 0,
+              })),
+            }
+          : null,
+    };
+  };
+
+  const createQuote = async (kind) => {
+    const box = resultBody.querySelector('[data-zm-quote]');
+    const status = box.querySelector('[data-zm-quote-status]');
+    const buttons = box.querySelectorAll('[data-zm-quote-go]');
+    const send = kind === 'send';
+    if (send && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(quote.email.trim())) {
+      status.textContent = S.quoteEmailInvalid;
+      box.querySelector('[name="email"]')?.focus();
+      return;
+    }
+
+    buttons.forEach((button) => (button.disabled = true));
+    status.textContent = S.quoteWorking;
+    try {
+      const response = await fetch(config.quote.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(quotePayload(send)),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || S.quoteError);
+      }
+      const link = document.createElement('a');
+      link.href = data.downloadUrl;
+      link.download = `${data.reference}.pdf`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      const sent = send ? (data.emailed ? t('quoteSent', data.email) : S.quoteNotSent) : '';
+      status.innerHTML = `${esc(words(t('quoteReady', data.reference), sent))} <a href="${esc(data.pdfUrl)}" target="_blank" rel="noopener">${esc(S.quoteOpen)}</a>`;
+    } catch (error) {
+      status.textContent = error.message || S.quoteError;
+    } finally {
+      buttons.forEach((button) => (button.disabled = false));
+    }
+  };
+
+  resultBody.addEventListener('input', (event) => {
+    const input = event.target;
+    if (!input.matches('[data-zm-q]') || input.type === 'radio') {
+      return;
+    }
+    if (input.name.startsWith('labour-')) {
+      quote.labour[Number(input.name.slice(7))] = input.value;
+    } else {
+      quote[input.name] = input.value;
+    }
+    saveQuote();
+  });
+
+  resultBody.addEventListener('change', (event) => {
+    if (event.target.matches('[data-zm-q][name="mode"]')) {
+      quote.mode = event.target.value;
+      saveQuote();
+      const box = resultBody.querySelector('[data-zm-quote]');
+      box.outerHTML = quoteHtml();
+      resultBody.querySelector(`[data-zm-q][name="mode"][value="${quote.mode}"]`)?.focus();
+    }
+  });
+
+  resultBody.addEventListener(
+    'toggle',
+    (event) => {
+      if (event.target.matches?.('[data-zm-quote]')) {
+        quote.open = event.target.open;
+        saveQuote();
+      }
+    },
+    true,
+  );
+
+  resultBody.addEventListener('click', (event) => {
+    const cart = event.target.closest('[data-zm-cart]');
+    if (cart) {
+      addAllToCart(cart);
+    }
+    const go = event.target.closest('[data-zm-quote-go]');
+    if (go) {
+      createQuote(go.dataset.zmQuoteGo);
+    }
+    if (event.target.closest('[data-zm-print]')) {
+      window.print();
+    }
+  });
+
+  render();
+})();

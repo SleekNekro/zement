@@ -5,6 +5,7 @@ const it: Translation = {
     'nav.system': 'Sistemi',
     'nav.professionals': 'Professionisti',
     'nav.project': 'Il tuo progetto',
+    'nav.planner': 'Calcola il tuo progetto',
     'nav.contact': 'Contatti',
     'brand.tagline': 'Microcemento & Materiali',
     'a11y.skip': 'Vai al contenuto',

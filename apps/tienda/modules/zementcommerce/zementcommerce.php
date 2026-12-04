@@ -251,10 +251,25 @@ class ZementCommerce extends Module
         ZementBestDiscount::contextualValue($params);
     }
 
-    /** Enlaces estables: /z/p/<clave-de-producto> y /z/c/<clave-de-familia>. */
+    /**
+     * Enlaces estables: /z/p/<clave-de-producto> y /z/c/<clave-de-familia>. «Calcula tu
+     * proyecto» en /calculadora (controlador planner).
+     */
     public function hookModuleRoutes(): array
     {
         return [
+            'module-zementcommerce-planner' => [
+                'controller' => 'planner',
+                'rule' => 'calculadora',
+                'keywords' => [],
+                'params' => ['fc' => 'module', 'module' => $this->name],
+            ],
+            'module-zementcommerce-quote' => [
+                'controller' => 'quote',
+                'rule' => 'presupuesto',
+                'keywords' => [],
+                'params' => ['fc' => 'module', 'module' => $this->name],
+            ],
             'module-zementcommerce-go' => [
                 'controller' => 'go',
                 'rule' => 'z/{kind}/{key}',
@@ -424,9 +439,12 @@ class ZementCommerce extends Module
             return '';
         }
 
+        require_once __DIR__ . '/ZementPlannerStrings.php';
         $this->context->smarty->assign([
             'zementWebUrl' => $webUrl,
             'zementProfessionalsUrl' => $professionalsUrl,
+            'zementPlannerUrl' => $this->context->link->getModuleLink($this->name, 'planner'),
+            'zementPlannerLabel' => ZementPlannerStrings::forLanguage($this->context->language->iso_code)['title'],
             'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
         ]);
 
