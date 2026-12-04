@@ -431,21 +431,34 @@
   flex: none;
 }
 
-.zm-pz__why-list {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0.75rem 0 0;
+.zm-pz__why-panel {
+  margin-top: 0.75rem;
   padding: 1rem;
   border: var(--zm-hairline) solid var(--zm-color-line);
   background: var(--zm-color-white);
   color: var(--zm-color-ink);
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+.zm-pz__why-panel[hidden] {
+  display: none;
+}
+
+.zm-pz__why-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.zm-pz__why-list[hidden] {
-  display: none;
+.zm-pz__why-title {
+  margin: 1rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: var(--zm-hairline) solid var(--zm-color-line);
+  color: var(--zm-color-navy);
+  font-weight: var(--zm-weight-ui);
 }
 
 /* Lista de compra: caja de piedra, como el resumen del carrito ---------------------------- */

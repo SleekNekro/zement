@@ -401,8 +401,8 @@
       ? ''
       : `<ul class="zm-pz__notes">${plan.notes.map((note) => `<li class="zm-pz__note${note === 'noteReview' ? ' zm-pz__note--warn' : ''}">${esc(S[note])}</li>`).join('')}</ul>`;
 
-  // «¿Por qué este sistema?»: una razón por decisión (zona, soporte, acabado y protección), con
-  // las manos que fija el manual.
+  // «¿Por qué este sistema?»: una razón por decisión (zona, soporte, acabado y protección), al pie
+  // del manual y con las manos que fija.
   const whyReasons = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     if (type.pool) {
@@ -432,14 +432,49 @@
   const INFO =
     '<svg class="zm-pz__why-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="7.75" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8v5" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="5.5" r="1" fill="currentColor"/></svg>';
 
-  const whyHtml = (zone) => `<div class="zm-pz__why">
+  // «Y por qué no otros productos»: solo lo que dice el manual. Los acabados que no se ofrecen
+  // salen de las reglas de la zona (rules.zones[tipo].finishes).
+  const FINISHES = [...new Set(Object.values(rules.zones).flatMap((z) => z.finishes ?? []))];
+  const listFormat = new Intl.ListFormat(config.locale, { type: 'conjunction' });
+
+  const whyNotReasons = (zone) => {
+    const type = rules.zones[zone.type] ?? rules.zones.floor;
+    if (type.pool) {
+      // Piscina: el sistema ya dice lo que no lleva (sin imprimación ni tapaporos).
+      return [];
+    }
+    const reasons = [];
+    const excluded = FINISHES.filter((key) => products[key] && !type.finishes.includes(key));
+    const finishKey = `whyNotFinish_${zone.type === 'bath-wall' ? 'wall' : zone.type}`;
+    if (excluded.length > 0 && S[finishKey]) {
+      reasons.push(t(finishKey, listFormat.format(excluded.map(nameOf))));
+    }
+    if (type.facade) {
+      reasons.push(t('whyNot_facadeVarnish', nameOf(rules.protection.aqua.product)));
+    } else if (!isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis !== 'powder') {
+      reasons.push(S.whyNot_seal);
+    }
+    if (products['basis-direkt-1k'] || products['basis-direkt-2k']) {
+      reasons.push(S.whyNot_pasteBase);
+    }
+
+    return reasons.filter(Boolean);
+  };
+
+  const reasonList = (reasons) =>
+    `<ul class="zm-pz__why-list">${reasons.map((reason) => `<li>${esc(reason)}</li>`).join('')}</ul>`;
+
+  const whyHtml = (zone) => {
+    const not = whyNotReasons(zone);
+
+    return `<div class="zm-pz__why">
       <button type="button" class="zm-pz__why-toggle" data-zm-why aria-expanded="${zone.whyOpen ? 'true' : 'false'}" aria-controls="zm-why-${zone.id}">${INFO}<span>${esc(S.whyButton)}</span></button>
-      <ul class="zm-pz__why-list" id="zm-why-${zone.id}"${zone.whyOpen ? '' : ' hidden'}>
-        ${whyReasons(zone)
-          .map((reason) => `<li>${esc(reason)}</li>`)
-          .join('')}
-      </ul>
+      <div class="zm-pz__why-panel" id="zm-why-${zone.id}"${zone.whyOpen ? '' : ' hidden'}>
+        ${reasonList(whyReasons(zone))}
+        ${not.length > 0 ? `<p class="zm-pz__why-title">${esc(S.whyNotTitle)}</p>${reasonList(not)}` : ''}
+      </div>
     </div>`;
+  };
 
   const areaText = (zone) => (zone.area > 0 ? words(fmt(zone.area), 'm²') : '');
 
