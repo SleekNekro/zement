@@ -67,6 +67,14 @@ pnpm dev                                          # web Astro en http://localhos
 - Datos de contacto visibles (correo, teléfono, WhatsApp, horario, plazos): `apps/web/src/data/company.ts`.
 - En `pnpm dev` no hay PHP: el formulario muestra el aviso de «no disponible». Para probar el endpoint se puede usar el PHP del contenedor de la tienda.
 
+## Foto del soporte en la calculadora
+
+- En «Calcula tu proyecto» el cliente puede subir una foto del soporte: Claude (API de Anthropic) propone el tipo de soporte y avisa si ve humedad o fisuras; el cliente lo confirma. La foto no se guarda.
+- Necesita el SDK de Claude en el módulo (no se sube a Git): `docker run --rm -v "$PWD/apps/tienda/modules/zementcommerce":/app -w /app composer:2 install --no-dev`. Al publicar la tienda, subir también `vendor/` del módulo.
+- La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto.
+- Límites: 8 fotos por visitante y hora y 300 al día en total (`ZementSupportPhoto.php`).
+- Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir una respuesta simulada.
+
 ## Editor
 
 VS Code propone las extensiones de `.vscode/extensions.json` y formatea y corrige al guardar.

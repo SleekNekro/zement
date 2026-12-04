@@ -26,3 +26,6 @@ apps/tienda/catalog/images/envases-base/
 # Recortes y versiones transparentes de packaging-photos.mjs (se regeneran)
 apps/tienda/catalog/images/envases-fotos/cut-*.png
 apps/tienda/catalog/images/envases-png/
+
+# SDK de Claude del módulo (composer install en la carpeta del módulo; no se sube)
+apps/tienda/modules/zementcommerce/vendor/

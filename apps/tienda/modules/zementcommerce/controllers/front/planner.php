@@ -12,6 +12,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../ZementPlanner.php';
 require_once __DIR__ . '/../../ZementPlannerStrings.php';
 require_once __DIR__ . '/../../ZementQuote.php';
+require_once __DIR__ . '/../../ZementSupportPhoto.php';
 
 class ZementCommercePlannerModuleFrontController extends ModuleFrontController
 {
@@ -33,6 +34,11 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
         $config = (new ZementPlanner($this->context))->config();
         $config['strings'] = $strings + ZementQuoteStrings::forLanguage($this->context->language->iso_code);
         $config['quote'] = $this->quoteConfig();
+        // Foto del soporte: solo con clave de API (o respuesta simulada en desarrollo).
+        $config['photo'] = (new ZementSupportPhoto($this->context))->enabled() ? [
+            'url' => $this->context->link->getModuleLink($this->module->name, 'supportphoto'),
+            'maxSide' => ZementSupportPhoto::MAX_SIDE,
+        ] : null;
 
         $this->context->smarty->assign([
             'zementPlannerStrings' => $strings,

@@ -4,6 +4,10 @@
  * lista de compra con envases, agua de obra, importe, partidas pendientes y «Añadir todo al
  * carrito». El cálculo está en planner-calc.js; datos y textos en #zm-planner-data. El
  * proyecto se guarda en este navegador (localStorage) para no perderlo al recargar.
+ *
+ * Foto del soporte (si la tienda tiene clave de API: config.photo): el navegador reduce la foto
+ * (y le quita los metadatos), la tienda la pasa a Claude y devuelve el soporte que propone; se
+ * marca en la lista y el cliente lo confirma o lo deshace. La foto no se guarda.
  */
 (() => {
   const root = document.querySelector('[data-zm-planner]');
@@ -196,6 +200,101 @@
     return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
   };
 
+  // Foto del soporte: estado por zona solo en esta visita (no va al proyecto guardado).
+  const photos = new Map();
+  const CAMERA =
+    '<svg class="zm-pz__photo-icon" width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" focusable="false"><path d="M2 5.25h3.5L7 2.75h6l1.5 2.5H18v10.5H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.25" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+  const photoHtml = (zone) => {
+    if (!config.photo) {
+      return '';
+    }
+    const photo = photos.get(zone.id);
+    const working = photo?.status === 'working';
+    const note = photo?.note ? `<p class="zm-pz__photo-note">${esc(photo.note)}</p>` : '';
+    let status = '';
+    if (working) {
+      status = `<p class="zm-pz__photo-message">${esc(S.photoWorking)}</p>`;
+    } else if (photo?.status === 'proposed') {
+      const flags = [photo.damp ? S.photoDamp : '', photo.cracks ? S.photoCracks : ''].filter(
+        Boolean,
+      );
+      status = `<div class="zm-pz__photo-result">
+          <p class="zm-pz__photo-message">${esc(t('photoProposed', S[`support_${photo.suggestion}`]))}</p>
+          ${note}
+          ${flags.map((flag) => `<p class="zm-pz__photo-flag">${esc(flag)}</p>`).join('')}
+          <div class="zm-pz__photo-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-zm-photo-ok>${esc(S.photoConfirm)}</button>
+            <button type="button" class="btn btn-link btn-sm" data-zm-photo-undo>${esc(S.photoUndo)}</button>
+          </div>
+        </div>`;
+    } else if (photo) {
+      status = `<p class="zm-pz__photo-message">${esc(photo.message)}</p>${note}`;
+    }
+
+    return `<div class="zm-pz__photo">
+        <label class="zm-pz__photo-button${working ? ' is-busy' : ''}">${CAMERA}<span>${esc(S.photoButton)}</span>
+          <input type="file" accept="image/*" class="visually-hidden" data-zm-photo${working ? ' disabled' : ''}>
+        </label>
+        <span class="zm-pz__hint">${esc(S.photoHint)}</span>
+        <div class="zm-pz__photo-status" role="status">${status}</div>
+      </div>`;
+  };
+
+  /** La foto, reducida a config.photo.maxSide px en JPEG (sin metadatos), en base64. */
+  const photoData = async (file) => {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const scale = Math.min(1, config.photo.maxSide / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const url = canvas.toDataURL('image/jpeg', 0.85);
+
+    return url.slice(url.indexOf(',') + 1);
+  };
+
+  const sendPhoto = async (zone, file) => {
+    photos.set(zone.id, { status: 'working' });
+    render();
+    let photo;
+    try {
+      const image = await photoData(file);
+      try {
+        const response = await fetch(config.photo.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            token: window.prestashop?.static_token ?? '',
+            zone: zone.type,
+            image,
+          }),
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          photo = { status: 'message', message: data.error ?? S.photoError };
+        } else if (SUPPORTS.includes(data.suggestion)) {
+          photo = { ...data, status: 'proposed', previous: zone.support };
+          zone.support = data.suggestion;
+        } else {
+          photo = { status: 'message', message: S.photoUnclear, note: data.note };
+        }
+      } catch {
+        photo = { status: 'message', message: S.photoError };
+      }
+    } catch {
+      photo = { status: 'message', message: S.photoInvalid };
+    }
+    if (!state.zones.includes(zone)) {
+      return;
+    }
+    photos.set(zone.id, photo);
+    render();
+    const item = list.querySelector(`[data-zone="${zone.id}"]`);
+    (item?.querySelector('[data-zm-photo-ok]') ?? item?.querySelector('[data-zm-photo]'))?.focus();
+  };
+
   /** Metallic Direkt sobre un acabado admitido: lleva su propia protección (pendiente). */
   const isMetallicDirekt = (zone) =>
     zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish);
@@ -209,6 +308,7 @@
         zone.support,
         S[`supportHint_${zone.support}`],
       ),
+      photoHtml(zone),
     ];
 
     if (zone.support === 'weak') {
@@ -824,8 +924,18 @@
     if (!zone || event.target.type === 'number') {
       return;
     }
+    if (event.target.matches('[data-zm-photo]')) {
+      const file = event.target.files?.[0];
+      if (file) {
+        sendPhoto(zone, file);
+      }
+      return;
+    }
     const { name } = event.target;
     zone[name] = valueOf(event.target);
+    if (name === 'type' || name === 'support') {
+      photos.delete(zone.id);
+    }
     if (name === 'type') {
       Object.assign(zone, {
         finish: null,
@@ -855,6 +965,17 @@
   );
 
   list.addEventListener('click', (event) => {
+    const photoAnswer = event.target.closest('[data-zm-photo-ok], [data-zm-photo-undo]');
+    if (photoAnswer) {
+      const zone = zoneOf(photoAnswer);
+      if (photoAnswer.matches('[data-zm-photo-undo]')) {
+        zone.support = photos.get(zone.id)?.previous ?? zone.support;
+      }
+      photos.delete(zone.id);
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] [name="support"]`)?.focus();
+      return;
+    }
     const why = event.target.closest('[data-zm-why]');
     if (why) {
       const zone = zoneOf(why);
@@ -869,6 +990,7 @@
     }
     const zone = zoneOf(event.target);
     state.zones = state.zones.filter((z) => z !== zone);
+    photos.delete(zone.id);
     render();
     addButton.focus();
   });
