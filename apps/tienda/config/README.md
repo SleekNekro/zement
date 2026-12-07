@@ -241,3 +241,26 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
 - Límites por visitante (huella de IP cifrada, tabla `zm_zement_sheet_mail`): 5 por hora y 20 al día; y 300 al día en toda la tienda (`ZementSheetMail::LIMITS` y `SHOP_DAILY_LIMIT`).
 - Gancho `displayZementSheetShare` (en `catalog/_partials/zement-sheet.tpl`). El formulario va fuera del de compra (bloque `product_attachments` de `catalog/product.tpl`) y los campos apuntan a él con `form="…"`. Funciona sin JavaScript.
 - Tabla y gancho: `pnpm tienda:commerce` (`setup-commerce.php`). En local no salen correos, así que el aviso «No se ha podido enviar la ficha» es lo esperado.
+
+## Asistente por WhatsApp (07/12/2026)
+
+- El asistente (`ZementAssistant`) contesta por WhatsApp con la Cloud API de Meta (`ZementWhatsApp`). El webhook es `/module/zementcommerce/whatsapp`: no pasa por la sesión ni por la página de mantenimiento.
+- Ajustes en **Módulos → Zement · Venta → Configurar → WhatsApp: asistente**:
+  - interruptor «Contestar por WhatsApp»;
+  - ID del número de teléfono;
+  - token permanente de un usuario del sistema, con el permiso `whatsapp_business_messaging`;
+  - clave secreta de la app;
+  - token de verificación, que se inventa y se escribe igual en Meta.
+- Además necesita la clave de Claude del mismo formulario.
+- Alta en Meta: en la app, WhatsApp → Configuración → Webhook, con la URL del webhook y el token de verificación. Después, suscribirse al campo `messages`.
+- Seguridad: solo se procesan avisos con la firma de Meta (`X-Hub-Signature-256` con la clave secreta) y del ID de número configurado.
+- Conversación:
+  - Se guardan 24 horas (la ventana en la que WhatsApp deja contestar sin plantilla) en `zm_zement_wa_message`, con el número cifrado. Después se borran.
+  - Meta reenvía avisos: cada mensaje se contesta una sola vez.
+  - Solo se lee texto; a audios, fotos y demás se contesta que escriba.
+  - Límites del asistente: 30 mensajes por número y hora, y 1500 al día en total.
+- Paso al equipo: si el asistente deriva la conversación (precios, pedidos, incidencias, «quiero hablar con una persona»), llega un correo a `PS_SHOP_EMAIL` con el número, el motivo, el resumen y un enlace `wa.me`. Se contesta desde WhatsApp Business.
+- Versión de la Graph API: `ZementWhatsApp::GRAPH` (v23.0). Hay que subirla cuando Meta anuncie su retirada.
+- Pruebas en local: Meta solo envía a una dirección pública con HTTPS. En modo desarrollo, «API de Meta simulada» manda las respuestas a otra URL para probar sin enviar nada.
+- Tabla: `pnpm tienda:commerce` (`setup-commerce.php`), o al guardar el formulario.
+- Antes de abrirlo al público: añadir a Meta y la conservación de 24 horas a la política de privacidad (`docs/LEGAL.md`).

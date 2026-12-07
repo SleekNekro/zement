@@ -103,11 +103,12 @@ class ZementCommerce extends Module
      * Configurar (Módulos › Zement · Venta): la clave de la API de Claude para «Sube una foto del
      * soporte» en la calculadora y para el asistente (ZementAssistant). Vacía, la calculadora no
      * ofrece la foto y el asistente no contesta. En modo desarrollo, también las respuestas
-     * simuladas para probar sin clave.
+     * simuladas para probar sin clave. Debajo, el canal de WhatsApp del asistente (ZementWhatsApp).
      */
     public function getContent(): string
     {
-        $output = '';
+        require_once __DIR__ . '/ZementWhatsApp.php';
+        $output = $this->saveWhatsApp();
         if (Tools::isSubmit('submitZementPhoto')) {
             $key = trim((string) Tools::getValue(ZementSupportPhoto::KEY_SETTING));
             if ($key !== '' || Tools::getValue('clearKey')) {
@@ -178,6 +179,106 @@ class ZementCommerce extends Module
         return $output . $helper->generateForm([[
             'form' => [
                 'legend' => ['title' => 'Claude: foto del soporte y asistente'],
+                'input' => $inputs,
+                'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
+            ],
+        ]]) . $this->whatsAppForm();
+    }
+
+    /** Guarda los datos de WhatsApp. El token y el secreto solo cambian si se escribe otro. */
+    private function saveWhatsApp(): string
+    {
+        if (!Tools::isSubmit('submitZementWhatsApp')) {
+            return '';
+        }
+        Configuration::updateValue(ZementWhatsApp::ENABLED, Tools::getValue(ZementWhatsApp::ENABLED) ? '1' : '');
+        foreach ([ZementWhatsApp::PHONE_ID, ZementWhatsApp::VERIFY_TOKEN] as $key) {
+            Configuration::updateValue($key, trim((string) Tools::getValue($key)));
+        }
+        foreach ([ZementWhatsApp::TOKEN, ZementWhatsApp::APP_SECRET] as $key) {
+            $value = trim((string) Tools::getValue($key));
+            if ($value !== '') {
+                Configuration::updateValue($key, $value);
+            }
+        }
+        if (_PS_MODE_DEV_) {
+            Configuration::updateValue(ZementWhatsApp::GRAPH_URL, trim((string) Tools::getValue(ZementWhatsApp::GRAPH_URL)));
+        }
+        ZementWhatsApp::ensureTable();
+
+        return $this->displayConfirmation($this->trans('Settings updated', [], 'Admin.Notifications.Success'));
+    }
+
+    private function whatsAppForm(): string
+    {
+        $saved = static fn (string $key): bool => trim((string) Configuration::get($key)) !== '';
+        $verify = trim((string) Configuration::get(ZementWhatsApp::VERIFY_TOKEN));
+        $switch = static fn (string $name): array => [['id' => $name . '_on', 'value' => 1, 'label' => 'Sí'], ['id' => $name . '_off', 'value' => 0, 'label' => 'No']];
+        $inputs = [
+            [
+                'type' => 'switch',
+                'name' => ZementWhatsApp::ENABLED,
+                'label' => 'Contestar por WhatsApp',
+                'desc' => 'Con todos los datos de abajo, el asistente contesta los mensajes que lleguen al número. Necesita también la clave de Claude.',
+                'is_bool' => true,
+                'values' => $switch('waEnabled'),
+            ],
+            [
+                'type' => 'text',
+                'name' => ZementWhatsApp::PHONE_ID,
+                'label' => 'ID del número de teléfono',
+                'desc' => 'Meta for Developers › tu app › WhatsApp › Configuración de la API («Phone number ID»; no es el número).',
+            ],
+            [
+                'type' => 'password',
+                'name' => ZementWhatsApp::TOKEN,
+                'label' => 'Token de acceso',
+                'desc' => ($saved(ZementWhatsApp::TOKEN) ? 'Hay uno guardado. Escribe otro para cambiarlo. ' : '')
+                    . 'El permanente de un usuario del sistema (Meta Business › Usuarios del sistema), con whatsapp_business_messaging.',
+            ],
+            [
+                'type' => 'password',
+                'name' => ZementWhatsApp::APP_SECRET,
+                'label' => 'Clave secreta de la app',
+                'desc' => ($saved(ZementWhatsApp::APP_SECRET) ? 'Hay una guardada. Escribe otra para cambiarla. ' : '')
+                    . 'Meta for Developers › tu app › Configuración de la app › Básica. Sirve para comprobar que los mensajes vienen de Meta.',
+            ],
+            [
+                'type' => 'text',
+                'name' => ZementWhatsApp::VERIFY_TOKEN,
+                'label' => 'Token de verificación',
+                'desc' => 'Inventado por ti; se escribe igual en Meta al dar de alta el webhook. URL del webhook: '
+                    . $this->context->link->getModuleLink($this->name, 'whatsapp'),
+            ],
+        ];
+        if (_PS_MODE_DEV_) {
+            $inputs[] = [
+                'type' => 'text',
+                'name' => ZementWhatsApp::GRAPH_URL,
+                'label' => 'API de Meta simulada (desarrollo)',
+                'desc' => 'Vacío = la de Meta. Para probar sin enviar mensajes de verdad.',
+            ];
+        }
+
+        $helper = new HelperForm();
+        $helper->module = $this;
+        $helper->name_controller = $this->name . '-whatsapp';
+        $helper->token = Tools::getAdminTokenLite('AdminModules');
+        $helper->currentIndex = AdminController::$currentIndex . '&configure=' . $this->name;
+        $helper->submit_action = 'submitZementWhatsApp';
+        $helper->default_form_language = (int) Configuration::get('PS_LANG_DEFAULT');
+        $helper->fields_value = [
+            ZementWhatsApp::ENABLED => (int) (bool) Configuration::get(ZementWhatsApp::ENABLED),
+            ZementWhatsApp::PHONE_ID => (string) Configuration::get(ZementWhatsApp::PHONE_ID),
+            ZementWhatsApp::TOKEN => '',
+            ZementWhatsApp::APP_SECRET => '',
+            ZementWhatsApp::VERIFY_TOKEN => $verify !== '' ? $verify : bin2hex(random_bytes(16)),
+            ZementWhatsApp::GRAPH_URL => (string) Configuration::get(ZementWhatsApp::GRAPH_URL),
+        ];
+
+        return $helper->generateForm([[
+            'form' => [
+                'legend' => ['title' => 'WhatsApp: asistente'],
                 'input' => $inputs,
                 'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
             ],

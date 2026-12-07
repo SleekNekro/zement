@@ -71,7 +71,10 @@ La foto del soporte de la calculadora y el asistente de la tienda mandan la foto
 - Contrato de encargo del tratamiento (DPA) con Anthropic y mecanismo de transferencia (punto 2).
 - Plazo durante el que Anthropic conserva las peticiones de la API según sus condiciones vigentes (marcado como TODO en el texto) y que no las usa para entrenar.
 - Base jurídica: medidas precontractuales (art. 6.1.b) o consentimiento al usar la foto o el asistente.
-- Si el asistente pasa a WhatsApp, añadir a Meta (WhatsApp Business Platform) como encargado y el número de teléfono como dato tratado.
+- WhatsApp (hecho en la tienda el 07/12/2026, sin publicar):
+  - Añadir a Meta (WhatsApp Business Platform) como encargado, y el número de teléfono y los mensajes como datos tratados.
+  - La conversación se guarda en la tienda 24 horas, con el número cifrado, para que el asistente tenga el contexto. Después se borra. La política dice hoy que Zement no conserva la conversación del asistente: hay que ajustarlo.
+  - Si el asistente deriva al equipo, el número y un resumen llegan por correo a info@zement.es.
 
 ## Pendientes técnicos
 
