@@ -80,6 +80,15 @@ pnpm dev                                          # web Astro en http://localhos
 - Límites: 8 fotos por visitante y hora y 300 al día en total (`ZementSupportPhoto.php`).
 - Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir una respuesta simulada.
 
+## Asistente (núcleo del bot de WhatsApp)
+
+- `ZementAssistant` (módulo zementcommerce) contesta dudas de clientes con Claude, solo con lo que dicen las fichas técnicas, la web y el manual: `data/assistant.md`, que genera `pnpm tienda:assistant` (rehacerlo cuando cambien las fichas, `catalog.json`, `planner.json` o `systems.json`).
+- Las cantidades no las calcula el modelo: usa los consumos de la calculadora de cada producto (`data/commerce.json` → `calculator`) y los formatos a la venta, con un 10 % de margen.
+- No da precios ni gestiona pedidos: pasa la conversación al equipo y devuelve un resumen (`handoff`) para que el canal avise.
+- Usa la misma clave de API y el mismo `vendor/` que la foto del soporte. Límites: 30 mensajes por cliente y hora y 1.500 al día en total.
+- Chat de prueba (solo con el modo desarrollo de PrestaShop): http://localhost:8090/module/zementcommerce/assistant. Sin clave, activar «Asistente simulado» en Módulos › Zement · Venta › Configurar.
+- Pendiente: el canal de WhatsApp (Cloud API de Meta, con webhook) y añadir Meta y Anthropic a la política de privacidad.
+
 ## Editor
 
 VS Code propone las extensiones de `.vscode/extensions.json` y formatea y corrige al guardar.
