@@ -62,10 +62,15 @@ pnpm dev                                          # web Astro en http://localhos
 ## Formulario de contacto
 
 - La web es estática; el envío lo hace `/api/contact.php` (PHP en IONOS), que el build copia a `apps/web/dist/api/`.
-- Validación en servidor, campo trampa, Cloudflare Turnstile en modo invisible (sin casilla), límite de tamaño y de 10 intentos por IP cada 10 minutos, envío con Resend.
+- Validación en servidor, campo trampa, Cloudflare Turnstile en modo invisible (sin casilla), límite de tamaño y de 10 intentos por IP cada 10 minutos, envío por SMTP desde el buzón del dominio en IONOS (`info@zement.es`, el mismo que usa la tienda).
 - Configuración privada: copiar `infra/hosting/zement-contact.example.php` como `zement-contact.php` **fuera** de la carpeta pública. Sin ella, el endpoint responde «no disponible» y la web muestra los canales directos.
 - Datos de contacto visibles (correo, teléfono, WhatsApp, horario, plazos): `apps/web/src/data/company.ts`.
-- En `pnpm dev` no hay PHP: el formulario muestra el aviso de «no disponible». Para probar el endpoint se puede usar el PHP del contenedor de la tienda.
+- En `pnpm dev` no hay PHP: el formulario muestra el aviso de «no disponible». Para probar el endpoint se puede usar el PHP del contenedor de la tienda, con `CONTACT_SMTP_HOST` = `mailpit`, puerto `1025` y `CONTACT_SMTP_SECURITY` = `none`: el mensaje llega al buzón de pruebas.
+
+## Buzón de pruebas (local)
+
+- `pnpm tienda:up` arranca también Mailpit, un buzón que recibe los correos sin enviarlos a nadie: http://localhost:8025.
+- `pnpm tienda:mail` hace que la tienda local envíe a ese buzón (pedidos, altas, fichas técnicas, presupuestos). Solo funciona con el modo desarrollo de PrestaShop; en producción el correo se configura en el panel con el SMTP de IONOS (`apps/tienda/config/README.md`).
 
 ## Foto del soporte en la calculadora
 

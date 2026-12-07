@@ -56,6 +56,20 @@ services:
       - ../../apps/tienda/modules/zementcommerce:/var/www/html/modules/zementcommerce
       - ../../apps/tienda/modules/zementpro:/var/www/html/modules/zementpro
 
+  # Buzón de pruebas: recibe los correos de la tienda local sin enviarlos a nadie.
+  # Bandeja en http://localhost:8025; la tienda envía a mailpit:1025 (pnpm tienda:mail).
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    environment:
+      MP_MAX_MESSAGES: 500
+      # Acepta cualquier usuario y contraseña sin cifrar: así se prueba también el formulario de
+      # contacto de la web con autenticación, como en IONOS.
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      - '127.0.0.1:8025:8025'
+
 volumes:
   mysql-data:
   prestashop-data:

@@ -51,13 +51,12 @@ No usamos tus datos para elaborar perfiles ni tomamos decisiones automatizadas q
 
 No cedemos tus datos a terceros salvo obligación legal. Para prestar el servicio, algunos proveedores acceden a ellos como encargados del tratamiento, con contrato y garantías conforme al art. 28 RGPD:
 
-| Proveedor              | Servicio                             | Ubicación                                 |
-| ---------------------- | ------------------------------------ | ----------------------------------------- |
-| IONOS                  | Alojamiento de la web y la tienda    | Unión Europea                             |
-| Resend                 | Envío de los mensajes del formulario | Estados Unidos                            |
-| Cloudflare (Turnstile) | Verificación antispam del formulario | Estados Unidos                            |
-| {{paymentProvider}}    | Cobro de pedidos                     | <span class="todo">TODO: ubicación</span> |
-| {{carrier}}            | Entrega de pedidos                   | <span class="todo">TODO: ubicación</span> |
+| Proveedor              | Servicio                                                | Ubicación                                 |
+| ---------------------- | ------------------------------------------------------- | ----------------------------------------- |
+| IONOS                  | Alojamiento de la web y la tienda, y correo electrónico | Unión Europea                             |
+| Cloudflare (Turnstile) | Verificación antispam del formulario                    | Estados Unidos                            |
+| {{paymentProvider}}    | Cobro de pedidos                                        | <span class="todo">TODO: ubicación</span> |
+| {{carrier}}            | Entrega de pedidos                                      | <span class="todo">TODO: ubicación</span> |
 
 Las transferencias a Estados Unidos se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea (<span class="todo">TODO: confirmar el mecanismo de cada proveedor</span>).
 

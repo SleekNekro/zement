@@ -51,13 +51,12 @@ We do not use your data for profiling and we do not make automated decisions tha
 
 We do not disclose your data to third parties unless required by law. To provide the service, some providers access it as data processors, under contracts and safeguards in accordance with art. 28 GDPR:
 
-| Provider               | Service                             | Location                                 |
-| ---------------------- | ----------------------------------- | ---------------------------------------- |
-| IONOS                  | Hosting of the website and the shop | European Union                           |
-| Resend                 | Sending contact form messages       | United States                            |
-| Cloudflare (Turnstile) | Anti-spam check for the form        | United States                            |
-| {{paymentProvider}}    | Order payments                      | <span class="todo">TODO: location</span> |
-| {{carrier}}            | Order delivery                      | <span class="todo">TODO: location</span> |
+| Provider               | Service                                        | Location                                 |
+| ---------------------- | ---------------------------------------------- | ---------------------------------------- |
+| IONOS                  | Hosting of the website and the shop, and email | European Union                           |
+| Cloudflare (Turnstile) | Anti-spam check for the form                   | United States                            |
+| {{paymentProvider}}    | Order payments                                 | <span class="todo">TODO: location</span> |
+| {{carrier}}            | Order delivery                                 | <span class="todo">TODO: location</span> |
 
 Transfers to the United States are covered by the EU-US Data Privacy Framework or by standard contractual clauses approved by the European Commission (<span class="todo">TODO: confirm the mechanism for each provider</span>).
 

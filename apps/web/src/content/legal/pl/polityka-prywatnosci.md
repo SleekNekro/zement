@@ -51,13 +51,12 @@ Nie wykorzystujemy Twoich danych do profilowania i nie podejmujemy wobec Ciebie 
 
 Nie przekazujemy Twoich danych osobom trzecim, chyba że wymagają tego przepisy. Do świadczenia usługi niektórzy dostawcy mają do nich dostęp jako podmioty przetwarzające, na podstawie umów i zabezpieczeń zgodnych z art. 28 RODO:
 
-| Dostawca               | Usługa                             | Lokalizacja                                 |
-| ---------------------- | ---------------------------------- | ------------------------------------------- |
-| IONOS                  | Hosting serwisu i sklepu           | Unia Europejska                             |
-| Resend                 | Wysyłka wiadomości z formularza    | Stany Zjednoczone                           |
-| Cloudflare (Turnstile) | Weryfikacja antyspamowa formularza | Stany Zjednoczone                           |
-| {{paymentProvider}}    | Płatności za zamówienia            | <span class="todo">TODO: lokalizacja</span> |
-| {{carrier}}            | Dostawa zamówień                   | <span class="todo">TODO: lokalizacja</span> |
+| Dostawca               | Usługa                                      | Lokalizacja                                 |
+| ---------------------- | ------------------------------------------- | ------------------------------------------- |
+| IONOS                  | Hosting serwisu i sklepu oraz poczta e-mail | Unia Europejska                             |
+| Cloudflare (Turnstile) | Weryfikacja antyspamowa formularza          | Stany Zjednoczone                           |
+| {{paymentProvider}}    | Płatności za zamówienia                     | <span class="todo">TODO: lokalizacja</span> |
+| {{carrier}}            | Dostawa zamówień                            | <span class="todo">TODO: lokalizacja</span> |
 
 Przekazywanie danych do Stanów Zjednoczonych odbywa się na podstawie Ramowych zasad ochrony prywatności danych UE-USA (EU-US Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską (<span class="todo">TODO: potwierdzić mechanizm dla każdego dostawcy</span>).
 

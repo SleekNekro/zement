@@ -51,13 +51,12 @@ Non utilizziamo i tuoi dati per la profilazione e non prendiamo decisioni automa
 
 Non comunichiamo i tuoi dati a terzi, salvo obbligo di legge. Per fornire il servizio, alcuni fornitori vi accedono in qualità di responsabili del trattamento, sulla base di contratti e garanzie conformi all’art. 28 GDPR:
 
-| Fornitore              | Servizio                                  | Ubicazione                                 |
-| ---------------------- | ----------------------------------------- | ------------------------------------------ |
-| IONOS                  | Hosting del sito web e del negozio        | Unione europea                             |
-| Resend                 | Invio dei messaggi del modulo di contatto | Stati Uniti                                |
-| Cloudflare (Turnstile) | Verifica antispam del modulo              | Stati Uniti                                |
-| {{paymentProvider}}    | Pagamento degli ordini                    | <span class="todo">TODO: ubicazione</span> |
-| {{carrier}}            | Consegna degli ordini                     | <span class="todo">TODO: ubicazione</span> |
+| Fornitore              | Servizio                                                | Ubicazione                                 |
+| ---------------------- | ------------------------------------------------------- | ------------------------------------------ |
+| IONOS                  | Hosting del sito web e del negozio, e posta elettronica | Unione europea                             |
+| Cloudflare (Turnstile) | Verifica antispam del modulo                            | Stati Uniti                                |
+| {{paymentProvider}}    | Pagamento degli ordini                                  | <span class="todo">TODO: ubicazione</span> |
+| {{carrier}}            | Consegna degli ordini                                   | <span class="todo">TODO: ubicazione</span> |
 
 I trasferimenti verso gli Stati Uniti sono coperti dal Data Privacy Framework UE-USA o da clausole contrattuali tipo approvate dalla Commissione europea (<span class="todo">TODO: confermare il meccanismo per ciascun fornitore</span>).
 
