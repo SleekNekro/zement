@@ -37,6 +37,7 @@ require_once __DIR__ . '/ZementCommerceStrings.php';
 require_once __DIR__ . '/ZementBestDiscount.php';
 require_once __DIR__ . '/ZementSubfamilies.php';
 require_once __DIR__ . '/ZementSupportPhoto.php';
+require_once __DIR__ . '/ZementAssistant.php';
 
 class ZementCommerce extends Module
 {
@@ -100,8 +101,9 @@ class ZementCommerce extends Module
 
     /**
      * Configurar (Módulos › Zement · Venta): la clave de la API de Claude para «Sube una foto del
-     * soporte» en la calculadora. Vacía, la calculadora no ofrece la foto. En modo desarrollo,
-     * también la respuesta simulada para probar sin clave.
+     * soporte» en la calculadora y para el asistente (ZementAssistant). Vacía, la calculadora no
+     * ofrece la foto y el asistente no contesta. En modo desarrollo, también las respuestas
+     * simuladas para probar sin clave.
      */
     public function getContent(): string
     {
@@ -114,6 +116,7 @@ class ZementCommerce extends Module
             if (_PS_MODE_DEV_) {
                 $mock = (string) Tools::getValue(ZementSupportPhoto::MOCK_SETTING);
                 Configuration::updateValue(ZementSupportPhoto::MOCK_SETTING, in_array($mock, ZementSupportPhoto::MOCKS, true) ? $mock : '');
+                Configuration::updateValue(ZementAssistant::MOCK_SETTING, Tools::getValue(ZementAssistant::MOCK_SETTING) ? '1' : '');
             }
             $output .= $this->displayConfirmation($this->trans('Settings updated', [], 'Admin.Notifications.Success'));
         }
@@ -125,7 +128,7 @@ class ZementCommerce extends Module
                 'type' => 'password',
                 'name' => ZementSupportPhoto::KEY_SETTING,
                 'label' => 'Clave de la API de Claude',
-                'desc' => ($hasKey ? 'Hay una clave guardada. Escribe otra para cambiarla.' : 'Sin clave, la calculadora no ofrece subir una foto del soporte.')
+                'desc' => ($hasKey ? 'Hay una clave guardada. Escribe otra para cambiarla.' : 'Sin clave, la calculadora no ofrece subir una foto del soporte y el asistente no contesta.')
                     . ($vendor ? '' : ' Falta el SDK: ejecuta composer install en la carpeta del módulo.'),
             ],
             [
@@ -148,6 +151,14 @@ class ZementCommerce extends Module
                     'name' => 'name',
                 ],
             ];
+            $inputs[] = [
+                'type' => 'switch',
+                'name' => ZementAssistant::MOCK_SETTING,
+                'label' => 'Asistente simulado (desarrollo)',
+                'desc' => 'Para probar el chat sin clave en ' . $this->context->link->getModuleLink($this->name, 'assistant') . ': no llama a la API.',
+                'is_bool' => true,
+                'values' => [['id' => 'assistantMock_on', 'value' => 1, 'label' => 'Sí'], ['id' => 'assistantMock_off', 'value' => 0, 'label' => 'No']],
+            ];
         }
 
         $helper = new HelperForm();
@@ -161,11 +172,12 @@ class ZementCommerce extends Module
             ZementSupportPhoto::KEY_SETTING => '',
             'clearKey' => 0,
             ZementSupportPhoto::MOCK_SETTING => (string) Configuration::get(ZementSupportPhoto::MOCK_SETTING),
+            ZementAssistant::MOCK_SETTING => (int) (Configuration::get(ZementAssistant::MOCK_SETTING) === '1'),
         ];
 
         return $output . $helper->generateForm([[
             'form' => [
-                'legend' => ['title' => 'Foto del soporte en la calculadora'],
+                'legend' => ['title' => 'Claude: foto del soporte y asistente'],
                 'input' => $inputs,
                 'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
             ],

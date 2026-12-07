@@ -16,6 +16,8 @@ apps/tienda/modules/zementcommerce/views/consent/
 # Generado por apps/tienda/catalog/scripts/extract_sheets.py
 apps/tienda/catalog/products/
 apps/tienda/modules/zementcommerce/data/commerce.json
+# Generado por apps/tienda/catalog/scripts/build_assistant.py
+apps/tienda/modules/zementcommerce/data/assistant.md
 
 # Críticas de Impeccable guardadas en local (Git ya las ignora).
 .impeccable/critique/
