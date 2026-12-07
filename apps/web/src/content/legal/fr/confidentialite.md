@@ -51,13 +51,12 @@ Nous n’utilisons pas vos données pour établir des profils et ne prenons aucu
 
 Nous ne communiquons pas vos données à des tiers, sauf obligation légale. Pour fournir le service, certains prestataires y accèdent en qualité de sous-traitants, dans le cadre de contrats et de garanties conformes à l’art. 28 RGPD :
 
-| Prestataire            | Service                                     | Localisation                                 |
-| ---------------------- | ------------------------------------------- | -------------------------------------------- |
-| IONOS                  | Hébergement du site et de la boutique       | Union européenne                             |
-| Resend                 | Envoi des messages du formulaire de contact | États-Unis                                   |
-| Cloudflare (Turnstile) | Vérification anti-spam du formulaire        | États-Unis                                   |
-| {{paymentProvider}}    | Paiement des commandes                      | <span class="todo">TODO: localisation</span> |
-| {{carrier}}            | Livraison des commandes                     | <span class="todo">TODO: localisation</span> |
+| Prestataire            | Service                                              | Localisation                                 |
+| ---------------------- | ---------------------------------------------------- | -------------------------------------------- |
+| IONOS                  | Hébergement du site et de la boutique, et messagerie | Union européenne                             |
+| Cloudflare (Turnstile) | Vérification anti-spam du formulaire                 | États-Unis                                   |
+| {{paymentProvider}}    | Paiement des commandes                               | <span class="todo">TODO: localisation</span> |
+| {{carrier}}            | Livraison des commandes                              | <span class="todo">TODO: localisation</span> |
 
 Les transferts vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par des clauses contractuelles types approuvées par la Commission européenne (<span class="todo">TODO: confirmer le mécanisme pour chaque prestataire</span>).
 

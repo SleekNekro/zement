@@ -51,13 +51,12 @@ Emme käytä tietojasi profilointiin emmekä tee sinuun vaikuttavia automaattisi
 
 Emme luovuta tietojasi kolmansille osapuolille, ellei laki sitä edellytä. Palvelun tuottamiseksi jotkin palveluntarjoajat käsittelevät tietoja henkilötietojen käsittelijöinä sopimusten ja suojatoimien perusteella GDPR:n 28 artiklan mukaisesti:
 
-| Palveluntarjoaja       | Palvelu                                | Sijainti                                 |
-| ---------------------- | -------------------------------------- | ---------------------------------------- |
-| IONOS                  | Verkkosivuston ja kaupan hosting       | Euroopan unioni                          |
-| Resend                 | Yhteydenottolomakkeen viestien lähetys | Yhdysvallat                              |
-| Cloudflare (Turnstile) | Lomakkeen roskapostitarkistus          | Yhdysvallat                              |
-| {{paymentProvider}}    | Tilausten maksut                       | <span class="todo">TODO: sijainti</span> |
-| {{carrier}}            | Tilausten toimitus                     | <span class="todo">TODO: sijainti</span> |
+| Palveluntarjoaja       | Palvelu                                          | Sijainti                                 |
+| ---------------------- | ------------------------------------------------ | ---------------------------------------- |
+| IONOS                  | Verkkosivuston ja kaupan hosting sekä sähköposti | Euroopan unioni                          |
+| Cloudflare (Turnstile) | Lomakkeen roskapostitarkistus                    | Yhdysvallat                              |
+| {{paymentProvider}}    | Tilausten maksut                                 | <span class="todo">TODO: sijainti</span> |
+| {{carrier}}            | Tilausten toimitus                               | <span class="todo">TODO: sijainti</span> |
 
 Siirrot Yhdysvaltoihin perustuvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework) tai Euroopan komission hyväksymiin vakiosopimuslausekkeisiin (<span class="todo">TODO: vahvista mekanismi kunkin palveluntarjoajan osalta</span>).
 

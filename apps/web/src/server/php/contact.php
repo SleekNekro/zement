@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * Formulario de contacto de Zement para IONOS (PHP 8.2+, cURL y mbstring).
- * Validación en servidor, campo trampa, Turnstile,
- * límite de tamaño y de intentos por IP, y envío con Resend.
+ * Formulario de contacto de Zement para IONOS (PHP 8.2+, cURL, OpenSSL y mbstring).
+ * Validación en servidor, campo trampa, Turnstile, límite de tamaño y de intentos por IP, y envío
+ * por SMTP desde el buzón del dominio en IONOS (el mismo correo que usa la tienda).
  * La configuración privada (zement-contact.php) y el contador viven FUERA de la carpeta pública.
  */
 
@@ -97,6 +97,93 @@ function contactHttp(string $url, string $body, array $headers): array
         return $decoded;
     } finally {
         curl_close($curl);
+    }
+}
+
+/**
+ * Envía un correo de texto por SMTP: SSL directo (puerto 465), STARTTLS (587) o sin cifrar
+ * ('none', solo para el buzón de pruebas local). Autenticación PLAIN o LOGIN si hay usuario.
+ * El cuerpo va en base64, así que ninguna línea del mensaje puede cortar la conversación.
+ */
+function contactSmtp(array $smtp, string $from, string $to, string $replyTo, string $subject, string $text): void
+{
+    $host = $smtp['host'];
+    $security = $smtp['security'];
+    $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $host]]);
+    $socket = @stream_socket_client(
+        ($security === 'ssl' ? 'ssl://' : 'tcp://') . $host . ':' . $smtp['port'],
+        $errorCode,
+        $errorText,
+        10,
+        STREAM_CLIENT_CONNECT,
+        $context
+    );
+    if ($socket === false) {
+        throw new RuntimeException('SMTP unavailable');
+    }
+    stream_set_timeout($socket, 15);
+
+    $command = function (?string $line, array $expected) use ($socket): string {
+        if ($line !== null && fwrite($socket, $line . "\r\n") === false) {
+            throw new RuntimeException('SMTP write failed');
+        }
+        $reply = '';
+        do {
+            $chunk = fgets($socket, 1024);
+            if ($chunk === false) {
+                throw new RuntimeException('SMTP read failed');
+            }
+            $reply .= $chunk;
+        } while (strlen($chunk) >= 4 && $chunk[3] === '-');
+        if (!in_array((int) substr($reply, 0, 3), $expected, true)) {
+            throw new RuntimeException('SMTP rejected');
+        }
+        return $reply;
+    };
+
+    try {
+        $domain = substr((string) strrchr($from, '@'), 1) ?: 'localhost';
+        $command(null, [220]);
+        $features = $command('EHLO ' . $domain, [250]);
+        if ($security === 'starttls') {
+            $command('STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT)) {
+                throw new RuntimeException('SMTP TLS failed');
+            }
+            $features = $command('EHLO ' . $domain, [250]);
+        }
+        if ($smtp['user'] !== '') {
+            if (preg_match('/^250[ -]AUTH[ =].*\bPLAIN\b/mi', $features)) {
+                $command('AUTH PLAIN ' . base64_encode("\0" . $smtp['user'] . "\0" . $smtp['password']), [235]);
+            } else {
+                $command('AUTH LOGIN', [334]);
+                $command(base64_encode($smtp['user']), [334]);
+                $command(base64_encode($smtp['password']), [235]);
+            }
+        }
+        $command('MAIL FROM:<' . $from . '>', [250]);
+        $command('RCPT TO:<' . $to . '>', [250, 251]);
+        $command('DATA', [354]);
+        $headers = [
+            'Date: ' . date('r'),
+            'From: ' . mb_encode_mimeheader('Web Zement', 'UTF-8') . ' <' . $from . '>',
+            'To: <' . $to . '>',
+            'Reply-To: <' . $replyTo . '>',
+            'Subject: ' . mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n"),
+            'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . $domain . '>',
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+        ];
+        $body = rtrim(chunk_split(base64_encode(str_replace(["\r\n", "\r"], "\n", $text)), 76, "\r\n"));
+        $command(implode("\r\n", $headers) . "\r\n\r\n" . $body . "\r\n.", [250]);
+        try {
+            $command('QUIT', [221]);
+        } catch (Throwable $error) {
+            // El correo ya está aceptado: un cierre brusco no cambia nada.
+        }
+    } finally {
+        fclose($socket);
     }
 }
 
@@ -216,9 +303,19 @@ try {
     $public = ($config['ZEMENT_RELEASE_MODE'] ?? 'preview') === 'public';
     $hosts = array_values(array_filter(array_map('trim', explode(',', strtolower($config['TURNSTILE_ALLOWED_HOSTNAMES'] ?? '')))));
     $testSecrets = ['1x0000000000000000000000000000000AA', '2x0000000000000000000000000000000AA', '3x0000000000000000000000000000000AA'];
+    $from = trim($config['CONTACT_FROM_EMAIL'] ?? '');
+    $to = trim($config['CONTACT_TO_EMAIL'] ?? '');
+    $smtp = [
+        'host' => trim($config['CONTACT_SMTP_HOST'] ?? 'smtp.ionos.es'),
+        'port' => (int) ($config['CONTACT_SMTP_PORT'] ?? 465),
+        'security' => $config['CONTACT_SMTP_SECURITY'] ?? 'ssl',
+        'user' => trim($config['CONTACT_SMTP_USER'] ?? ''),
+        'password' => (string) ($config['CONTACT_SMTP_PASSWORD'] ?? ''),
+    ];
     if (
-        !$secret || empty($config['RESEND_API_KEY']) || empty($config['CONTACT_FROM_EMAIL']) || empty($config['CONTACT_TO_EMAIL'])
-        || ($public && (!$hosts || in_array($secret, $testSecrets, true)))
+        !$secret || !filter_var($from, FILTER_VALIDATE_EMAIL) || !filter_var($to, FILTER_VALIDATE_EMAIL)
+        || $smtp['host'] === '' || $smtp['port'] < 1 || !in_array($smtp['security'], ['ssl', 'starttls', 'none'], true)
+        || ($public && (!$hosts || in_array($secret, $testSecrets, true) || $smtp['security'] === 'none' || $smtp['user'] === ''))
     ) {
         contactReply(503, $t('unavailable'));
     }
@@ -247,19 +344,7 @@ try {
         . $fields['message'];
 
     try {
-        $sent = contactHttp('https://api.resend.com/emails', json_encode([
-            'from' => $config['CONTACT_FROM_EMAIL'],
-            'to' => [$config['CONTACT_TO_EMAIL']],
-            'reply_to' => $fields['email'],
-            'subject' => 'Web Zement · ' . $interestLabels[$fields['interest']],
-            'text' => $text,
-        ], JSON_THROW_ON_ERROR), [
-            'Content-Type: application/json',
-            'Authorization: Bearer ' . $config['RESEND_API_KEY'],
-        ]);
-        if (!isset($sent['id']) || !is_string($sent['id']) || $sent['id'] === '') {
-            contactReply(502, $t('unavailable'));
-        }
+        contactSmtp($smtp, $from, $to, $fields['email'], 'Web Zement · ' . $interestLabels[$fields['interest']], $text);
     } catch (Throwable $error) {
         contactReply(502, $t('unavailable'));
     }

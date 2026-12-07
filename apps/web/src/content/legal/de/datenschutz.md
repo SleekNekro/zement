@@ -51,13 +51,12 @@ Wir verwenden Ihre Daten nicht für Profiling und treffen keine automatisierten 
 
 Wir geben Ihre Daten nicht an Dritte weiter, sofern wir nicht gesetzlich dazu verpflichtet sind. Zur Erbringung des Dienstes greifen einige Dienstleister als Auftragsverarbeiter auf sie zu, auf Grundlage von Verträgen und Garantien gemäß Art. 28 DSGVO:
 
-| Dienstleister          | Leistung                                | Standort                                 |
-| ---------------------- | --------------------------------------- | ---------------------------------------- |
-| IONOS                  | Hosting der Website und des Shops       | Europäische Union                        |
-| Resend                 | Versand der Kontaktformular-Nachrichten | Vereinigte Staaten                       |
-| Cloudflare (Turnstile) | Spam-Prüfung des Formulars              | Vereinigte Staaten                       |
-| {{paymentProvider}}    | Zahlung der Bestellungen                | <span class="todo">TODO: Standort</span> |
-| {{carrier}}            | Lieferung der Bestellungen              | <span class="todo">TODO: Standort</span> |
+| Dienstleister          | Leistung                                       | Standort                                 |
+| ---------------------- | ---------------------------------------------- | ---------------------------------------- |
+| IONOS                  | Hosting der Website und des Shops sowie E-Mail | Europäische Union                        |
+| Cloudflare (Turnstile) | Spam-Prüfung des Formulars                     | Vereinigte Staaten                       |
+| {{paymentProvider}}    | Zahlung der Bestellungen                       | <span class="todo">TODO: Standort</span> |
+| {{carrier}}            | Lieferung der Bestellungen                     | <span class="todo">TODO: Standort</span> |
 
 Übermittlungen in die Vereinigten Staaten stützen sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework) oder auf von der Europäischen Kommission genehmigte Standardvertragsklauseln (<span class="todo">TODO: Mechanismus für jeden Dienstleister bestätigen</span>).
 

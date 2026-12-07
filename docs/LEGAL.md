@@ -32,7 +32,7 @@ Razón social, CIF, domicilio social, inscripción registral, correo de privacid
 ## Decisiones pendientes para la asesoría
 
 1. Plazo de conservación de las consultas no convertidas en cliente.
-2. Mecanismo de transferencia internacional de Resend y Cloudflare (Marco UE-EE. UU. o cláusulas tipo) y ubicación de la pasarela y el transportista.
+2. Mecanismo de transferencia internacional de Cloudflare (Marco UE-EE. UU. o cláusulas tipo) y ubicación de la pasarela y el transportista.
 3. IVA en ventas a Europa (ventanilla única OSS; inversión del sujeto pasivo para profesionales).
 4. Costes de devolución en el desistimiento.
 5. Si los productos tintados a medida quedan excluidos del desistimiento (art. 103.c).

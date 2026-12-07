@@ -51,13 +51,12 @@ Vi bruker ikke opplysningene dine til profilering, og vi tar ikke automatiserte 
 
 Vi utleverer ikke opplysningene dine til tredjeparter med mindre loven krever det. For å levere tjenesten har enkelte leverandører tilgang til dem som databehandlere, under avtaler og garantier i samsvar med art. 28 GDPR:
 
-| Leverandør             | Tjeneste                                 | Sted                                 |
-| ---------------------- | ---------------------------------------- | ------------------------------------ |
-| IONOS                  | Hosting av nettstedet og butikken        | Den europeiske union                 |
-| Resend                 | Sending av meldinger fra kontaktskjemaet | USA                                  |
-| Cloudflare (Turnstile) | Antispamkontroll for skjemaet            | USA                                  |
-| {{paymentProvider}}    | Betaling av bestillinger                 | <span class="todo">TODO: sted</span> |
-| {{carrier}}            | Levering av bestillinger                 | <span class="todo">TODO: sted</span> |
+| Leverandør             | Tjeneste                                     | Sted                                 |
+| ---------------------- | -------------------------------------------- | ------------------------------------ |
+| IONOS                  | Hosting av nettstedet og butikken, og e-post | Den europeiske union                 |
+| Cloudflare (Turnstile) | Antispamkontroll for skjemaet                | USA                                  |
+| {{paymentProvider}}    | Betaling av bestillinger                     | <span class="todo">TODO: sted</span> |
+| {{carrier}}            | Levering av bestillinger                     | <span class="todo">TODO: sted</span> |
 
 Overføringer til USA er dekket av EU–US Data Privacy Framework eller av standardavtaleklausuler godkjent av Europakommisjonen (<span class="todo">TODO: bekreft mekanismen for hver leverandør</span>).
 
