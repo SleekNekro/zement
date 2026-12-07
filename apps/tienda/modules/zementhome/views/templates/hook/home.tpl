@@ -1,6 +1,7 @@
 {**
  * Portada al estilo de una tienda clásica:
- * 1. bloque principal: titular de la marca (el <h1>), acceso profesional y el sistema en la web;
+ * 1. bloque principal: titular de la marca (el <h1>), «Ver productos» (baja al catálogo) y el
+ *    acceso profesional;
  * 2. el catálogo: todos los productos en una rejilla (4 columnas en escritorio, 3 en tableta y 2
  *    en móvil), agrupados por familia (Microcemento, Imprimaciones, Reparadores y Barnices
  *    primero, ZementHome::HOME_FIRST, y después las demás en el orden del catálogo). Encima, un
@@ -23,10 +24,8 @@
                 {foreach from=$zementHero.title item=line}<span>{$line}</span>{if !$line@last} {/if}{/foreach}
             </h1>
             <div class="zm-home-hero__actions">
-                <a class="btn zm-btn-light" href="{$zementHero.pro.url}">{$zementHero.pro.label}</a>
-                {if $zementHero.system.url}
-                    <a class="btn zm-btn-outline-light" href="{$zementHero.system.url}">{$zementHero.system.label}</a>
-                {/if}
+                <a class="btn zm-btn-light" href="#zm-home-catalog">{$zementHero.shop}</a>
+                <a class="btn zm-btn-outline-light" href="{$zementHero.pro.url}">{$zementHero.pro.label}</a>
             </div>
         </div>
     </section>
@@ -34,7 +33,7 @@
 
 {if $zementFamilies}
     <div class="zm-home-band zm-home-band--paper">
-        <section class="zm-home-row zm-home-catalog container" aria-labelledby="zm-home-catalog-title" data-zm-catalog>
+        <section class="zm-home-row zm-home-catalog container" id="zm-home-catalog" aria-labelledby="zm-home-catalog-title" data-zm-catalog>
             <div class="zm-home-row__head">
                 <h2 class="zm-home-row__title" id="zm-home-catalog-title">{$zementCatalog.title}</h2>
                 <a class="zm-home-row__all" href="" data-zm-catalog-all data-zm-off>

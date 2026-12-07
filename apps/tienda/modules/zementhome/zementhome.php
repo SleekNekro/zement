@@ -46,17 +46,18 @@ class ZementHome extends Module
 
     /**
      * Textos de la portada en los 8 idiomas. El titular y la acción profesional son los de la web
-     * de marca (apps/web: data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla.
+     * de marca (apps/web: data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla;
+     * en la tienda, la acción principal es ver los productos.
      */
     private const STRINGS = [
-        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'pro' => 'Solicitar acceso profesional', 'system' => 'Ver el sistema'],
-        'en' => ['title' => ['Material', 'transforms everything.'], 'pro' => 'Request professional access', 'system' => 'See the system'],
-        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'pro' => 'Profi-Zugang beantragen', 'system' => 'Das System ansehen'],
-        'fr' => ['title' => ['La matière', 'transforme tout.'], 'pro' => 'Demander un accès professionnel', 'system' => 'Voir le système'],
-        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'pro' => 'Richiedi l’accesso professionale', 'system' => 'Scopri il sistema'],
-        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'pro' => 'Poproś o dostęp profesjonalny', 'system' => 'Zobacz system'],
-        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'pro' => 'Be om profesjonell tilgang', 'system' => 'Se systemet'],
-        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'system' => 'Tutustu järjestelmään'],
+        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'pro' => 'Solicitar acceso profesional', 'shop' => 'Ver productos'],
+        'en' => ['title' => ['Material', 'transforms everything.'], 'pro' => 'Request professional access', 'shop' => 'Browse products'],
+        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'pro' => 'Profi-Zugang beantragen', 'shop' => 'Produkte ansehen'],
+        'fr' => ['title' => ['La matière', 'transforme tout.'], 'pro' => 'Demander un accès professionnel', 'shop' => 'Voir les produits'],
+        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'pro' => 'Richiedi l’accesso professionale', 'shop' => 'Vedi i prodotti'],
+        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'pro' => 'Poproś o dostęp profesjonalny', 'shop' => 'Zobacz produkty'],
+        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'pro' => 'Be om profesjonell tilgang', 'shop' => 'Se produktene'],
+        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'shop' => 'Katso tuotteet'],
     ];
 
     /**
@@ -202,9 +203,8 @@ class ZementHome extends Module
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
                     'title' => $strings['title'],
+                    'shop' => $strings['shop'],
                     'pro' => ['label' => $strings['pro'], 'url' => $this->context->link->getPageLink('registration')],
-                    // Página del sistema de microcemento en la web, en este idioma (setup-home.php).
-                    'system' => ['label' => $strings['system'], 'url' => (string) Configuration::get('ZEMENT_SYSTEM_URL', (int) $this->context->language->id)],
                 ],
             ]);
         }

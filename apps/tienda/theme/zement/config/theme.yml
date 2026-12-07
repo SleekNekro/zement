@@ -55,6 +55,11 @@ assets:
         path: assets/js/zement-cart.js
         priority: 300
         position: bottom
+      # «Volver a <familia>» de la ficha y «Continuar comprando» a la última familia vista.
+      - id: zement-nav
+        path: assets/js/zement-nav.js
+        priority: 305
+        position: bottom
       # Pie: los desplegables se cierran al pulsar fuera o con Escape.
       - id: zement-footer
         path: assets/js/zement-footer.js

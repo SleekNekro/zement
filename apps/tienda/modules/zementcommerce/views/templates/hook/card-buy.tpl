@@ -1,6 +1,6 @@
 {**
  * Tarjeta de producto: precio, envases y botón de compra (hookDisplayZementCardBuy).
- * Sin JavaScript, los envases son etiquetas y el botón añade el marcado (el más barato).
+ * Sin JavaScript, los envases son etiquetas y el botón añade el marcado (el que abre la ficha).
  * Con views/js/card.js se eligen en la tarjeta: cambian el precio y la combinación, y el botón
  * abre una ventana para elegir envase y cantidad antes de añadir.
  *}

@@ -78,7 +78,7 @@ catalog/
   - Mittel Direkt Level 2K: kit de 14+1 kg en la tarifa; 19 + 1 kg en la ficha.
   - Protect Sanitary 2K: kit de 3+1 kg en la tarifa; 4 + 1 kg en la ficha.
   - Prime: garrafa de 5 kg y bote de 1 kg en la tarifa; garrafas de 5 L y 25 L en la ficha. Prime Tack: garrafa de 5 kg; 5 L y 25 L en la ficha. Prime Grip: solo cubo de 5 kg; también 10 kg en la ficha.
-  - Zement Metallic y Metallic Lasur: botes de 5 y 2 kg en la tarifa; envases de 5 L en la ficha. Su consumo va en litros por m² y no hay densidad, así que la calculadora da la cantidad sin número de envases.
+  - Zement Metallic y Metallic Lasur: botes de 5 y 2 kg en la tarifa; envases de 5 L en la ficha.
   - Zement Seal 2K: garrafa de 5 L en la tarifa; envases metálicos (A + B) en la ficha.
   - Formatos nuevos de la tarifa, sin dato en la ficha: cubos de 5 kg de Fein y Mittel (Aqua Mix y Direkt 1K) y kits de 5 kg de Fein y Mittel Direkt 2K.
   - Protectores: la tarifa calcula el €/kg con el diluyente o el agua que se añade en destino («+ 1 L agua», «+ 1 en destino»); el formato que se vende es el kit de 3+1 kg.
@@ -92,7 +92,7 @@ catalog/
 
 ## Datos comerciales
 
-- [`commerce.json`](commerce.json): consumos y envases para la calculadora, sistemas en orden de aplicación, productos relacionados y proyectos del asesor de la portada. Cada cifra lleva la frase de la ficha (`source`).
+- [`commerce.json`](commerce.json): consumos y envases (la calculadora de la ficha se quitó el 04/12/2026; los datos se guardan para la calculadora por proyecto pendiente), sistemas en orden de aplicación, productos relacionados y proyectos del asesor de la portada. Cada cifra lleva la frase de la ficha (`source`).
 - Tras cambiarlo, o tras volver a extraer las fichas: `pnpm tienda:commerce`. Genera los datos del módulo `zementcommerce` y los aplica en la tienda.
 
 ## Tarifa, formatos, descuentos e IVA
@@ -104,7 +104,7 @@ Tarifa online de Zement del 27/11/2026: PVP web en euros por envase, **sin IVA**
   - `price` es el PVP web sin IVA y `reference`, el SKU (TODO).
   - El primero es el formato principal: da el precio del producto. Con varios, se crean como combinaciones del atributo «Formato».
   - Sin `formats`, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto».
-  - También dan los envases de la calculadora y el formato que se ve en las tarjetas (`build_commerce.py`).
+  - También dan el formato que se ve en las tarjetas (`build_commerce.py`).
 - `pallet`: unidades del formato principal en un palé, según la ficha.
 - `discounts`: −22 % por palé, −12 % Aplicador, −40 % Distribuidor. **No se suman**: cada cliente paga el mejor que le corresponda.
   - Se crean como precios específicos de cada producto. PrestaShop aplica uno solo por línea y sumaría el descuento general del grupo, así que este se deja al 0 % (`config/scripts/setup-pro.php`).

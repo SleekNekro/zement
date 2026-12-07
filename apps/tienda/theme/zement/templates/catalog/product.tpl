@@ -7,12 +7,12 @@
  *   barra fija de compra (zementcommerce, views/js/product-bar.js).
  * - Mientras el producto no se vende (sin precio: TODO en el catálogo) no hay cantidad ni
  *   «Añadir al carrito» desactivado: en su lugar, «Solicitar presupuesto» (zementcommerce), que
- *   abre el formulario de contacto con el producto y las cantidades calculadas ya escritos.
+ *   abre el formulario de contacto con el producto y el envase elegido ya escritos.
  * - Módulo zementcommerce: normas de la ficha bajo el resumen (displayZementProductBadges) y,
- *   tras la compra, calculadora y «Complete su sistema» (displayZementProductTools).
- * - Encima de la ficha, «Volver a <familia>»: vuelve a la página anterior si era de la tienda
- *   (conserva filtros y posición) y, si no, abre la familia del producto (si es una subfamilia,
- *   su familia con el filtro aplicado).
+ *   tras la compra, «Completa tu sistema» (displayZementProductTools).
+ * - Encima de la ficha, «Volver a <familia>»: abre la familia del producto (si es una subfamilia,
+ *   su familia con el filtro aplicado). Si se llegó desde ella, vuelve con el mismo filtro y a la
+ *   misma altura (assets/js/zement-nav.js).
  * - «Sobre el producto»: desplegable cerrado con la descripción larga (apartados de la ficha
  *   técnica): cifras destacadas y lo que se lee (descripción, usos, ventajas, aplicación,
  *   consumo…) en dos columnas; lo que se consulta (características, normas, precauciones, envase,
@@ -29,15 +29,6 @@
             <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C4;</i>
             <span>{l s='Back to %category%' sprintf=['%category%' => $product.category_name] d='Shop.Theme.Catalog'}</span>
         </a>
-        <script>
-            document.querySelector('[data-zm-back]').addEventListener('click', function (event) {
-                var ref = document.referrer;
-                if (ref && new URL(ref).host === location.host && history.length > 1) {
-                    event.preventDefault();
-                    history.back();
-                }
-            });
-        </script>
     {/if}
 {/block}
 
