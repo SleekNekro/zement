@@ -69,9 +69,6 @@ const PHOTOS = {
   'Dune-2K-20-kg': 'zement-dune--kit-20-kg',
   'Dune-3K-20-kg': 'zement-dune-3k--kit-20-kg',
   'Color-Lab-250-ml': 'zement-color-lab--bote-250-ml',
-  // Metallic Direkt no tiene colores en la tienda: una foto por formato, la del Gold.
-  'Metallic-Direkt-Gold-2-kg': 'metallic-direkt--bote-2-kg',
-  'Metallic-Direkt-Gold-5-kg': 'metallic-direkt--bote-5-kg',
 };
 
 // Una foto por color o acabado.
@@ -82,6 +79,10 @@ for (const kg of ['2', '5']) {
   for (const color of ['Bronze', 'Copper', 'Gold', 'Silver']) {
     PHOTOS[`Metallic-Lasur-${color}-${kg}-kg`] =
       `metallic-lasur--bote-${kg}-kg--${color.toLowerCase()}`;
+  }
+  for (const color of ['Bronze', 'Copper', 'Gold', 'Silver']) {
+    PHOTOS[`Metallic-Direkt-${color}-${kg}-kg`] =
+      `metallic-direkt--bote-${kg}-kg--${color.toLowerCase()}`;
   }
 }
 for (const finish of ['Gloss', 'Matt', 'Satin']) {
@@ -95,8 +96,27 @@ const REPLACED_BY_VARIANTS = [
   'zement-metallic--bote-5-kg',
   'metallic-lasur--bote-2-kg',
   'metallic-lasur--bote-5-kg',
+  'metallic-direkt--bote-2-kg',
+  'metallic-direkt--bote-5-kg',
   'protect-aqua-2k--kit-3-1-kg',
 ];
+
+// Las fotos llegan con nombres de dos estilos («Zement-Prime-1-kg», «Zement_Prime_1kg»,
+// «Malla_80G_50m2», «Quartz-Dune-Arena-silicea-0-6-25-kg»…): se comparan normalizados.
+function normalize(name) {
+  return name
+    .replace(/\.png$/i, '')
+    .replace(/^zement[-_]/i, '')
+    .toLowerCase()
+    .replace(/[_,\s]+/g, '-')
+    .replace(/(^|-)kit-/g, '$1')
+    .replace(/(semirrigida|semiflexible|arena-silicea-0-6)-/g, '')
+    .replace(/(\d)(kg|ml|mm|m2|l|m)(?=-|$)/g, '$1-$2')
+    .replace(/-m2$/, '-m');
+}
+const BY_NORMALIZED = Object.fromEntries(
+  Object.entries(PHOTOS).map(([name, target]) => [normalize(name), target]),
+);
 
 const files = readdirSync(source, { recursive: true })
   .map(String)
@@ -105,8 +125,7 @@ const ignored = [];
 let written = 0;
 
 for (const file of files) {
-  const name = basename(file, '.png').replace(/^Zement-/, '');
-  const target = PHOTOS[name];
+  const target = BY_NORMALIZED[normalize(basename(file))];
   if (!target) {
     ignored.push(file);
     continue;
@@ -123,9 +142,8 @@ for (const name of REPLACED_BY_VARIANTS) {
   }
 }
 
-const missing = Object.keys(PHOTOS).filter(
-  (name) => !files.some((file) => basename(file, '.png').replace(/^Zement-/, '') === name),
-);
+const found = new Set(files.map((file) => normalize(basename(file))));
+const missing = Object.keys(PHOTOS).filter((name) => !found.has(normalize(name)));
 console.log(`${written} fotos en images/envases/`);
 if (ignored.length) console.log(`Sin destino (no se usan): ${ignored.join(', ')}`);
 if (missing.length) console.log(`No están en la carpeta: ${missing.join(', ')}`);
