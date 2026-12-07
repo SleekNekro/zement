@@ -37,6 +37,7 @@ if (!defined('_PS_VERSION_')) {
 require_once __DIR__ . '/ZementCommerceStrings.php';
 require_once __DIR__ . '/ZementBestDiscount.php';
 require_once __DIR__ . '/ZementSubfamilies.php';
+require_once __DIR__ . '/ZementSupportPhoto.php';
 
 class ZementCommerce extends Module
 {
@@ -96,6 +97,80 @@ class ZementCommerce extends Module
     public function install(): bool
     {
         return parent::install() && $this->registerHook(self::HOOKS);
+    }
+
+    /**
+     * Configurar (Módulos › Zement · Venta): la clave de la API de Claude para «Sube una foto del
+     * soporte» en la calculadora. Vacía, la calculadora no ofrece la foto. En modo desarrollo,
+     * también la respuesta simulada para probar sin clave.
+     */
+    public function getContent(): string
+    {
+        $output = '';
+        if (Tools::isSubmit('submitZementPhoto')) {
+            $key = trim((string) Tools::getValue(ZementSupportPhoto::KEY_SETTING));
+            if ($key !== '' || Tools::getValue('clearKey')) {
+                Configuration::updateValue(ZementSupportPhoto::KEY_SETTING, $key);
+            }
+            if (_PS_MODE_DEV_) {
+                $mock = (string) Tools::getValue(ZementSupportPhoto::MOCK_SETTING);
+                Configuration::updateValue(ZementSupportPhoto::MOCK_SETTING, in_array($mock, ZementSupportPhoto::MOCKS, true) ? $mock : '');
+            }
+            $output .= $this->displayConfirmation($this->trans('Settings updated', [], 'Admin.Notifications.Success'));
+        }
+
+        $hasKey = trim((string) Configuration::get(ZementSupportPhoto::KEY_SETTING)) !== '';
+        $vendor = is_file(__DIR__ . '/vendor/autoload.php');
+        $inputs = [
+            [
+                'type' => 'password',
+                'name' => ZementSupportPhoto::KEY_SETTING,
+                'label' => 'Clave de la API de Claude',
+                'desc' => ($hasKey ? 'Hay una clave guardada. Escribe otra para cambiarla.' : 'Sin clave, la calculadora no ofrece subir una foto del soporte.')
+                    . ($vendor ? '' : ' Falta el SDK: ejecuta composer install en la carpeta del módulo.'),
+            ],
+            [
+                'type' => 'switch',
+                'name' => 'clearKey',
+                'label' => 'Borrar la clave guardada',
+                'is_bool' => true,
+                'values' => [['id' => 'clearKey_on', 'value' => 1, 'label' => 'Sí'], ['id' => 'clearKey_off', 'value' => 0, 'label' => 'No']],
+            ],
+        ];
+        if (_PS_MODE_DEV_) {
+            $inputs[] = [
+                'type' => 'select',
+                'name' => ZementSupportPhoto::MOCK_SETTING,
+                'label' => 'Respuesta simulada (desarrollo)',
+                'desc' => 'Para probar sin clave: la foto no se manda a la API.',
+                'options' => [
+                    'query' => array_map(static fn (string $mock): array => ['id' => $mock, 'name' => $mock], ['', ...ZementSupportPhoto::MOCKS]),
+                    'id' => 'id',
+                    'name' => 'name',
+                ],
+            ];
+        }
+
+        $helper = new HelperForm();
+        $helper->module = $this;
+        $helper->name_controller = $this->name;
+        $helper->token = Tools::getAdminTokenLite('AdminModules');
+        $helper->currentIndex = AdminController::$currentIndex . '&configure=' . $this->name;
+        $helper->submit_action = 'submitZementPhoto';
+        $helper->default_form_language = (int) Configuration::get('PS_LANG_DEFAULT');
+        $helper->fields_value = [
+            ZementSupportPhoto::KEY_SETTING => '',
+            'clearKey' => 0,
+            ZementSupportPhoto::MOCK_SETTING => (string) Configuration::get(ZementSupportPhoto::MOCK_SETTING),
+        ];
+
+        return $output . $helper->generateForm([[
+            'form' => [
+                'legend' => ['title' => 'Foto del soporte en la calculadora'],
+                'input' => $inputs,
+                'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
+            ],
+        ]]);
     }
 
     /**
