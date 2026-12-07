@@ -38,6 +38,13 @@ Diese Erklärung beschreibt, wie wir Ihre personenbezogenen Daten gemäß der Ve
 - **Rechtsgrundlage:** Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO) und Erfüllung steuer- und handelsrechtlicher Pflichten (Art. 6 Abs. 1 lit. c DSGVO).
 - **Speicherdauer:** für die gesetzlich vorgeschriebenen Fristen (6 Jahre für Handelsunterlagen, Art. 30 des spanischen Handelsgesetzbuchs; 4 Jahre für Steuerunterlagen, Art. 66 des spanischen Allgemeinen Steuergesetzes).
 
+### Foto des Untergrunds und Shop-Assistent
+
+- **Daten:** das Foto, das Sie im Rechner hochladen, um den Untergrund zu bestimmen, und die Nachrichten, die Sie an den Shop-Assistenten schreiben. Wir empfehlen, darin keine unnötigen personenbezogenen Daten anzugeben.
+- **Zweck:** Ihnen die Art des Untergrunds vorzuschlagen, die Sie selbst bestätigen, und Ihre Fragen zu den Produkten, dem System und den Mengen zu beantworten. Die Antworten erzeugt Claude, das KI-System von Anthropic.
+- **Rechtsgrundlage:** Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Die Nutzung des Fotos oder des Assistenten ist freiwillig.
+- **Speicherdauer:** Zement speichert weder das Foto noch die Unterhaltung: Sie werden an Anthropic gesendet, um die Antwort zu erzeugen, und danach verworfen. Anthropic verwendet sie nicht zum Training seiner Modelle und bewahrt sie nach seinen Bedingungen für einen begrenzten Zeitraum auf (<span class="todo">TODO: Zeitraum bestätigen</span>). Um die Zahl der Nutzungen zu begrenzen, speichern wir Ihre IP-Adresse verschlüsselt (gehasht) für höchstens einen Tag.
+
 ### Sicherheit der Website und Missbrauchsschutz
 
 - **Daten:** IP-Adresse und technische Daten der Anfrage.
@@ -55,6 +62,7 @@ Wir geben Ihre Daten nicht an Dritte weiter, sofern wir nicht gesetzlich dazu ve
 | ---------------------- | ---------------------------------------------- | ---------------------------------------- |
 | IONOS                  | Hosting der Website und des Shops sowie E-Mail | Europäische Union                        |
 | Cloudflare (Turnstile) | Spam-Prüfung des Formulars                     | Vereinigte Staaten                       |
+| Anthropic (Claude)     | Foto des Untergrunds und Shop-Assistent        | Vereinigte Staaten                       |
 | {{paymentProvider}}    | Zahlung der Bestellungen                       | <span class="todo">TODO: Standort</span> |
 | {{carrier}}            | Lieferung der Bestellungen                     | <span class="todo">TODO: Standort</span> |
 

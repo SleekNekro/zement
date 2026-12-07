@@ -38,6 +38,13 @@ Denne erklæringen forklarer hvordan vi behandler personopplysningene dine i sam
 - **Rettslig grunnlag:** oppfyllelse av avtalen (art. 6.1.b GDPR) og oppfyllelse av rettslige forpliktelser innen skatt og handel (art. 6.1.c GDPR).
 - **Lagringstid:** i de periodene loven krever (6 år for regnskapsmateriale, art. 30 i den spanske handelsloven; 4 år for skattemessig materiale, art. 66 i den spanske alminnelige skatteloven).
 
+### Bilde av underlaget og butikkassistenten
+
+- **Opplysninger:** bildet du laster opp i kalkulatoren for å identifisere underlaget, og meldingene du skriver til butikkassistenten. Vi anbefaler at du ikke tar med personopplysninger som ikke trengs.
+- **Formål:** å foreslå typen underlag, som du selv bekrefter, og svare på spørsmålene dine om produktene, systemet og mengdene. Svarene lages av Claude, Anthropics system for kunstig intelligens.
+- **Rettslig grunnlag:** gjennomføring av tiltak etter din forespørsel før en avtale inngås (art. 6.1.b GDPR). Det er frivillig å bruke bildet eller assistenten.
+- **Lagringstid:** Zement lagrer verken bildet eller samtalen: de sendes til Anthropic for å lage svaret og slettes deretter. Anthropic bruker dem ikke til å trene modellene sine og oppbevarer dem i en begrenset periode etter sine vilkår (<span class="todo">TODO: bekreft perioden</span>). For å begrense antall bruk lagrer vi IP-adressen din i kryptert form (hash) i maksimalt én dag.
+
 ### Sikkerhet på nettstedet og forebygging av misbruk
 
 - **Opplysninger:** IP-adresse og tekniske data om forespørselen.
@@ -55,6 +62,7 @@ Vi utleverer ikke opplysningene dine til tredjeparter med mindre loven krever de
 | ---------------------- | -------------------------------------------- | ------------------------------------ |
 | IONOS                  | Hosting av nettstedet og butikken, og e-post | Den europeiske union                 |
 | Cloudflare (Turnstile) | Antispamkontroll for skjemaet                | USA                                  |
+| Anthropic (Claude)     | Bilde av underlaget og butikkassistenten     | USA                                  |
 | {{paymentProvider}}    | Betaling av bestillinger                     | <span class="todo">TODO: sted</span> |
 | {{carrier}}            | Levering av bestillinger                     | <span class="todo">TODO: sted</span> |
 

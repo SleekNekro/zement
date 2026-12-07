@@ -32,7 +32,7 @@ Razón social, CIF, domicilio social, inscripción registral, correo de privacid
 ## Decisiones pendientes para la asesoría
 
 1. Plazo de conservación de las consultas no convertidas en cliente.
-2. Mecanismo de transferencia internacional de Cloudflare (Marco UE-EE. UU. o cláusulas tipo) y ubicación de la pasarela y el transportista.
+2. Mecanismo de transferencia internacional de Cloudflare y Anthropic (Marco UE-EE. UU. o cláusulas tipo) y ubicación de la pasarela y el transportista.
 3. IVA en ventas a Europa (ventanilla única OSS; inversión del sujeto pasivo para profesionales).
 4. Costes de devolución en el desistimiento.
 5. Si los productos tintados a medida quedan excluidos del desistimiento (art. 103.c).
@@ -63,6 +63,15 @@ Puntos para la asesoría (distribuidores):
 
 - La persona de contacto y su teléfono pueden ser de un empleado distinto del titular de la cuenta: confirmar el deber de informar (art. 14 RGPD) o si basta con que lo facilite la empresa.
 - Plazo de conservación de las solicitudes de distribución contestadas o descartadas y de la nota interna.
+
+## Anthropic (Claude): foto del soporte y asistente (07/12/2026)
+
+La foto del soporte de la calculadora y el asistente de la tienda mandan la foto y los mensajes del cliente a la API de Anthropic (EE. UU.). Están en la política de privacidad (sección «Foto del soporte y asistente de la tienda» y tabla de encargados). Puntos para la asesoría:
+
+- Contrato de encargo del tratamiento (DPA) con Anthropic y mecanismo de transferencia (punto 2).
+- Plazo durante el que Anthropic conserva las peticiones de la API según sus condiciones vigentes (marcado como TODO en el texto) y que no las usa para entrenar.
+- Base jurídica: medidas precontractuales (art. 6.1.b) o consentimiento al usar la foto o el asistente.
+- Si el asistente pasa a WhatsApp, añadir a Meta (WhatsApp Business Platform) como encargado y el número de teléfono como dato tratado.
 
 ## Pendientes técnicos
 

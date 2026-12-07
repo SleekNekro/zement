@@ -38,6 +38,13 @@ Niniejsza polityka wyjaśnia, jak przetwarzamy Twoje dane osobowe zgodnie z rozp
 - **Podstawa prawna:** wykonanie umowy (art. 6 ust. 1 lit. b RODO) oraz wypełnienie obowiązków prawnych wynikających z przepisów podatkowych i handlowych (art. 6 ust. 1 lit. c RODO).
 - **Okres przechowywania:** przez okresy wymagane przepisami (6 lat dla dokumentacji handlowej, art. 30 hiszpańskiego Kodeksu handlowego; 4 lata dla dokumentacji podatkowej, art. 66 hiszpańskiej Ordynacji podatkowej).
 
+### Zdjęcie podłoża i asystent sklepu
+
+- **Dane:** zdjęcie, które przesyłasz w kalkulatorze, aby rozpoznać podłoże, oraz wiadomości, które piszesz do asystenta sklepu. Zalecamy, aby nie umieszczać w nich niepotrzebnych danych osobowych.
+- **Cel:** zaproponowanie rodzaju podłoża, który potwierdzasz samodzielnie, oraz odpowiedzi na Twoje pytania o produkty, system i ilości. Odpowiedzi generuje Claude, system sztucznej inteligencji firmy Anthropic.
+- **Podstawa prawna:** podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). Korzystanie ze zdjęcia lub asystenta jest dobrowolne.
+- **Okres przechowywania:** Zement nie przechowuje ani zdjęcia, ani rozmowy: są one przesyłane do Anthropic w celu wygenerowania odpowiedzi, a następnie usuwane. Anthropic nie wykorzystuje ich do trenowania swoich modeli i przechowuje je przez ograniczony czas zgodnie ze swoimi warunkami (<span class="todo">TODO: potwierdzić okres</span>). Aby ograniczyć liczbę użyć, przechowujemy Twój adres IP w postaci zaszyfrowanej (skrót, hash) maksymalnie przez jeden dzień.
+
 ### Bezpieczeństwo strony i zapobieganie nadużyciom
 
 - **Dane:** adres IP i techniczne dane żądania.
@@ -55,6 +62,7 @@ Nie przekazujemy Twoich danych osobom trzecim, chyba że wymagają tego przepisy
 | ---------------------- | ------------------------------------------- | ------------------------------------------- |
 | IONOS                  | Hosting serwisu i sklepu oraz poczta e-mail | Unia Europejska                             |
 | Cloudflare (Turnstile) | Weryfikacja antyspamowa formularza          | Stany Zjednoczone                           |
+| Anthropic (Claude)     | Zdjęcie podłoża i asystent sklepu           | Stany Zjednoczone                           |
 | {{paymentProvider}}    | Płatności za zamówienia                     | <span class="todo">TODO: lokalizacja</span> |
 | {{carrier}}            | Dostawa zamówień                            | <span class="todo">TODO: lokalizacja</span> |
 
