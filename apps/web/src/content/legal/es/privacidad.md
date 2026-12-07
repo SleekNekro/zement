@@ -38,6 +38,13 @@ Esta política explica cómo tratamos tus datos personales conforme al Reglament
 - **Base legal:** la ejecución del contrato (art. 6.1.b RGPD) y el cumplimiento de obligaciones legales fiscales y mercantiles (art. 6.1.c RGPD).
 - **Conservación:** durante los plazos que exige la ley (6 años para la documentación mercantil, art. 30 del Código de Comercio; 4 años para la fiscal, art. 66 de la Ley General Tributaria).
 
+### Foto del soporte y asistente de la tienda
+
+- **Datos:** la foto que subas en la calculadora para identificar el soporte y los mensajes que escribas al asistente de la tienda. Te recomendamos no incluir en ellos datos personales que no hagan falta.
+- **Finalidad:** proponerte el tipo de soporte, que confirmas tú, y contestar tus dudas sobre los productos, el sistema y las cantidades. Las respuestas las genera Claude, el sistema de inteligencia artificial de Anthropic.
+- **Base legal:** la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD). Usar la foto o el asistente es voluntario.
+- **Conservación:** Zement no guarda la foto ni la conversación: se envían a Anthropic para generar la respuesta y se descartan. Anthropic no las usa para entrenar sus modelos y las conserva un plazo limitado según sus condiciones (<span class="todo">TODO: confirmar el plazo</span>). Para limitar el número de usos, guardamos tu dirección IP cifrada (hash) como máximo un día.
+
 ### Seguridad del sitio y prevención de abusos
 
 - **Datos:** dirección IP y datos técnicos de la solicitud.
@@ -55,6 +62,7 @@ No cedemos tus datos a terceros salvo obligación legal. Para prestar el servici
 | ---------------------- | ------------------------------------------------------- | ----------------------------------------- |
 | IONOS                  | Alojamiento de la web y la tienda, y correo electrónico | Unión Europea                             |
 | Cloudflare (Turnstile) | Verificación antispam del formulario                    | Estados Unidos                            |
+| Anthropic (Claude)     | Foto del soporte y asistente de la tienda               | Estados Unidos                            |
 | {{paymentProvider}}    | Cobro de pedidos                                        | <span class="todo">TODO: ubicación</span> |
 | {{carrier}}            | Entrega de pedidos                                      | <span class="todo">TODO: ubicación</span> |
 

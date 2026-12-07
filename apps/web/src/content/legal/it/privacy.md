@@ -38,6 +38,13 @@ La presente informativa spiega come trattiamo i tuoi dati personali in conformit
 - **Base giuridica:** esecuzione del contratto (art. 6.1.b GDPR) e adempimento degli obblighi legali fiscali e commerciali (art. 6.1.c GDPR).
 - **Conservazione:** per i periodi previsti dalla legge (6 anni per la documentazione commerciale, art. 30 del Codice di commercio spagnolo; 4 anni per quella fiscale, art. 66 della Legge generale tributaria spagnola).
 
+### Foto del supporto e assistente del negozio
+
+- **Dati:** la foto che carichi nel calcolatore per identificare il supporto e i messaggi che scrivi all’assistente del negozio. Ti consigliamo di non includervi dati personali non necessari.
+- **Finalità:** proporti il tipo di supporto, che confermi tu, e rispondere alle tue domande su prodotti, sistema e quantità. Le risposte sono generate da Claude, il sistema di intelligenza artificiale di Anthropic.
+- **Base giuridica:** l’esecuzione di misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR). L’uso della foto o dell’assistente è facoltativo.
+- **Conservazione:** Zement non conserva né la foto né la conversazione: vengono inviate ad Anthropic per generare la risposta e poi eliminate. Anthropic non le utilizza per addestrare i propri modelli e le conserva per un periodo limitato secondo le sue condizioni (<span class="todo">TODO: confermare il periodo</span>). Per limitare il numero di utilizzi, conserviamo il tuo indirizzo IP in forma cifrata (hash) per un massimo di un giorno.
+
 ### Sicurezza del sito e prevenzione degli abusi
 
 - **Dati:** indirizzo IP e dati tecnici della richiesta.
@@ -55,6 +62,7 @@ Non comunichiamo i tuoi dati a terzi, salvo obbligo di legge. Per fornire il ser
 | ---------------------- | ------------------------------------------------------- | ------------------------------------------ |
 | IONOS                  | Hosting del sito web e del negozio, e posta elettronica | Unione europea                             |
 | Cloudflare (Turnstile) | Verifica antispam del modulo                            | Stati Uniti                                |
+| Anthropic (Claude)     | Foto del supporto e assistente del negozio              | Stati Uniti                                |
 | {{paymentProvider}}    | Pagamento degli ordini                                  | <span class="todo">TODO: ubicazione</span> |
 | {{carrier}}            | Consegna degli ordini                                   | <span class="todo">TODO: ubicazione</span> |
 

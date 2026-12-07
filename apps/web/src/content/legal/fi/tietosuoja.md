@@ -38,6 +38,13 @@ Tässä selosteessa kerrotaan, miten käsittelemme henkilötietojasi asetuksen (
 - **Oikeusperuste:** sopimuksen täytäntöönpano (GDPR 6.1 b artikla) ja vero- ja kauppaoikeudellisten velvoitteiden noudattaminen (GDPR 6.1 c artikla).
 - **Säilytysaika:** lain edellyttämät ajat (kaupalliset asiakirjat 6 vuotta, Espanjan kauppalain 30 artikla; verotusasiakirjat 4 vuotta, Espanjan yleisen verolain 66 artikla).
 
+### Alustan valokuva ja kaupan avustaja
+
+- **Tiedot:** valokuva, jonka lataat laskuriin alustan tunnistamiseksi, ja viestit, jotka kirjoitat kaupan avustajalle. Suosittelemme, ettet sisällytä niihin tarpeettomia henkilötietoja.
+- **Tarkoitus:** ehdottaa alustan tyyppiä, jonka vahvistat itse, ja vastata kysymyksiisi tuotteista, järjestelmästä ja määristä. Vastaukset tuottaa Claude, Anthropicin tekoälyjärjestelmä.
+- **Oikeusperuste:** sopimusta edeltävien toimenpiteiden toteuttaminen pyynnöstäsi (GDPR 6.1 b artikla). Valokuvan tai avustajan käyttö on vapaaehtoista.
+- **Säilytysaika:** Zement ei tallenna valokuvaa eikä keskustelua: ne lähetetään Anthropicille vastauksen tuottamiseksi ja hävitetään sen jälkeen. Anthropic ei käytä niitä mallien kouluttamiseen ja säilyttää niitä rajoitetun ajan ehtojensa mukaisesti (<span class="todo">TODO: vahvista säilytysaika</span>). Käyttökertojen rajoittamiseksi tallennamme IP-osoitteesi salattuna (tiivisteenä) enintään yhden päivän ajan.
+
 ### Sivuston turvallisuus ja väärinkäytösten estäminen
 
 - **Tiedot:** IP-osoite ja pyynnön tekniset tiedot.
@@ -55,6 +62,7 @@ Emme luovuta tietojasi kolmansille osapuolille, ellei laki sitä edellytä. Palv
 | ---------------------- | ------------------------------------------------ | ---------------------------------------- |
 | IONOS                  | Verkkosivuston ja kaupan hosting sekä sähköposti | Euroopan unioni                          |
 | Cloudflare (Turnstile) | Lomakkeen roskapostitarkistus                    | Yhdysvallat                              |
+| Anthropic (Claude)     | Alustan valokuva ja kaupan avustaja              | Yhdysvallat                              |
 | {{paymentProvider}}    | Tilausten maksut                                 | <span class="todo">TODO: sijainti</span> |
 | {{carrier}}            | Tilausten toimitus                               | <span class="todo">TODO: sijainti</span> |
 

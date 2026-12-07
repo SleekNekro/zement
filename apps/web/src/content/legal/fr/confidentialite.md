@@ -38,6 +38,13 @@ Cette politique explique comment nous traitons vos données personnelles conform
 - **Base juridique :** l’exécution du contrat (art. 6.1.b RGPD) et le respect des obligations légales fiscales et commerciales (art. 6.1.c RGPD).
 - **Conservation :** pendant les délais imposés par la loi (6 ans pour les documents commerciaux, art. 30 du Code de commerce espagnol ; 4 ans pour les documents fiscaux, art. 66 de la loi générale fiscale espagnole).
 
+### Photo du support et assistant de la boutique
+
+- **Données :** la photo que vous téléchargez dans le calculateur pour identifier le support et les messages que vous écrivez à l’assistant de la boutique. Nous vous recommandons de ne pas y inclure de données personnelles inutiles.
+- **Finalité :** vous proposer le type de support, que vous confirmez vous-même, et répondre à vos questions sur les produits, le système et les quantités. Les réponses sont générées par Claude, le système d’intelligence artificielle d’Anthropic.
+- **Base juridique :** l’exécution de mesures précontractuelles prises à votre demande (art. 6.1.b RGPD). L’utilisation de la photo ou de l’assistant est facultative.
+- **Conservation :** Zement ne conserve ni la photo ni la conversation : elles sont envoyées à Anthropic pour générer la réponse, puis supprimées. Anthropic ne les utilise pas pour entraîner ses modèles et les conserve pendant une durée limitée selon ses conditions (<span class="todo">TODO: confirmer la durée</span>). Pour limiter le nombre d’utilisations, nous conservons votre adresse IP sous forme chiffrée (hachée) pendant un jour au maximum.
+
 ### Sécurité du site et prévention des abus
 
 - **Données :** adresse IP et données techniques de la requête.
@@ -55,6 +62,7 @@ Nous ne communiquons pas vos données à des tiers, sauf obligation légale. Pou
 | ---------------------- | ---------------------------------------------------- | -------------------------------------------- |
 | IONOS                  | Hébergement du site et de la boutique, et messagerie | Union européenne                             |
 | Cloudflare (Turnstile) | Vérification anti-spam du formulaire                 | États-Unis                                   |
+| Anthropic (Claude)     | Photo du support et assistant de la boutique         | États-Unis                                   |
 | {{paymentProvider}}    | Paiement des commandes                               | <span class="todo">TODO: localisation</span> |
 | {{carrier}}            | Livraison des commandes                              | <span class="todo">TODO: localisation</span> |
 
