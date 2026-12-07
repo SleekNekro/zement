@@ -24,6 +24,8 @@
   const { rules, products, strings: S } = config;
   const STORAGE = 'zm-planner-v1';
   const ZONE_TYPES = ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'pool'];
+  // La foto solo se ofrece en zonas con soporte: no propone pasar a piscina.
+  const PHOTO_ZONES = ZONE_TYPES.filter((type) => type !== 'pool');
   const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
   const DECORS = ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'];
   const GLOSS = ['Matt', 'Satin', 'Gloss'];
@@ -73,6 +75,7 @@
     poolVarnish: false,
     seqOpen: false,
     whyOpen: false,
+    notes: '',
   });
 
   const load = () => {
@@ -85,6 +88,7 @@
           delete fresh.coats;
           delete fresh.repelCoats;
           delete fresh.h2Layers;
+          fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
           return fresh;
         });
         return {
@@ -190,7 +194,7 @@
     </label>`;
 
   const numberField = (name, label, value, attrs) => `
-    <label class="zm-pz__field">
+    <label class="zm-pz__field zm-pz__field--${name}">
       <span class="zm-pz__label">${esc(label)}</span>
       <input class="form-control" type="number" inputmode="decimal" name="${name}" value="${esc(value)}" ${attrs}>
     </label>`;
@@ -206,8 +210,73 @@
     return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
   };
 
+  // Iconos de cada tipo de zona (24 px, trazo de 1,5 como el resto de iconos de la calculadora).
+  const ZONE_ICONS = {
+    floor: '<path d="M5 9h14l3 10H2z"/><path d="M9.7 9 8.5 19M14.3 9l1.2 10M3.2 14h17.6"/>',
+    wall: '<path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/>',
+    'bath-wall':
+      '<path d="M2 21h20M4 21V4h9v3"/><path d="M10 7h6l-1 2h-4zM11 12v1.5M13 12v1.5M15 12v1.5M12 16v1.5M14 16v1.5"/>',
+    'bath-floor':
+      '<path d="M3 15h18v3.5H3z"/><circle cx="12" cy="16.75" r=".75"/><path d="M8 5v2M12 3v2M16 5v2M10 9v2M14 9v2"/>',
+    'floor-out':
+      '<circle cx="17" cy="5.5" r="2.25"/><path d="M17 1.5v.75M21 5.5h-.75M13.75 5.5H13M5 13h14l3 8H2zM2.8 17h18.4"/>',
+    facade:
+      '<path d="M3 21V9l9-5.5L21 9v12zM7 11h3v2.5H7zM14 11h3v2.5h-3zM14 16h3v2.5h-3zM7 21v-4.5h3V21"/>',
+    pool: '<path d="M9 14V4M15 14V4M9 7h6M9 10.5h6M2 17c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+  };
+  const zoneIcon = (type) =>
+    `<svg class="zm-pz__type-icon" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">${ZONE_ICONS[type] ?? ''}</svg>`;
+
+  /** «¿Dónde?» con un botón con dibujo por tipo de zona (radios: teclado con flechas). */
+  const typePicker = (zone) => `<fieldset class="zm-pz__types">
+      <legend class="zm-pz__label">${esc(S.zoneType)}</legend>
+      <div class="zm-pz__type-list">
+        ${ZONE_TYPES.map(
+          (type) => `<label class="zm-pz__type">
+            <input type="radio" class="visually-hidden" name="zone-type-${zone.id}" value="${type}" data-field="type"${type === zone.type ? ' checked' : ''}>
+            ${zoneIcon(type)}<span class="zm-pz__type-name">${esc(S[`zone_${type}`])}</span>
+          </label>`,
+        ).join('')}
+      </div>
+    </fieldset>`;
+
+  const sectionHtml = (title) => `<h3 class="zm-pz__section">${esc(title)}</h3>`;
+
   // Foto del soporte: estado por zona solo en esta visita (no va al proyecto guardado).
   const photos = new Map();
+  // Revisión de las observaciones: igual, solo en esta visita.
+  const reviews = new Map();
+
+  /** Los ajustes que puede cambiar Claude, para deshacerlos (el resto no se toca). */
+  const PROPOSED = [
+    'type',
+    'support',
+    'reinforce',
+    'extraLayer',
+    'finish',
+    'method',
+    'gloss',
+    'decor',
+    'decorColor',
+    'facadeProtection',
+    'poolSystem',
+  ];
+  const snapshot = (zone) => Object.fromEntries(PROPOSED.map((key) => [key, zone[key]]));
+  const undo = (zone, previous) => {
+    if (previous) {
+      Object.assign(zone, previous);
+    }
+  };
+  /** Otro tipo de zona: acabado, protección y refuerzo vuelven a los de ese tipo. */
+  const setType = (zone, type) => {
+    Object.assign(zone, { type, finish: null, method: null, reinforce: null, decor: 'none' });
+  };
+
+  /** Mientras Claude trabaja: barra que avanza sin fin (quieta si se reduce el movimiento). */
+  const workingHtml = (text, image = '') => `<div class="zm-pz__working">
+      ${image ? `<span class="zm-pz__scan" aria-hidden="true"><img src="${esc(image)}" alt=""></span>` : ''}
+      <span class="zm-pz__working-text">${esc(text)}<span class="zm-pz__progress" aria-hidden="true"></span></span>
+    </div>`;
   const CAMERA =
     '<svg class="zm-pz__photo-icon" width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" focusable="false"><path d="M2 5.25h3.5L7 2.75h6l1.5 2.5H18v10.5H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.25" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
@@ -220,13 +289,14 @@
     const note = photo?.note ? `<p class="zm-pz__photo-note">${esc(photo.note)}</p>` : '';
     let status = '';
     if (working) {
-      status = `<p class="zm-pz__photo-message">${esc(S.photoWorking)}</p>`;
+      status = workingHtml(S.photoWorking, photo.preview);
     } else if (photo?.status === 'proposed') {
       const flags = [photo.damp ? S.photoDamp : '', photo.cracks ? S.photoCracks : ''].filter(
         Boolean,
       );
       status = `<div class="zm-pz__photo-result">
-          <p class="zm-pz__photo-message">${esc(t('photoProposed', S[`support_${photo.suggestion}`]))}</p>
+          ${photo.suggestion ? `<p class="zm-pz__photo-message">${esc(t('photoProposed', S[`support_${photo.suggestion}`]))}</p>` : ''}
+          ${photo.zone ? `<p class="zm-pz__photo-message">${esc(t('photoZone', S[`zone_${photo.zone}`]))}</p>` : ''}
           ${note}
           ${flags.map((flag) => `<p class="zm-pz__photo-flag">${esc(flag)}</p>`).join('')}
           <div class="zm-pz__photo-actions">
@@ -262,7 +332,8 @@
   };
 
   const sendPhoto = async (zone, file) => {
-    photos.set(zone.id, { status: 'working' });
+    const preview = URL.createObjectURL(file);
+    photos.set(zone.id, { status: 'working', preview });
     render();
     let photo;
     try {
@@ -280,9 +351,22 @@
         const data = await response.json();
         if (!response.ok) {
           photo = { status: 'message', message: data.error ?? S.photoError };
-        } else if (SUPPORTS.includes(data.suggestion)) {
-          photo = { ...data, status: 'proposed', previous: zone.support };
-          zone.support = data.suggestion;
+        } else if (SUPPORTS.includes(data.suggestion) || PHOTO_ZONES.includes(data.zone)) {
+          const zoneType = PHOTO_ZONES.includes(data.zone) ? data.zone : null;
+          const suggestion = SUPPORTS.includes(data.suggestion) ? data.suggestion : null;
+          photo = {
+            ...data,
+            zone: zoneType,
+            suggestion,
+            status: 'proposed',
+            previous: snapshot(zone),
+          };
+          if (zoneType) {
+            setType(zone, zoneType);
+          }
+          if (suggestion) {
+            zone.support = suggestion;
+          }
         } else {
           photo = { status: 'message', message: S.photoUnclear, note: data.note };
         }
@@ -292,6 +376,7 @@
     } catch {
       photo = { status: 'message', message: S.photoInvalid };
     }
+    URL.revokeObjectURL(preview);
     if (!state.zones.includes(zone)) {
       return;
     }
@@ -301,12 +386,180 @@
     (item?.querySelector('[data-zm-photo-ok]') ?? item?.querySelector('[data-zm-photo]'))?.focus();
   };
 
+  const changeText = (change) => {
+    if (change.field === 'extraLayer') {
+      return S.reviewChange_extraLayer;
+    }
+    const labels = {
+      type: () => S[`zone_${change.value}`],
+      support: () => S[`support_${change.value}`],
+      reinforce: () =>
+        change.value === 'repair'
+          ? t(
+              'reinforceRepair',
+              nameOf(rules.prep.repair.product),
+              nameOf(rules.prep.repair.resin.product),
+            )
+          : t('reinforcePrime2k', nameOf(rules.prep.prime2k.product)),
+      finish: () => finishLabel(change.value),
+      method: () => S[`method_${change.value}`],
+      gloss: () => S[`gloss_${change.value}`] ?? change.value,
+      decor: () => (change.value === 'none' ? S.decorNone : nameOf(change.value)),
+      facadeProtection: () =>
+        nameOf(
+          change.value === 'seal'
+            ? rules.protection.sealPore.product
+            : rules.protection.repel.product,
+        ),
+      poolSystem: () =>
+        change.value === 'h2' ? t('pool_h2', nameOf(rules.pool.h2.product)) : S.pool_h1,
+    };
+    return t(`reviewChange_${change.field}`, labels[change.field]?.() ?? change.value);
+  };
+
+  const reviewHtml = (zone) => {
+    const review = reviews.get(zone.id);
+    if (!review) {
+      return '';
+    }
+    if (review.status === 'working') {
+      return workingHtml(S.reviewWorking);
+    }
+    if (review.status === 'message') {
+      return `<p class="zm-pz__photo-message">${esc(review.message)}</p>`;
+    }
+    const pending = review.previous && review.changes.length > 0;
+    const quiet = review.changes.length === 0 && review.warnings.length === 0;
+    return `<div class="zm-pz__photo-result">
+        ${
+          pending
+            ? `<p class="zm-pz__photo-message">${esc(S.reviewChanged)}</p>
+          <ul class="zm-pz__review-list">${review.changes
+            .map(
+              (change) =>
+                `<li><span class="zm-pz__review-change">${esc(changeText(change))}</span>${change.reason ? `<span class="zm-pz__photo-note">${esc(change.reason)}</span>` : ''}</li>`,
+            )
+            .join('')}</ul>`
+            : ''
+        }
+        ${quiet ? `<p class="zm-pz__photo-message">${esc(S.reviewNothing)}</p>` : ''}
+        ${
+          review.warnings.length > 0
+            ? `<p class="zm-pz__photo-message">${esc(S.reviewWarnings)}</p>
+          <ul class="zm-pz__review-list">${review.warnings.map((warning) => `<li class="zm-pz__photo-flag">${esc(warning)}</li>`).join('')}</ul>`
+            : ''
+        }
+        ${review.note ? `<p class="zm-pz__photo-note">${esc(review.note)}</p>` : ''}
+        ${
+          pending
+            ? `<div class="zm-pz__photo-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-zm-review-ok>${esc(S.photoConfirm)}</button>
+            <button type="button" class="btn btn-link btn-sm" data-zm-review-undo>${esc(S.photoUndo)}</button>
+          </div>`
+            : ''
+        }
+      </div>`;
+  };
+
+  /** Observaciones de la zona: van al presupuesto y, con clave, Claude las revisa. */
+  const remarksHtml = (zone) => {
+    const working = reviews.get(zone.id)?.status === 'working';
+    const id = `zm-notes-${zone.id}`;
+    return `<div class="zm-pz__remarks">
+        <label class="zm-pz__section" for="${id}">${esc(S.notesLabel)}</label>
+        <textarea class="form-control zm-pz__textarea" id="${id}" name="notes" rows="3" maxlength="${config.notesMax ?? 500}" aria-describedby="${id}-hint">${esc(zone.notes)}</textarea>
+        <span class="zm-pz__hint" id="${id}-hint">${esc(S.notesHint)}${config.review ? ` ${esc(S.reviewHint)}` : ''}</span>
+        ${
+          config.review
+            ? `<button type="button" class="btn btn-outline-primary btn-sm zm-pz__review-button" data-zm-review${working ? ' disabled' : ''}>${esc(S.reviewButton)}</button>
+        <div class="zm-pz__photo-status" role="status" data-zm-review-status>${reviewHtml(zone)}</div>`
+            : ''
+        }
+      </div>`;
+  };
+
+  const sendReview = async (zone) => {
+    if (zone.notes.trim().length < 3) {
+      reviews.set(zone.id, { status: 'message', message: S.reviewEmpty });
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] [name="notes"]`)?.focus();
+      return;
+    }
+    reviews.set(zone.id, { status: 'working' });
+    render();
+    let review;
+    try {
+      const response = await fetch(config.review.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          token: window.prestashop?.static_token ?? '',
+          notes: zone.notes,
+          zone: {
+            type: zone.type,
+            area: Number(zone.area) || 0,
+            support: zone.support,
+            reinforce: zone.reinforce ?? '',
+            extraLayer: zone.extraLayer === true,
+            finish: resolved(zone).finish ?? '',
+            decor: zone.decor,
+            method: resolved(zone).method ?? '',
+            gloss: zone.gloss,
+            facadeProtection: zone.facadeProtection,
+            poolSystem: zone.poolSystem,
+          },
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        review = { status: 'message', message: data.error ?? S.reviewError };
+      } else {
+        const changes = (data.changes ?? []).filter(
+          (change) => change.field !== 'type' || ZONE_TYPES.includes(change.value),
+        );
+        review = {
+          status: 'done',
+          warnings: data.warnings ?? [],
+          note: data.note ?? '',
+          changes,
+          previous: changes.length > 0 ? snapshot(zone) : null,
+        };
+        const type = changes.find((change) => change.field === 'type');
+        if (type) {
+          setType(zone, type.value);
+        }
+        changes.forEach((change) => {
+          if (change.field === 'extraLayer') {
+            zone.extraLayer = true;
+          } else if (change.field !== 'type') {
+            zone[change.field] = change.value;
+          }
+          if (change.field === 'decor') {
+            zone.decorColor = null;
+          }
+        });
+      }
+    } catch {
+      review = { status: 'message', message: S.reviewError };
+    }
+    if (!state.zones.includes(zone)) {
+      return;
+    }
+    reviews.set(zone.id, review);
+    render();
+    const item = list.querySelector(`[data-zone="${zone.id}"]`);
+    (
+      item?.querySelector('[data-zm-review-ok]') ?? item?.querySelector('[data-zm-review]')
+    )?.focus();
+  };
+
   /** Metallic Direkt sobre un acabado admitido: lleva su propia protección (pendiente). */
   const isMetallicDirekt = (zone) =>
     zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish);
 
   const surfaceFields = (zone, type) => {
     const fields = [
+      sectionHtml(S.sectionSupport),
       select(
         'support',
         S.support,
@@ -354,6 +607,7 @@
     }
 
     fields.push(
+      sectionHtml(S.sectionFinish),
       select(
         'finish',
         S.finish,
@@ -434,6 +688,7 @@
 
   const poolFields = (zone) => {
     const fields = [
+      sectionHtml(S.sectionPool),
       select(
         'poolSystem',
         S.poolSystem,
@@ -509,30 +764,80 @@
 
   // «¿Por qué este sistema?»: una razón por decisión (zona, soporte, acabado y protección), al pie
   // del manual y con las manos que fija.
+  /** Quita el «Suelo interior: » del principio: la elección ya va en la etiqueta. */
+  const body = (text) => (text ?? '').replace(/^[^.:]{1,60}\s?:\s+/u, '');
+  const capital = (text) => text.charAt(0).toLocaleUpperCase(config.locale) + text.slice(1);
+
+  /**
+   * Recomendaciones de la zona: una por cada elección del cliente (zona, soporte, acabado,
+   * protección) y, si el asistente revisó sus observaciones, sus avisos.
+   *
+   * @return {{label: string, value: string, texts: string[]}[]}
+   */
   const whyReasons = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
+    // En soporte y acabado el principio de la frase dice algo propio («no hace falta
+    // imprimación»): se deja entero.
+    const keep = new Set(['whyYour_support', 'whyYour_finish']);
+    const item = (label, value, ...texts) => ({
+      label: S[label],
+      value,
+      texts: texts.filter(Boolean).map((text) => (keep.has(label) ? text : capital(body(text)))),
+    });
+    const reasons = [];
     if (type.pool) {
-      return zone.poolSystem === 'h2'
-        ? [t('why_pool_h2', rules.pool.h2.layers, fmt(zone.h2Mm))]
-        : [S.why_pool_h1];
-    }
-    const tile = zone.support === 'tile' && type.baseTile;
-    const support = ['board', 'unknown'].includes(zone.support) ? 'review' : zone.support;
-    const reasons = [S[`why_${zone.type}${tile ? '_tile' : ''}`], S[`whySupport_${support}`]];
-    reasons.push(S.whyFinish);
-    if (type.facade) {
-      reasons.push(zone.facadeProtection === 'seal' ? S.whyFacadeSeal : S.whyRepel);
-    } else if (isMetallicDirekt(zone)) {
-      reasons.push(S.whyMetallicDirekt);
+      reasons.push(
+        item(
+          'whyYour_system',
+          zone.poolSystem === 'h2' ? t('pool_h2', nameOf(rules.pool.h2.product)) : S.pool_h1,
+          zone.poolSystem === 'h2'
+            ? t('why_pool_h2', rules.pool.h2.layers, fmt(zone.h2Mm))
+            : S.why_pool_h1,
+        ),
+      );
     } else {
-      if (rules.layers[zone.finish]?.basis === 'powder') {
-        reasons.push(S.whySeal);
+      const tile = zone.support === 'tile' && type.baseTile;
+      const support = ['board', 'unknown'].includes(zone.support) ? 'review' : zone.support;
+      reasons.push(
+        item('whyYour_zone', S[`zone_${zone.type}`], S[`why_${zone.type}${tile ? '_tile' : ''}`]),
+        item('whyYour_support', S[`support_${zone.support}`], S[`whySupport_${support}`]),
+        item(
+          'whyYour_finish',
+          nameOf(zone.finish),
+          S.whyFinish,
+          !type.facade && !isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis === 'powder'
+            ? S.whySeal
+            : '',
+        ),
+      );
+      if (type.facade) {
+        const seal = zone.facadeProtection === 'seal';
+        reasons.push(
+          item(
+            'whyYour_protection',
+            nameOf(seal ? rules.protection.sealPore.product : rules.protection.repel.product),
+            seal ? S.whyFacadeSeal : S.whyRepel,
+          ),
+        );
+      } else if (isMetallicDirekt(zone)) {
+        reasons.push(item('whyYour_protection', nameOf(zone.decor), S.whyMetallicDirekt));
+      } else {
+        const method = rules.protection.aqua.methods[zone.method];
+        reasons.push(
+          item(
+            'whyYour_protection',
+            words(nameOf(rules.protection.aqua.product), '·', S[`method_${zone.method}`] ?? ''),
+            t(`whyAqua_${zone.method}`, method.default),
+          ),
+        );
       }
-      const method = rules.protection.aqua.methods[zone.method];
-      reasons.push(t(`whyAqua_${zone.method}`, method.default));
+    }
+    const warnings = reviews.get(zone.id)?.warnings ?? [];
+    if (warnings.length > 0) {
+      reasons.push({ label: S.whyYour_notes, value: '', texts: warnings });
     }
 
-    return reasons.filter(Boolean);
+    return reasons.filter((reason) => reason.texts.length > 0);
   };
 
   const INFO =
@@ -572,11 +877,20 @@
 
   const whyHtml = (zone) => {
     const not = whyNotReasons(zone);
+    const reasons = whyReasons(zone);
 
     return `<div class="zm-pz__why">
-      <button type="button" class="zm-pz__why-toggle" data-zm-why aria-expanded="${zone.whyOpen ? 'true' : 'false'}" aria-controls="zm-why-${zone.id}">${INFO}<span>${esc(S.whyButton)}</span></button>
+      <button type="button" class="zm-pz__why-toggle" data-zm-why aria-expanded="${zone.whyOpen ? 'true' : 'false'}" aria-controls="zm-why-${zone.id}">${INFO}<span class="zm-pz__why-text"><span class="zm-pz__why-name">${esc(S.whyButton)}</span><span class="zm-pz__why-count">${esc(t('whyCount', reasons.length))}</span></span></button>
       <div class="zm-pz__why-panel" id="zm-why-${zone.id}"${zone.whyOpen ? '' : ' hidden'}>
-        ${reasonList(whyReasons(zone))}
+        <p class="zm-pz__why-lead">${esc(S.whyLead)}</p>
+        <ol class="zm-pz__why-picks">${reasons
+          .map(
+            (reason) => `<li class="zm-pz__why-pick">
+            <p class="zm-pz__why-choice"><span class="zm-pz__why-label">${esc(reason.label)}</span>${reason.value ? `<span class="zm-pz__why-value">${esc(reason.value)}</span>` : ''}</p>
+            ${reason.texts.map((text) => `<p class="zm-pz__why-reason">${esc(text)}</p>`).join('')}
+          </li>`,
+          )
+          .join('')}</ol>
         ${not.length > 0 ? `<p class="zm-pz__why-title">${esc(S.whyNotTitle)}</p>${reasonList(not)}` : ''}
       </div>
     </div>`;
@@ -614,14 +928,10 @@
         </legend>
         ${removable ? `<button type="button" class="zm-pz__remove" data-zm-remove>${esc(S.removeZone)}</button>` : ''}
         <div class="zm-pz__grid">
-          ${select(
-            'type',
-            S.zoneType,
-            ZONE_TYPES.map((z) => [z, S[`zone_${z}`]]),
-            zone.type,
-          )}
+          ${typePicker(zone)}
           ${numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required')}
           ${type.pool ? poolFields(zone) : surfaceFields(zone, type)}
+          ${remarksHtml(zone)}
         </div>
         <div class="zm-pz__seq">
           ${zone.area > 0 ? seqHtml(zone, plan) + whyHtml(zone) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
@@ -766,12 +1076,16 @@
   };
 
   const quoteUrl = (rows) => {
+    const notes = state.zones
+      .filter((zone) => zone.notes.trim() !== '')
+      .map((zone) => `${zoneLabel(resolved(zone))}: ${zone.notes.trim().replace(/\s+/g, ' ')}`);
     const lines = [
       S.quoteTitle,
       ...rows.map(
         (row) =>
           `${words(nameOf(row.key), row.variant ?? '')}: ${packText(row) || words(fmt(row.need[1]), unitLabel(row.packUnit))}`,
       ),
+      ...(notes.length > 0 ? [`${S.pdfNotes}: ${notes.join(' / ')}`] : []),
     ];
     return `${config.contactUrl}${config.contactUrl.includes('?') ? '&' : '?'}message=${encodeURIComponent(lines.join(' | '))}`;
   };
@@ -883,6 +1197,80 @@
 
   let current = [];
 
+  // Fichas de la lista: descarga en ZIP o envío por correo (estado que sobrevive al repintado).
+  const sheets = { open: false, email: '', message: '', busy: false };
+  const DOWNLOAD =
+    '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5v9M5 7.5l4 4 4-4M2.75 12v3.25h12.5V12"/></svg>';
+  const MAIL =
+    '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 4h14v10H2z"/><path d="m2 4 7 6 7-6"/></svg>';
+
+  const sheetIds = (rows) => [
+    ...new Set(rows.filter((row) => row.product?.id).map((row) => row.product.id)),
+  ];
+
+  const sheetsHtml = (rows) => {
+    const ids = sheetIds(rows);
+    if (!config.sheets || ids.length === 0) {
+      return '';
+    }
+    const url = `${config.sheets}${config.sheets.includes('?') ? '&' : '?'}products=${ids.join(',')}`;
+    return `<section class="zm-sheets" aria-labelledby="zm-sheets-title">
+        <h3 class="zm-planner__subtitle" id="zm-sheets-title">${esc(S.sheetsTitle)}</h3>
+        <p class="zm-pz__hint">${esc(S.sheetsLead)}</p>
+        <div class="zm-sheets__actions">
+          <a class="btn btn-outline-primary zm-sheets__button" href="${esc(url)}" download>${DOWNLOAD}<span>${esc(S.sheetsDownload)}</span></a>
+          <button type="button" class="btn btn-link zm-sheets__button" data-zm-sheets-toggle aria-expanded="${sheets.open}" aria-controls="zm-sheets-mail">${MAIL}<span>${esc(S.sheetsMail)}</span></button>
+        </div>
+        <div class="zm-sheets__mail" id="zm-sheets-mail"${sheets.open ? '' : ' hidden'}>
+          <label class="zm-pz__field">
+            <span class="zm-pz__label">${esc(S.sheetsEmail)}</span>
+            <input class="form-control" type="email" autocomplete="email" value="${esc(sheets.email)}" data-zm-sheets-email>
+          </label>
+          <button type="button" class="btn btn-primary" data-zm-sheets-send${sheets.busy ? ' disabled' : ''}>${esc(sheets.busy ? S.sheetsSending : S.sheetsSend)}</button>
+        </div>
+        <p class="zm-planner__status" role="status" data-zm-sheets-status>${esc(sheets.message)}</p>
+      </section>`;
+  };
+
+  const sendSheets = async () => {
+    const email = sheets.email.trim();
+    const box = resultBody.querySelector('.zm-sheets');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      sheets.message = S.sheetsInvalid;
+      box.querySelector('[data-zm-sheets-status]').textContent = sheets.message;
+      box.querySelector('[data-zm-sheets-email]')?.focus();
+      return;
+    }
+    sheets.busy = true;
+    sheets.message = '';
+    const button = box.querySelector('[data-zm-sheets-send]');
+    button.disabled = true;
+    button.textContent = S.sheetsSending;
+    try {
+      const response = await fetch(config.sheets, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          token: window.prestashop?.static_token ?? '',
+          products: sheetIds(current),
+          email,
+        }),
+      });
+      const data = await response.json();
+      sheets.message = data.message ?? S.sheetsError;
+    } catch {
+      sheets.message = S.sheetsError;
+    }
+    sheets.busy = false;
+    const fresh = resultBody.querySelector('.zm-sheets');
+    if (fresh) {
+      const send = fresh.querySelector('[data-zm-sheets-send]');
+      send.disabled = false;
+      send.textContent = S.sheetsSend;
+      fresh.querySelector('[data-zm-sheets-status]').textContent = sheets.message;
+    }
+  };
+
   const renderResult = (plans) => {
     const zones = state.zones.map(resolved);
     const total = zones.reduce((sum, zone) => sum + zone.area, 0);
@@ -946,7 +1334,8 @@
         ${hasQuote || review || pending.length > 0 ? `<a class="btn btn-link zm-planner__print" href="${esc(quoteUrl(rows))}">${esc(S.quoteContact)}</a>` : ''}
         <button type="button" class="btn btn-link zm-planner__print" data-zm-print>${esc(S.print)}</button>
       </div>
-      <p class="zm-planner__status" role="status" data-zm-status></p>`;
+      <p class="zm-planner__status" role="status" data-zm-status></p>
+      ${sheetsHtml(rows)}`;
   };
 
   const render = () => {
@@ -1003,6 +1392,20 @@
 
   list.addEventListener('input', (event) => {
     const zone = zoneOf(event.target);
+    if (zone && event.target.name === 'notes') {
+      // Sin repintar: se sigue escribiendo. Una revisión ya hecha deja de valer.
+      zone.notes = event.target.value;
+      save();
+      const review = reviews.get(zone.id);
+      if (review && review.status !== 'working' && !review.previous) {
+        reviews.delete(zone.id);
+        const status = event.target.closest('[data-zone]').querySelector('[data-zm-review-status]');
+        if (status) {
+          status.textContent = '';
+        }
+      }
+      return;
+    }
     if (zone && event.target.type === 'number') {
       zone[event.target.name] = event.target.value;
       refresh();
@@ -1011,7 +1414,7 @@
 
   list.addEventListener('change', (event) => {
     const zone = zoneOf(event.target);
-    if (!zone || event.target.type === 'number') {
+    if (!zone || event.target.type === 'number' || event.target.name === 'notes') {
       return;
     }
     if (event.target.matches('[data-zm-photo]')) {
@@ -1021,24 +1424,30 @@
       }
       return;
     }
-    const { name } = event.target;
+    const name = event.target.dataset.field ?? event.target.name;
     zone[name] = valueOf(event.target);
     if (name === 'type' || name === 'support') {
       photos.delete(zone.id);
+      // Un cambio a mano deja la revisión como está (ya no se puede deshacer).
+      const review = reviews.get(zone.id);
+      if (review?.previous) {
+        review.previous = null;
+      }
     }
     if (name === 'type') {
-      Object.assign(zone, {
-        finish: null,
-        method: null,
-        reinforce: null,
-        decor: 'none',
-      });
+      setType(zone, zone.type);
     }
     if (name === 'decor') {
       zone.decorColor = null;
     }
     render();
-    list.querySelector(`[data-zone="${zone.id}"] [name="${name}"]`)?.focus();
+    list
+      .querySelector(
+        name === 'type'
+          ? `[data-zone="${zone.id}"] [data-field="type"]:checked`
+          : `[data-zone="${zone.id}"] [name="${name}"]`,
+      )
+      ?.focus();
   });
 
   // «toggle» no burbujea: se escucha en captura.
@@ -1059,11 +1468,31 @@
     if (photoAnswer) {
       const zone = zoneOf(photoAnswer);
       if (photoAnswer.matches('[data-zm-photo-undo]')) {
-        zone.support = photos.get(zone.id)?.previous ?? zone.support;
+        undo(zone, photos.get(zone.id)?.previous);
       }
       photos.delete(zone.id);
       render();
       list.querySelector(`[data-zone="${zone.id}"] [name="support"]`)?.focus();
+      return;
+    }
+    if (event.target.closest('[data-zm-review]')) {
+      sendReview(zoneOf(event.target));
+      return;
+    }
+    const reviewAnswer = event.target.closest('[data-zm-review-ok], [data-zm-review-undo]');
+    if (reviewAnswer) {
+      const zone = zoneOf(reviewAnswer);
+      const review = reviews.get(zone.id);
+      if (reviewAnswer.matches('[data-zm-review-undo]')) {
+        undo(zone, review.previous);
+        review.changes = [];
+      }
+      review.previous = null;
+      if (review.changes.length === 0 && review.warnings.length === 0) {
+        reviews.delete(zone.id);
+      }
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] [name="notes"]`)?.focus();
       return;
     }
     const why = event.target.closest('[data-zm-why]');
@@ -1081,6 +1510,7 @@
     const zone = zoneOf(event.target);
     state.zones = state.zones.filter((z) => z !== zone);
     photos.delete(zone.id);
+    reviews.delete(zone.id);
     render();
     addButton.focus();
   });
@@ -1206,11 +1636,14 @@
       ),
       zones: zones
         .filter((zone) => zone.area > 0)
-        .map((zone) => ({ label: zoneLabel(zone), area: zone.area })),
+        .map((zone) => ({ label: zoneLabel(zone), area: zone.area, notes: zone.notes.trim() })),
       pending: [
         ...pending.map((id) => S[`pendingText_${id}`]),
         ...(plans.some((plan) => plan.review) ? [S.reviewResult] : []),
-      ],
+        ...zones.flatMap((zone) =>
+          (reviews.get(zone.id)?.warnings ?? []).map((warning) => `${zoneLabel(zone)}: ${warning}`),
+        ),
+      ].slice(0, 10),
       pro:
         quote.mode === 'pro'
           ? {
@@ -1329,6 +1762,31 @@
     }
     if (event.target.closest('[data-zm-print]')) {
       window.print();
+    }
+    const toggle = event.target.closest('[data-zm-sheets-toggle]');
+    if (toggle) {
+      sheets.open = !sheets.open;
+      toggle.setAttribute('aria-expanded', String(sheets.open));
+      resultBody.querySelector('#zm-sheets-mail').hidden = !sheets.open;
+      if (sheets.open) {
+        resultBody.querySelector('[data-zm-sheets-email]')?.focus();
+      }
+    }
+    if (event.target.closest('[data-zm-sheets-send]')) {
+      sendSheets();
+    }
+  });
+
+  resultBody.addEventListener('input', (event) => {
+    if (event.target.matches('[data-zm-sheets-email]')) {
+      sheets.email = event.target.value;
+    }
+  });
+
+  resultBody.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && event.target.matches('[data-zm-sheets-email]')) {
+      event.preventDefault();
+      sendSheets();
     }
   });
 

@@ -37,6 +37,7 @@ require_once __DIR__ . '/ZementCommerceStrings.php';
 require_once __DIR__ . '/ZementBestDiscount.php';
 require_once __DIR__ . '/ZementSubfamilies.php';
 require_once __DIR__ . '/ZementSupportPhoto.php';
+require_once __DIR__ . '/ZementZoneReview.php';
 require_once __DIR__ . '/ZementAssistant.php';
 
 class ZementCommerce extends Module
@@ -118,6 +119,8 @@ class ZementCommerce extends Module
                 $mock = (string) Tools::getValue(ZementSupportPhoto::MOCK_SETTING);
                 Configuration::updateValue(ZementSupportPhoto::MOCK_SETTING, in_array($mock, ZementSupportPhoto::MOCKS, true) ? $mock : '');
                 Configuration::updateValue(ZementAssistant::MOCK_SETTING, Tools::getValue(ZementAssistant::MOCK_SETTING) ? '1' : '');
+                $reviewMock = (string) Tools::getValue(ZementZoneReview::MOCK_SETTING);
+                Configuration::updateValue(ZementZoneReview::MOCK_SETTING, in_array($reviewMock, ZementZoneReview::MOCKS, true) ? $reviewMock : '');
             }
             $output .= $this->displayConfirmation($this->trans('Settings updated', [], 'Admin.Notifications.Success'));
         }
@@ -153,6 +156,17 @@ class ZementCommerce extends Module
                 ],
             ];
             $inputs[] = [
+                'type' => 'select',
+                'name' => ZementZoneReview::MOCK_SETTING,
+                'label' => 'Observaciones simuladas (desarrollo)',
+                'desc' => 'Para probar la revisión de observaciones de la calculadora sin clave: no llama a la API.',
+                'options' => [
+                    'query' => array_map(static fn (string $mock): array => ['id' => $mock, 'name' => $mock], ['', ...ZementZoneReview::MOCKS]),
+                    'id' => 'id',
+                    'name' => 'name',
+                ],
+            ];
+            $inputs[] = [
                 'type' => 'switch',
                 'name' => ZementAssistant::MOCK_SETTING,
                 'label' => 'Asistente simulado (desarrollo)',
@@ -174,11 +188,12 @@ class ZementCommerce extends Module
             'clearKey' => 0,
             ZementSupportPhoto::MOCK_SETTING => (string) Configuration::get(ZementSupportPhoto::MOCK_SETTING),
             ZementAssistant::MOCK_SETTING => (int) (Configuration::get(ZementAssistant::MOCK_SETTING) === '1'),
+            ZementZoneReview::MOCK_SETTING => (string) Configuration::get(ZementZoneReview::MOCK_SETTING),
         ];
 
         return $output . $helper->generateForm([[
             'form' => [
-                'legend' => ['title' => 'Claude: foto del soporte y asistente'],
+                'legend' => ['title' => 'Claude: foto del soporte, observaciones y asistente'],
                 'input' => $inputs,
                 'submit' => ['title' => $this->trans('Save', [], 'Admin.Actions')],
             ],

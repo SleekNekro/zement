@@ -30,6 +30,12 @@
 {if $zones}
     <p style="font-size:8.5pt;color:#1b2329;"><span style="color:#6b7075;">{$s.pdfZones|escape:'html':'UTF-8'}:</span> {$zones|escape:'html':'UTF-8'}</p>
 {/if}
+{if $zoneNotes}
+    <p style="font-size:8.5pt;color:#6b7075;">{$s.pdfNotes|escape:'html':'UTF-8'}:</p>
+    {foreach $zoneNotes as $item}
+        <p style="font-size:8pt;color:#1b2329;">· {$item|escape:'html':'UTF-8'}</p>
+    {/foreach}
+{/if}
 
 <p style="font-size:11pt;color:#172b3b;">{$s.pdfMaterials|escape:'html':'UTF-8'}</p>
 <table cellpadding="5" cellspacing="0" width="100%" style="font-size:8.5pt;">
