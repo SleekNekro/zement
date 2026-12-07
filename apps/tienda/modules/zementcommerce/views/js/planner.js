@@ -2,7 +2,9 @@
  * Interfaz de «Calcula tu proyecto»: zonas (formulario por zona con su secuencia de sistema y
  * «¿Por qué este sistema?», con las manos que fija el manual) y
  * lista de compra con envases, agua de obra, importe, partidas pendientes y «Añadir todo al
- * carrito». El cálculo está en planner-calc.js; datos y textos en #zm-planner-data. El
+ * carrito» (o «Añadir y seguir comprando», sin salir de la página). Las cantidades de envases se
+ * pueden cambiar a mano (si el cliente ya tiene parte del material); el cambio vale mientras el
+ * cálculo de ese envase no cambie. El cálculo está en planner-calc.js; datos y textos en #zm-planner-data. El
  * proyecto se guarda en este navegador (localStorage) para no perderlo al recargar.
  *
  * Foto del soporte (si la tienda tiene clave de API: config.photo): el navegador reduce la foto
@@ -88,20 +90,24 @@
         return {
           zones,
           margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
+          adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
         };
       }
     } catch {
       // Proyecto guardado ilegible: se empieza de cero.
     }
 
-    return { zones: [newZone()], margin: rules.margin.default };
+    return { zones: [newZone()], margin: rules.margin.default, adjust: {} };
   };
 
   const state = load();
 
   const save = () => {
     try {
-      localStorage.setItem(STORAGE, JSON.stringify({ zones: state.zones, margin: state.margin }));
+      localStorage.setItem(
+        STORAGE,
+        JSON.stringify({ zones: state.zones, margin: state.margin, adjust: state.adjust }),
+      );
     } catch {
       // Sin almacenamiento (modo privado): el cálculo funciona igual.
     }
@@ -626,7 +632,71 @@
   };
 
   const packText = (row) =>
-    row.purchase.items.map((item) => words(String(item.count), '×', item.pack.label)).join(' + ');
+    row.purchase.items
+      .filter((item) => item.count > 0)
+      .map((item) => words(String(item.count), '×', item.pack.label))
+      .join(' + ');
+
+  const QTY_MAX = 999;
+  const qtyKey = (row, item) => `${row.product.id}:${item.pack.id}`;
+
+  /**
+   * Cantidades cambiadas a mano (state.adjust: envase → { base: lo calculado, qty }). Si el
+   * cálculo de ese envase cambia (otra superficie, otra zona), el cambio se descarta. Rehace el
+   * importe, lo que se compra y lo que sobra con las cantidades finales.
+   */
+  const applyAdjust = (rows) => {
+    const used = new Set();
+    const result = rows.map((row) => {
+      if (!row.product || row.purchase.items.length === 0) {
+        return row;
+      }
+      const items = row.purchase.items.map((item) => {
+        const key = qtyKey(row, item);
+        const saved = state.adjust[key];
+        if (saved && saved.base === item.count && saved.qty !== item.count) {
+          used.add(key);
+          return { ...item, calc: item.count, count: saved.qty };
+        }
+        return { ...item, calc: item.count };
+      });
+      const supplied = items.reduce((sum, item) => sum + item.count * item.pack.size, 0);
+      const cost = items.reduce((sum, item) => sum + item.count * (item.pack.price || 0), 0);
+
+      return {
+        ...row,
+        purchase: { ...row.purchase, items, supplied, cost },
+        leftover: Math.max(0, supplied - row.need[1]),
+        changed: items.some((item) => item.count !== item.calc),
+      };
+    });
+    state.adjust = Object.fromEntries(
+      Object.entries(state.adjust).filter(([key]) => used.has(key)),
+    );
+
+    return result;
+  };
+
+  const packsHtml = (row) =>
+    `<ul class="zm-pr__qtys">${row.purchase.items
+      .map((item) => {
+        const key = qtyKey(row, item);
+        const label = t('qtyOf', item.pack.label);
+        return `<li class="zm-pr__qty${item.count !== item.calc ? ' is-changed' : ''}">
+          <span class="zm-pr__pack">${esc(item.pack.label)}</span>
+          <span class="zm-pr__stepper">
+            <button type="button" class="zm-pr__step" data-zm-qty-step="-1" data-key="${esc(key)}" aria-label="${esc(words(S.less, '·', label))}"${item.count <= 0 ? ' disabled' : ''}>−</button>
+            <input class="zm-pr__input" type="number" inputmode="numeric" min="0" max="${QTY_MAX}" step="1" value="${item.count}" data-zm-qty data-key="${esc(key)}" data-base="${item.calc}" aria-label="${esc(label)}">
+            <button type="button" class="zm-pr__step" data-zm-qty-step="1" data-key="${esc(key)}" aria-label="${esc(words(S.more, '·', label))}"${item.count >= QTY_MAX ? ' disabled' : ''}>+</button>
+          </span>
+          ${
+            item.count !== item.calc
+              ? `<span class="zm-pr__calc">${esc(t('calculated', item.calc))} · <button type="button" class="zm-pr__reset" data-zm-qty-reset data-key="${esc(key)}">${esc(S.resetQty)}</button></span>`
+              : ''
+          }
+        </li>`;
+      })
+      .join('')}</ul>`;
 
   const waterText = (row) => {
     const [min, max] = row.waterQty;
@@ -660,8 +730,7 @@
     if (!product) {
       details.push(`<span class="zm-pr__warn">${esc(S.unavailable)}</span>`);
     } else if (row.purchase.items.length > 0) {
-      details.push(`<span class="zm-pr__packs">${esc(packText(row))}</span>`);
-      if (row.leftover >= 0.01) {
+      if (row.leftover >= 0.01 && !row.changed) {
         details.push(`<span>${esc(t('leftover', words(fmt(row.leftover), unit)))}</span>`);
       }
     }
@@ -690,6 +759,7 @@
         ${product ? `<a class="zm-pr__name" href="${esc(product.url)}">${esc(product.name + variant)}</a>` : `<span class="zm-pr__name">${esc(nameOf(row.key) + variant)}</span>`}
         <span class="zm-pr__need">${esc(t('need', need))}</span>
         ${details.map((d) => `<span class="zm-pr__detail">${d}</span>`).join('')}
+        ${product && row.purchase.items.length > 0 ? packsHtml(row) : ''}
       </span>
       <span class="zm-pr__price">${esc(price)}</span>
     </li>`;
@@ -824,13 +894,17 @@
       return;
     }
 
-    const rows = calc.shoppingList(rules, products, plans, state.margin);
+    const rows = applyAdjust(calc.shoppingList(rules, products, plans, state.margin));
     current = rows;
+    const changed = rows.some((row) => row.changed);
     const cost = rows.reduce(
       (sum, row) => sum + (row.product?.orderable ? row.purchase.cost : 0),
       0,
     );
     const orderable = rows.some((row) => row.product?.orderable && row.purchase.items.length > 0);
+    const toAdd = rows.some(
+      (row) => row.product?.orderable && row.purchase.items.some((item) => item.count > 0),
+    );
     const hasQuote = rows.some((row) => !row.product || !row.product.orderable);
     const pending = [
       ...new Map(plans.flatMap((plan) => plan.pending).map((item) => [item.id, item])).values(),
@@ -851,6 +925,7 @@
         <p class="zm-pz__hint">${esc(words(config.taxLabel === 'incl' ? S.taxIncl : S.taxExcl, S.discountsInCart))}</p>`
           : ''
       }
+      ${changed ? `<p class="zm-pz__note">${esc(S.adjusted)}</p>` : ''}
       ${review ? `<p class="zm-pz__note zm-pz__note--warn">${esc(S.reviewResult)}</p>` : ''}
       ${
         pending.length > 0 || config.colorUrl
@@ -861,7 +936,12 @@
           : ''
       }
       <div class="zm-planner__actions">
-        ${orderable ? `<button type="button" class="btn btn-primary" data-zm-cart>${esc(S.addAll)}</button>` : ''}
+        ${
+          orderable
+            ? `<button type="button" class="btn btn-primary" data-zm-cart${toAdd ? '' : ' disabled'}>${esc(S.addAll)}</button>
+        <button type="button" class="btn btn-outline-primary" data-zm-cart="stay"${toAdd ? '' : ' disabled'}>${esc(S.addContinue)}</button>`
+            : ''
+        }
         ${quoteHtml()}
         ${hasQuote || review || pending.length > 0 ? `<a class="btn btn-link zm-planner__print" href="${esc(quoteUrl(rows))}">${esc(S.quoteContact)}</a>` : ''}
         <button type="button" class="btn btn-link zm-planner__print" data-zm-print>${esc(S.print)}</button>
@@ -891,12 +971,22 @@
       box.querySelector(':scope > .zm-pz__seq').replaceWith(fresh.querySelector('.zm-pz__seq'));
       box.querySelector('[data-zm-area]').textContent = areaText(resolved(zone));
     });
-    const focused = document.activeElement?.matches('[data-zm-margin]');
+    // Rehacer la lista no debe quitar el foco del campo que se está usando.
+    const active = document.activeElement;
+    const keep = active?.matches('[data-zm-margin]')
+      ? '[data-zm-margin]'
+      : active?.matches('[data-zm-qty], [data-zm-qty-step]')
+        ? `[${active.matches('[data-zm-qty]') ? 'data-zm-qty' : `data-zm-qty-step="${active.dataset.zmQtyStep}"`}][data-key="${active.dataset.key}"]`
+        : null;
     renderResult(plans);
-    if (focused) {
-      const margin = resultBody.querySelector('[data-zm-margin]');
-      margin.focus();
-      margin.setSelectionRange?.(margin.value.length, margin.value.length);
+    if (keep) {
+      const target = resultBody.querySelector(keep);
+      const fallback = resultBody.querySelector(`[data-zm-qty][data-key="${active.dataset.key}"]`);
+      const field = target && !target.disabled ? target : fallback;
+      field?.focus();
+      if (field?.matches('input')) {
+        field.setSelectionRange?.(field.value.length, field.value.length);
+      }
     }
     save();
   };
@@ -1008,18 +1098,50 @@
       state.margin = Number.isFinite(value) ? Math.min(rules.margin.max, Math.max(0, value)) : 0;
       refresh();
     }
+    if (event.target.matches('[data-zm-qty]') && event.target.value !== '') {
+      setQty(event.target.dataset.key, Number(event.target.dataset.base), event.target.value);
+    }
   });
 
-  const addAllToCart = async (button) => {
+  // Campo de cantidad vacío al salir: vuelve a la cantidad que tenía.
+  resultBody.addEventListener('focusout', (event) => {
+    if (event.target.matches('[data-zm-qty]') && event.target.value === '') {
+      refresh();
+    }
+  });
+
+  const setQty = (key, base, value) => {
+    const qty = Math.min(QTY_MAX, Math.max(0, Math.round(Number(value) || 0)));
+    state.adjust = Object.fromEntries(
+      Object.entries(state.adjust).filter(([other]) => other !== key),
+    );
+    if (qty !== base) {
+      state.adjust[key] = { base, qty };
+    }
+    refresh();
+  };
+
+  /** Todo al carrito; con stay, sin salir de la calculadora (se actualiza el carrito de la cabecera). */
+  const addAllToCart = async (button, stay) => {
     const status = resultBody.querySelector('[data-zm-status]');
     const token = window.prestashop?.static_token ?? '';
     const items = current.flatMap((row) =>
       row.product?.orderable
-        ? row.purchase.items.map((item) => ({ product: row.product, item }))
+        ? row.purchase.items
+            .filter((item) => item.count > 0)
+            .map((item) => ({ product: row.product, item }))
         : [],
     );
-    button.disabled = true;
+    if (items.length === 0) {
+      status.textContent = S.nothingToAdd;
+      return;
+    }
+    const buttons = [...resultBody.querySelectorAll('[data-zm-cart]')];
+    buttons.forEach((each) => {
+      each.disabled = true;
+    });
     status.textContent = S.adding;
+    let last = null;
 
     try {
       for (const { product, item } of items) {
@@ -1041,12 +1163,22 @@
         if (!response.ok || data.hasError) {
           throw new Error((data.errors ?? []).join(' ') || response.statusText);
         }
+        last = data;
       }
-      window.location.href = config.cartShowUrl;
+      if (!stay) {
+        window.location.href = config.cartShowUrl;
+        return;
+      }
+      // Sin linkAction: el módulo del carrito solo refresca la cabecera, sin abrir su ventana.
+      window.prestashop?.emit?.('updateCart', { reason: {}, resp: last });
+      status.innerHTML = `${esc(S.added)} <a href="${esc(config.cartShowUrl)}">${esc(S.viewCart)}</a>`;
     } catch (error) {
       status.textContent = words(S.cartError, error.message);
-      button.disabled = false;
     }
+    buttons.forEach((each) => {
+      each.disabled = false;
+    });
+    button.focus();
   };
 
   const quotePayload = (send) => {
@@ -1063,11 +1195,13 @@
       margin: state.margin,
       lines: current.flatMap((row) =>
         row.product
-          ? row.purchase.items.map((item) => ({
-              product: row.product.id,
-              attribute: item.pack.id,
-              qty: Math.max(item.count, row.product.minimal),
-            }))
+          ? row.purchase.items
+              .filter((item) => item.count > 0)
+              .map((item) => ({
+                product: row.product.id,
+                attribute: item.pack.id,
+                qty: Math.max(item.count, row.product.minimal),
+              }))
           : [],
       ),
       zones: zones
@@ -1172,7 +1306,22 @@
   resultBody.addEventListener('click', (event) => {
     const cart = event.target.closest('[data-zm-cart]');
     if (cart) {
-      addAllToCart(cart);
+      addAllToCart(cart, cart.dataset.zmCart === 'stay');
+    }
+    const step = event.target.closest('[data-zm-qty-step]');
+    if (step) {
+      const input = resultBody.querySelector(`[data-zm-qty][data-key="${step.dataset.key}"]`);
+      setQty(
+        step.dataset.key,
+        Number(input.dataset.base),
+        Number(input.value) + Number(step.dataset.zmQtyStep),
+      );
+    }
+    const reset = event.target.closest('[data-zm-qty-reset]');
+    if (reset) {
+      const input = resultBody.querySelector(`[data-zm-qty][data-key="${reset.dataset.key}"]`);
+      setQty(reset.dataset.key, Number(input.dataset.base), input.dataset.base);
+      resultBody.querySelector(`[data-zm-qty][data-key="${reset.dataset.key}"]`)?.focus();
     }
     const go = event.target.closest('[data-zm-quote-go]');
     if (go) {
