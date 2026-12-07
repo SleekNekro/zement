@@ -183,6 +183,10 @@ final class ZementQuote
             'date' => $date((string) $quote['date_add']),
             'validUntil' => $date((string) $quote['valid_until']),
             'zones' => implode(';  ', array_map(fn (array $zone): string => $zone['label'] . ', ' . $number((float) $zone['area']) . ' m²', $data['zones'])),
+            'zoneNotes' => array_values(array_filter(array_map(
+                fn (array $zone): string => ($zone['notes'] ?? '') === '' ? '' : $zone['label'] . ': ' . $zone['notes'],
+                $data['zones'],
+            ))),
             'lines' => array_map(fn (array $line): array => [
                 'name' => $line['name'],
                 'format' => $line['format'],
@@ -498,14 +502,19 @@ final class ZementQuote
         ];
     }
 
-    /** @return list<array{label: string, area: float}> */
+    /** @return list<array{label: string, area: float, notes: string}> */
     private function zones(mixed $input): array
     {
         $zones = [];
         foreach (array_slice(is_array($input) ? $input : [], 0, self::MAX_ZONES) as $zone) {
             $area = $this->number($zone['area'] ?? 0, 0, 100000);
             if ($area > 0) {
-                $zones[] = ['label' => $this->text($zone['label'] ?? '', 80), 'area' => $area];
+                $zones[] = [
+                    'label' => $this->text($zone['label'] ?? '', 80),
+                    'area' => $area,
+                    // Observaciones del cliente sobre la zona (calculadora): van en el PDF.
+                    'notes' => $this->text($zone['notes'] ?? '', 500),
+                ];
             }
         }
 

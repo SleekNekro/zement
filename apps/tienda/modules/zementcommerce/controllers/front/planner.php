@@ -13,6 +13,7 @@ require_once __DIR__ . '/../../ZementPlanner.php';
 require_once __DIR__ . '/../../ZementPlannerStrings.php';
 require_once __DIR__ . '/../../ZementQuote.php';
 require_once __DIR__ . '/../../ZementSupportPhoto.php';
+require_once __DIR__ . '/../../ZementZoneReview.php';
 
 class ZementCommercePlannerModuleFrontController extends ModuleFrontController
 {
@@ -39,6 +40,12 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
             'url' => $this->context->link->getModuleLink($this->module->name, 'supportphoto'),
             'maxSide' => ZementSupportPhoto::MAX_SIDE,
         ] : null;
+        // Observaciones de cada zona: siempre se pueden escribir; Claude las revisa si hay clave.
+        $config['review'] = (new ZementZoneReview($this->context))->enabled() ? [
+            'url' => $this->context->link->getModuleLink($this->module->name, 'zonereview'),
+        ] : null;
+        $config['notesMax'] = ZementZoneReview::MAX_NOTES;
+        $config['sheets'] = $this->context->link->getModuleLink($this->module->name, 'sheets');
 
         $this->context->smarty->assign([
             'zementPlannerStrings' => $strings,

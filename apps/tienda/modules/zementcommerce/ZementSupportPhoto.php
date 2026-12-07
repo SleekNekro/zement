@@ -2,8 +2,9 @@
 
 /**
  * «Sube una foto del soporte» en la calculadora: Claude mira la foto y propone el tipo de
- * soporte (azulejo, mortero u hormigón, soporte débil, placa o tablero) y avisa si ve humedad o
- * fisuras. El cliente confirma la propuesta en el formulario.
+ * soporte (azulejo, mortero u hormigón, soporte débil, placa o tablero), el tipo de zona si no es
+ * la elegida (suelo, pared, baño, exterior, fachada, piscina) y avisa si ve humedad o fisuras. El
+ * cliente confirma la propuesta en el formulario.
  *
  * - La foto no se guarda: llega en la petición, se manda a la API de Claude y se descarta.
  * - Sin clave de API (ZEMENT_ANTHROPIC_API_KEY, en Módulos › Zement · Venta › Configurar) o sin
@@ -23,7 +24,7 @@ final class ZementSupportPhoto
 {
     public const KEY_SETTING = 'ZEMENT_ANTHROPIC_API_KEY';
     public const MOCK_SETTING = 'ZEMENT_PHOTO_MOCK';
-    public const MOCKS = ['tile', 'mineral', 'weak', 'board', 'damp', 'cracks', 'unclear', 'error'];
+    public const MOCKS = ['tile', 'mineral', 'weak', 'board', 'damp', 'cracks', 'zone', 'unclear', 'error'];
 
     /** Lado mayor de la foto que manda el navegador (la API no aprovecha más). */
     public const MAX_SIDE = 1568;
@@ -53,6 +54,7 @@ final class ZementSupportPhoto
         'bath-floor' => 'a bathroom or shower floor',
         'floor-out' => 'an exterior floor or terrace',
         'facade' => 'a façade',
+        'pool' => 'a swimming pool',
     ];
 
     private const SYSTEM = <<<'TXT'
@@ -66,6 +68,9 @@ final class ZementSupportPhoto
         Also report two flags, true only when you can see clear evidence in the photo:
         - "damp": damp stains, tide marks, mould, efflorescence (white salts), peeling caused by moisture, or standing water.
         - "cracks": visible cracks in the substrate (not tile joints).
+        Also say what kind of zone the photo shows, in "zone":
+        - "floor": an interior floor (not a bathroom); "wall": an interior wall (not a bathroom); "bath-wall": a bathroom or shower wall; "bath-floor": a bathroom floor or shower tray area; "floor-out": an exterior floor, terrace or balcony; "facade": an exterior wall of a building; "pool": a swimming pool.
+        - "unclear": you cannot tell the kind of zone from the photo (a close-up of the surface usually is "unclear").
         Choose "confidence": "high" when the type is evident, "medium" when it is likely, "low" when you are guessing.
         Write "note" for the customer: one or two short sentences saying what you see that led to your answer, in the language you are asked for. Do not recommend products or give instructions.
         TXT;
@@ -87,7 +92,7 @@ final class ZementSupportPhoto
     /**
      * Analiza la foto (base64 de un JPEG, PNG o WebP) y devuelve la propuesta para el formulario.
      *
-     * @return array{suggestion: string|null, damp: bool, cracks: bool, confidence: string, note: string}
+     * @return array{suggestion: string|null, zone: string|null, damp: bool, cracks: bool, confidence: string, note: string}
      *
      * @throws ZementSupportPhotoException photoInvalid, photoLimit o photoError
      */
@@ -110,11 +115,11 @@ final class ZementSupportPhoto
         $mock = $this->mock();
         $answer = $mock !== null ? $this->mockAnswer($mock) : $this->ask($base64, $mediaType, $zoneType);
 
-        return $this->proposal($answer);
+        return $this->proposal($answer, $zoneType);
     }
 
     /**
-     * @return array{support: string, damp: bool, cracks: bool, confidence: string, note: string}
+     * @return array{support: string, zone: string, damp: bool, cracks: bool, confidence: string, note: string}
      */
     private function ask(string $base64, string $mediaType, string $zoneType): array
     {
@@ -143,7 +148,7 @@ final class ZementSupportPhoto
                         ],
                         [
                             'type' => 'text',
-                            'text' => "The customer wants to apply microcement on {$zone}. Classify the substrate in this photo. Write the note in {$language}.",
+                            'text' => "The customer wants to apply microcement on {$zone} (the zone they selected; say in \"zone\" what the photo actually shows). Classify the substrate in this photo. Write the note in {$language}.",
                         ],
                     ],
                 ]],
@@ -179,9 +184,10 @@ final class ZementSupportPhoto
                 continue;
             }
             $data = json_decode($block->text, true);
-            if (is_array($data) && isset($data['support'], $data['damp'], $data['cracks'], $data['confidence'], $data['note'])) {
+            if (is_array($data) && isset($data['support'], $data['zone'], $data['damp'], $data['cracks'], $data['confidence'], $data['note'])) {
                 return [
                     'support' => (string) $data['support'],
+                    'zone' => (string) $data['zone'],
                     'damp' => (bool) $data['damp'],
                     'cracks' => (bool) $data['cracks'],
                     'confidence' => (string) $data['confidence'],
@@ -201,26 +207,29 @@ final class ZementSupportPhoto
             'type' => 'object',
             'properties' => [
                 'support' => ['type' => 'string', 'enum' => [...self::SUPPORTS, 'unclear']],
+                'zone' => ['type' => 'string', 'enum' => [...array_keys(self::ZONES), 'unclear']],
                 'damp' => ['type' => 'boolean'],
                 'cracks' => ['type' => 'boolean'],
                 'confidence' => ['type' => 'string', 'enum' => ['high', 'medium', 'low']],
                 'note' => ['type' => 'string'],
             ],
-            'required' => ['support', 'damp', 'cracks', 'confidence', 'note'],
+            'required' => ['support', 'zone', 'damp', 'cracks', 'confidence', 'note'],
             'additionalProperties' => false,
         ];
     }
 
     /**
      * Humedad, fisuras o placa: «revisión técnica» (la calculadora no da el sistema sin verlo).
-     * Si no se distingue el soporte, no se propone nada.
+     * Si no se distingue el soporte, no se propone nada. La zona solo se propone si se ve y no es
+     * la que eligió el cliente.
      *
-     * @param array{support: string, damp: bool, cracks: bool, confidence: string, note: string} $answer
+     * @param array{support: string, zone: string, damp: bool, cracks: bool, confidence: string, note: string} $answer
      *
-     * @return array{suggestion: string|null, damp: bool, cracks: bool, confidence: string, note: string}
+     * @return array{suggestion: string|null, zone: string|null, damp: bool, cracks: bool, confidence: string, note: string}
      */
-    private function proposal(array $answer): array
+    private function proposal(array $answer, string $zoneType): array
     {
+        $zone = isset(self::ZONES[$answer['zone']]) && $answer['zone'] !== $zoneType && $answer['confidence'] !== 'low' ? $answer['zone'] : null;
         $support = $answer['support'];
         $suggestion = in_array($support, self::SUPPORTS, true) && $answer['confidence'] !== 'low' ? $support : null;
         if ($answer['damp'] || $answer['cracks']) {
@@ -229,6 +238,7 @@ final class ZementSupportPhoto
 
         return [
             'suggestion' => $suggestion,
+            'zone' => $zone,
             'damp' => $answer['damp'],
             'cracks' => $answer['cracks'],
             'confidence' => $answer['confidence'],
@@ -297,7 +307,7 @@ final class ZementSupportPhoto
     }
 
     /**
-     * @return array{support: string, damp: bool, cracks: bool, confidence: string, note: string}
+     * @return array{support: string, zone: string, damp: bool, cracks: bool, confidence: string, note: string}
      */
     private function mockAnswer(string $mock): array
     {
@@ -307,7 +317,12 @@ final class ZementSupportPhoto
         $flags = in_array($mock, ['damp', 'cracks'], true);
 
         return [
-            'support' => $flags ? 'mineral' : $mock,
+            'support' => match (true) {
+                $flags => 'mineral',
+                $mock === 'zone' => 'tile',
+                default => $mock,
+            },
+            'zone' => $mock === 'zone' ? 'bath-wall' : 'unclear',
             'damp' => $mock === 'damp',
             'cracks' => $mock === 'cracks',
             'confidence' => $mock === 'unclear' ? 'low' : 'high',
