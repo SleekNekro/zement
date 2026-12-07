@@ -30,7 +30,8 @@
             <i class="material-icons" aria-hidden="true">&#xE5D2;</i>
             {l s='Shop by family' d='Shop.Theme.Checkout'}
           </a>
-          <a class="btn btn-outline-primary" href="{$urls.pages.index}">{l s='Back to the shop' d='Shop.Theme.Checkout'}</a>
+          {* A la última familia vista, si la hay (assets/js/zement-nav.js); si no, a la portada. *}
+          <a class="btn btn-outline-primary" href="{$urls.pages.index}" data-zm-last-listing>{l s='Back to the shop' d='Shop.Theme.Checkout'}</a>
         </div>
       </div>
     {/if}

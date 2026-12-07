@@ -1,6 +1,6 @@
 {**
  * Zement: al añadir un producto no se abre nada que interrumpa; sale un aviso pequeño en una
- * esquina (assets/js/zement-cart.js) con el producto, la cantidad y «Ver carrito», que abre el
+ * esquina (assets/js/zement-cart.js) con el producto, su envase, el precio y «Ver carrito», que abre el
  * carrito lateral. El tema lo recibe como su «modal» (data-ps-ref="blockcart-modal"); el script
  * cancela su apertura y lo convierte en aviso.
  *}
@@ -18,7 +18,8 @@
         {l s='Added to your cart' d='Shop.Theme.Checkout'}
       </span>
       <span class="zm-added__name">{$product.name}</span>
-      <span class="zm-added__meta">{$product.price}</span>
+      {* Envase (y color o acabado): con varios, sin él no se sabe cuál se ha añadido. *}
+      <span class="zm-added__meta">{if $product.attributes}{', '|implode:$product.attributes} · {/if}{$product.price}</span>
     </span>
     <span class="zm-added__actions">
       <a class="zm-added__cart" href="{$urls.pages.cart}?action=show" data-zm-cart-open>{l s='View cart' d='Shop.Theme.Checkout'} ({$cart.products_count})</a>

@@ -6,14 +6,13 @@
  * - Tarjeta «escaparate» en los listados: para qué sirve (una línea), precio «desde», envases
  *   que se eligen en la propia tarjeta y botón de compra (el dato técnico, en la vista Tabla).
  * - Sellos de norma (EN 13813, EN 13501-1) junto al resumen del producto (P8).
- * - Calculadora de cantidades con los consumos de la ficha (P2).
- * - «Complete su sistema»: los productos del sistema en orden de aplicación (P1).
+ * - «Completa tu sistema»: los productos del sistema en orden de aplicación (P1).
  * - Asesor «¿Qué va a hacer?» en la portada (P10) y enlace «Profesionales» en la barra (P14).
  * - Enlaces estables /z/p/<clave> y /z/c/<familia> para la web de marca (P19).
  * - Fase 2: barra de confianza con datos reales en ficha, carrito y pedido, y aviso de envío
  *   gratuito en el carrito. Datos: ZEMENT_COMPANY (apps/tienda/config/company.php).
  * - Presupuesto: mientras un producto no se vende, «Solicitar presupuesto» abre el formulario
- *   de contacto con el producto, el formato y las cantidades calculadas ya escritos.
+ *   de contacto con el producto y el formato ya escritos.
  * - Productos sin foto: placa de marca con el nombre y el envase en lugar de la imagen vacía.
  * - Listados de familia: filtros rápidos por capa y tipo, y vista en tabla para comparar.
  * - Subfamilias como filtro de su familia (?sub=<clave>, ZementSubfamilies): las URL antiguas de
@@ -91,7 +90,7 @@ class ZementCommerce extends Module
         parent::__construct();
 
         $this->displayName = 'Zement · Venta';
-        $this->description = 'Calculadora, sistema completo, datos de ficha en los listados, asesor de proyecto y enlaces estables.';
+        $this->description = 'Sistema completo, datos de ficha en los listados, asesor de proyecto y enlaces estables.';
     }
 
     public function install(): bool
@@ -396,8 +395,8 @@ class ZementCommerce extends Module
 
         if ($this->context->controller->php_self === 'product') {
             $this->context->controller->registerJavascript(
-                'zementcommerce-calculator',
-                'modules/' . $this->name . '/views/js/calculator.js',
+                'zementcommerce-quote',
+                'modules/' . $this->name . '/views/js/quote.js',
                 ['position' => 'bottom', 'priority' => 200]
             );
             $this->context->controller->registerJavascript(
@@ -451,7 +450,7 @@ class ZementCommerce extends Module
         return $this->fetch('module:' . $this->name . '/views/templates/hook/badges.tpl');
     }
 
-    /** Ficha: calculadora del producto y «Complete su sistema». */
+    /** Ficha: «Completa tu sistema». */
     public function hookDisplayZementProductTools(array $params): string
     {
         $productId = $this->productId($params);
@@ -461,19 +460,15 @@ class ZementCommerce extends Module
             return '';
         }
 
-        $data = $this->data();
-        $calculator = $data['calculator'][$key] ?? null;
         $system = $this->systemFor($key);
 
-        if ($calculator === null && $system === null) {
+        if ($system === null) {
             return '';
         }
 
         $this->context->smarty->assign([
             'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
-            'zementCalculator' => $this->withFormatIds($calculator, $productId),
             'zementSystem' => $system,
-            'zementProductKey' => $key,
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/tools.tpl');
@@ -663,8 +658,8 @@ class ZementCommerce extends Module
 
     /**
      * Ficha de un producto que aún no se vende: «Solicitar presupuesto». El enlace lleva el mensaje
-     * escrito (producto y línea de entrega); views/js/calculator.js le añade el formato elegido y
-     * las cantidades calculadas en cuanto cambian.
+     * escrito (producto y línea de entrega); views/js/quote.js le añade el formato elegido en cuanto
+     * cambia.
      */
     public function hookDisplayZementQuote(array $params): string
     {
@@ -685,11 +680,6 @@ class ZementCommerce extends Module
                 'message' => implode(' | ', [...$lines, $strings['quoteDelivery'] . ': ']),
                 'labels' => [
                     'format' => $strings['quoteFormat'],
-                    'area' => $strings['quoteArea'],
-                    'coats' => $strings['quoteCoats'],
-                    'thickness' => $strings['quoteThickness'],
-                    'quantity' => $strings['quoteQuantity'],
-                    'system' => $strings['quoteSystem'],
                 ],
             ],
             'zementStrings' => $strings,
@@ -735,9 +725,10 @@ class ZementCommerce extends Module
      * Tarjeta de producto: precio, envases y botón de compra.
      *
      * - Precio con o sin IVA según la cuenta (como el resto de la tienda), con descuentos de grupo.
-     *   Con varios envases, «desde» y el más barato, que es el que va marcado y añade el botón.
-     * - Los envases salen como etiquetas; con JavaScript (views/js/card.js) se eligen en la
-     *   tarjeta y cambian el precio y la combinación del formulario.
+     * - Los envases salen en el orden de la ficha. Si se eligen en la tarjeta, va marcado el mismo
+     *   que abre la ficha (la combinación por defecto) con su precio; con JavaScript
+     *   (views/js/card.js) se cambia y con él el precio y la combinación del formulario.
+     * - Si no se eligen en la tarjeta (llevan color o acabado), «desde» y el precio más barato.
      * - Con color o acabado (segundo atributo), el botón lleva a la ficha para elegirlo.
      * - Sin precio, «Pídenos presupuesto» con el producto ya escrito en el formulario de contacto.
      */
@@ -770,18 +761,26 @@ class ZementCommerce extends Module
         }
         unset($format);
 
+        $selectable = $orderable && $variant === null && count($formats) > 1;
+        $default = (int) Product::getDefaultAttribute($productId);
         $selected = null;
         foreach ($formats as $format) {
-            if ($selected === null || $format['amount'] < $selected['amount']) {
+            if ($selectable && $format['id'] === $default) {
                 $selected = $format;
+                break;
+            }
+        }
+        if ($selected === null) {
+            foreach ($formats as $format) {
+                if ($selected === null || $format['amount'] < $selected['amount']) {
+                    $selected = $format;
+                }
             }
         }
         $distinctPrices = count(array_unique(array_column($formats, 'amount')));
 
         $quoteLines = [$strings['quoteRequest'], $strings['quoteProduct'] . ': ' . $name, $strings['quoteDelivery'] . ': '];
         $minimal = max(1, (int) ($product['minimal_quantity'] ?? 1));
-        $key = $this->keyOf($productId);
-        $hasCalculator = $key !== null && isset($this->data()['calculator'][$key]);
 
         $this->context->smarty->assign([
             'zementBuy' => [
@@ -790,11 +789,11 @@ class ZementCommerce extends Module
                 'url' => $product['url'],
                 'showPrice' => $showPrice && $selected !== null,
                 'orderable' => $orderable,
-                'from' => $distinctPrices > 1,
+                'from' => !$selectable && $distinctPrices > 1,
                 'price' => $selected['price'] ?? null,
                 'selected' => $selected['id'] ?? 0,
                 'formats' => $formats,
-                'selectable' => $orderable && $variant === null && count($formats) > 1,
+                'selectable' => $selectable,
                 'variant' => $variant === null ? null : $strings[$variant === 'color' ? 'cardChooseColor' : 'cardChooseFinish'],
                 'tax' => $params['tax'] ?? '',
                 'minimal' => $minimal,
@@ -802,7 +801,6 @@ class ZementCommerce extends Module
                 'dialog' => $orderable && $variant === null && $selected !== null ? [
                     'name' => $name,
                     'min' => $minimal,
-                    'calculator' => $hasCalculator ? $product['url'] . '#zm-calc-title' : null,
                     'strings' => [
                         'formats' => $strings['cardFormats'],
                         'qty' => $strings['dialogQty'],
@@ -814,7 +812,6 @@ class ZementCommerce extends Module
                         'tiers' => $strings['dialogTiers'],
                         'tier' => $strings['dialogTier'],
                         'pallet' => $strings['dialogPallet'],
-                        'calculator' => $strings['calculator'],
                     ],
                     'formats' => array_map(fn (array $format): array => [
                         'id' => $format['id'],
@@ -867,8 +864,8 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Envases del producto (atributo «Formato») con su primera combinación, en el orden del
-     * catálogo, y si además tiene color o acabado («color» / «finish»).
+     * Envases del producto (atributo «Formato») con su primera combinación, en el orden de la
+     * ficha, y si además tiene color o acabado («color» / «finish»).
      *
      * @return array{0: list<array{id: int, label: string}>, 1: string|null}
      */
@@ -884,9 +881,10 @@ class ZementCommerce extends Module
             JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute
                 AND al.id_lang = ' . (int) $this->context->language->id . '
             WHERE pa.id_product = ' . $productId . '
-            ORDER BY pa.id_product_attribute'
+            ORDER BY a.position, pa.id_product_attribute'
         ) ?: [];
 
+        // Mismo orden que los botones de la ficha (posición del valor en su grupo).
         $formats = [];
         $variant = null;
         foreach ($rows as $row) {
@@ -1078,39 +1076,6 @@ class ZementCommerce extends Module
             // Solo en esta petición (no se guarda): se conserva el número del back office delante.
             Configuration::set($key, $base . '-' . substr(sha1(implode('|', $files[$extension])), 0, 8));
         }
-    }
-
-    /**
-     * Añade a cada envase de la calculadora el valor «Formato» (id_attribute) de su combinación,
-     * para que views/js/calculator.js cuente con el formato elegido aunque la ficha ordene los
-     * formatos de otra manera. Las combinaciones se crean en el orden de la tarifa (= packs).
-     *
-     * @param array<string, mixed>|null $calculator
-     *
-     * @return array<string, mixed>|null
-     */
-    private function withFormatIds(?array $calculator, int $productId): ?array
-    {
-        if ($calculator === null || empty($calculator['packs'])) {
-            return $calculator;
-        }
-
-        // Valores del atributo «Formato» en el orden de las combinaciones (con variantes de color o
-        // acabado, cada formato se repite: se toma una vez).
-        $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
-        $attributes = array_values(array_unique(array_column(Db::getInstance()->executeS(
-            'SELECT pac.id_attribute FROM `' . _DB_PREFIX_ . 'product_attribute` pa
-            JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
-            JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute
-            WHERE pa.id_product = ' . $productId . ($formatGroup ? ' AND a.id_attribute_group = ' . $formatGroup : '') . '
-            ORDER BY pa.id_product_attribute'
-        ) ?: [], 'id_attribute')));
-
-        foreach ($calculator['packs'] as $index => &$pack) {
-            $pack['attribute'] = isset($attributes[$index]) ? (int) $attributes[$index] : null;
-        }
-
-        return $calculator;
     }
 
     /** URL de la ficha o de la familia a partir de su clave (controlador «go»). */
@@ -1358,7 +1323,6 @@ class ZementCommerce extends Module
                     'format' => $info['format'],
                     'url' => $this->context->link->getProductLink($id),
                     'image' => $this->coverUrl($id),
-                    'calculator' => $this->withFormatIds($data['calculator'][$step['product']] ?? null, $id),
                     'current' => $step['product'] === $key,
                 ];
             }

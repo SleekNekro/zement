@@ -59,7 +59,6 @@
           <dd><span data-zm-qty-total></span> <span class="zm-qty__tax" data-zm-qty-tax></span></dd>
         </div>
       </dl>
-      <a class="zm-qty__calc" data-zm-qty-calc hidden></a>
       <button type="submit" class="btn btn-primary zm-qty__add" data-zm-qty-add></button>
     </form>`;
   document.body.append(dialog);
@@ -137,11 +136,6 @@
     const label = button.cloneNode(true);
     label.querySelector('.material-icons')?.remove();
     $('[data-zm-qty-add]').textContent = label.textContent.trim();
-
-    const calculator = $('[data-zm-qty-calc]');
-    calculator.hidden = !data.calculator;
-    calculator.href = data.calculator ?? '#';
-    calculator.textContent = data.strings.calculator;
 
     $('[data-zm-qty-formats-wrap]').hidden = data.formats.length < 2;
     formatList.replaceChildren(

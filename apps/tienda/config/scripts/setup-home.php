@@ -9,8 +9,7 @@
  * menú lateral de ps_mainmenu, que se desengancha de displayTop (sigue instalado: para volver
  * atrás, engancharlo otra vez y quitar zementhome de displayTop).
  *
- * Uso: pnpm tienda:home   (copia apps/tienda/config al contenedor; ZEMENT_WEB_URL=https://… para
- *      otra dirección de la web)
+ * Uso: pnpm tienda:home   (copia apps/tienda/config al contenedor)
  */
 
 declare(strict_types=1);
@@ -89,21 +88,8 @@ foreach (ZEMENT_HOME_DEMO_MODULES as $name) {
     }
 }
 
-// «Ver el sistema» de la portada: página del sistema de microcemento en la web, en cada idioma
-// (config/web-routes.php + slug de apps/web/src/content/systems.json).
-const ZEMENT_SYSTEM_SLUGS = [
-    'es' => 'microcemento', 'en' => 'microcement', 'de' => 'mikrozement', 'fr' => 'microciment',
-    'it' => 'microcemento', 'pl' => 'mikrocement', 'no' => 'mikrosement', 'fi' => 'mikrosementti',
-];
-$webUrl = rtrim(getenv('ZEMENT_WEB_URL') ?: 'http://localhost:4321', '/');
-$webRoutes = require __DIR__ . '/../web-routes.php';
-$systemUrls = [];
-foreach (Language::getLanguages(false) as $language) {
-    $iso = $language['iso_code'];
-    $systemUrls[(int) $language['id_lang']] = $webUrl . ($webRoutes[$iso] ?? $webRoutes['en'])['system'] . (ZEMENT_SYSTEM_SLUGS[$iso] ?? ZEMENT_SYSTEM_SLUGS['en']) . '/';
-}
-Configuration::updateValue('ZEMENT_SYSTEM_URL', $systemUrls);
-echo "· «Ver el sistema» → {$systemUrls[(int) Language::getIdByIso('es')]} (y el resto de idiomas)\n";
+// «Ver el sistema» ya no está en la portada (04/12/2026): fuera la dirección que guardaba.
+Configuration::deleteByName('ZEMENT_SYSTEM_URL');
 
 Tools::clearSf2Cache();
 Tools::clearSmartyCache();

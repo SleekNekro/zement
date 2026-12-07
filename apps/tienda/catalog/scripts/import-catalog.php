@@ -66,6 +66,15 @@ final class ZementCatalogImporter
         'it' => 'Formato', 'pl' => 'Opakowanie', 'no' => 'Pakning', 'fi' => 'Pakkaus',
     ];
 
+    /**
+     * Nombre que ve el cliente del grupo «Formato» (carrito, pedido, correos): el mismo que pone la
+     * ficha sobre los botones («Envase», Container en config/translations/zement.php).
+     */
+    private const FORMAT_PUBLIC = [
+        'es' => 'Envase', 'en' => 'Container', 'de' => 'Gebinde', 'fr' => 'Contenant',
+        'it' => 'Confezione', 'pl' => 'Opakowanie', 'no' => 'Emballasje', 'fi' => 'Pakkaus',
+    ];
+
     /** @var array<string, array<string, string>> grupo => iso => nombre (formato + variantGroups) */
     private array $groupNames = [];
 
@@ -519,7 +528,8 @@ final class ZementCatalogImporter
             $group = new AttributeGroup($groupId ?: null);
             foreach ($this->languages as $iso => $idLang) {
                 $group->name[$idLang] = $groupNames[$iso] ?? $groupNames['es'];
-                $group->public_name[$idLang] = $groupNames[$iso] ?? $groupNames['es'];
+                $public = $groupKey === 'format' ? self::FORMAT_PUBLIC : $groupNames;
+                $group->public_name[$idLang] = $public[$iso] ?? $public['es'];
             }
             $group->group_type = 'radio';
             $group->save();

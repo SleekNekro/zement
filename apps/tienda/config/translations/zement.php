@@ -3,6 +3,8 @@
 /**
  * Textos propios del tema Zement y cambios de redacción sobre los de PrestaShop.
  *
+ * - Ficha: «Tu carrito contiene N de estos productos» cuenta todos los envases y colores, no el que
+ *   se ve: pasa a «Ya tienes este producto en el carrito (N ud.)».
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
  *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
  * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional», «Sobre el producto»,
@@ -32,6 +34,7 @@ return [
             'If you are a professional, ask for your trade prices excluding VAT' => 'Si eres profesional, pedir tu tarifa sin IVA',
         ],
         'ShopThemeCheckout' => [
+            'Personal Information' => 'Datos personales',
             'View cart' => 'Ver carrito',
             'Your cart is empty' => 'Tu carrito está vacío',
             'Choose by family or go back to the shop home page.' => 'Elige por familia o vuelve a la portada de la tienda.',
@@ -49,6 +52,7 @@ return [
             'Menu' => 'Menú',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Ya tienes este producto en el carrito (%1s ud.).',
             '1 product' => '1 producto',
             '%count% products' => '%count% productos',
             'Container' => 'Envase',
@@ -73,6 +77,9 @@ return [
             '(tax incl.)' => 'incl. VAT',
             'Tax excluded' => 'excl. VAT',
             '(tax excl.)' => 'excl. VAT',
+        ],
+        'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'You already have this product in your cart (%1s).',
         ],
     ],
     'de' => [
@@ -106,6 +113,7 @@ return [
             'Menu' => 'Menü',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Dieses Produkt liegt bereits im Warenkorb (%1s Stk.).',
             '1 product' => '1 Produkt',
             '%count% products' => '%count% Produkte',
             'Container' => 'Gebinde',
@@ -145,6 +153,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Ce produit est déjà dans votre panier (%1s).',
             '1 product' => '1 produit',
             '%count% products' => '%count% produits',
             'Container' => 'Contenant',
@@ -184,6 +193,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Questo prodotto è già nel carrello (%1s).',
             '1 product' => '1 prodotto',
             '%count% products' => '%count% prodotti',
             'Container' => 'Confezione',
@@ -223,6 +233,7 @@ return [
             'Menu' => 'Menu',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Ten produkt jest już w koszyku (%1s szt.).',
             '1 product' => '1 produkt',
             '%count% products' => 'Produkty: %count%',
             'Container' => 'Opakowanie',
@@ -262,6 +273,7 @@ return [
             'Menu' => 'Meny',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Dette produktet ligger allerede i handlekurven (%1s stk.).',
             '1 product' => '1 produkt',
             '%count% products' => '%count% produkter',
             'Container' => 'Emballasje',
@@ -301,6 +313,7 @@ return [
             'Menu' => 'Valikko',
         ],
         'ShopThemeCatalog' => [
+            'Your cart contains %1s of these products.' => 'Tämä tuote on jo ostoskorissa (%1s kpl).',
             '1 product' => '1 tuote',
             '%count% products' => '%count% tuotetta',
             'Container' => 'Pakkaus',
