@@ -13,6 +13,7 @@
  *   y grupos profesionales Aplicador y Distribuidor con precio sin IVA (ver ZEMENT_PRO_GROUPS).
  * - Presupuestos de la calculadora: tabla zm_zement_quote y pestaña Pedidos → Presupuestos.
  * - Fichas técnicas por correo: tabla zm_zement_sheet_mail (límite de envíos por visitante).
+ * - WhatsApp del asistente: tabla zm_zement_wa_message (conversaciones de 24 horas).
  *
  * Antes: python3 apps/tienda/catalog/scripts/build_commerce.py (lo hace pnpm tienda:commerce).
  * Uso: pnpm tienda:commerce   (ZEMENT_WEB_URL=https://… para otra dirección de la web)
@@ -171,6 +172,11 @@ echo ($tabId ? '= ' : '+ ') . "pestaña Pedidos → Presupuestos\n";
 require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementSheetMail.php';
 ZementSheetMail::ensureTable();
 echo "= registro de fichas enviadas por correo\n";
+
+// WhatsApp del asistente (ZementWhatsApp): conversaciones de las últimas 24 horas.
+require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementWhatsApp.php';
+ZementWhatsApp::ensureTable();
+echo "= conversaciones de WhatsApp\n";
 
 Tools::clearSf2Cache();
 Tools::clearSmartyCache();

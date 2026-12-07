@@ -1,0 +1,10 @@
+Un cliente necesita al equipo (WhatsApp)
+
+Número: {phone}
+Abrir el chat: {phone_link}
+Motivo: {reason}
+
+Resumen del asistente:
+{summary}
+
+Contesta desde WhatsApp Business. La conversación se borra de la tienda a las 24 horas.
