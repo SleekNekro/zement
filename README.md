@@ -70,7 +70,7 @@ pnpm dev                                          # web Astro en http://localhos
 | `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                               |
 | `pnpm tienda:pro`                                                             | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                         |
 | `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del estado de Stripe                                            |
-| `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) a partir de las fichas y los datos de la tienda                                              |
+| `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) con las respuestas del equipo técnico y los datos de la tienda                               |
 | `pnpm tienda:mail`                                                            | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                               |
 
 ## Publicar la web
@@ -118,7 +118,7 @@ pnpm dev                                          # web Astro en http://localhos
 
 ## Asistente y WhatsApp
 
-- `ZementAssistant` contesta dudas de clientes con Claude, solo sobre Zement y solo con lo que dicen las fichas técnicas, la web y el manual `data/assistant.md` (lo genera `pnpm tienda:assistant`; rehacerlo cuando cambien las fichas, `catalog.json`, `planner.json` o `systems.json`). No revela sus instrucciones ni sirve de chat general.
+- `ZementAssistant` contesta dudas de clientes con Claude, solo sobre Zement y solo con lo que dice el manual `data/assistant.md`: las respuestas del equipo técnico (`catalog/assistant-faq.md`, que mandan), el sistema de la web, el catálogo y el manual técnico. Las fichas técnicas no entran desde el 09/12/2026, porque son sobre todo comerciales. Lo genera `pnpm tienda:assistant`; rehacerlo cuando cambien `assistant-faq.md`, `catalog.json`, `planner.json` o `systems.json`. No revela sus instrucciones ni sirve de chat general.
 - Las cantidades no las calcula el modelo: usa los consumos de la calculadora de cada producto (`data/commerce.json` → `calculator`) y los formatos a la venta, con un 10 % de margen.
 - No da precios ni gestiona pedidos: pasa la conversación al equipo por correo con un resumen.
 - Chat de prueba (solo con el modo desarrollo de PrestaShop): http://localhost:8090/module/zementcommerce/assistant.

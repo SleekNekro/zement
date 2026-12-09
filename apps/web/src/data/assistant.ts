@@ -39,7 +39,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Hola, soy el asistente de Zement. Cuéntame dónde quieres el microcemento (suelo, pared, baño, exterior) y te digo qué sistema y qué productos necesitas.',
     introSystem:
       'Hola, soy el asistente de Zement. ¿Dudas con el sistema de microcemento? Pregúntame por las capas, el soporte o el acabado y te digo qué necesitas para tu proyecto.',
-    note: 'Te contesta una IA con las fichas técnicas de Zement y puede equivocarse: para tu obra, confírmalo con el equipo.',
+    note: 'Te contesta una IA con la información técnica de Zement y puede equivocarse: para tu obra, confírmalo con el equipo.',
     privacy: 'Privacidad',
     label: 'Tu pregunta',
     placeholder: 'Escribe tu pregunta…',
@@ -64,7 +64,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       "Hi, I'm the Zement assistant. Tell me where you want microcement (floor, wall, bathroom, outdoors) and I'll tell you which system and products you need.",
     introSystem:
       "Hi, I'm the Zement assistant. Questions about the microcement system? Ask me about the layers, the substrate or the finish and I'll tell you what your project needs.",
-    note: "An AI answers using Zement's technical sheets and can make mistakes: check with the team before you start your job.",
+    note: "An AI answers using Zement's technical information and can make mistakes: check with the team before you start your job.",
     privacy: 'Privacy',
     label: 'Your question',
     placeholder: 'Type your question…',
@@ -89,7 +89,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Hallo, ich bin der Zement-Assistent. Sagen Sie mir, wo der Mikrozement hin soll (Boden, Wand, Bad, außen), und ich nenne Ihnen das passende System und die Produkte.',
     introSystem:
       'Hallo, ich bin der Zement-Assistent. Fragen zum Mikrozement-System? Fragen Sie mich nach den Schichten, dem Untergrund oder dem Finish, und ich sage Ihnen, was Ihr Projekt braucht.',
-    note: 'Es antwortet eine KI mit den technischen Datenblättern von Zement und kann sich irren: Klären Sie Ihr Projekt mit dem Team ab.',
+    note: 'Es antwortet eine KI mit den technischen Informationen von Zement und kann sich irren: Klären Sie Ihr Projekt mit dem Team ab.',
     privacy: 'Datenschutz',
     label: 'Ihre Frage',
     placeholder: 'Schreiben Sie Ihre Frage…',
@@ -114,7 +114,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Bonjour, je suis l’assistant Zement. Dites-moi où vous voulez du microciment (sol, mur, salle de bains, extérieur) et je vous indique le système et les produits nécessaires.',
     introSystem:
       'Bonjour, je suis l’assistant Zement. Des questions sur le système de microciment ? Interrogez-moi sur les couches, le support ou la finition et je vous dis ce qu’il faut pour votre projet.',
-    note: 'Une IA vous répond à partir des fiches techniques de Zement et peut se tromper : pour votre chantier, vérifiez auprès de l’équipe.',
+    note: 'Une IA vous répond à partir des informations techniques de Zement et peut se tromper : pour votre chantier, vérifiez auprès de l’équipe.',
     privacy: 'Confidentialité',
     label: 'Votre question',
     placeholder: 'Écrivez votre question…',
@@ -140,7 +140,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Ciao, sono l’assistente di Zement. Dimmi dove vuoi il microcemento (pavimento, parete, bagno, esterno) e ti dico quale sistema e quali prodotti ti servono.',
     introSystem:
       'Ciao, sono l’assistente di Zement. Dubbi sul sistema di microcemento? Chiedimi degli strati, del supporto o della finitura e ti dico cosa serve al tuo progetto.',
-    note: 'Ti risponde un’IA con le schede tecniche di Zement e può sbagliare: per il tuo cantiere, verifica con il team.',
+    note: 'Ti risponde un’IA con le informazioni tecniche di Zement e può sbagliare: per il tuo cantiere, verifica con il team.',
     privacy: 'Privacy',
     label: 'La tua domanda',
     placeholder: 'Scrivi la tua domanda…',
@@ -165,7 +165,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Cześć, jestem asystentem Zement. Napisz, gdzie chcesz mikrocement (podłoga, ściana, łazienka, na zewnątrz), a powiem ci, jaki system i jakie produkty są potrzebne.',
     introSystem:
       'Cześć, jestem asystentem Zement. Pytania o system mikrocementu? Zapytaj o warstwy, podłoże lub wykończenie, a powiem ci, czego potrzebuje twój projekt.',
-    note: 'Odpowiada AI na podstawie kart technicznych Zement i może się mylić: przed pracami potwierdź to z zespołem.',
+    note: 'Odpowiada AI na podstawie informacji technicznych Zement i może się mylić: przed pracami potwierdź to z zespołem.',
     privacy: 'Prywatność',
     label: 'Twoje pytanie',
     placeholder: 'Napisz pytanie…',
@@ -190,7 +190,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Hei, jeg er Zement-assistenten. Fortell meg hvor du vil ha mikrosement (gulv, vegg, bad, ute), så sier jeg hvilket system og hvilke produkter du trenger.',
     introSystem:
       'Hei, jeg er Zement-assistenten. Spørsmål om mikrosementsystemet? Spør meg om lagene, underlaget eller finishen, så sier jeg hva prosjektet ditt trenger.',
-    note: 'Det er en KI som svarer ut fra Zements tekniske datablad, og den kan ta feil: sjekk med teamet før du starter.',
+    note: 'Det er en KI som svarer ut fra Zements tekniske informasjon, og den kan ta feil: sjekk med teamet før du starter.',
     privacy: 'Personvern',
     label: 'Spørsmålet ditt',
     placeholder: 'Skriv spørsmålet ditt…',
@@ -215,7 +215,7 @@ export const assistantStrings: Record<Locale, AssistantStrings> = {
       'Hei, olen Zementin avustaja. Kerro, mihin haluat mikrosementtiä (lattia, seinä, kylpyhuone, ulkotilat), niin kerron, mikä järjestelmä ja mitkä tuotteet tarvitset.',
     introSystem:
       'Hei, olen Zementin avustaja. Kysyttävää mikrosementtijärjestelmästä? Kysy kerroksista, alustasta tai pintakäsittelystä, niin kerron, mitä projektisi tarvitsee.',
-    note: 'Vastaukset antaa tekoäly Zementin teknisten tietolehtien pohjalta, ja se voi erehtyä: varmista työmaasi asiat tiimiltä.',
+    note: 'Vastaukset antaa tekoäly Zementin teknisten tietojen pohjalta, ja se voi erehtyä: varmista työmaasi asiat tiimiltä.',
     privacy: 'Tietosuoja',
     label: 'Kysymyksesi',
     placeholder: 'Kirjoita kysymyksesi…',
