@@ -1,12 +1,12 @@
 {
-  "key": "fein-direkt-level-2k",
-  "source": "FEIN DIREKT LEVEL 2K",
+  "key": "mittel-direkt-pro-2k",
+  "source": "MITTEL DIREKT PRO 2K",
   "languages": {
     "de": {
-      "file": "FEIN DIREKT LEVEL 2K ALEMÁN.pdf",
+      "file": "MITTEL DIREKT PRO 2K ALEMÁN.pdf",
       "label": "TECHNISCHES DATENBLATT",
       "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "SELBSTNIVELLIERENDER ZWEIKOMPONENTEN-MIKROZEMENT",
       "stats": [
         {
@@ -14,7 +14,7 @@
           "label": "Brandverhalten (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
@@ -105,7 +105,7 @@
               "type": "list",
               "items": [
                 "Ausgezeichnete Fließfähigkeit und Selbstnivellierung.",
-                "Schichtdicke pro Lage: 1 bis 3 mm.",
+                "Schichtdicke pro Lage: 2 bis 5 mm.",
                 "Leicht zu reinigen mit feuchtem Tuch und neutralem Reinigungsmittel.",
                 "Verleiht dem Untergrund hohe Härte und Beständigkeit."
               ]
@@ -153,7 +153,7 @@
                     },
                     {
                       "key": "Maximale Korngröße",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -162,7 +162,7 @@
                   "rows": [
                     {
                       "key": "Druckfestigkeit nach 28 Tagen",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
@@ -174,7 +174,7 @@
                     },
                     {
                       "key": "Schichtdicke pro Lage",
-                      "value": "1 bis 3 mm"
+                      "value": "2 bis 5 mm"
                     },
                     {
                       "key": "Verbrauch",
@@ -186,7 +186,7 @@
                     },
                     {
                       "key": "Lieferform",
-                      "value": "14 kg Komp. A + 1 kg Komp. B"
+                      "value": "19 kg Komp. A + 1 kg Komp. B"
                     },
                     {
                       "key": "VOC",
@@ -219,7 +219,7 @@
             {
               "type": "packs",
               "items": [
-                "Eimer à 14 kg + Flasche à 1 kg",
+                "Eimer à 19 kg + Flasche à 1 kg",
                 "Palette mit 44 Stück"
               ]
             }
@@ -242,10 +242,10 @@
       "pages": 2
     },
     "en": {
-      "file": "FEIN DIREKT LEVEL 2K INGLÉS.pdf",
+      "file": "MITTEL DIREKT PRO 2K INGLÉS.pdf",
       "label": "TECHNICAL DATA SHEET",
       "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "TWO-COMPONENT SELF-LEVELING MICROCEMENT",
       "stats": [
         {
@@ -253,7 +253,7 @@
           "label": "Reaction to fire (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² compressive strength, 28 days"
         },
         {
@@ -344,7 +344,7 @@
               "type": "list",
               "items": [
                 "Excellent flowability and self-leveling.",
-                "Thickness per coat of 1 to 3 mm.",
+                "Thickness per coat of 2 to 5 mm.",
                 "Easy to clean with a damp cloth and neutral detergent.",
                 "Provides great hardness and resistance to the substrate."
               ]
@@ -392,7 +392,7 @@
                     },
                     {
                       "key": "Maximum aggregate size",
-                      "value": "0.08 mm"
+                      "value": "0.2 mm"
                     }
                   ]
                 },
@@ -401,7 +401,7 @@
                   "rows": [
                     {
                       "key": "Compressive strength at 28 days",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Flexural strength at 28 days",
@@ -413,7 +413,7 @@
                     },
                     {
                       "key": "Thickness per coat",
-                      "value": "1 to 3 mm"
+                      "value": "2 to 5 mm"
                     },
                     {
                       "key": "Consumption",
@@ -425,7 +425,7 @@
                     },
                     {
                       "key": "Packaging",
-                      "value": "14 kg comp. A + 1 kg comp. B"
+                      "value": "19 kg comp. A + 1 kg comp. B"
                     },
                     {
                       "key": "VOC",
@@ -458,7 +458,7 @@
             {
               "type": "packs",
               "items": [
-                "14 kg bucket + 1 kg bottle",
+                "19 kg bucket + 1 kg bottle",
                 "Pallet of 44 units"
               ]
             }
@@ -481,10 +481,10 @@
       "pages": 2
     },
     "es": {
-      "file": "FEIN DIREKT LEVEL 2K ESPAÑOL.pdf",
+      "file": "MITTEL DIREKT PRO 2K ESPAÑOL.pdf",
       "label": "FICHA TÉCNICA",
       "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "MICROCEMENTO AUTONIVELANTE BICOMPONENTE",
       "stats": [
         {
@@ -492,7 +492,7 @@
           "label": "Reacción al fuego (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² a compresión, 28 días"
         },
         {
@@ -583,7 +583,7 @@
               "type": "list",
               "items": [
                 "Excelente fluidez y autonivelación.",
-                "Espesor por capa de 1 a 3 mm.",
+                "Espesor por capa de 2 a 5 mm.",
                 "Fácil de limpiar con un paño húmedo y detergente neutro.",
                 "Aporta gran dureza y resistencia al soporte."
               ]
@@ -631,7 +631,7 @@
                     },
                     {
                       "key": "Tamaño máximo del árido",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -640,7 +640,7 @@
                   "rows": [
                     {
                       "key": "Compresión a 28 días",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Flexión a 28 días",
@@ -652,7 +652,7 @@
                     },
                     {
                       "key": "Espesor por capa",
-                      "value": "1 a 3 mm"
+                      "value": "2 a 5 mm"
                     },
                     {
                       "key": "Consumo",
@@ -664,7 +664,7 @@
                     },
                     {
                       "key": "Formato",
-                      "value": "14 kg comp. A + 1 kg comp. B"
+                      "value": "19 kg comp. A + 1 kg comp. B"
                     },
                     {
                       "key": "COV",
@@ -697,7 +697,7 @@
             {
               "type": "packs",
               "items": [
-                "Cubo de 14 kg + botella de 1 kg",
+                "Cubo de 19 kg + botella de 1 kg",
                 "Palé de 44 unidades"
               ]
             }
@@ -720,10 +720,10 @@
       "pages": 2
     },
     "fi": {
-      "file": "FEIN DIREKT LEVEL 2K FINLANDÉS.pdf",
+      "file": "MITTEL DIREKT PRO 2K FINLANDÉS.pdf",
       "label": "TEKNINEN TIETOLEHTI",
       "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "KAKSIKOMPONENTTINEN ITSETASOITTUVA MIKROSEMENTTI",
       "stats": [
         {
@@ -731,7 +731,7 @@
           "label": "Palonkestävyys (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
@@ -822,7 +822,7 @@
               "type": "list",
               "items": [
                 "Erinomainen juoksevuus ja itsetasoittuvuus.",
-                "Kerrospaksuus 1–3 mm.",
+                "Kerrospaksuus 2–5 mm.",
                 "Helppo puhdistaa kostealla liinalla ja neutraalilla pesuaineella.",
                 "Antaa alustalle erinomaisen kovuuden ja lujuuden."
               ]
@@ -870,7 +870,7 @@
                     },
                     {
                       "key": "Runkoaineen enimmäisraekoko",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -879,7 +879,7 @@
                   "rows": [
                     {
                       "key": "Puristuslujuus 28 vrk",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
@@ -891,7 +891,7 @@
                     },
                     {
                       "key": "Kerrospaksuus",
-                      "value": "1–3 mm"
+                      "value": "2–5 mm"
                     },
                     {
                       "key": "Kulutus",
@@ -903,7 +903,7 @@
                     },
                     {
                       "key": "Pakkaus",
-                      "value": "14 kg komp. A + 1 kg komp. B"
+                      "value": "19 kg komp. A + 1 kg komp. B"
                     },
                     {
                       "key": "VOC",
@@ -936,7 +936,7 @@
             {
               "type": "packs",
               "items": [
-                "14 kg:n sanko + 1 kg:n pullo",
+                "19 kg:n sanko + 1 kg:n pullo",
                 "Lava, 44 kpl"
               ]
             }
@@ -959,10 +959,10 @@
       "pages": 2
     },
     "fr": {
-      "file": "FEIN DIREKT LEVEL 2K FRANCÉS.pdf",
+      "file": "MITTEL DIREKT PRO 2K FRANCÉS.pdf",
       "label": "FICHE TECHNIQUE",
       "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "MICROCIMENT AUTOLISSANT BICOMPOSANT",
       "stats": [
         {
@@ -970,7 +970,7 @@
           "label": "Réaction au feu (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² en compression, 28 jours"
         },
         {
@@ -1061,7 +1061,7 @@
               "type": "list",
               "items": [
                 "Excellente fluidité et autonivellement.",
-                "Épaisseur par couche de 1 à 3 mm.",
+                "Épaisseur par couche de 2 à 5 mm.",
                 "Facile à nettoyer avec un chiffon humide et un détergent neutre.",
                 "Apporte une grande dureté et une grande résistance au support."
               ]
@@ -1109,7 +1109,7 @@
                     },
                     {
                       "key": "Taille maximale des granulats",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -1118,7 +1118,7 @@
                   "rows": [
                     {
                       "key": "Compression à 28 jours",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Flexion à 28 jours",
@@ -1130,7 +1130,7 @@
                     },
                     {
                       "key": "Épaisseur par couche",
-                      "value": "1 à 3 mm"
+                      "value": "2 à 5 mm"
                     },
                     {
                       "key": "Consommation",
@@ -1142,7 +1142,7 @@
                     },
                     {
                       "key": "Conditionnement",
-                      "value": "14 kg comp. A + 1 kg comp. B"
+                      "value": "19 kg comp. A + 1 kg comp. B"
                     },
                     {
                       "key": "COV",
@@ -1175,7 +1175,7 @@
             {
               "type": "packs",
               "items": [
-                "Seau de 14 kg + bouteille de 1 kg",
+                "Seau de 19 kg + bouteille de 1 kg",
                 "Palette de 44 unités"
               ]
             }
@@ -1198,10 +1198,10 @@
       "pages": 2
     },
     "it": {
-      "file": "FEIN DIREKT LEVEL 2K ITALIANO.pdf",
+      "file": "MITTEL DIREKT PRO 2K ITALIANO.pdf",
       "label": "SCHEDA TECNICA",
       "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "MICROCEMENTO AUTOLIVELLANTE BICOMPONENTE",
       "stats": [
         {
@@ -1209,7 +1209,7 @@
           "label": "Reazione al fuoco (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
@@ -1300,7 +1300,7 @@
               "type": "list",
               "items": [
                 "Eccellente fluidità e autolivellamento.",
-                "Spessore per mano da 1 a 3 mm.",
+                "Spessore per mano da 2 a 5 mm.",
                 "Facile da pulire con un panno umido e detergente neutro.",
                 "Conferisce al supporto elevata durezza e resistenza."
               ]
@@ -1348,7 +1348,7 @@
                     },
                     {
                       "key": "Dimensione massima dell'aggregato",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -1357,7 +1357,7 @@
                   "rows": [
                     {
                       "key": "Compressione a 28 giorni",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Flessione a 28 giorni",
@@ -1369,7 +1369,7 @@
                     },
                     {
                       "key": "Spessore per mano",
-                      "value": "da 1 a 3 mm"
+                      "value": "da 2 a 5 mm"
                     },
                     {
                       "key": "Consumo",
@@ -1381,7 +1381,7 @@
                     },
                     {
                       "key": "Formato",
-                      "value": "14 kg comp. A + 1 kg comp. B"
+                      "value": "19 kg comp. A + 1 kg comp. B"
                     },
                     {
                       "key": "COV",
@@ -1414,7 +1414,7 @@
             {
               "type": "packs",
               "items": [
-                "Secchio da 14 kg + flacone da 1 kg",
+                "Secchio da 19 kg + flacone da 1 kg",
                 "Pallet da 44 unità"
               ]
             }
@@ -1437,10 +1437,10 @@
       "pages": 2
     },
     "no": {
-      "file": "FEIN DIREKT LEVEL 2K NORUEGO.pdf",
+      "file": "MITTEL DIREKT PRO 2K NORUEGO.pdf",
       "label": "TEKNISK DATABLAD",
       "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "TOKOMPONENTS SELVUTJEVNENDE MIKROSEMENT",
       "stats": [
         {
@@ -1539,7 +1539,7 @@
               "type": "list",
               "items": [
                 "Utmerket flyt og selvutjevning.",
-                "Tykkelse per lag på 1 til 3 mm.",
+                "Tykkelse per lag på 2 til 5 mm.",
                 "Enkel rengjøring med fuktig klut og nøytralt vaskemiddel.",
                 "Gir underlaget stor hardhet og motstandsdyktighet."
               ]
@@ -1587,7 +1587,7 @@
                     },
                     {
                       "key": "Største tilslagsstørrelse",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -1596,7 +1596,7 @@
                   "rows": [
                     {
                       "key": "Trykkfasthet 28 dager",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
@@ -1608,7 +1608,7 @@
                     },
                     {
                       "key": "Tykkelse per lag",
-                      "value": "1 til 3 mm"
+                      "value": "2 til 5 mm"
                     },
                     {
                       "key": "Forbruk",
@@ -1620,7 +1620,7 @@
                     },
                     {
                       "key": "Leveringsform",
-                      "value": "14 kg komp. A + 1 kg komp. B"
+                      "value": "19 kg komp. A + 1 kg komp. B"
                     },
                     {
                       "key": "VOC",
@@ -1653,7 +1653,7 @@
             {
               "type": "packs",
               "items": [
-                "Bøtte på 14 kg + flaske på 1 kg",
+                "Bøtte på 19 kg + flaske på 1 kg",
                 "Pall med 44 enheter"
               ]
             }
@@ -1676,10 +1676,10 @@
       "pages": 2
     },
     "pl": {
-      "file": "FEIN DIREKT LEVEL 2K POLACO.pdf",
+      "file": "MITTEL DIREKT PRO 2K POLACO.pdf",
       "label": "KARTA TECHNICZNA",
       "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
-      "name": "Fein Direkt Level 2K",
+      "name": "Mittel Direkt Pro 2K",
       "subtitle": "MIKROCEMENT SAMOPOZIOMUJĄCY DWUSKŁADNIKOWY",
       "stats": [
         {
@@ -1687,7 +1687,7 @@
           "label": "Reakcja na ogień (EN 13501-1)"
         },
         {
-          "value": "> 60",
+          "value": "> 65",
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
@@ -1778,7 +1778,7 @@
               "type": "list",
               "items": [
                 "Doskonała płynność i samopoziomowanie.",
-                "Grubość warstwy od 1 do 3 mm.",
+                "Grubość warstwy od 2 do 5 mm.",
                 "Łatwy w czyszczeniu wilgotną szmatką i neutralnym detergentem.",
                 "Nadaje podłożu dużą twardość i odporność."
               ]
@@ -1826,7 +1826,7 @@
                     },
                     {
                       "key": "Maksymalny wymiar kruszywa",
-                      "value": "0,08 mm"
+                      "value": "0,2 mm"
                     }
                   ]
                 },
@@ -1835,7 +1835,7 @@
                   "rows": [
                     {
                       "key": "Wytrzymałość na ściskanie po 28 dniach",
-                      "value": "> 60 N/mm²"
+                      "value": "> 65 N/mm²"
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
@@ -1847,7 +1847,7 @@
                     },
                     {
                       "key": "Grubość warstwy",
-                      "value": "od 1 do 3 mm"
+                      "value": "od 2 do 5 mm"
                     },
                     {
                       "key": "Zużycie",
@@ -1859,7 +1859,7 @@
                     },
                     {
                       "key": "Opakowanie",
-                      "value": "14 kg skł. A + 1 kg skł. B"
+                      "value": "19 kg skł. A + 1 kg skł. B"
                     },
                     {
                       "key": "LZO",
@@ -1892,7 +1892,7 @@
             {
               "type": "packs",
               "items": [
-                "Wiadro 14 kg + butelka 1 kg",
+                "Wiadro 19 kg + butelka 1 kg",
                 "Paleta 44 sztuki"
               ]
             }
@@ -1916,6 +1916,6 @@
     }
   },
   "images": [
-    "fein-direkt-level-2k.jpg"
+    "mittel-direkt-pro-2k.jpg"
   ]
 }

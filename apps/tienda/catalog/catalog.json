@@ -269,14 +269,14 @@
             "fi": "Käyttövalmis (Direkt 1K): avaa ämpäri ja levitä."
           },
           {
-            "es": "2K (Direkt 2K y Level): bicomponente, de gran dureza; Level se autonivela en suelos.",
-            "en": "2K (Direkt 2K and Level): two-component and very hard; Level self-levels on floors.",
-            "de": "2K (Direkt 2K und Level): zweikomponentig und sehr hart; Level verläuft auf Böden von selbst.",
-            "fr": "2K (Direkt 2K et Level) : bicomposant et très dur ; Level est autonivelant pour les sols.",
-            "it": "2K (Direkt 2K e Level): bicomponente e molto duro; Level si autolivella sui pavimenti.",
-            "pl": "2K (Direkt 2K i Level): dwuskładnikowy i bardzo twardy; Level sam się poziomuje na podłogach.",
-            "no": "2K (Direkt 2K og Level): tokomponent og svært hard; Level er selvutjevnende på gulv.",
-            "fi": "2K (Direkt 2K ja Level): kaksikomponenttinen ja erittäin kova; Level tasoittuu itsestään lattioilla."
+            "es": "2K (Direkt 2K y Pro): bicomponente, de gran dureza; Pro se autonivela en suelos.",
+            "en": "2K (Direkt 2K and Pro): two-component and very hard; Pro self-levels on floors.",
+            "de": "2K (Direkt 2K und Pro): zweikomponentig und sehr hart; Pro verläuft auf Böden von selbst.",
+            "fr": "2K (Direkt 2K et Pro) : bicomposant et très dur ; Pro est autonivelant pour les sols.",
+            "it": "2K (Direkt 2K e Pro): bicomponente e molto duro; Pro si autolivella sui pavimenti.",
+            "pl": "2K (Direkt 2K i Pro): dwuskładnikowy i bardzo twardy; Pro sam się poziomuje na podłogach.",
+            "no": "2K (Direkt 2K og Pro): tokomponent og svært hard; Pro er selvutjevnende på gulv.",
+            "fi": "2K (Direkt 2K ja Pro): kaksikomponenttinen ja erittäin kova; Pro tasoittuu itsestään lattioilla."
           }
         ]
       }
@@ -363,14 +363,14 @@
       "key": "direkt-level-2k",
       "parent": "microcemento",
       "name": {
-        "es": "2K Level floor (Direkt Level 2K)",
-        "en": "Self-levelling floor 2K (Direkt Level 2K)",
-        "de": "Selbstnivellierender Boden 2K (Direkt Level 2K)",
-        "fr": "Sol autonivelant 2K (Direkt Level 2K)",
-        "it": "Pavimento autolivellante 2K (Direkt Level 2K)",
-        "pl": "Posadzka samopoziomująca 2K (Direkt Level 2K)",
-        "no": "Selvutjevnende gulv 2K (Direkt Level 2K)",
-        "fi": "Itsestään tasoittuva lattia 2K (Direkt Level 2K)"
+        "es": "2K Pro floor (Direkt Pro 2K)",
+        "en": "Self-levelling floor 2K (Direkt Pro 2K)",
+        "de": "Selbstnivellierender Boden 2K (Direkt Pro 2K)",
+        "fr": "Sol autonivelant 2K (Direkt Pro 2K)",
+        "it": "Pavimento autolivellante 2K (Direkt Pro 2K)",
+        "pl": "Posadzka samopoziomująca 2K (Direkt Pro 2K)",
+        "no": "Selvutjevnende gulv 2K (Direkt Pro 2K)",
+        "fi": "Itsestään tasoittuva lattia 2K (Direkt Pro 2K)"
       },
       "description": {
         "lead": {
@@ -1104,7 +1104,7 @@
       "pallet": 44
     },
     {
-      "key": "fein-direkt-level-2k",
+      "key": "fein-direkt-pro-2k",
       "category": "direkt-level-2k",
       "reference": null,
       "formats": [
@@ -1335,7 +1335,7 @@
       "active": false
     },
     {
-      "key": "mittel-direkt-level-2k",
+      "key": "mittel-direkt-pro-2k",
       "category": "direkt-level-2k",
       "reference": null,
       "formats": [
