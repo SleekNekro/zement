@@ -7,7 +7,7 @@
  *   se ve: pasa a «Ya tienes este producto en el carrito (N ud.)».
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
  *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
- * - Cadenas nuevas del tema: menú de familias, «Volver a <familia>», «Información adicional», «Sobre el producto»,
+ * - Cadenas nuevas del tema: «Volver a <familia>», «Información adicional», «Sobre el producto»,
  *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
  *   inicio de sesión y registro
  *   (templates/customer)
@@ -37,8 +37,8 @@ return [
             'Personal Information' => 'Datos personales',
             'View cart' => 'Ver carrito',
             'Your cart is empty' => 'Tu carrito está vacío',
-            'Choose by family or go back to the shop home page.' => 'Elige por familia o vuelve a la portada de la tienda.',
-            'Shop by family' => 'Compra por familia',
+            'Browse all products or go back to the shop home page.' => 'Elige entre todos los productos o vuelve a la portada de la tienda.',
+            'Browse products' => 'Ver productos',
             'Back to the shop' => 'Ir a la portada',
             'each' => 'cada uno',
             'Remove' => 'Quitar',
@@ -65,8 +65,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'View cart',
             'Your cart is empty' => 'Your cart is empty',
-            'Choose by family or go back to the shop home page.' => 'Choose by family or go back to the shop home page.',
-            'Shop by family' => 'Shop by family',
+            'Browse all products or go back to the shop home page.' => 'Browse all products or go back to the shop home page.',
+            'Browse products' => 'Browse products',
             'Back to the shop' => 'Back to the shop',
             'each' => 'each',
             'Remove' => 'Remove',
@@ -98,8 +98,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Warenkorb ansehen',
             'Your cart is empty' => 'Ihr Warenkorb ist leer',
-            'Choose by family or go back to the shop home page.' => 'Wählen Sie nach Produktfamilie oder kehren Sie zur Startseite des Shops zurück.',
-            'Shop by family' => 'Nach Produktfamilie einkaufen',
+            'Browse all products or go back to the shop home page.' => 'Sehen Sie sich alle Produkte an oder kehren Sie zur Startseite des Shops zurück.',
+            'Browse products' => 'Produkte ansehen',
             'Back to the shop' => 'Zur Startseite',
             'each' => 'je Stück',
             'Remove' => 'Entfernen',
@@ -138,8 +138,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Voir le panier',
             'Your cart is empty' => 'Votre panier est vide',
-            'Choose by family or go back to the shop home page.' => 'Choisissez par famille ou revenez à l’accueil de la boutique.',
-            'Shop by family' => 'Acheter par famille',
+            'Browse all products or go back to the shop home page.' => 'Parcourez tous les produits ou revenez à l’accueil de la boutique.',
+            'Browse products' => 'Voir les produits',
             'Back to the shop' => 'Retour à l’accueil',
             'each' => 'l’unité',
             'Remove' => 'Retirer',
@@ -178,8 +178,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Vedi carrello',
             'Your cart is empty' => 'Il tuo carrello è vuoto',
-            'Choose by family or go back to the shop home page.' => 'Scegli per famiglia o torna alla home del negozio.',
-            'Shop by family' => 'Acquista per famiglia',
+            'Browse all products or go back to the shop home page.' => 'Sfoglia tutti i prodotti o torna alla home del negozio.',
+            'Browse products' => 'Vedi i prodotti',
             'Back to the shop' => 'Torna alla home',
             'each' => 'cad.',
             'Remove' => 'Rimuovi',
@@ -218,8 +218,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Zobacz koszyk',
             'Your cart is empty' => 'Twój koszyk jest pusty',
-            'Choose by family or go back to the shop home page.' => 'Wybierz według rodziny lub wróć na stronę główną sklepu.',
-            'Shop by family' => 'Kupuj według rodziny',
+            'Browse all products or go back to the shop home page.' => 'Przejrzyj wszystkie produkty lub wróć na stronę główną sklepu.',
+            'Browse products' => 'Zobacz produkty',
             'Back to the shop' => 'Strona główna sklepu',
             'each' => 'za szt.',
             'Remove' => 'Usuń',
@@ -258,8 +258,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Se handlekurven',
             'Your cart is empty' => 'Handlekurven din er tom',
-            'Choose by family or go back to the shop home page.' => 'Velg etter familie eller gå tilbake til forsiden av butikken.',
-            'Shop by family' => 'Handle etter familie',
+            'Browse all products or go back to the shop home page.' => 'Se alle produktene eller gå tilbake til forsiden av butikken.',
+            'Browse products' => 'Se produktene',
             'Back to the shop' => 'Til forsiden',
             'each' => 'per stk.',
             'Remove' => 'Fjern',
@@ -298,8 +298,8 @@ return [
         'ShopThemeCheckout' => [
             'View cart' => 'Näytä ostoskori',
             'Your cart is empty' => 'Ostoskorisi on tyhjä',
-            'Choose by family or go back to the shop home page.' => 'Valitse tuoteperheittäin tai palaa kaupan etusivulle.',
-            'Shop by family' => 'Osta tuoteperheittäin',
+            'Browse all products or go back to the shop home page.' => 'Selaa kaikkia tuotteita tai palaa kaupan etusivulle.',
+            'Browse products' => 'Katso tuotteet',
             'Back to the shop' => 'Kaupan etusivulle',
             'each' => '/kpl',
             'Remove' => 'Poista',

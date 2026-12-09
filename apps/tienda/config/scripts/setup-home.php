@@ -5,7 +5,7 @@
  * demostración de PrestaShop (carrusel, banner, texto, destacados y novedades) y la pone primera.
  * Solo los desengancha de displayHome: los módulos siguen instalados y se pueden volver a enganchar.
  *
- * Cabecera: el menú «☰ Compra por familia» de zementhome (displayTop, el primero) sustituye al
+ * Cabecera: el «☰ Menú» de móvil de zementhome (displayTop, el primero) sustituye al
  * menú lateral de ps_mainmenu, que se desengancha de displayTop (sigue instalado: para volver
  * atrás, engancharlo otra vez y quitar zementhome de displayTop).
  *
@@ -68,16 +68,16 @@ if (!$home->isRegisteredInHook('displayFooter')) {
     echo "+ zementhome enganchado a displayFooter (asesoramiento y «Tu cuenta»)\n";
 }
 
-// Menú de la cabecera: «Compra por familia» en lugar del menú lateral de ps_mainmenu.
+// Cabecera: el «☰ Menú» de móvil de zementhome en lugar del menú lateral de ps_mainmenu.
 if (!$home->isRegisteredInHook('displayTop')) {
     $home->registerHook('displayTop');
-    echo "+ zementhome enganchado a displayTop (menú «Compra por familia»)\n";
+    echo "+ zementhome enganchado a displayTop («☰ Menú» de móvil)\n";
 }
 $home->updatePosition((int) Hook::getIdByName('displayTop'), false, 1);
 $mainMenu = Module::getInstanceByName('ps_mainmenu');
 if ($mainMenu instanceof Module && $mainMenu->isRegisteredInHook('displayTop')) {
     $mainMenu->unregisterHook('displayTop');
-    echo "- ps_mainmenu quitado de la cabecera (lo sustituye «Compra por familia»)\n";
+    echo "- ps_mainmenu quitado de la cabecera (lo sustituye el «☰ Menú» de zementhome)\n";
 }
 
 foreach (ZEMENT_HOME_DEMO_MODULES as $name) {

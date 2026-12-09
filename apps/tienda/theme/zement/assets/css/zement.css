@@ -538,12 +538,12 @@ textarea:focus-visible {
  * expandidos y finos, botones con barrido de color, bandas claras y pie intenso.
  */
 
-/* Cabecera: barra fina oscura + fila del logotipo + barra de familias. */
+/* Cabecera: barra fina oscura + fila del logotipo y la búsqueda. */
 .header-bottom__container {
   padding-block: 1rem;
 }
 
-/* «Compra por familia» (zementhome) a la izquierda del logotipo; su panel cuelga de la cabecera. */
+/* «☰ Menú» de móvil (zementhome) a la izquierda del logotipo; su panel cuelga de la cabecera. */
 .header-bottom .zm-shop-menu--header {
   order: -1;
   display: flex;
@@ -1198,19 +1198,20 @@ img[src*='/img/p/'][src*='-default-'] {
   }
 }
 
-/* Cabecera alta (barra, logotipo y familias): no se queda fija para no tapar el contenido. */
+/* Cabecera alta (barra y logotipo): no se queda fija para no tapar el contenido. */
 .header.js-sticky-header {
   position: relative;
 }
 
-/* En móvil las familias ya están en el menú: la columna no empuja los productos hacia abajo. */
+/* En móvil la columna de familias no empuja los productos hacia abajo (cada familia ya lleva sus
+   chips de gama). */
 @media (width < 768px) {
   .left-column .ps-categorytree {
     display: none;
   }
 }
 
-/* Panel de «Compra por familia» en móvil: idioma, contacto y enlaces a la web, sobre fondo intenso. */
+/* Panel del «☰ Menú» de móvil: idioma, contacto y enlaces a la web, sobre fondo intenso. */
 .zm-shop-menu__extra a,
 .zm-shop-menu__extra .form-select {
   color: var(--zm-color-sand);
@@ -1413,10 +1414,10 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * «Compra por familia» en la cabecera (zementhome, sustituye al menú lateral de ps_mainmenu). Un
+ * «☰ Menú» de la cabecera en móvil (zementhome, sustituye al menú lateral de ps_mainmenu). Un
  * <details> con icono de menú: funciona sin JavaScript; con él, se cierra con Escape y al pulsar
- * fuera. El panel cuelga de la cabecera a todo el ancho: familias con sus subfamilias en varias
- * columnas en escritorio y una en móvil, donde además lleva idioma, contacto y enlaces a la web.
+ * fuera. El panel cuelga de la cabecera a todo el ancho con idioma, contacto y enlaces a la web.
+ * Las familias no van aquí: se eligen en la portada.
  */
 .zm-shop-menu__toggle {
   display: inline-flex;
@@ -1492,9 +1493,8 @@ img[src*='/img/p/'][src*='-default-'] {
 
 /*
  * Menú: animación (solo con la clase `motion`; con «reducir movimiento» o sin JavaScript se abre
- * y se cierra en el acto). El panel baja con un fundido y las familias entran escalonadas
- * (--zm-menu-index, desde la plantilla); al cerrar, el panel sube y se desvanece antes de que el
- * script cierre el <details>.
+ * y se cierra en el acto). El panel baja con un fundido; al cerrar, sube y se desvanece antes de
+ * que el script cierre el <details>.
  */
 .motion .zm-burger > span {
   transition:
@@ -1506,11 +1506,6 @@ img[src*='/img/p/'][src*='-default-'] {
   animation: zm-menu-in 320ms var(--zm-ease) both;
 }
 
-.motion .zm-shop-menu__details[open] .zm-shop-menu__list > li {
-  animation: zm-menu-item 420ms var(--zm-ease) both;
-  animation-delay: calc(60ms + var(--zm-menu-index, 0) * 35ms);
-}
-
 .motion .zm-shop-menu__details.is-closing .zm-shop-menu__panel {
   animation: zm-menu-out 180ms var(--zm-ease-inout) both;
 }
@@ -1519,13 +1514,6 @@ img[src*='/img/p/'][src*='-default-'] {
   from {
     opacity: 0;
     transform: translateY(-0.75rem);
-  }
-}
-
-@keyframes zm-menu-item {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
   }
 }
 
@@ -1543,116 +1531,26 @@ img[src*='/img/p/'][src*='-default-'] {
   left: 0;
   z-index: 1040;
   max-height: calc(100dvh - 6rem);
-  padding-block: 1.5rem 2rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   border-bottom: var(--zm-hairline) solid var(--zm-color-navy);
   background: var(--zm-color-paper);
 }
 
-.zm-shop-menu__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (width >= 768px) {
-  .zm-shop-menu__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 2rem;
-  }
-}
-
-/*
- * Tres columnas como mucho: así el nombre de familia más largo de los 8 idiomas («Isolation
- * thermique et acoustique») cabe en una línea en cualquier ancho.
- */
-@media (width >= 1200px) {
-  .zm-shop-menu__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* En móvil, solo el icono: el nombre queda para lectores de pantalla. */
-@media (width < 768px) {
-  .zm-shop-menu__title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .zm-shop-menu__panel {
-    padding-top: 1rem;
-    padding-bottom: 0;
-  }
-}
-
-/*
- * Familia: encabezado (display, navy, filete navy) con el nombre en una sola línea y el número
- * de productos debajo, para que los títulos de una fila queden rectos. Subfamilias: sangradas
- * tras un filete oro vertical, más pequeñas y en tinta más suave.
- */
-.zm-shop-menu__family,
-.zm-shop-menu__sub {
-  color: var(--zm-color-navy);
-  text-decoration: none;
-}
-
-.zm-shop-menu__family {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding-bottom: 0.625rem;
-  border-bottom: 2px solid var(--zm-color-navy);
-}
-
-.zm-shop-menu__name {
-  font-family: var(--zm-font-display);
-  font-size: 1.0625rem;
-  font-weight: var(--zm-weight-display);
-  font-stretch: var(--zm-stretch-display);
-  line-height: 1.2;
+/* Solo el icono: el nombre queda para lectores de pantalla. */
+.zm-shop-menu__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.zm-shop-menu__subs {
-  margin: 0.75rem 0 0;
-  padding: 0 0 0 0.875rem;
-  border-left: var(--zm-hairline) solid var(--zm-color-gold);
-  list-style: none;
-}
-
-.zm-shop-menu__sub {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 2.25rem;
-  color: var(--zm-color-ink);
-  font-size: 0.875rem;
-}
-
-.zm-shop-menu__count {
-  flex-shrink: 0;
-  color: var(--zm-color-muted);
-  font-size: 0.6875rem;
-  font-weight: var(--zm-weight-ui);
-  letter-spacing: var(--zm-tracking-label);
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Móvil: lo que llevaba el menú lateral (idioma, contacto, Profesionales, volver a la web). */
 .zm-shop-menu__extra {
   display: grid;
   gap: 1rem;
-  margin-top: 1.5rem;
   padding: 1.25rem 0.75rem 1.5rem;
   color: var(--zm-color-paper);
   background: var(--zm-color-night);
@@ -1674,19 +1572,6 @@ img[src*='/img/p/'][src*='-default-'] {
     color: var(--zm-color-paper);
     background: var(--zm-color-navy);
   }
-
-  .zm-shop-menu__family:hover span:first-child,
-  .zm-shop-menu__sub:hover span:first-child {
-    text-decoration: underline;
-    text-decoration-thickness: var(--zm-hairline);
-    text-underline-offset: 0.2em;
-  }
-}
-
-.zm-shop-menu__family:focus-visible,
-.zm-shop-menu__sub:focus-visible {
-  outline: 2px solid var(--zm-color-navy);
-  outline-offset: 2px;
 }
 
 /* Filas de productos por familia, con las miniaturas del tema. */

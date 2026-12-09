@@ -18,8 +18,7 @@
  * Familias (categories): las que llevan «parent» son subfamilias de esa familia; el producto va
  * a su subfamilia (categoría por defecto) y también a la familia, para que la familia liste todos
  * sus productos. «hidden» desactiva la subfamilia. Cada familia se reconoce por su clave
- * (configuración ZEMENT_CATEGORIES, clave => id_category), así que se puede renombrar. El menú
- * de la cabecera es «Compra por familia» (zementhome), que sigue el orden de las categorías; la
+ * (configuración ZEMENT_CATEGORIES, clave => id_category), así que se puede renombrar. La
  * lista de ps_mainmenu se sigue guardando por si se vuelve a enganchar ese módulo.
  *
  * Formatos («formats» en catalog.json): el primero da el precio del producto; con varios, se
@@ -265,8 +264,8 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Orden de catalog.json en el árbol de categorías (posición entre hermanas), que sigue el menú
-     * «Compra por familia», y en la lista de ps_mainmenu (hoy desenganchado de la cabecera).
+     * Orden de catalog.json en el árbol de categorías (posición entre hermanas) y en la lista de
+     * ps_mainmenu (hoy desenganchado de la cabecera).
      */
     private function orderCategories(): void
     {
