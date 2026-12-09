@@ -64,6 +64,7 @@ catalog/
 - `description`: texto corto de la familia o subfamilia en los 8 idiomas, en tono de tienda y sacado de las fichas: `{ "lead": {idioma: texto}, "points": [ {idioma: texto}, … ] }`. `lead` es una o dos frases (máx. ~200 caracteres); `points` (opcional, 2–3) ayuda a elegir dentro de la familia. La importación lo convierte en `<p>` y `<ul><li>` con el texto escapado (el JSON nunca lleva HTML). Sigue admitiendo el formato antiguo (texto plano por idioma → `<p>`). En la página de familia, la descripción de la gama activa sale bajo el filtro «Gama».
 - `name` en un producto con ficha: nombre comercial que sustituye al de la ficha en los 8 idiomas (Zement Seal → **Zement Seal 2K**; Zement Dune → **Zement Dune 2K**). La clave y la URL no cambian.
 - `variants`: color (`color`) o acabado (`finish`) del producto, con los nombres de grupo de `variantGroups`. Se crea una combinación por formato y valor, con el precio del formato. Los grupos de atributos se guardan en `ZEMENT_ATTRIBUTE_GROUPS` (la instalación trae un «Color» de demostración que no se usa).
+- `photo`: en un producto sin `formats` (sin precio todavía), el envase cuya foto se enseña (`{ "container": "cubo", "size": "20 kg" }` → `images/envases/<clave>--cubo-20-kg.png`).
 - `active: false`: producto que no se vende de momento. Se importa desactivado y sin visibilidad (no sale en listados, búsqueda, sistemas ni enlaces estables); no se borra. Ahora: Protect Sanitary 2K, Protect Diluent, Zement Latex, Mittel Direkt Level 2K y Zement Dune Fix.
 - La portada de la tienda enseña las 4 primeras familias (`zementhome`).
 
@@ -79,8 +80,8 @@ catalog/
 ## Pendiente (TODO: contenido real)
 
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
-- **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026; falta la foto.
-- **Basis Grob Direkt 1K**: producto nuevo de las fichas del 09/12/2026 (cubo de 20 kg, 36 por palé). No está en la tarifa: se ve con «Solicitar presupuesto» hasta tener precio; falta la foto del envase.
+- **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026.
+- **Basis Grob Direkt 1K**: producto nuevo de las fichas del 09/12/2026 (cubo de 20 kg, 36 por palé). No está en la tarifa: se ve con «Solicitar presupuesto» hasta tener precio. Su foto de cubo (09/12/2026) se compuso con la etiqueta de Basis Grob 0,6 Aqua Mix y el «DIREKT 1K» de la de Basis Direkt 1K; cambiarla por una foto real cuando la haya.
 - **Zement Dune Fix** (desactivado): la tanda del 09/12/2026 no trae su ficha, así que se queda sin PDF.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.

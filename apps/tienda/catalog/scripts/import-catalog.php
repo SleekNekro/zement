@@ -414,6 +414,10 @@ final class ZementCatalogImporter
             $own = array_values(array_filter($variantPackaging[$position]));
             $packagingFiles = [...$packagingFiles, ...($own ?: array_filter([$packaging[$position]]))];
         }
+        // Sin formatos de venta (sin precio todavía), «photo» dice qué envase enseñar.
+        if ($formats === [] && is_array($entry['photo'] ?? null)) {
+            $packagingFiles = array_filter([$this->packagingFile($key, $entry['photo'])]);
+        }
         $imageIds = $this->replaceImages(
             $product,
             [...$packagingFiles, ...($sheet['images'] ?? [])],
