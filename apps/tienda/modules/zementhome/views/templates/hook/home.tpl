@@ -44,37 +44,23 @@
                     {$zementCatalog.all} <span class="zm-filter__count">{$zementCatalog.count}</span>
                 </button>
                 {foreach from=$zementFilters item=family}
-                    <button class="zm-filter__chip" type="button" aria-pressed="false" data-zm-filter="{$family.slug}"
-                        data-zm-name="{$family.name}" data-zm-count="{$family.count}" data-zm-summary="{$family.summary}">
+                    <button class="zm-filter__chip" type="button" aria-pressed="false" data-zm-filter="{$family.slug}">
                         {$family.name} <span class="zm-filter__count">{$family.count}</span>
                     </button>
                 {/foreach}
             </div>
 
-            {*
-             * Isla del filtro: con una familia elegida, flota abajo con su nombre, su número de
-             * productos y su resumen en dos líneas; se recoge sola en una pastilla con el nombre y
-             * se abre al pulsarla. Solo mientras el catálogo está a la vista (script de abajo).
-             *}
-            <div class="zm-island" data-zm-island hidden>
-                <button class="zm-island__bar" type="button" aria-expanded="false" aria-controls="zm-island-body">
-                    <span class="zm-island__name" data-zm-island-name></span>
-                    <span class="zm-island__count" data-zm-island-count></span>
-                    <i class="material-icons zm-island__chevron" aria-hidden="true">&#xE5CF;</i>
-                </button>
-                <div class="zm-island__body" id="zm-island-body">
-                    <p class="zm-island__text" data-zm-island-text></p>
-                </div>
-            </div>
-
             <div class="zm-home-catalog__grid">
-                {* Una sección por familia, con su título y su número de productos. *}
+                {* Una sección por familia: título, número de productos y (con el filtro puesto) su resumen. *}
                 {foreach from=$zementFamilies item=family}
                     <section class="zm-home-catalog__family" data-zm-family="{$family.slug}" aria-labelledby="zm-family-{$family.slug}">
                         <h3 class="zm-home-catalog__heading" id="zm-family-{$family.slug}">
                             {$family.name}
                             <span class="zm-home-catalog__count">{$family.count}</span>
                         </h3>
+                        {if $family.summary}
+                            <p class="zm-home-catalog__summary">{$family.summary}</p>
+                        {/if}
                         {include file='catalog/_partials/productlist.tpl' products=$family.products}
                     </section>
                 {/foreach}
@@ -111,49 +97,8 @@
             var filters = catalog.querySelector('[data-zm-catalog-filters]');
             var chips = [].slice.call(filters.querySelectorAll('[data-zm-filter]'));
             var groups = [].slice.call(catalog.querySelectorAll('[data-zm-family]'));
+            var grid = catalog.querySelector('.zm-home-catalog__grid');
             var slugs = chips.map(function (chip) { return chip.getAttribute('data-zm-filter'); });
-
-            {* Isla: abierta al elegir familia; se recoge a los 5 s o al desplazarse 160 px. *}
-            var island = catalog.querySelector('[data-zm-island]');
-            var islandBar = island.querySelector('.zm-island__bar');
-            var islandTimer = null;
-            var islandFrom = 0;
-            var expand = function (open) {
-                clearTimeout(islandTimer);
-                island.classList.toggle('is-open', open);
-                islandBar.setAttribute('aria-expanded', String(open));
-                if (open) {
-                    islandFrom = window.scrollY;
-                    islandTimer = setTimeout(function () { expand(false); }, 5000);
-                }
-            };
-            var showIsland = function (chip) {
-                if (!chip) {
-                    expand(false);
-                    island.hidden = true;
-                    return;
-                }
-                island.querySelector('[data-zm-island-name]').textContent = chip.getAttribute('data-zm-name');
-                island.querySelector('[data-zm-island-count]').textContent = chip.getAttribute('data-zm-count');
-                island.querySelector('[data-zm-island-text]').textContent = chip.getAttribute('data-zm-summary');
-                island.hidden = false;
-                expand(chip.getAttribute('data-zm-summary') !== '');
-            };
-            islandBar.addEventListener('click', function () {
-                expand(!island.classList.contains('is-open'));
-            });
-            window.addEventListener('scroll', function () {
-                if (island.classList.contains('is-open') && Math.abs(window.scrollY - islandFrom) > 160) expand(false);
-            }, { passive: true });
-            document.addEventListener('keydown', function (event) {
-                if (event.key === 'Escape' && island.classList.contains('is-open')) expand(false);
-            });
-            {* Fuera de la vista del catálogo (portada arriba, banda profesional, pie), se esconde. *}
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(function (entries) {
-                    island.classList.toggle('is-away', !entries[0].isIntersecting);
-                }).observe(catalog.querySelector('.zm-home-catalog__grid'));
-            }
 
             var cascade = function () {
                 if (!document.documentElement.classList.contains('motion')) return;
@@ -177,7 +122,7 @@
                     group.hidden = slug !== '' && group.getAttribute('data-zm-family') !== slug;
                 });
                 if (animate) cascade();
-                showIsland(slug === '' ? null : chips[slugs.indexOf(slug)]);
+                grid.classList.toggle('is-filtered', slug !== '');
             };
 
             chips.forEach(function (chip) {

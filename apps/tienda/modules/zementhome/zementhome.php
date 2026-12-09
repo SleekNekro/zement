@@ -397,7 +397,7 @@ class ZementHome extends Module
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),
-                // Resumen para la isla del filtro (home.tpl): el primer párrafo de la descripción.
+                // Resumen bajo el título de la familia con el filtro puesto (home.tpl): el primer párrafo de la descripción.
                 'summary' => $this->summary((string) $category->description),
                 'image' => $image,
                 'products' => $this->presentProducts($products),
@@ -408,7 +408,7 @@ class ZementHome extends Module
     }
 
     /**
-     * Resumen de una familia para la isla del filtro de la portada: el primer párrafo de su
+     * Resumen de una familia bajo su título en la portada, con el filtro puesto: el primer párrafo de su
      * descripción (la genera la importación del catálogo), sin la frase final que presenta la
      * lista que sigue («Elige cómo prefieres trabajarlo:»). Cabe en dos líneas.
      */
