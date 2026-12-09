@@ -38,7 +38,6 @@
   });
   const list = root.querySelector('[data-zm-zones]');
   const addButton = root.querySelector('[data-zm-add]');
-  const clearButton = root.querySelector('[data-zm-clear]');
   const result = root.querySelector('[data-zm-result]');
   const resultBody = root.querySelector('[data-zm-result-body]');
 
@@ -98,6 +97,7 @@
           zones,
           margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
           fit: FITS.includes(saved.fit) ? saved.fit : FITS[0],
+          removed: Array.isArray(saved.removed) ? saved.removed.map(String) : [],
           adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
         };
       }
@@ -105,7 +105,13 @@
       // Proyecto guardado ilegible: se empieza de cero.
     }
 
-    return { zones: [newZone()], margin: rules.margin.default, fit: FITS[0], adjust: {} };
+    return {
+      zones: [newZone()],
+      margin: rules.margin.default,
+      fit: FITS[0],
+      adjust: {},
+      removed: [],
+    };
   };
 
   const state = load();
@@ -119,6 +125,7 @@
           margin: state.margin,
           fit: state.fit,
           adjust: state.adjust,
+          removed: state.removed,
         }),
       );
     } catch {
@@ -286,6 +293,9 @@
       ${image ? `<span class="zm-pz__scan" aria-hidden="true"><img src="${esc(image)}" alt=""></span>` : ''}
       <span class="zm-pz__working-text">${esc(text)}<span class="zm-pz__progress" aria-hidden="true"></span></span>
     </div>`;
+  const TRASH =
+    '<svg class="zm-trash" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 4.75h12M7.25 4.75V3h3.5v1.75M4.5 4.75l.75 10.25h7.5l.75-10.25M7.5 7.75v4.5M10.5 7.75v4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+
   const CAMERA =
     '<svg class="zm-pz__photo-icon" width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" focusable="false"><path d="M2 5.25h3.5L7 2.75h6l1.5 2.5H18v10.5H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.25" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
@@ -582,6 +592,7 @@
           )}
           ${photoHtml(zone)}
           <span class="zm-pz__hint">${esc(S[`supportHint_${zone.support}`])}</span>
+          <span class="zm-pz__hint zm-pz__photo-hint">${CAMERA}${esc(S.photoHint)}</span>
           ${photoStatusHtml(zone)}
         </div>`
         : select(
@@ -936,10 +947,17 @@
     </details>`;
   };
 
+  // Con una sola zona, la papelera la vacía; si ya está vacía, no hay nada que quitar.
+  const isRemovable = (zone) =>
+    state.zones.length > 1 || zone.area > 0 || zone.notes.trim() !== '' || photos.has(zone.id);
+
+  const removeHtml = (zone, index) =>
+    `<button type="button" class="zm-pz__remove" data-zm-remove aria-label="${esc(words(S.removeZone, String(index + 1), '·', S[`zone_${zone.type}`]))}" title="${esc(S.removeZone)}">${TRASH}</button>`;
+
   const zoneHtml = (zone, index) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     const plan = calc.zonePlan(rules, zone);
-    const removable = state.zones.length > 1;
+    const removable = isRemovable(zone);
 
     return `<li class="zm-pz${removable ? ' zm-pz--removable' : ''}" data-zone="${zone.id}">
       <fieldset class="zm-pz__box">
@@ -949,7 +967,7 @@
           <span class="zm-pz__kind">${esc(S[`zone_${zone.type}`])}</span>
           <span class="zm-pz__area" data-zm-area>${esc(areaText(zone))}</span>
         </legend>
-        ${removable ? `<button type="button" class="zm-pz__remove" data-zm-remove>${esc(S.removeZone)}</button>` : ''}
+        ${removable ? removeHtml(zone, index) : ''}
         <div class="zm-pz__grid">
           ${typePicker(zone)}
           ${numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required')}
@@ -1055,6 +1073,24 @@
     return t('waterMix', range);
   };
 
+  const rowId = (row) => `${row.key}|${row.variant ?? ''}`;
+
+  /** Productos quitados: se pueden volver a añadir; aviso de que el sistema queda incompleto. */
+  const removedHtml = (rows) =>
+    rows.length === 0
+      ? ''
+      : `<div class="zm-planner__removed">
+      <p class="zm-pz__note zm-pz__note--warn">${esc(S.removedNote)}</p>
+      <ul class="zm-planner__removed-list">${rows
+        .map(
+          (row) => `<li>
+          <span>${esc(row.product?.name ?? nameOf(row.key))}${row.variant ? ` · ${esc(S[`gloss_${row.variant}`] ?? row.variant)}` : ''}</span>
+          <button type="button" class="btn btn-link zm-planner__restore" data-zm-restore="${esc(rowId(row))}">${esc(S.restoreProduct)}</button>
+        </li>`,
+        )
+        .join('')}</ul>
+    </div>`;
+
   const resultRowHtml = (row) => {
     const product = row.product;
     const unit = unitLabel(row.packUnit);
@@ -1111,7 +1147,10 @@
         ${details.map((d) => `<span class="zm-pr__detail">${d}</span>`).join('')}
         ${product && row.purchase.items.length > 0 ? packsHtml(row) : ''}
       </span>
-      <span class="zm-pr__price">${esc(price)}</span>
+      <span class="zm-pr__side">
+        <span class="zm-pr__price">${esc(price)}</span>
+        <button type="button" class="zm-pr__remove" data-zm-drop="${esc(rowId(row))}" aria-label="${esc(t('removeProduct', product?.name ?? nameOf(row.key)))}" title="${esc(t('removeProduct', product?.name ?? nameOf(row.key)))}">${TRASH}</button>
+      </span>
     </li>`;
   };
 
@@ -1336,12 +1375,6 @@
     </fieldset>`;
 
   const renderResult = (plans) => {
-    // Solo hay algo que borrar si el proyecto ya no es una zona vacía.
-    clearButton.hidden =
-      state.zones.length === 1 &&
-      !(state.zones[0].area > 0) &&
-      state.zones[0].notes.trim() === '' &&
-      Object.keys(state.adjust).length === 0;
     const zones = state.zones.map(resolved);
     const total = zones.reduce((sum, zone) => sum + zone.area, 0);
     result.hidden = false;
@@ -1352,7 +1385,12 @@
       return;
     }
 
-    const rows = applyAdjust(calc.shoppingList(rules, products, plans, state.margin, state.fit));
+    const all = applyAdjust(calc.shoppingList(rules, products, plans, state.margin, state.fit));
+    // Productos que el cliente quita de la lista: no se compran ni van al presupuesto ni a las
+    // fichas. Se olvidan si el producto deja de salir en el cálculo.
+    state.removed = state.removed.filter((id) => all.some((row) => rowId(row) === id));
+    const rows = all.filter((row) => !state.removed.includes(rowId(row)));
+    const removedRows = all.filter((row) => state.removed.includes(rowId(row)));
     current = rows;
     const changed = rows.some((row) => row.changed);
     const cost = rows.reduce(
@@ -1378,6 +1416,7 @@
       ${fitHtml()}
       <p class="zm-planner__summary">${esc(t('summary', fmt(total), state.zones.length))}</p>
       <ul class="zm-planner__rows">${rows.map(resultRowHtml).join('')}</ul>
+      ${removedHtml(removedRows)}
       ${
         cost > 0
           ? `<p class="zm-planner__total"><span>${esc(S.total)}</span> <strong>${esc(money.format(cost))}</strong></p>
@@ -1430,6 +1469,16 @@
       fresh.innerHTML = zoneHtml(resolved(zone), i);
       box.querySelector(':scope > .zm-pz__seq').replaceWith(fresh.querySelector('.zm-pz__seq'));
       box.querySelector('[data-zm-area]').textContent = areaText(resolved(zone));
+      // La papelera aparece (o se va) al escribir los m² de la única zona.
+      const button = box.querySelector(':scope > [data-zm-remove]');
+      if (isRemovable(zone) !== Boolean(button)) {
+        item.classList.toggle('zm-pz--removable', !button);
+        if (button) {
+          button.remove();
+        } else {
+          box.querySelector(':scope > legend').insertAdjacentHTML('afterend', removeHtml(zone, i));
+        }
+      }
     });
     // Rehacer la lista no debe quitar el foco del campo que se está usando.
     const active = document.activeElement;
@@ -1578,28 +1627,19 @@
     if (!event.target.closest('[data-zm-remove]')) {
       return;
     }
+    // Quitar la zona (la lista de compra se rehace sola); si era la única, queda una vacía.
     const zone = zoneOf(event.target);
     state.zones = state.zones.filter((z) => z !== zone);
     photos.delete(zone.id);
     reviews.delete(zone.id);
-    render();
-    addButton.focus();
-  });
-
-  // Borrar el proyecto: zonas, observaciones, fotos, revisiones, margen y cantidades a mano. Los
-  // datos del presupuesto (cliente o profesional) se guardan aparte y se conservan.
-  clearButton.addEventListener('click', () => {
-    if (!window.confirm(S.clearConfirm)) {
+    if (state.zones.length === 0) {
+      state.zones = [newZone()];
+      render();
+      list.querySelector('[name="area"]')?.focus();
       return;
     }
-    state.zones = [newZone()];
-    state.margin = rules.margin.default;
-    state.fit = FITS[0];
-    state.adjust = {};
-    photos.clear();
-    reviews.clear();
     render();
-    list.querySelector('[name="area"]')?.focus();
+    addButton.focus();
   });
 
   addButton.addEventListener('click', () => {
@@ -1842,6 +1882,20 @@
     if (step) {
       const input = resultBody.querySelector(`[data-zm-qty][data-key="${step.dataset.key}"]`);
       setQty(input, Number(input.value) + Number(step.dataset.zmQtyStep));
+    }
+    const drop = event.target.closest('[data-zm-drop]');
+    if (drop) {
+      state.removed = [...new Set([...state.removed, drop.dataset.zmDrop])];
+      refresh();
+      resultBody.querySelector(`[data-zm-restore="${CSS.escape(drop.dataset.zmDrop)}"]`)?.focus();
+    }
+    const restore = event.target.closest('[data-zm-restore]');
+    if (restore) {
+      state.removed = state.removed.filter((id) => id !== restore.dataset.zmRestore);
+      refresh();
+      resultBody
+        .querySelector(`[data-zm-drop="${CSS.escape(restore.dataset.zmRestore)}"]`)
+        ?.focus();
     }
     const reset = event.target.closest('[data-zm-qty-reset]');
     if (reset) {
