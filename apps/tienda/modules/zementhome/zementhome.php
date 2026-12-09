@@ -3,8 +3,8 @@
 /**
  * Portada de la tienda Zement, al estilo de una tienda clásica: bloque principal y, debajo, una
  * fila de productos de cada familia (los productos, a la vista). Además, en la cabecera de todas
- * las páginas (displayTop), el menú «☰ Compra por familia» con las familias y sus subfamilias,
- * que sustituye al menú lateral de ps_mainmenu (lo desengancha config/scripts/setup-home.php), y en
+ * las páginas (displayTop), el «☰ Menú» de móvil con idioma, contacto y enlaces a la web, que
+ * sustituye al menú lateral de ps_mainmenu (lo desengancha config/scripts/setup-home.php), y en
  * el pie (displayFooter) el asesoramiento con teléfono y correo y la columna «Tu cuenta».
  *
  * Solo usa contenido que ya existe en los 8 idiomas (nombres de familia y de producto,
@@ -22,11 +22,6 @@ use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\Product\ProductListingPresenter;
 use PrestaShop\PrestaShop\Adapter\Product\PriceFormatter;
 use PrestaShop\PrestaShop\Adapter\Product\ProductColorsRetriever;
-
-// Subfamilias como filtro de su familia (?sub=<clave>): clase común con el módulo zementcommerce.
-if (is_file(_PS_MODULE_DIR_ . 'zementcommerce/ZementSubfamilies.php')) {
-    require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementSubfamilies.php';
-}
 
 class ZementHome extends Module
 {
@@ -60,19 +55,16 @@ class ZementHome extends Module
         'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'shop' => 'Katso tuotteet'],
     ];
 
-    /**
-     * «Compra por familia» (menú de la cabecera) y número de productos de cada familia y
-     * subfamilia, en los 8 idiomas.
-     */
-    private const FAMILY_STRINGS = [
-        'es' => ['title' => 'Compra por familia', 'one' => '1 producto', 'many' => '%d productos'],
-        'en' => ['title' => 'Shop by family', 'one' => '1 product', 'many' => '%d products'],
-        'de' => ['title' => 'Nach Produktfamilie einkaufen', 'one' => '1 Produkt', 'many' => '%d Produkte'],
-        'fr' => ['title' => 'Acheter par famille', 'one' => '1 produit', 'many' => '%d produits'],
-        'it' => ['title' => 'Acquista per famiglia', 'one' => '1 prodotto', 'many' => '%d prodotti'],
-        'pl' => ['title' => 'Kupuj według rodziny', 'one' => '1 produkt', 'many' => 'Produkty: %d'],
-        'no' => ['title' => 'Handle etter familie', 'one' => '1 produkt', 'many' => '%d produkter'],
-        'fi' => ['title' => 'Osta tuoteperheittäin', 'one' => '1 tuote', 'many' => '%d tuotetta'],
+    /** «Menú» de la cabecera en móvil, en los 8 idiomas. */
+    private const MENU_STRINGS = [
+        'es' => 'Menú',
+        'en' => 'Menu',
+        'de' => 'Menü',
+        'fr' => 'Menu',
+        'it' => 'Menu',
+        'pl' => 'Menu',
+        'no' => 'Meny',
+        'fi' => 'Valikko',
     ];
 
     /**
@@ -130,7 +122,7 @@ class ZementHome extends Module
 
     private const TEMPLATE = 'module:zementhome/views/templates/hook/home.tpl';
 
-    private const MENU_TEMPLATE = 'module:zementhome/views/templates/hook/family-menu.tpl';
+    private const MENU_TEMPLATE = 'module:zementhome/views/templates/hook/menu.tpl';
 
     private const FOOTER_TEMPLATE = 'module:zementhome/views/templates/hook/footer.tpl';
 
@@ -157,7 +149,7 @@ class ZementHome extends Module
         parent::__construct();
 
         $this->displayName = 'Zement · Portada';
-        $this->description = 'Bloque principal y familias del catálogo en la portada, menú «Compra por familia» en la cabecera y asesoramiento y cuenta en el pie.';
+        $this->description = 'Bloque principal y familias del catálogo en la portada, menú de móvil en la cabecera y asesoramiento y cuenta en el pie.';
     }
 
     public function install(): bool
@@ -242,47 +234,16 @@ class ZementHome extends Module
     }
 
     /**
-     * Cabecera: menú «☰ Compra por familia» en todas las páginas, cacheado por idioma como la
-     * portada (lo vacían los mismos ganchos de catálogo).
+     * Cabecera: «☰ Menú» en móvil (idioma, contacto y enlaces a la web). No lleva datos del
+     * catálogo: las familias se eligen en la portada.
      */
     public function hookDisplayTop(): string
     {
-        $cacheId = $this->getCacheId('zementhome-menu');
+        $this->context->smarty->assign('zementMenu', [
+            'title' => self::MENU_STRINGS[$this->context->language->iso_code] ?? self::MENU_STRINGS['en'],
+        ]);
 
-        if (!$this->isCached(self::MENU_TEMPLATE, $cacheId)) {
-            $idLang = (int) $this->context->language->id;
-            $familyStrings = self::FAMILY_STRINGS[$this->context->language->iso_code] ?? self::FAMILY_STRINGS['en'];
-            $countLabel = fn (int $count): string => $count === 1
-                ? $familyStrings['one']
-                : sprintf($familyStrings['many'], $count);
-
-            $items = [];
-            foreach (Category::getChildren((int) Configuration::get('PS_HOME_CATEGORY'), $idLang, true) as $row) {
-                $family = new Category((int) $row['id_category'], $idLang);
-                $count = (int) $family->getProducts($idLang, 1, 1, null, null, true);
-                if ($count === 0) {
-                    continue;
-                }
-                $subfamilies = $this->getSubfamilies($family, $idLang);
-                foreach ($subfamilies as &$subfamily) {
-                    $subfamily['countLabel'] = $countLabel($subfamily['count']);
-                }
-                unset($subfamily);
-                $items[] = [
-                    'name' => $family->name,
-                    'url' => $this->context->link->getCategoryLink($family),
-                    'countLabel' => $countLabel($count),
-                    'subfamilies' => $subfamilies,
-                ];
-            }
-
-            $this->context->smarty->assign('zementFamilyMenu', [
-                'title' => $familyStrings['title'],
-                'items' => $items,
-            ]);
-        }
-
-        return $this->fetch(self::MENU_TEMPLATE, $cacheId);
+        return $this->fetch(self::MENU_TEMPLATE);
     }
 
     /**
@@ -374,7 +335,6 @@ class ZementHome extends Module
     private function clearHomeCache(): void
     {
         $this->_clearCache(self::TEMPLATE);
-        $this->_clearCache(self::MENU_TEMPLATE);
     }
 
     /**
@@ -443,35 +403,6 @@ class ZementHome extends Module
         }
 
         return $families;
-    }
-
-    /**
-     * Subfamilias visibles de una familia (las ocultas están desactivadas y no salen), con su
-     * número de productos, para el menú «Compra por familia». Cada una lleva a la página de su
-     * familia con el filtro aplicado (ZementSubfamilies), no a una página aparte.
-     *
-     * @return list<array{name: string, url: string, count: int}>
-     */
-    private function getSubfamilies(Category $family, int $idLang): array
-    {
-        $subfamilies = [];
-
-        foreach (Category::getChildren((int) $family->id, $idLang, true) as $row) {
-            $subfamily = new Category((int) $row['id_category'], $idLang);
-            $count = (int) $subfamily->getProducts($idLang, 1, 1, null, null, true);
-
-            if ($count > 0) {
-                $subfamilies[] = [
-                    'name' => $subfamily->name,
-                    'url' => class_exists('ZementSubfamilies')
-                        ? (ZementSubfamilies::url($this->context->link, (int) $subfamily->id) ?? $this->context->link->getCategoryLink($subfamily))
-                        : $this->context->link->getCategoryLink($subfamily),
-                    'count' => $count,
-                ];
-            }
-        }
-
-        return $subfamilies;
     }
 
     /**
