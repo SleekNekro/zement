@@ -397,12 +397,31 @@ class ZementHome extends Module
                 'name' => $category->name,
                 'url' => $link->getCategoryLink($category),
                 'count' => count($products),
+                // Resumen bajo el título de la familia con el filtro puesto (home.tpl): el primer párrafo de la descripción.
+                'summary' => $this->summary((string) $category->description),
                 'image' => $image,
                 'products' => $this->presentProducts($products),
             ];
         }
 
         return $families;
+    }
+
+    /**
+     * Resumen de una familia bajo su título en la portada, con el filtro puesto: el primer párrafo de su
+     * descripción (la genera la importación del catálogo), sin la frase final que presenta la
+     * lista que sigue («Elige cómo prefieres trabajarlo:»). Cabe en dos líneas.
+     */
+    private function summary(string $html): string
+    {
+        $first = preg_match('#<p[^>]*>(.*?)</p>#su', $html, $match) ? $match[1] : $html;
+        $text = trim((string) preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($first), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        $sentences = preg_split('/(?<=[.!?:])\s+/u', $text) ?: [];
+        while ($sentences !== [] && str_ends_with((string) end($sentences), ':')) {
+            array_pop($sentences);
+        }
+
+        return implode(' ', $sentences);
     }
 
     /**

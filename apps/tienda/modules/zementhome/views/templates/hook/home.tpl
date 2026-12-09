@@ -51,13 +51,16 @@
             </div>
 
             <div class="zm-home-catalog__grid">
-                {* Una sección por familia, con su título y su número de productos. *}
+                {* Una sección por familia: título, número de productos y (con el filtro puesto) su resumen. *}
                 {foreach from=$zementFamilies item=family}
                     <section class="zm-home-catalog__family" data-zm-family="{$family.slug}" aria-labelledby="zm-family-{$family.slug}">
                         <h3 class="zm-home-catalog__heading" id="zm-family-{$family.slug}">
                             {$family.name}
                             <span class="zm-home-catalog__count">{$family.count}</span>
                         </h3>
+                        {if $family.summary}
+                            <p class="zm-home-catalog__summary">{$family.summary}</p>
+                        {/if}
                         {include file='catalog/_partials/productlist.tpl' products=$family.products}
                     </section>
                 {/foreach}
@@ -94,6 +97,7 @@
             var filters = catalog.querySelector('[data-zm-catalog-filters]');
             var chips = [].slice.call(filters.querySelectorAll('[data-zm-filter]'));
             var groups = [].slice.call(catalog.querySelectorAll('[data-zm-family]'));
+            var grid = catalog.querySelector('.zm-home-catalog__grid');
             var slugs = chips.map(function (chip) { return chip.getAttribute('data-zm-filter'); });
 
             var cascade = function () {
@@ -118,6 +122,7 @@
                     group.hidden = slug !== '' && group.getAttribute('data-zm-family') !== slug;
                 });
                 if (animate) cascade();
+                grid.classList.toggle('is-filtered', slug !== '');
             };
 
             chips.forEach(function (chip) {

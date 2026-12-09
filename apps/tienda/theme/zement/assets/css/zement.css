@@ -1652,7 +1652,7 @@ img[src*='/img/p/'][src*='-default-'] {
 
 /*
  * Catálogo de la portada (zementhome): una sección por familia, con su título (y su número de
- * productos) encima de un filete, y sus productos en una rejilla de 4 columnas en escritorio, 3 en
+ * productos) encima de un filete y, con el filtro puesto, su resumen debajo; y sus productos en una rejilla de 4 columnas en escritorio, 3 en
  * tableta y 2 en móvil. El filtro deja a la vista solo la sección elegida.
  */
 .zm-home-catalog__grid {
@@ -1682,6 +1682,20 @@ img[src*='/img/p/'][src*='-default-'] {
   font-weight: var(--zm-weight-ui);
   letter-spacing: var(--zm-tracking-label);
   font-variant-numeric: tabular-nums;
+}
+
+.zm-home-catalog__summary {
+  display: none;
+  max-width: 46rem;
+  margin: -0.5rem 0 1.75rem;
+  color: var(--zm-color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* El resumen de la familia solo con el filtro puesto (con «Todos» se verían ocho seguidos). */
+.zm-home-catalog__grid.is-filtered .zm-home-catalog__summary {
+  display: block;
 }
 
 .zm-home-catalog__family > .products {
