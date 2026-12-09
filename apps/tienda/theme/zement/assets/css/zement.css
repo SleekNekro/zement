@@ -1811,7 +1811,7 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 .zm-island.is-open .zm-island__text {
-  padding-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
 /* Abierta, la isla toma todo su ancho; recogida, el de la pastilla. */
@@ -1831,7 +1831,7 @@ img[src*='/img/p/'][src*='-default-'] {
 .motion .zm-island__text {
   transition:
     grid-template-rows var(--zm-duration) var(--zm-ease),
-    padding var(--zm-duration) var(--zm-ease);
+    margin var(--zm-duration) var(--zm-ease);
 }
 
 .motion .zm-island__chevron {
