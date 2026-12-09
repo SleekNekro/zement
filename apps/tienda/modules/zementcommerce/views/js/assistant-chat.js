@@ -41,7 +41,11 @@
     const t = config.strings;
     let items = read();
 
-    const intro = element('li', 'zm-chat__intro', t.intro);
+    const intro = element(
+      'li',
+      'zm-chat__message zm-chat__message--assistant zm-chat__intro',
+      t.intro,
+    );
     const log = element('ol', 'zm-chat__log');
     log.setAttribute('aria-live', 'polite');
     log.setAttribute('aria-relevant', 'additions');
@@ -135,7 +139,15 @@
       render(question);
       text.value = '';
       send.disabled = true;
-      const typing = element('li', 'zm-chat__message zm-chat__message--typing', t.typing);
+      // Tres puntos animados; el texto queda para los lectores de pantalla.
+      const typing = element(
+        'li',
+        'zm-chat__message zm-chat__message--assistant zm-chat__message--typing',
+      );
+      const dots = element('span', 'zm-chat__dots');
+      dots.setAttribute('aria-hidden', 'true');
+      dots.append(element('span'), element('span'), element('span'));
+      typing.append(element('span', 'visually-hidden', t.typing), dots);
       log.append(typing);
       typing.scrollIntoView({ block: 'nearest' });
 
