@@ -101,6 +101,7 @@ const meta = (() => {
   title={meta.title}
   description={meta.description}
   paths={meta.paths}
+  system={page.kind === 'system' ? page.system.name : undefined}
 >
   {page.kind === 'home' && <HomePage locale={locale} />}
   {page.kind === 'system' && (

@@ -274,3 +274,9 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
 - Paso al equipo: por este chat el equipo no contesta. Debajo de la respuesta salen «Escríbenos» (correo con el resumen ya escrito) y «Llámanos».
 - Aviso «te contesta una IA» con enlace a la política de privacidad de la web (`ZEMENT_PRIVACY_URL`, lo guarda `pnpm tienda:commerce`).
 - Si hay que activarla o tocarla en el módulo instalado: `pnpm tienda:commerce` registra el hook nuevo.
+
+## Burbuja del asistente en la web de marca (09/12/2026)
+
+- La web (`apps/web`, `AssistantBubble.astro`) usa el mismo controlador de la tienda con `channel: 'web'`: sin token, pero solo desde los orígenes de `ZEMENT_WEB_ORIGINS`. Los guarda `setup-commerce.php` con el origen de `ZEMENT_WEB_URL` y los que se pasen en `ZEMENT_WEB_ORIGINS` (separados por comas). Los límites del asistente son los mismos.
+- En la web el asistente piensa en sistemas (dónde va, soporte, acabado → capas en orden) y acaba invitando a la tienda o a la calculadora. Bajo el chat están siempre «Ir a la tienda» y «Calcula tu proyecto», y bajo cada respuesta, los productos que nombra con su enlace estable `/z/p/<clave>`.
+- En red local: `docker exec -e ZEMENT_WEB_URL=http://192.168.0.34:4321 -e ZEMENT_WEB_ORIGINS=http://localhost:4321 … setup-commerce.php`. Sin ese origen la web recibe un error y el chat muestra el aviso de «no puedo contestar».

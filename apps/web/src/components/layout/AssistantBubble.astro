@@ -1,0 +1,114 @@
+---
+/**
+ * Burbuja del asistente: botón flotante abajo a la derecha que abre el chat del asistente de Zement.
+ * Las respuestas las da la tienda (módulo zementcommerce, controlador assistant, canal «web»), que
+ * solo acepta peticiones desde el origen de la web (ZEMENT_WEB_ORIGINS en la tienda).
+ *
+ * En la web el asistente orienta por sistema y lleva a la tienda: bajo el chat, «Ir a la tienda» y
+ * «Calcula tu proyecto», y bajo cada respuesta, los productos que nombra con su enlace estable.
+ * Sin JavaScript no se muestra (el chat lo necesita).
+ */
+import '../../styles/assistant.css';
+import { assistantStrings } from '../../data/assistant';
+import { company } from '../../data/company';
+import { legalPath } from '../../lib/legal';
+import { shopPathUrl, shopUrl } from '../../lib/shop';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Nombre del sistema si la página es la de un sistema: el saludo y el asistente lo saben. */
+  system?: string;
+}
+
+const { locale, system } = Astro.props;
+const strings = assistantStrings[locale];
+const config = {
+  url: shopPathUrl(locale, 'module/zementcommerce/assistant'),
+  productUrl: shopPathUrl(locale, 'z/p/{key}'),
+  shopUrl: shopUrl(locale),
+  plannerUrl: shopUrl(locale, 'planner'),
+  page: system ? 'system' : 'page',
+  privacyUrl: legalPath(locale, 'privacy'),
+  email: company.email,
+  phone: company.phone,
+  // El asistente de la tienda: como mucho 20 mensajes y 1500 caracteres por mensaje.
+  maxMessages: 20,
+  maxChars: 1500,
+  strings: {
+    ...strings,
+    intro: system ? strings.introSystem : strings.intro,
+    external: t(locale, 'nav.external'),
+  },
+};
+---
+
+<div
+  class="zm-bubble"
+  data-zm-bubble={JSON.stringify(config)}
+  hidden
+>
+  <section
+    class="zm-bubble__panel"
+    id="zm-bubble-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="zm-bubble-title"
+    hidden
+    data-zm-bubble-panel
+  >
+    <header class="zm-bubble__header">
+      <h2
+        class="zm-bubble__title"
+        id="zm-bubble-title"
+      >
+        {strings.title}
+      </h2>
+      <button
+        type="button"
+        class="zm-bubble__icon-button"
+        data-zm-bubble-close
+        aria-label={strings.close}
+        title={strings.close}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+    <div
+      class="zm-bubble__body"
+      data-zm-bubble-body
+    ></div>
+  </section>
+
+  <button
+    type="button"
+    class="zm-bubble__toggle"
+    data-zm-bubble-toggle
+    aria-controls="zm-bubble-panel"
+    aria-expanded="false"
+    aria-label={strings.open}
+  >
+    <svg
+      class="zm-bubble__icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <path d="M4 4h16v12H8l-4 4z"></path>
+    </svg>
+    <span
+      class="zm-bubble__toggle-text"
+      aria-hidden="true"
+    >
+      {strings.short}
+    </span>
+  </button>
+</div>
+
+<script>
+  import '../../scripts/assistantBubble';
+</script>
