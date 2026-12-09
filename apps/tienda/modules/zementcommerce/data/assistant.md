@@ -302,14 +302,14 @@ Formatos a la venta: Kit de 20 kg, Kit de 5 kg.
 Qué es: Microcemento bicomponente.
 Formatos a la venta: Kit de 14+1 kg, Kit de 5 kg.
 
-### Familia: 2K Level floor (Direkt Level 2K)
+### Familia: 2K Pro floor (Direkt Pro 2K)
 Autonivelante para suelos: se extiende solo y deja una superficie continua y uniforme, de 1 a 3 mm por capa.
 
-### Fein Direkt Level 2K (clave: fein-direkt-level-2k)
+### Fein Direkt Pro 2K (clave: fein-direkt-pro-2k)
 Qué es: Microcemento autonivelante bicomponente.
 Formatos a la venta: Kit de 14+1 kg.
 
-### Mittel Direkt Level 2K (clave: mittel-direkt-level-2k)
+### Mittel Direkt Pro 2K (clave: mittel-direkt-pro-2k)
 Qué es: Microcemento autonivelante bicomponente.
 No está a la venta en la tienda ahora mismo.
 

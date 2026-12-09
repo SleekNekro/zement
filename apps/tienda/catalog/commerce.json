@@ -122,7 +122,7 @@
       },
       "source": "1 o 2 capas · Consumo aproximado: 0,3 kg por capa y m² · Cubo de 14 kg + botella de 1 kg"
     },
-    "fein-direkt-level-2k": {
+    "fein-direkt-pro-2k": {
       "mode": "thickness",
       "rate": 1.5,
       "rateUnit": "kg",
@@ -133,7 +133,7 @@
       },
       "source": "Consumo: 1,5 kg/m² por mm de espesor · Espesor por capa: 1 a 3 mm · Cubo de 14 kg + botella de 1 kg"
     },
-    "mittel-direkt-level-2k": {
+    "mittel-direkt-pro-2k": {
       "mode": "thickness",
       "rate": 1.5,
       "rateUnit": "kg",
@@ -832,7 +832,7 @@
       "no": "Tokomponent fin finish med herder for gulv og vegger",
       "fi": "Kaksikomponenttinen hieno pinta kovettimella"
     },
-    "fein-direkt-level-2k": {
+    "fein-direkt-pro-2k": {
       "es": "Microcemento autonivelante: se extiende solo y deja el suelo continuo",
       "en": "Self-levelling microcement: it spreads itself for a seamless floor",
       "de": "Selbstnivellierender Mikrozement für fugenlose Böden",

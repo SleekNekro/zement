@@ -11,7 +11,7 @@
   "aqua-mix": "En polvo (Aqua Mix)",
   "direkt-1k": "Listo al uso 1K (Direkt 1K)",
   "direkt-2k": "Listo al uso 2K (Direkt 2K)",
-  "direkt-level-2k": "2K Level floor (Direkt Level 2K)",
+  "direkt-level-2k": "2K Pro floor (Direkt Pro 2K)",
   "proteccion": "Barnices y tapaporos",
   "metalicos": "Metálicos",
   "veladuras": "Veladuras",
@@ -1634,7 +1634,7 @@
     "pitch": "Dwuskładnikowe drobne wykończenie z utwardzaczem"
    }
   },
-  "fein-direkt-level-2k": {
+  "fein-direkt-pro-2k": {
    "de": {
     "subtitle": "SELBSTNIVELLIERENDER ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg",
@@ -2956,7 +2956,7 @@
     "pitch": "Dwuskładnikowe średnie wykończenie z utwardzaczem"
    }
   },
-  "mittel-direkt-level-2k": {
+  "mittel-direkt-pro-2k": {
    "de": {
     "subtitle": "SELBSTNIVELLIERENDER ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg",
@@ -6367,7 +6367,7 @@
     }
    ]
   },
-  "fein-direkt-level-2k": {
+  "fein-direkt-pro-2k": {
    "mode": "thickness",
    "rate": 1.5,
    "rateUnit": "kg",
@@ -6378,7 +6378,7 @@
    },
    "source": "Consumo: 1,5 kg/m² por mm de espesor · Espesor por capa: 1 a 3 mm · Cubo de 14 kg + botella de 1 kg"
   },
-  "mittel-direkt-level-2k": {
+  "mittel-direkt-pro-2k": {
    "mode": "thickness",
    "rate": 1.5,
    "rateUnit": "kg",

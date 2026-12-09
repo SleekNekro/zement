@@ -57,7 +57,7 @@ const PHOTOS = {
   'Fein-Direkt-1K-5-kg': 'fein-direkt-1k--cubo-5-kg',
   'Fein-Direkt-2K-14+1-kg': 'fein-direkt-2k--kit-14-1-kg',
   'Fein-Direkt-2K-5-kg': 'fein-direkt-2k--kit-5-kg',
-  'Fein-Direkt-Level-2K-14+1-kg': 'fein-direkt-level-2k--kit-14-1-kg',
+  'Fein-Direkt-Level-2K-14+1-kg': 'fein-direkt-pro-2k--kit-14-1-kg',
   // Corcho
   'Fein-0-02-0-06-Kork-12-kg': 'fein-0-02-0-06-kork--cubo-12-kg',
   'Mittel-0-2-Kork-12-kg': 'mittel-0-2-kork--cubo-12-kg',
