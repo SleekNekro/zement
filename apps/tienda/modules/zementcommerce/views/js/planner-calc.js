@@ -375,5 +375,52 @@
       });
   };
 
-  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks };
+  /**
+   * Duración aproximada de una zona con las esperas de planner → timing: cada mano empieza dentro
+   * de la jornada (si la espera acaba fuera, al día siguiente) y el paso siguiente espera «next»
+   * (o «coat») y, si lo pide, «before». Lo que no tiene tiempos (malla, resina) va con el paso
+   * anterior. Devuelve los días de obra, el día en que se puede usar (si el último producto lo
+   * dice) y las esperas de cada paso; null sin superficie o sin pasos con tiempos.
+   */
+  const zoneTiming = (rules, plan) => {
+    const timing = rules.timing;
+    if (!timing?.products) {
+      return null;
+    }
+    const steps = plan.lines.filter(
+      (row) => timing.products[row.key] && row.coats > 0 && row.qty[1] > 0,
+    );
+    if (steps.length === 0) {
+      return null;
+    }
+    const workday = timing.workday ?? 8;
+    // Primer momento de obra desde «t» (horas desde el inicio del día 1).
+    const open = (t) => {
+      const day = Math.floor(t / 24);
+      return t - day * 24 < workday ? t : (day + 1) * 24;
+    };
+
+    let ready = 0;
+    let last = 0;
+    const waits = steps.map((row, i) => {
+      const times = timing.products[row.key];
+      let start = open(i === 0 ? 0 : Math.max(ready, last + (times.before ?? 0)));
+      for (let coat = 1; coat < row.coats; coat += 1) {
+        start = open(start + times.coat);
+      }
+      last = start;
+      ready = start + (times.next ?? times.coat);
+
+      return { key: row.key, coats: row.coats, coat: times.coat, before: times.before ?? 0 };
+    });
+    const final = timing.products[steps.at(-1).key];
+
+    return {
+      workDays: Math.floor(last / 24) + 1,
+      readyDay: final.ready ? Math.floor((last + final.ready) / 24) + 1 : null,
+      steps: waits,
+    };
+  };
+
+  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks, zoneTiming };
 })();

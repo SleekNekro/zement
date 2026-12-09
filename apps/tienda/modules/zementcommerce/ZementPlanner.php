@@ -71,7 +71,10 @@ final class ZementPlanner
                 } elseif (in_array($name, ['finishes', 'over'], true) && is_array($value)) {
                     $found = array_merge($found, $value);
                 } elseif ($name === 'products' && is_array($value)) {
-                    $found = array_merge($found, array_values($value));
+                    // Malla: tipo → producto; tiempos: producto → esperas.
+                    foreach ($value as $key => $item) {
+                        $found[] = is_string($item) ? $item : (string) $key;
+                    }
                 } elseif (is_array($value)) {
                     $pending[] = $value;
                 }

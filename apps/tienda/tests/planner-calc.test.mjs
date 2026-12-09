@@ -140,3 +140,34 @@ test('producto que la tienda no vende: sin envases', () => {
   const rows = calc.shoppingList(rules, {}, [calc.zonePlan(rules, zone())], 10);
   assert.ok(rows.every((r) => r.purchase.items.length === 0 && r.product === undefined));
 });
+
+const timing = (overrides) => calc.zoneTiming(rules, calc.zonePlan(rules, zone(overrides)));
+
+test('duración: Aqua Mix seguido, 24 h en pasta y barniz listo a las 24 h', () => {
+  // Día 1: Basis Grob ×2 y Basis (2 h); Mittel Direkt 1K, 1.ª mano. Día 2: 2.ª mano.
+  // Día 3: barniz ×2 (6 h). Día 4: 3.ª mano. Se usa el día 5 (24 h tras la última).
+  const result = timing({ finish: 'mittel-direkt-1k' });
+  assert.equal(result.workDays, 4);
+  assert.equal(result.readyDay, 5);
+  assert.equal(result.steps.find((step) => step.key === 'basis-grob-0-6-aqua-mix').coat, 2);
+  assert.equal(result.steps.find((step) => step.key === 'mittel-direkt-1k').coat, 24);
+});
+
+test('duración: la malla y la resina van con su paso y no suman tiempo', () => {
+  const result = timing({ support: 'weak', reinforce: 'prime2k' });
+  assert.ok(!result.steps.some((step) => step.key === 'malla-160g'));
+  assert.equal(result.steps[0].key, 'zement-prime');
+});
+
+test('duración: el hidrorrepelente de fachada espera 30 días', () => {
+  const result = timing({ type: 'facade' });
+  assert.equal(result.steps.at(-1).before, 720);
+  assert.ok(result.workDays > 30);
+});
+
+test('duración: sin superficie no hay estimación; en piscina, sin día de uso', () => {
+  assert.equal(timing({ area: 0 }), null);
+  const pool = timing({ type: 'pool' });
+  assert.equal(pool.readyDay, null);
+  assert.equal(pool.workDays, 2);
+});
