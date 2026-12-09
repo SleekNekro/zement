@@ -6967,6 +6967,7 @@
      "160": "malla-160g",
      "80": "malla-80g"
     },
+    "overlap": 0.1,
     "source": "Apdo. 4: malla preferente de 160 g/m², 80 g/m² con exigencia mínima, doble malla cruzada si el diagnóstico lo justifica; solape ≈10 cm y un 10 % como orientación inicial"
    },
    "coverMesh": {

@@ -5,10 +5,10 @@
  * protección) con la cantidad teórica de cada producto: m² × capas × consumo por capa. Las manos
  * las fija el manual (no las elige el cliente): barniz, las de su forma de aplicar; hidrorrepelente,
  * la primera de su lista; piscina H2, las capas del sistema.
+ * La malla se cuenta con el solape del manual (≈10 cm, un 10 % más) y sin margen de obra.
  * Lista de compra: se suman las referencias idénticas (producto y color o acabado), se aplica
  * el margen, Q = teórico × (1 + margen/100), y se redondea a envases completos con los
- * formatos que mejor se ajustan (lo que menos sobra; a igualdad, lo más barato) o, si el
- * cliente lo elige, con los más baratos. Si el consumo
+ * formatos que mejor se ajustan (lo que menos sobra; a igualdad, lo más barato). Si el consumo
  * es un rango (barniz según cómo se aplique), se compra para el consumo medio: el margen ya
  * cubre la variación, y pedir el extremo alto más el margen sobraba material. El agua de obra se calcula sobre Q y se informa aparte. Reglas y consumos:
  * data/commerce.json → planner (apps/tienda/catalog/planner.json).
@@ -43,9 +43,19 @@
       return [];
     }
     const crossed = zone.mesh === '160x2';
-    const key = rules.prep.mesh.products[zone.mesh === '80' ? '80' : '160'];
+    const mesh = rules.prep.mesh;
+    const key = mesh.products[zone.mesh === '80' ? '80' : '160'];
+    // Paños solapados (≈10 cm): un 10 % más de malla por m². El solape ya es la reserva de la
+    // malla, así que no lleva además el margen de obra.
+    const overlap = mesh.overlap ?? 0;
 
-    return [line('reinforce', key, area, 1, layers * (crossed ? 2 : 1), { unit: 'm2' })];
+    return [
+      line('reinforce', key, area, 1 + overlap, layers * (crossed ? 2 : 1), {
+        unit: 'm2',
+        overlap,
+        noMargin: true,
+      }),
+    ];
   };
 
   const aquaLine = (rules, zone, area) => {
@@ -231,12 +241,10 @@
   };
 
   /**
-   * Envases completos para cubrir `need`. Con fit 'material' (por defecto), la combinación de
-   * formatos que mejor se ajusta (la que menos sobra); a igualdad, la más barata y con menos
-   * envases. Con 'money', la más barata; a igualdad, la que menos sobra. Sin precios, siempre
-   * la que menos sobra.
+   * Envases completos para cubrir `need`: la combinación de formatos que mejor se ajusta (la que
+   * menos sobra); a igualdad, la más barata y con menos envases.
    */
-  const choosePacks = (need, packs, fit = 'material') => {
+  const choosePacks = (need, packs) => {
     const sorted = [...packs].sort((a, b) => b.size - a.size);
     const priced = sorted.every((pack) => pack.price > 0);
     let best = null;
@@ -247,9 +255,7 @@
           return;
         }
         const total = counts.reduce((sum, count) => sum + count, 0);
-        const price = priced ? cost : 0;
-        const score =
-          fit === 'money' && priced ? [cost, supplied, total] : [supplied, price, total];
+        const score = [supplied, priced ? cost : 0, total];
         if (best === null || isBetter(score, best.score)) {
           best = { score, counts: [...counts], supplied, cost };
         }
@@ -298,7 +304,7 @@
    * Lista de compra de todas las zonas: referencias idénticas sumadas, margen, envases, agua y
    * sobrante. Quartz Sand: un saco por cada 25 kg de Zement Prime 2K previstos.
    */
-  const shoppingList = (rules, products, plans, margin, fit = 'material') => {
+  const shoppingList = (rules, products, plans, margin) => {
     const factor = 1 + Math.max(0, margin) / 100;
     const rows = new Map();
 
@@ -306,11 +312,14 @@
       for (const item of plan.lines) {
         const id = `${item.key}|${item.variant ?? ''}`;
         const row = rows.get(id) ?? { ...item, qty: [0, 0], waterQty: [0, 0] };
-        row.qty = [row.qty[0] + item.qty[0] * factor, row.qty[1] + item.qty[1] * factor];
+        // El margen de obra (recortes, pérdidas al mezclar y extender) no se aplica a lo que ya
+        // lleva su propia reserva (la malla, con el solape).
+        const f = item.noMargin ? 1 : factor;
+        row.qty = [row.qty[0] + item.qty[0] * f, row.qty[1] + item.qty[1] * f];
         if (item.water) {
           row.waterQty = [
-            row.waterQty[0] + item.qty[0] * factor * item.water[0],
-            row.waterQty[1] + item.qty[1] * factor * item.water[1],
+            row.waterQty[0] + item.qty[0] * f * item.water[0],
+            row.waterQty[1] + item.qty[1] * f * item.water[1],
           ];
         }
         rows.set(id, row);
@@ -349,9 +358,7 @@
           need - needMin > 1e-9
             ? Array(2).fill((row.waterQty[0] + row.waterQty[1]) / 2)
             : row.waterQty;
-        const purchase = product
-          ? choosePacks(target, packs, fit)
-          : { items: [], supplied: 0, cost: 0 };
+        const purchase = product ? choosePacks(target, packs) : { items: [], supplied: 0, cost: 0 };
 
         return {
           ...row,

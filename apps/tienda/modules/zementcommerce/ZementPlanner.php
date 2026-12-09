@@ -140,7 +140,39 @@ final class ZementPlanner
             'orderable' => $orderable,
             'minimal' => max(1, (int) $product->minimal_quantity),
             'packs' => $packs,
+            'about' => $this->about((string) $product->description_short),
         ];
+    }
+
+    /**
+     * «Qué es» del producto para el botón de información de la lista: el subtítulo y el resumen
+     * de su ficha técnica, que la importación del catálogo pone en la descripción corta.
+     *
+     * @return array{title: string, text: string}|null
+     */
+    private function about(string $html): ?array
+    {
+        $title = '';
+        if (preg_match('/<p class="zm-sheet__subtitle">(.*?)<\/p>/su', $html, $match)) {
+            $title = $this->plain($match[1]);
+            $html = str_replace($match[0], '', $html);
+        }
+        $text = $this->plain($html);
+        if (mb_strlen($text) > 320) {
+            // Hasta el último punto antes del límite, para no cortar una frase.
+            $cut = mb_substr($text, 0, 320);
+            $end = mb_strrpos($cut, '. ');
+            $text = $end !== false && $end > 120 ? mb_substr($cut, 0, $end + 1) : rtrim($cut) . '…';
+        }
+
+        return $title === '' && $text === '' ? null : ['title' => $title, 'text' => $text];
+    }
+
+    private function plain(string $html): string
+    {
+        $text = html_entity_decode(strip_tags(str_replace('</p>', '</p> ', $html)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
     }
 
     /**
