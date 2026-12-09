@@ -12,6 +12,8 @@
  *   images/envases/<key>--<envase>-<tamaño>--<valor>.png  la de cada color o acabado, si la hay
  *                        (import-envases.mjs)
  *   pdfs/<key>-<iso>.pdf ficha técnica original de cada idioma
+ *   pdfs/<key>-sds[--<color>]-<iso>.pdf  hoja de seguridad de cada idioma (y color), con la lista
+ *                        en pdfs/safety.json (stage_pdfs.py)
  *
  * Familias (categories): las que llevan «parent» son subfamilias de esa familia; el producto va
  * a su subfamilia (categoría por defecto) y también a la familia, para que la familia liste todos
@@ -74,6 +76,34 @@ final class ZementCatalogImporter
         'es' => 'Envase', 'en' => 'Container', 'de' => 'Gebinde', 'fr' => 'Contenant',
         'it' => 'Confezione', 'pl' => 'Opakowanie', 'no' => 'Emballasje', 'fi' => 'Pakkaus',
     ];
+
+    /** «Hoja de seguridad» en cada idioma: lo que enseña la ficha del producto. */
+    private const SAFETY_LABEL = [
+        'es' => 'Hoja de seguridad', 'en' => 'Safety data sheet', 'de' => 'Sicherheitsdatenblatt',
+        'fr' => 'Fiche de données de sécurité', 'it' => 'Scheda di sicurezza',
+        'pl' => 'Karta charakterystyki', 'no' => 'Sikkerhetsdatablad', 'fi' => 'Käyttöturvallisuustiedote',
+    ];
+
+    /** Lo mismo, corto para el nombre del adjunto (máx. 32 caracteres con « (FR)»). */
+    private const SAFETY_SHORT = [
+        'es' => 'Hoja de seguridad', 'en' => 'Safety data sheet', 'de' => 'Sicherheitsdatenblatt',
+        'fr' => 'Fiche de sécurité', 'it' => 'Scheda di sicurezza',
+        'pl' => 'Karta charakterystyki', 'no' => 'Sikkerhetsdatablad', 'fi' => 'Käyttöturvallisuustiedote',
+    ];
+
+    /** Colores de Color Lab (las hojas de seguridad los nombran en español). */
+    private const SAFETY_COLORS = [
+        'amarillo' => ['es' => 'Amarillo', 'en' => 'Yellow', 'de' => 'Gelb', 'fr' => 'Jaune', 'it' => 'Giallo', 'pl' => 'Żółty', 'no' => 'Gul', 'fi' => 'Keltainen'],
+        'amarillo-oxido' => ['es' => 'Amarillo óxido', 'en' => 'Yellow oxide', 'de' => 'Oxidgelb', 'fr' => 'Jaune oxyde', 'it' => 'Giallo ossido', 'pl' => 'Żółty tlenkowy', 'no' => 'Oksydgul', 'fi' => 'Oksidikeltainen'],
+        'azul-marino' => ['es' => 'Azul marino', 'en' => 'Navy blue', 'de' => 'Marineblau', 'fr' => 'Bleu marine', 'it' => 'Blu marino', 'pl' => 'Granatowy', 'no' => 'Marineblå', 'fi' => 'Laivastonsininen'],
+        'blanco' => ['es' => 'Blanco', 'en' => 'White', 'de' => 'Weiß', 'fr' => 'Blanc', 'it' => 'Bianco', 'pl' => 'Biały', 'no' => 'Hvit', 'fi' => 'Valkoinen'],
+        'magenta' => ['es' => 'Magenta', 'en' => 'Magenta', 'de' => 'Magenta', 'fr' => 'Magenta', 'it' => 'Magenta', 'pl' => 'Magenta', 'no' => 'Magenta', 'fi' => 'Magenta'],
+        'negro' => ['es' => 'Negro', 'en' => 'Black', 'de' => 'Schwarz', 'fr' => 'Noir', 'it' => 'Nero', 'pl' => 'Czarny', 'no' => 'Svart', 'fi' => 'Musta'],
+        'rojo' => ['es' => 'Rojo', 'en' => 'Red', 'de' => 'Rot', 'fr' => 'Rouge', 'it' => 'Rosso', 'pl' => 'Czerwony', 'no' => 'Rød', 'fi' => 'Punainen'],
+    ];
+
+    /** @var array<string, array<string, string>>|null clave => color («» si no hay) => nombre en el PDF */
+    private ?array $safety = null;
 
     /** @var array<string, array<string, string>> grupo => iso => nombre (formato + variantGroups) */
     private array $groupNames = [];
@@ -748,11 +778,12 @@ final class ZementCatalogImporter
     private function replaceAttachments(Product $product, array $sheet, string $key): void
     {
         $productId = (int) $product->id;
-        // Solo las fichas <clave>-<idioma>.pdf de este producto: con LIKE '<clave>-%' la clave
-        // «zement-latex» borraba también las de «zement-latex-flex».
+        // Solo las fichas de este producto (<clave>-<idioma>.pdf, <clave>-sds-<idioma>.pdf y
+        // <clave>-sds--<color>-<idioma>.pdf): con LIKE '<clave>-%' la clave «zement-latex» borraba
+        // también las de «zement-latex-flex».
         $old = Db::getInstance()->executeS(
             'SELECT id_attachment FROM `' . _DB_PREFIX_ . "attachment` WHERE file_name REGEXP '^"
-            . pSQL($key) . "-[a-z]{2}\\\\.pdf$'"
+            . pSQL($key) . "-(sds(--[a-z0-9-]+)?-)?[a-z]{2}\\\\.pdf$'"
         );
 
         foreach ($old as $row) {
@@ -792,8 +823,67 @@ final class ZementCatalogImporter
             $ids[] = (int) $attachment->id;
         }
 
+        $ids = [...$ids, ...$this->addSafetySheets($key, $sheet)];
+
         Attachment::attachToProduct($productId, $ids);
         Product::updateCacheAttachment($productId);
+    }
+
+    /**
+     * Hojas de seguridad del producto (pdfs/safety.json, de stage_pdfs.py): una por idioma, o una
+     * por color e idioma. El nombre del adjunto (máx. 32 caracteres) es «<Hoja> (ES)», o el color
+     * traducido al idioma de la página; la descripción, «Hoja de seguridad» en ese idioma, que es
+     * lo que enseña la ficha (catalog/_partials/zement-sheet.tpl).
+     *
+     * @param array<string, mixed> $sheet
+     *
+     * @return list<int>
+     */
+    private function addSafetySheets(string $key, array $sheet): array
+    {
+        $this->safety ??= is_file(self::ROOT . '/pdfs/safety.json')
+            ? $this->readJson(self::ROOT . '/pdfs/safety.json')
+            : [];
+        $variants = $this->safety[$key] ?? [];
+        $ids = [];
+
+        foreach ($variants as $variant => $original) {
+            $suffix = $variant === '' ? '-sds' : "-sds--{$variant}";
+            foreach (array_keys($this->languages) as $iso) {
+                $fileName = "{$key}{$suffix}-{$iso}.pdf";
+                $source = self::ROOT . "/pdfs/{$fileName}";
+                if (!is_file($source)) {
+                    echo "  ! falta la hoja de seguridad {$fileName}\n";
+                    continue;
+                }
+
+                $attachment = new Attachment();
+                $attachment->file = sha1(uniqid($fileName, true));
+                $attachment->file_name = $fileName;
+                $attachment->mime = 'application/pdf';
+                $attachment->file_size = (int) filesize($source);
+
+                foreach ($this->languages as $pageIso => $idLang) {
+                    $attachment->name[$idLang] = $variant === ''
+                        ? self::SAFETY_SHORT[$iso] . ' (' . strtoupper($iso) . ')'
+                        : mb_substr($this->safetyVariantName((string) $variant, (string) $original, $pageIso), 0, self::ATTACHMENT_NAME_SIZE);
+                    $attachment->description[$idLang] = self::SAFETY_LABEL[$pageIso];
+                }
+
+                copy($source, _PS_DOWNLOAD_DIR_ . $attachment->file);
+                $attachment->add();
+                $ids[] = (int) $attachment->id;
+            }
+        }
+
+        return $ids;
+    }
+
+    /** Color de la hoja de seguridad en el idioma de la página: Color Lab trae los nombres en español. */
+    private function safetyVariantName(string $variant, string $original, string $iso): string
+    {
+        return self::SAFETY_COLORS[$variant][$iso]
+            ?? mb_convert_case(mb_strtolower($original), MB_CASE_TITLE);
     }
 
     private function deactivateOthers(): void

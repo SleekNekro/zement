@@ -25,14 +25,14 @@
     },
     "mittel-0-2-aqua-mix": {
       "mode": "coats",
-      "rate": 0.5,
+      "rate": 0.6,
       "rateUnit": "kg",
       "coats": 2,
       "pack": {
         "size": 20,
         "unit": "kg"
       },
-      "source": "Mittel: 0,3 a 0,5 kg por capa y m² (según soporte) · Cubo de 20 kg"
+      "source": "Mittel: 0,6 kg por capa y m² (según soporte) · Cubo de 20 kg"
     },
     "fein-0-02-0-06-aqua-mix": {
       "mode": "coats",
@@ -58,14 +58,14 @@
     },
     "mittel-direkt-1k": {
       "mode": "coats",
-      "rate": 0.5,
+      "rate": 0.6,
       "rateUnit": "kg",
       "coats": 2,
       "pack": {
         "size": 20,
         "unit": "kg"
       },
-      "source": "Aplicar 2 capas · Consumo aproximado: 0,5 kg por capa y m² · Cubo de 20 kg"
+      "source": "Aplicar 2 capas · Consumo aproximado: 0,6 kg por capa y m² · Cubo de 20 kg"
     },
     "fein-direkt-1k": {
       "mode": "coats",
@@ -79,34 +79,37 @@
       "source": "Aplicar 2 capas finas · Consumo aproximado: 0,3 kg por capa y m² · Cubo de 15 kg"
     },
     "basis-direkt-2k": {
-      "mode": "area",
-      "rate": 1.5,
+      "mode": "coats",
+      "rate": 0.9,
       "rateUnit": "kg",
+      "coats": 2,
       "pack": {
         "size": 20,
         "unit": "kg"
       },
-      "source": "Consumo aproximado: 1 a 1,5 kg/m² (1 o 2 capas) · Cubo de 19 kg + botella de 1 kg"
+      "source": "1 o 2 capas · Consumo aproximado: 0,9 kg por capa y m² · Cubo de 19 kg + botella de 1 kg"
     },
     "mittel-direkt-2k": {
-      "mode": "area",
-      "rate": 0.7,
+      "mode": "coats",
+      "rate": 0.6,
       "rateUnit": "kg",
+      "coats": 2,
       "pack": {
         "size": 20,
         "unit": "kg"
       },
-      "source": "Consumo aproximado: 700 g/m² · Cubo de 19 kg + botella de 1 kg"
+      "source": "1 o 2 capas · Consumo aproximado: 0,6 kg por capa y m² · Cubo de 19 kg + botella de 1 kg"
     },
     "fein-direkt-2k": {
-      "mode": "area",
-      "rate": 0.5,
+      "mode": "coats",
+      "rate": 0.3,
       "rateUnit": "kg",
+      "coats": 2,
       "pack": {
         "size": 15,
         "unit": "kg"
       },
-      "source": "Consumo aproximado: 400 a 500 g/m² · Cubo de 14 kg + botella de 1 kg"
+      "source": "1 o 2 capas · Consumo aproximado: 0,3 kg por capa y m² · Cubo de 14 kg + botella de 1 kg"
     },
     "fein-direkt-level-2k": {
       "mode": "thickness",
@@ -242,14 +245,24 @@
     },
     "zement-metallic": {
       "mode": "coats",
-      "rate": 0.05,
-      "rateUnit": "L",
-      "coats": 1,
+      "rate": 0.3,
+      "rateUnit": "kg",
+      "coats": 2,
       "pack": {
         "size": 5,
-        "unit": "L"
+        "unit": "kg"
       },
-      "source": "Rendimiento: 50 ml/m² de producto (según soporte) · Envases de 5 L"
+      "packs": [
+        {
+          "size": 5,
+          "unit": "kg"
+        },
+        {
+          "size": 2,
+          "unit": "kg"
+        }
+      ],
+      "source": "Consumo: 300 g/m² por capa, según soporte · 2 capas · Botes de 5 kg y de 2 kg"
     },
     "metallic-lasur": {
       "mode": "coats",

@@ -945,7 +945,7 @@ Elegir la dilución según la porosidad y la naturaleza del soporte y los requis
 ### Familia: Imprimaciones epoxídicas
 Para soportes húmedos o en inmersión: Zement Seal 2K hace de barrera de vapor, y la arena de cuarzo Zement Quartz Sand refuerza el anclaje.
 
-### Zement Seal (clave: zement-seal)
+### Zement Seal 2K (clave: zement-seal)
 Formatos a la venta: Garrafa de 5 L.
 Imprimación epoxi bicomponente 100 % sólidos, barrera de vapor
 Datos clave: 100 % Sólidos en peso, sin disolventes; 1 h Pot-life a 20 °C; > 2,5 N/mm² de adherencia al hormigón; 0,4 kg/m² Consumo aproximado por mano
@@ -1021,9 +1021,75 @@ Prestaciones:
 - Segunda mano: Pura.
 Verter el componente B sobre el A. Aplicar con rodillo de pintura plástica.
 
-### zement-prime-2k (clave: zement-prime-2k)
+### Zement Prime 2K (clave: zement-prime-2k)
 Formatos a la venta: Kit de 5 kg.
-Sin ficha técnica publicada: para detalles, el equipo de Zement.
+Recubrimiento epoxi bicomponente al agua, autonivelante
+Datos clave: 100 : 12 Mezcla A : B en peso; 60 min Pot life a 20 °C; 65 D Dureza Shore; 3-4 kg/m² Consumo para 2 mm secos
+
+#### Producto
+Recubrimiento epoxídico de dos componentes en base agua para proteger superficies y pavimentos de hormigón. Autonivelante y de fácil aplicación, se puede aplicar sin cargas sobre soportes ligeramente húmedos o con humedad residual.
+- Impermeable al agua y permeable al vapor: el soporte transpira y se evitan las ampollas.
+- Estable hasta 80 °C.
+
+#### Usos
+- Recubrimiento autonivelante y protector de suelos de hormigón en interior.
+- Locales industriales, zonas poco ventiladas, parkings y almacenes.
+
+#### Soportes
+- Nivelados, cohesivos y compactos (tracción mínima de 1,5 N/mm², pull-off), de aspecto regular y fino.
+- Sin fisuras ni grietas (tratarlas antes), limpios y secos, sin polvo, partículas sueltas, lechadas, grasas, aceites ni musgos.
+- Preparar el hormigón mecánicamente (chorro abrasivo o escarificado) hasta abrir el poro; eliminar las irregularidades con pulidora y quitar el polvo con brocha, escoba o aspirador.
+
+#### Condiciones ambientales
+- Soporte 3 °C por encima del punto de rocío; aire entre 15 y 40 °C; humedad relativa inferior al 80 %.
+- Mantener estas condiciones durante el secado.
+- Aplicar con abundante aporte de aire o con ventilación/extracción adecuada.
+
+#### Aplicación
+Verter el componente B sobre el A previamente homogeneizado (A = 100, B = 12 en peso) y mezclar mecánicamente hasta obtener color uniforme y consistencia de emulsión fluida. Si hace falta, añadir hasta un 10 % de agua.
+Aplicar con llana dentada de 5 mm para lograr un espesor seco final de 2 mm, con un consumo de 3 a 4 kg/m².
+Limpiar las herramientas con agua antes del endurecimiento.
+
+#### Recomendaciones
+- El componente B tiene potencial sensibilizante y el A sin reaccionar es irritante: seguir la hoja de seguridad y proteger piel y ojos.
+- Solo para uso industrial y profesional; no apto para bricolaje.
+- Tratar los envases vacíos como llenos y entregarlos a un gestor autorizado; no mezclar los restos con otros productos.
+- Los restos de A y B pueden mezclarse para obtener un sólido inerte, nunca más de 5 litros a la vez (generación de calor).
+
+#### Características
+Antes de la aplicación:
+- Composición: A: endurecedor de poliamina en base agua, pigmentado; B: resina epoxi modificada, incolora o ligeramente amarilla; ambos líquidos
+- Contenido en sólidos: A 80 %; B 100 %
+- Punto de inflamación: A y B > 120 °C
+- Densidad (25 °C): A 1,10 g/cm³; B 1,14 g/cm³
+- Viscosidad (25 °C): A 1.500 mPa·s; B 170 mPa·s
+- COV: A < 25 g/L; B < 2 g/L
+Mezcla A+B:
+- Relación A/B: A = 100, B = 12 (en peso)
+- Colores: RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 y 8001; otros bajo pedido
+- Sólidos y pot life: 82 % en peso; 60 min a 20 °C
+Producto final:
+- Estado final: Film rígido y uniforme, pigmentado; dureza Shore 65 D (ISO 868)
+- Elongación / tracción: Máx. 4 % / máx. 27 MPa
+- Resistencia UV: Ligero amarilleamiento al sol, sin pérdida de propiedades mecánicas
+- Adhesión (MPa): Con imprimación de humedad > 4,9; con imprimación epoxi > 5; sin imprimación 2,6
+
+#### Normas de ensayo de referencia
+- Dureza Shore: ISO 868. Parámetros de control de calidad en la hoja de especificaciones.
+
+#### Presentación
+- Kit A + B de 25 kg
+- A 22,3 kg (envase plástico) + B 2,7 kg
+- (envase metálico)
+
+#### Conservación
+12 meses desde la fecha de fabricación, en su envase original cerrado. Almacenar entre 10 y 30 °C; sensible a las heladas. Si el componente B cristaliza, calentar a 70-80 °C y homogeneizar por completo.
+
+#### Tiempo de secado
+- 20 °C: 70 % HR: 10 h; 50 % HR: 6 h; 20 % HR: 5 h
+- 35 °C: 20 % HR: 2 h; 40 % HR: 2 h
+- 7 °C: 50 % HR: 20 h; 80 % HR: 50 h
+Secado al tacto con 4 kg/m². Transitable en 24-48 horas (salvo a baja temperatura); dureza final a los 7 días.
 
 ### Zement Quartz Sand (clave: zement-quartz-sand)
 Formatos a la venta: Saco de 25 kg.
@@ -1076,9 +1142,73 @@ Valores objetivo de producción.
 ### Familia: Imprimaciones poliuretánicas
 Zement Prime PU 2K, imprimación de poliuretano bicomponente. Su ficha técnica está en preparación: pregúntanos si la necesitas.
 
-### zement-prime-pu-2k (clave: zement-prime-pu-2k)
+### Zement Prime PU 2K (clave: zement-prime-pu-2k)
 Formatos a la venta: Kit de 3+1 kg.
-Sin ficha técnica publicada: para detalles, el equipo de Zement.
+Imprimación bicomponente al agua para soportes porosos
+Datos clave: 1 : 2 Mezcla A+B : agua; 1 h Secado al tacto; 24-36 m²/kg Rendimiento por kg de A+B; 12 L Listo por kit (aprox.)
+
+#### Producto
+Imprimación de base acuosa y dos componentes para soportes porosos y muy absorbentes. Se obtiene diluyendo la mezcla A + B de Protect Aqua 2K con dos partes de agua, lo que la convierte en un producto distinto.
+- Dilución 1 : 2: una parte de A + B por dos de agua.
+- Base alifática: no amarillea.
+- Buena estabilidad a las heladas y alta al tránsito.
+
+#### Usos
+- Imprimación previa en soportes muy absorbentes, antes de los acabados (hormigón fratasado, autonivelantes, microcementos, hormigón impreso).
+- Interior y exterior.
+
+#### Preparación del soporte
+La superficie debe estar regularizada, limpia y libre de polvo, grasa y sustancias extrañas, y perfectamente cohesionada (mínimo 1 N/mm²).
+Adherencia sobre superficies porosas limpias y secas.
+
+#### Aplicación
+Mezclar el componente B con el A (catalizador 25-30 %) y agitar hasta su perfecta homogeneización, a mano o con mezclador mecánico a bajas revoluciones para no espumar el material.
+Diluir con agua en proporción 1 : 2 (una parte de A + B por dos de agua) y agitar de nuevo.
+Aplicar en capa uniforme sobre el soporte. Si se aplica una segunda mano, comprobar antes que la anterior esté completamente seca.
+
+#### Secado
+Secado al tacto: 1 hora. Cada capa seca en unas 24 horas, según la temperatura y la humedad relativa. Repintable a partir de las 6 horas.
+No mojar ni abrir al uso la zona tratada durante el secado.
+
+#### Precauciones especiales
+- No aplicar con frío ni lluvia. Aplicación y curado entre 6 y 35 °C.
+- No tóxico ni inflamable en condiciones normales de manipulación. Seguir la etiqueta y la Ficha de Datos de Seguridad.
+
+#### Características
+Componente A (base):
+- Peso específico: 1,03 g/cm³
+- Naturaleza: Alifática; no amarillea
+- Estabilidad a heladas y tránsito: Buena / alta
+Componente B (catalizador):
+- Aspecto: Transparente
+- Densidad: ≈ 1,145 g/cm³
+- Proporción: 25-30 %
+Dilución:
+- Mezcla A+B : agua: 1 : 2 (33 % de producto, 67 % de agua)
+- Producto listo por kit: ≈ 12 L (kit de 4 kg + 8 L de agua)
+Aplicación:
+- Secado al tacto: 1 h
+- Repintado: A partir de 6 h (secado por capa: 24 h aprox.)
+- Rendimiento: 24-36 m²/kg de A+B (8-12 m²/kg de producto diluido)
+- Temperatura de aplicación: 6 a 35 °C
+- Soportes: Porosos y muy absorbentes
+
+#### Normas de ensayo de referencia
+- Los parámetros de control de calidad se detallan en la hoja de especificaciones del producto.
+
+#### Presentación
+- Componente A: 3 kg
+- Componente B (catalizador): 1 kg
+
+#### Conservación
+Entre 5 y 40 °C en su envase original. No almacenar más de 12 meses.
+
+#### Mezcla y dilución
+- A + B: 3 kg + 1 kg (catalizador 25-30 %).
+- Dilución: 1 parte de A + B por 2 de agua: kit de 4 kg + 8 L de agua.
+- Producto listo: ≈ 12 L por kit.
+- Rendimiento: 24-36 m²/kg de A+B, según la porosidad del soporte.
+Agitar siempre antes de usar.
 
 ### Familia: En polvo (Aqua Mix)
 Lo mezclas con agua: base (Basis y Basis Grob) y acabados medio (Mittel) y fino (Fein).
@@ -1086,7 +1216,7 @@ Lo mezclas con agua: base (Basis y Basis Grob) y acabados medio (Mittel) y fino 
 ### Basis Grob 0,6 Aqua Mix (clave: basis-grob-0-6-aqua-mix)
 Formatos a la venta: Cubo de 20 kg.
 Microcemento monocomponente
-Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 55 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón
+Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 70 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón
 
 #### Producto
 Base con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama.
@@ -1105,7 +1235,7 @@ Producto de base cementosa que, mezclado con agua, forma una pasta para revestir
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor mínimo por capa de 0,5 a 1 mm.
+- Espesor mínimo por capa de 0,6 a 1 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1139,21 +1269,21 @@ El sistema es apto para suelo radiante, siempre que la instalación cuente con s
 #### Características
 - Tipo: Polvo porcelánico
 - Aspecto: Polvo blanco
-- Densidad aparente en polvo: 1.300 kg/m³
-- Densidad aparente endurecido: 1.800 kg/m³ (sistema)
+- Densidad aparente en polvo: 1.500 kg/m³
+- Densidad aparente endurecido: 2.100 kg/m³ (sistema)
 - Vida de la mezcla: Aprox. 2 horas
 - Tiempo abierto: 2 horas
 - Tamaño máximo del árido: 0,6 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 55 N/mm²
-- Flexión a 28 días: > 15 N/mm²
+- Compresión a 28 días: > 70 N/mm²
+- Flexión a 28 días: > 13 N/mm²
 - Adherencia al hormigón: 28 días: > 2,2 N/mm²
-- Espesor máximo de aplicación por capa: 0,5 a 1 mm
-- Clasificación (EN 13813): CT-C50-F15-B2,0
+- Espesor máximo de aplicación por capa: 0,6 a 1 mm
+- Clasificación (EN 13813): CT-C70-F10-B2,0
 - Reacción al fuego (EN 13501-1): Bfl-s1
 - Temperatura máxima que soporta el suelo radiante: Pruebas realizadas a 90 °C
 - Presentación: 20 kg monocomponente (para mezclar con agua corriente)
-- Mezcla líquida: Hasta conseguir una pasta homogénea ± 25 %
+- Mezcla líquida: Hasta conseguir una pasta homogénea ± 22 %
 
 #### Presentación
 - Cubo de 20 kg
@@ -1165,7 +1295,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Basis 0,4 Aqua Mix (clave: basis-0-4-aqua-mix)
 Formatos a la venta: Cubo de 20 kg.
 Microcemento monocomponente
-Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 55 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón
+Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 65 N/mm² a compresión, 28 días; > 2,4 N/mm² de adherencia al hormigón
 
 #### Producto
 Base con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama.
@@ -1184,7 +1314,7 @@ Producto de base cementosa que, mezclado con agua, forma una pasta para revestir
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor mínimo por capa de 0,5 a 1 mm.
+- Espesor mínimo por capa de 0,4 a 0,8 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1218,17 +1348,17 @@ El sistema es apto para suelo radiante, siempre que la instalación cuente con s
 #### Características
 - Tipo: Polvo porcelánico
 - Aspecto: Polvo blanco
-- Densidad aparente en polvo: 1.300 kg/m³
-- Densidad aparente endurecido: 1.800 kg/m³ (sistema)
+- Densidad aparente en polvo: 1.450 kg/m³
+- Densidad aparente endurecido: 2.050 kg/m³ (sistema)
 - Vida de la mezcla: Aprox. 2 horas
 - Tiempo abierto: 2 horas
 - Tamaño máximo del árido: 0,4 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 55 N/mm²
-- Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 2,2 N/mm²
-- Espesor máximo de aplicación por capa: 0,5 a 1 mm
-- Clasificación (EN 13813): CT-C50-F15-B2,0
+- Compresión a 28 días: > 65 N/mm²
+- Flexión a 28 días: > 14 N/mm²
+- Adherencia al hormigón: 28 días: > 2,4 N/mm²
+- Espesor máximo de aplicación por capa: 0,4 a 0,8 mm
+- Clasificación (EN 13813): CT-C60-F10-B2,0
 - Reacción al fuego (EN 13501-1): Bfl-s1
 - Temperatura máxima que soporta el suelo radiante: Pruebas realizadas a 90 °C
 - Presentación: 20 kg monocomponente (para mezclar con agua corriente)
@@ -1244,7 +1374,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Mittel 0,2 Aqua Mix (clave: mittel-0-2-aqua-mix)
 Formatos a la venta: Cubo de 20 kg, Cubo de 5 kg.
 Microcemento monocomponente
-Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 55 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón
+Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 58 N/mm² a compresión, 28 días; > 2,6 N/mm² de adherencia al hormigón
 
 #### Producto
 Base cementosa de cuarzo de granulometría controlada y alta resistencia, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama.
@@ -1272,7 +1402,7 @@ Producto de base cementosa que, mezclado con agua, forma una pasta para revestir
 Consumo aproximado:
 - Basis Grob: 1,2 kg por capa y m² (según soporte)
 - Basis: 0,9 kg por capa y m² (según soporte)
-- Mittel: 0,3 a 0,5 kg por capa y m² (según soporte)
+- Mittel: 0,6 kg por capa y m² (según soporte)
 - Fein: 0,3 kg por capa y m² (según soporte)
 
 #### Suelo radiante
@@ -1304,11 +1434,11 @@ El sistema es apto para suelo radiante, siempre que la instalación cuente con s
 - Tiempo abierto: 2 horas
 - Tamaño máximo del árido: 0,2 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 55 N/mm²
+- Compresión a 28 días: > 58 N/mm²
 - Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 2,2 N/mm²
+- Adherencia al hormigón: 28 días: > 2,6 N/mm²
 - Espesor máximo de aplicación por capa: 0,2 a 0,5 mm
-- Clasificación (EN 13813): CT-C50-F15-B2,0
+- Clasificación (EN 13813): CT-C55-F15-B2,0
 - Reacción al fuego (EN 13501-1): Bfl-s1
 - Temperatura máxima que soporta el suelo radiante: Pruebas realizadas a 90 °C
 - Presentación: 20 kg monocomponente (para mezclar con agua corriente)
@@ -1324,7 +1454,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Fein 0,02/0,06 Aqua Mix (clave: fein-0-02-0-06-aqua-mix)
 Formatos a la venta: Cubo de 15 kg, Cubo de 5 kg.
 Microcemento monocomponente
-Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 50 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón
+Datos clave: 2 h Vida de la mezcla; 2 h Tiempo abierto; > 50 N/mm² a compresión, 28 días; > 2,8 N/mm² de adherencia al hormigón
 
 #### Producto
 Acabado fino con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama.
@@ -1343,7 +1473,7 @@ Producto de base cementosa que, mezclado con agua, forma una pasta para revestir
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor por capa de 0,1 a 0,5 mm.
+- Espesor por capa de 0,1 a 0,3 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1384,9 +1514,9 @@ El sistema es apto para suelo radiante, siempre que la instalación cuente con s
 - Tamaño del árido: 0,02 a 0,06 mm
 Resistencias mecánicas (EN 13892-2 / -8):
 - Compresión a 28 días: > 50 N/mm²
-- Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 2,2 N/mm²
-- Espesor máximo de aplicación por capa: 0,1 a 0,5 mm
+- Flexión a 28 días: > 16 N/mm²
+- Adherencia al hormigón: 28 días: > 2,8 N/mm²
+- Espesor máximo de aplicación por capa: 0,1 a 0,3 mm
 - Clasificación (EN 13813): CT-C50-F15-B2,0
 - Reacción al fuego (EN 13501-1): Bfl-s1
 - Temperatura máxima que soporta el suelo radiante: Pruebas realizadas a 90 °C
@@ -1406,7 +1536,7 @@ Listo al uso: abres el cubo y aplicas, en base (Basis) o en acabado medio (Mitte
 ### Basis Direkt 1K (clave: basis-direkt-1k)
 Formatos a la venta: Cubo de 20 kg.
 Microcemento monocomponente listo al uso
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 45 N/mm² a compresión, 28 días; > 2,5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 55 N/mm² a compresión, 28 días; > 2,2 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento listo al uso, con base cementosa de cuarzo de granulometría controlada y alta resistencia, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Acabado a una mano, sin aguas, estucado al estilo francés.
@@ -1436,7 +1566,7 @@ Consumo aproximado: 0,9 kg por capa y m² (según soporte).
 - Impermeable al agua, a la grasa y a los aceites.
 - Elevada resistencia mecánica.
 - Estable frente a los rayos ultravioleta.
-- Espesor por capa de 0,5 a 1 mm.
+- Espesor por capa de 0,4 a 0,8 mm.
 
 #### Precauciones especiales
 - Contiene cemento. Evitar el contacto con los ojos y la piel y no inhalar el polvo.
@@ -1448,16 +1578,16 @@ Consumo aproximado: 0,9 kg por capa y m² (según soporte).
 #### Características
 - Tipo: Pasta lista al uso
 - Aspecto: Pasta blanca
-- Densidad aparente: 1.400 kg/m³
-- Densidad aparente endurecido: 2.000 kg/m³ (sistema)
+- Densidad aparente: 1.500 kg/m³
+- Densidad aparente endurecido: 2.050 kg/m³ (sistema)
 - Tiempo abierto: Aprox. 2 horas
 - Tamaño máximo del árido: 0,4 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 45 N/mm²
-- Flexión a 28 días: > 12 N/mm²
-- Adherencia al hormigón: 28 días: > 2,5 N/mm²
-- Espesor máximo por capa: 0,5 a 1 mm
-- Clasificación (EN 13813): CT-C40-F10-B2,0
+- Compresión a 28 días: > 55 N/mm²
+- Flexión a 28 días: > 13 N/mm²
+- Adherencia al hormigón: 28 días: > 2,2 N/mm²
+- Espesor máximo por capa: 0,4 a 0,8 mm
+- Clasificación (EN 13813): CT-C55-F10-B2,0
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 20 kg, monocomponente
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -1478,7 +1608,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Mittel Direkt 1K (clave: mittel-direkt-1k)
 Formatos a la venta: Cubo de 20 kg, Cubo de 5 kg.
 Microcemento monocomponente listo al uso
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 45 N/mm² a compresión, 28 días; > 2,5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 50 N/mm² a compresión, 28 días; > 2,4 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento listo al uso de acabado medio, con base cementosa de cuarzo de granulometría controlada y alta resistencia, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Acabado a una mano, sin aguas, estucado al estilo francés.
@@ -1494,7 +1624,7 @@ Aplicar 2 capas, según el espesor requerido, con llana de acero inclinada unos 
 Según la temperatura, la humedad y el método de trabajo, el producto puede adaptarse en secado, dureza, trabajabilidad y granulometría a la petición del cliente.
 
 #### Consumo
-Consumo aproximado: 0,5 kg por capa y m² (según soporte).
+Consumo aproximado: 0,6 kg por capa y m² (según soporte).
 
 #### Usos
 - Renueva suelos existentes o sustituye moquetas.
@@ -1525,11 +1655,11 @@ Consumo aproximado: 0,5 kg por capa y m² (según soporte).
 - Tiempo abierto: Aprox. 2 horas
 - Tamaño máximo del árido: 0,2 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 45 N/mm²
-- Flexión a 28 días: > 12 N/mm²
-- Adherencia al hormigón: 28 días: > 2,5 N/mm²
+- Compresión a 28 días: > 50 N/mm²
+- Flexión a 28 días: > 14 N/mm²
+- Adherencia al hormigón: 28 días: > 2,4 N/mm²
 - Espesor máximo por capa: 0,2 a 0,5 mm
-- Clasificación (EN 13813): CT-C40-F10-B2,0
+- Clasificación (EN 13813): CT-C50-F10-B2,0
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 20 kg, monocomponente
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -1550,7 +1680,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Fein Direkt 1K (clave: fein-direkt-1k)
 Formatos a la venta: Cubo de 15 kg, Cubo de 5 kg.
 Microcemento monocomponente listo al uso
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 40 N/mm² a compresión, 28 días; > 2,5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 45 N/mm² a compresión, 28 días; > 2,6 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento listo al uso de acabado fino, con base cementosa de cuarzo micronizado de granulometría controlada y alta resistencia, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Acabado sin aguas, liso y estucado al estilo francés.
@@ -1580,7 +1710,7 @@ Consumo aproximado: 0,3 kg por capa y m² (según soporte).
 - Impermeable al agua, a la grasa y a los aceites.
 - Elevada resistencia mecánica.
 - Estable frente a los rayos ultravioleta.
-- Espesor por capa de 0,1 a 0,5 mm.
+- Espesor por capa de 0,1 a 0,3 mm.
 
 #### Precauciones especiales
 - Contiene cemento. Evitar el contacto con los ojos y la piel y no inhalar el polvo.
@@ -1592,16 +1722,16 @@ Consumo aproximado: 0,3 kg por capa y m² (según soporte).
 #### Características
 - Tipo: Pasta lista al uso
 - Aspecto: Pasta blanca
-- Densidad aparente: 1.400 kg/m³
-- Densidad aparente endurecido: 2.000 kg/m³ (sistema)
+- Densidad aparente: 1.300 kg/m³
+- Densidad aparente endurecido: 1.900 kg/m³ (sistema)
 - Tiempo abierto: Aprox. 2 horas
-- Tamaño máximo del árido: 0,08 mm
+- Tamaño máximo del árido: 0,02 a 0,06 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 40 N/mm²
-- Flexión a 28 días: > 12 N/mm²
-- Adherencia al hormigón: 28 días: > 2,5 N/mm²
-- Espesor máximo por capa: 0,1 a 0,5 mm
-- Clasificación (EN 13813): CT-C40-F10-B2,0
+- Compresión a 28 días: > 45 N/mm²
+- Flexión a 28 días: > 15 N/mm²
+- Adherencia al hormigón: 28 días: > 2,6 N/mm²
+- Espesor máximo por capa: 0,1 a 0,3 mm
+- Clasificación (EN 13813): CT-C45-F15-B2,0
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 15 kg, monocomponente
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -1625,7 +1755,7 @@ Bicomponente, con endurecedor: gran dureza y resistencia para suelos y paredes, 
 ### Basis Direkt 2K (clave: basis-direkt-2k)
 Formatos a la venta: Kit de 20 kg.
 Microcemento bicomponente
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 70 N/mm² a compresión, 28 días; > 5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 80 N/mm² a compresión, 28 días; > 4,5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento catalizado con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Revestimiento micronizado apto para suelos y paredes.
@@ -1642,7 +1772,7 @@ El tiempo abierto, antes de que el material empiece a endurecer y fraguar, es de
 Según la temperatura, la humedad y el método de trabajo, el producto puede adaptarse en secado, dureza, trabajabilidad y granulometría a la petición del cliente.
 
 #### Consumo
-Consumo aproximado: 1 a 1,5 kg/m².
+Consumo aproximado: 0,9 kg por capa y m² (según soporte).
 
 #### Propiedades
 - Revestimiento decorativo continuo, sin juntas, con múltiples opciones de color.
@@ -1653,7 +1783,7 @@ Consumo aproximado: 1 a 1,5 kg/m².
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor mínimo por capa de 0,5 a 1 mm.
+- Espesor mínimo por capa de 0,4 a 0,8 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1666,14 +1796,14 @@ Consumo aproximado: 1 a 1,5 kg/m².
 #### Características
 - Tipo: Pasta
 - Aspecto: Pasta blanca
-- Densidad aparente: 1.500 kg/m³
+- Densidad aparente: 1.600 kg/m³
 - Vida de la mezcla: 40 a 60 min
 - Tamaño máximo del árido: 0,4 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 70 N/mm²
+- Compresión a 28 días: > 80 N/mm²
 - Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 5 N/mm²
-- Espesor máximo por capa: 0,5 a 1 mm
+- Adherencia al hormigón: 28 días: > 4,5 N/mm²
+- Espesor máximo por capa: 0,4 a 0,8 mm
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 19 kg comp. A + 1 kg comp. B
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -1695,7 +1825,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Mittel Direkt 2K (clave: mittel-direkt-2k)
 Formatos a la venta: Kit de 20 kg, Kit de 5 kg.
 Microcemento bicomponente
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 65 N/mm² a compresión, 28 días; > 5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 75 N/mm² a compresión, 28 días; > 5,0 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento catalizado con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Revestimiento micronizado apto para suelos y paredes.
@@ -1712,7 +1842,7 @@ El tiempo abierto, antes de que el material empiece a endurecer y fraguar, es de
 Según la temperatura, la humedad y el método de trabajo, el producto puede adaptarse en secado, dureza, trabajabilidad y granulometría a la petición del cliente.
 
 #### Consumo
-Consumo aproximado: 700 g/m².
+Consumo aproximado: 0,6 kg por capa y m² (según soporte).
 
 #### Propiedades
 - Revestimiento decorativo continuo, sin juntas, con múltiples opciones de color.
@@ -1723,7 +1853,7 @@ Consumo aproximado: 700 g/m².
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor mínimo por capa de 0,5 a 1 mm.
+- Espesor mínimo por capa de 0,2 a 0,5 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1736,14 +1866,14 @@ Consumo aproximado: 700 g/m².
 #### Características
 - Tipo: Pasta
 - Aspecto: Pasta blanca
-- Densidad aparente: 1.500 kg/m³
+- Densidad aparente: 1.550 kg/m³
 - Vida de la mezcla: 40 a 60 min
 - Tamaño máximo del árido: 0,2 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 65 N/mm²
-- Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 5 N/mm²
-- Espesor máximo por capa: 0,5 a 1 mm
+- Compresión a 28 días: > 75 N/mm²
+- Flexión a 28 días: > 17 N/mm²
+- Adherencia al hormigón: 28 días: > 5,0 N/mm²
+- Espesor máximo por capa: 0,2 a 0,5 mm
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 19 kg comp. A + 1 kg comp. B
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -1765,7 +1895,7 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Fein Direkt 2K (clave: fein-direkt-2k)
 Formatos a la venta: Kit de 14+1 kg, Kit de 5 kg.
 Microcemento bicomponente
-Datos clave: A1 Reacción al fuego (EN 13501-1); > 60 N/mm² a compresión, 28 días; > 5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 65 N/mm² a compresión, 28 días; > 5,5 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
 
 #### Producto
 Microcemento catalizado con cuarzos micronizados, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Revestimiento micronizado apto para suelos y paredes.
@@ -1782,7 +1912,7 @@ El tiempo abierto, antes de que el material empiece a endurecer y fraguar, es de
 Según la temperatura, la humedad y el método de trabajo, el producto puede adaptarse en secado, dureza, trabajabilidad y granulometría a la petición del cliente.
 
 #### Consumo
-Consumo aproximado: 400 a 500 g/m².
+Consumo aproximado: 0,3 kg por capa y m² (según soporte).
 
 #### Propiedades
 - Revestimiento decorativo continuo, sin juntas, con múltiples opciones de color.
@@ -1793,7 +1923,7 @@ Consumo aproximado: 400 a 500 g/m².
 
 #### Ventajas
 - Buena fluidez y trabajabilidad.
-- Espesor mínimo por capa de 0,1 a 0,5 mm.
+- Espesor mínimo por capa de 0,1 a 0,3 mm.
 - Fácil de limpiar con un paño húmedo y detergente neutro.
 - Aporta gran dureza y resistencia al soporte.
 
@@ -1808,12 +1938,12 @@ Consumo aproximado: 400 a 500 g/m².
 - Aspecto: Pasta blanca
 - Densidad aparente: 1.500 kg/m³
 - Vida de la mezcla: 40 a 60 min
-- Tamaño máximo del árido: 0,08 mm
+- Tamaño máximo del árido: 0,08 a 0,125 mm
 Resistencias mecánicas (EN 13892-2 / -8):
-- Compresión a 28 días: > 60 N/mm²
-- Flexión a 28 días: > 15 N/mm²
-- Adherencia al hormigón: 28 días: > 5 N/mm²
-- Espesor máximo por capa: 0,1 a 0,5 mm
+- Compresión a 28 días: > 65 N/mm²
+- Flexión a 28 días: > 19 N/mm²
+- Adherencia al hormigón: 28 días: > 5,5 N/mm²
+- Espesor máximo por capa: 0,1 a 0,3 mm
 - Reacción al fuego (EN 13501-1): A1
 - Formato: 14 kg comp. A + 1 kg comp. B
 - COV: No contiene compuestos orgánicos volátiles (COV)
@@ -2385,69 +2515,86 @@ Zement Metallic: efecto de metal en latón, bronce, cobre, aluminio u óxido.
 
 ### Zement Metallic (clave: zement-metallic)
 Formatos a la venta: Bote de 5 kg, Bote de 2 kg.
-Veladura metálica sellante al agua
-Datos clave: 50 ml/m² de producto (según soporte); > 12 h Secado al tacto (20 °C); 1 h Penetración mínima antes de pulir; 5 L Formato del envase
+Revestimiento de metal puro listo al uso
+Datos clave: 300 g/m² Consumo aproximado por capa (según soporte); 2,3 kg/l Densidad en pasta; ± 24 h Secado entre capas antes de lijar; 5 / 2 kg Formatos de envase
 
-#### Composición
-Las veladuras de efecto metálico (Gold, Silver, Copper y Bronze) y de color (Black y Pearl) funcionan como un sellador al agua: se aplican sobre superficies de materiales porosos y los protegen de la penetración de agua, sales disueltas y manchas de aceite.
+#### Producto
+Pasta lista para aplicar que combina cuarzos micronizados con polvo de metal real y resinas de última generación. Se trabaja a llana como un microcemento y, una vez lijada, deja una superficie de metal auténtico con un brillo que ningún acabado sintético consigue.
+Disponible en cinco acabados: Brass (latón), Bronze (bronce), Copper (cobre), Aluminium (aluminio) y Oxide (óxido).
+Brass, Bronze, Copper y Aluminium cumplen las especificaciones de la norma UNE-EN 15824 para revestimientos, dentro de los límites de uso prescritos.
 
 #### Usos
-Se adhieren perfectamente a cualquier paramento de construcción: morteros, hormigones, piedras naturales, cerámicas, fibrocementos, etc., y de forma especial a nuestra gama de morteros.
+- Renovación de suelos existentes o sustitución de moquetas.
+- Paredes y suelos, gracias a su gran adherencia.
+- Interior y exterior, sobre soportes firmes y con mordiente.
+- Muebles, estanterías y encimeras.
+- Revestimiento sobre cerámica en baños y cocinas.
 
-#### Propiedades
-Reducen de forma notable la absorción de agua de los materiales tratados y, en consecuencia:
-- Mantienen el color natural y el acabado de la superficie.
-- Las superficies tratadas son completamente seguras para el contacto con alimentos.
-- Mínima sensibilidad a los ciclos de hielo-deshielo.
+#### Campo de aplicación
+Pensado para decorar paramentos verticales y horizontales en espacios comerciales y residenciales: tiendas, oficinas, restaurantes, vestíbulos, zonas de exposición, viviendas o parques temáticos.
+Apto para suelos con calefacción radiante, siempre que la instalación cuente con sus protecciones homologadas y con morteros autonivelantes adecuados que no transmitan fisuras a las capas superiores.
 
-#### Importante
-Por su carácter alcalino, los materiales empleados para el almacenamiento y la manipulación deben ser adecuados para productos alcalinos; hay que evitar el aluminio y las aleaciones de metales ligeros. No aplicar sobre carpinterías de aluminio, madera ni herrajes de aleaciones ligeras.
+#### Prestaciones
+Resistencia química:
+- No le afectan los ambientes marinos ni la lluvia ácida (vapores sulfurosos).
+- Resiste la polución carbónica.
+- Soporta soluciones alcalinas y ácidas diluidas.
+Comportamiento físico:
+- Resistente a la radiación ultravioleta.
+- Mantiene sus propiedades entre -30 y +60 °C.
+- No inflamable en estado pastoso; en seco, combustión lenta sin llama a 250 °C.
+- Seco y protegido con barniz, resiste el lavado y la lluvia.
+- Sella porosidades y microfisuras capilares del soporte.
 
-#### Modo de empleo
-- Cubrir generosamente toda la superficie (con llana, rodillo, esponja, etc.).
-- Dejar que el producto penetre al menos 1 hora.
-- Eliminar el exceso con un paño seco de pulir o con un disco de fieltro a máquina.
-- Limpiar los utensilios con agua.
+#### Ventajas
+- Muy buena fluidez y trabajabilidad.
+- Aporta gran dureza y resistencia al soporte.
+- Se limpia fácilmente con un paño húmedo y detergente neutro.
+- Totalmente inodoro una vez polimerizado.
 
-#### Recomendaciones generales
-- La superficie debe estar limpia, sólida, libre de polvo y exenta de partes mal adheridas.
-- Las superficies deben estar completamente secas antes de la aplicación.
-- Sobre cemento reciente, esperar un curado mínimo de 3 días.
-- La superficie tratada debe permanecer sin alteraciones (lluvias, hielo, condensación) durante un mínimo de 24 horas.
-- Evitar el contacto con la humedad durante las 15 horas siguientes.
-- Para limpiar las superficies selladas, usar detergentes de pH neutro disueltos en agua templada.
+#### Precauciones especiales
+- Contiene cemento y partículas metálicas: evitar el contacto con ojos y piel y no inhalar el polvo del lijado.
+- Trabajar con guantes de goma y gafas de protección.
+- No aplicar con temperatura ambiente inferior a 5 °C ni superior a 30 °C.
+- Mantener fuera del alcance de los niños.
+- Eliminar los envases vacíos según la normativa vigente.
 
 #### Características
-- Color: Metálico: Gold, Silver, Copper, Bronze. De color: Black y Pearl. Posibilidad de otro color.
-- Rendimiento: 50 ml/m² de producto (según soporte)
-- Secado al tacto (20 °C): > 12 h
-- Profundidad de penetración: Según la porosidad del material y la climatología
-- Composición: Emulsión acuosa, base agua
-- Densidad: ca. 0,78 g/cm³
-- Apariencia: Concentrado
-- Punto de inflamación: 100 °C
-- Resistencia a la congelación: —
+Datos del producto:
+- Composición: Cuarzos micronizados, polvo de metal y resinas
+- Acabados: Brass, Bronze, Copper, Aluminium y Oxide
+- Densidad en pasta: 2,3 kg/l
+Aplicación:
+- Consumo: 300 g/m² por capa, según soporte
+- Tiempo de trabajo: 30 minutos, según viento, temperatura y humedad
+- Secado entre capas: ± 24 horas
+- Temperatura de aplicación: Entre +5 °C y +30 °C
+Prestaciones:
+- Temperatura de servicio: De -30 a +60 °C
+- Reacción al fuego: No inflamable en pasta; combustión sin llama a 250 °C en seco
+- Formato: Botes de 5 kg y de 2 kg
+
+#### Soportes
+Se adhiere a una gran variedad de superficies:
+- Basis 0,4 Aqua Mix, en sustitución de la capa de Fein.
+- Morteros de cemento y hormigón liso desencofrado, sin restos de desencofrante.
+- Enlucidos de yeso de buena calidad (solo interior), imprimados con Zement Prime.
+- Fibrocemento, madera maciza, aglomerados, tableros de fibras y paneles metálicos.
+Rascar las superficies pintadas o barnizadas hasta dejar un fondo sólido y absorbente, y cepillar el soporte para retirar polvo e impurezas. Usar recipientes de plástico.
 
 #### Presentación
-- Envases de 5 L
+- Botes de 5 kg y de 2 kg
 
 #### Conservación
-Almacenar en su envase original cerrado, a temperaturas entre -20 y +30 °C. Una vez abierto el envase, hay que utilizar todo el producto.
+12 meses desde la fecha de fabricación, en su envase original cerrado y protegido de la intemperie y la humedad.
 
-#### Datos técnicos del ligante
-- Contenido en sólidos (DIN ISO 1625; 1 h; 105 °C): 60 ± 1 %
-- Viscosidad (DIN EN ISO 2555; husillo 3; 20 min⁻¹; 23 °C): 3000 ± 1000 mPa·s
-- Valor pH (DIN ISO 976): 8 ± 1
-- Tamaño de partícula (dispersión): Aprox. 0,5 µm
-- Temp. mínima de formación de película, TMFP (DIN ISO 2115): Aprox. 0 °C
-- Densidad (ISO 8962): Aprox. 1 g/cm³
-- Película*: aspecto: Casi clara, muy pegajosa
-- Temp. de transición vítrea Tg (DIN 53 765; DSC; velocidad de calentamiento 10 K/min): Por debajo de -65 °C
-* Película secada en clima normalizado de 23 °C y 50 % de humedad relativa (DIN EN 23 270).
-Otros datos: estos datos sirven para caracterizar mejor el producto. No se determinan con regularidad y no forman parte de la especificación.
-
-#### Efecto acabado
-Gold · Silver:
+#### Modo de empleo
+- 1. Imprimación: Zement Prime, para consolidar el soporte y regular su absorción (imprescindible sobre yeso).
+- 2. Primera capa: Abrir el bote y aplicar a llana de acero inoxidable. Alisar durante los 30 minutos de trabajo.
+- 3. Lijado: Con la capa seca (± 24 h), lijar con grano 400 y aplicar la segunda capa.
+- 4. Pulido: A las 24 h, pulir con lijas progresivas (240, 400, 600, 800, 1500, 3000, 6000, 8000 hasta 10000) y lijadora no excéntrica.
+- 5. Protección: Dos manos de Protect Aqua 2K para un efecto natural; en suelos con más exigencia, Protect Solvent Metallic 2K.
+Después de cada lijado, retirar el polvo negro con un paño húmedo para que no oscurezca el metal. Trabajar la superficie de abajo hacia arriba. No aplicar con lluvia, viento cálido intenso ni temperaturas superiores a 30 °C.
 
 ### Familia: Metal sintético
 Metallic Direkt, acabado de metal sintético. Su ficha técnica está en preparación: pregúntanos si la necesitas.

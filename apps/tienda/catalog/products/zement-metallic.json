@@ -7,96 +7,127 @@
       "label": "TECHNISCHES DATENBLATT",
       "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
       "name": "Zement Metallic",
-      "subtitle": "VERSIEGELNDE METALLIC-LASUR AUF WASSERBASIS",
+      "subtitle": "GEBRAUCHSFERTIGE BESCHICHTUNG AUS REINEM METALL",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² Produkt (je nach Untergrund)"
+          "value": "300 g/m²",
+          "label": "Ungefährer Verbrauch pro Schicht (je nach Untergrund)"
         },
         {
-          "value": "> 12 h",
-          "label": "Grifffest (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Dichte der Paste"
         },
         {
-          "value": "1 h",
-          "label": "Mindesteinwirkzeit vor dem Polieren"
+          "value": "± 24 Std.",
+          "label": "Trocknung zwischen den Schichten vor dem Schleifen"
         },
         {
-          "value": "5 L",
-          "label": "Gebindegröße"
+          "value": "5 / 2 kg",
+          "label": "Gebindegrößen"
         }
       ],
       "sections": [
         {
-          "title": "ZUSAMMENSETZUNG",
+          "title": "PRODUKT",
           "blocks": [
             {
               "type": "lead",
-              "text": "Die Lasuren mit Metalliceffekt (Gold, Silver, Copper und Bronze) und die farbigen Lasuren (Black und Pearl) wirken als Versiegelung auf Wasserbasis: Sie werden auf poröse Materialoberflächen aufgetragen und schützen diese vor dem Eindringen von Wasser, gelösten Salzen und Ölflecken."
+              "text": "Gebrauchsfertige Paste, die mikronisierte Quarze mit echtem Metallpulver und Harzen der neuesten Generation verbindet. Sie wird wie ein Mikrozement mit der Kelle verarbeitet und ergibt nach dem Schleifen eine echte Metalloberfläche mit einem Glanz, den keine synthetische Oberfläche erreicht."
+            },
+            {
+              "type": "p",
+              "text": "Erhältlich in fünf Ausführungen: Brass (Messing), Bronze (Bronze), Copper (Kupfer), Aluminium (Aluminium) und Oxide (Oxid)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper und Aluminium erfüllen innerhalb der vorgeschriebenen Anwendungsgrenzen die Anforderungen der Norm UNE-EN 15824 für Beschichtungen."
             }
           ]
         },
         {
-          "title": "ANWENDUNG",
+          "title": "VERWENDUNG",
           "blocks": [
             {
-              "type": "p",
-              "text": "Haften hervorragend auf allen Bauuntergründen: Mörtel, Beton, Naturstein, Keramik, Faserzement usw., insbesondere auf unserem Mörtelsortiment."
+              "type": "list",
+              "items": [
+                "Renovierung bestehender Böden oder Ersatz von Teppichböden.",
+                "Wände und Böden, dank hervorragender Haftung.",
+                "Innen- und Außenbereich, auf festen und griffigen Untergründen.",
+                "Möbel, Regale und Arbeitsplatten.",
+                "Beschichtung auf Fliesen in Bädern und Küchen."
+              ]
             }
           ]
         },
         {
-          "title": "EIGENSCHAFTEN",
+          "title": "ANWENDUNGSBEREICH",
           "blocks": [
             {
               "type": "p",
-              "text": "Verringern die Wasseraufnahme der behandelten Materialien deutlich und somit:"
+              "text": "Zur Gestaltung vertikaler und horizontaler Flächen in Gewerbe-und Wohnräumen: Geschäfte, Büros, Restaurants, Eingangshallen, Ausstellungsflächen, Wohnungen oder Freizeitparks."
+            },
+            {
+              "type": "p",
+              "text": "Geeignet für Böden mit Fußbodenheizung, sofern die Anlage über zugelassene Schutzvorrichtungen und geeignete Nivelliermörtel verfügt, die keine Risse auf die oberen Schichten übertragen."
+            }
+          ]
+        },
+        {
+          "title": "LEISTUNGSMERKMALE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Chemische Beständigkeit:"
             },
             {
               "type": "list",
               "items": [
-                "Der natürliche Farbton und das Oberflächenfinish bleiben erhalten.",
-                "Die behandelten Oberflächen sind für den Kontakt mit Lebensmitteln vollkommen unbedenklich.",
-                "Minimale Empfindlichkeit gegenüber Frost-Tau-Wechseln."
+                "Unempfindlich gegenüber Meeresklima und saurem Regen (schwefelhaltige Dämpfe).",
+                "Beständig gegen Kohlenstoffverschmutzung.",
+                "Widersteht verdünnten alkalischen und sauren Lösungen."
               ]
-            }
-          ]
-        },
-        {
-          "title": "WICHTIG",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Aufgrund des alkalischen Charakters müssen die für Lagerung und Handhabung verwendeten Materialien für alkalische Produkte geeignet sein; Aluminium und Leichtmetalllegierungen sind zu vermeiden. Nicht auf Aluminium- und Holzelementen oder Beschlägen aus Leichtmetalllegierungen anwenden."
-            }
-          ]
-        },
-        {
-          "title": "VERARBEITUNG",
-          "blocks": [
+              "text": "Physikalisches Verhalten:"
+            },
             {
               "type": "list",
               "items": [
-                "Die gesamte Fläche großzügig einstreichen (mit Kelle, Rolle, Schwamm usw.).",
-                "Das Produkt mindestens 1 Stunde einwirken lassen.",
-                "Überschüssiges Material mit einem trockenen Poliertuch oder maschinell mit einer Filzscheibe entfernen.",
-                "Werkzeuge mit Wasser reinigen."
+                "UV-beständig.",
+                "Behält seine Eigenschaften zwischen -30 und +60 °C.",
+                "Im pastösen Zustand nicht entflammbar; getrocknet langsame, flammenlose Verbrennung bei 250 °C.",
+                "Getrocknet und mit Lack geschützt wasch- und regenbeständig.",
+                "Verschließt Poren und kapillare Mikrorisse im Untergrund."
               ]
             }
           ]
         },
         {
-          "title": "ALLGEMEINE HINWEISE",
+          "title": "VORTEILE",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Der Untergrund muss sauber, fest, staubfrei und frei von losen Teilen sein.",
-                "Die Oberflächen müssen vor dem Auftrag vollkommen trocken sein.",
-                "Auf frischem Zement mindestens 3 Tage Aushärtezeit abwarten.",
-                "Die behandelte Fläche muss mindestens 24 Stunden lang unbeeinträchtigt bleiben (Regen, Frost, Kondenswasser).",
-                "In den folgenden 15 Stunden Kontakt mit Feuchtigkeit vermeiden.",
-                "Zur Reinigung der versiegelten Oberflächen pH-neutrale Reinigungsmittel in lauwarmem Wasser verwenden."
+                "Sehr gute Fließfähigkeit und Verarbeitbarkeit.",
+                "Verleiht dem Untergrund hohe Härte und Festigkeit.",
+                "Leicht mit feuchtem Tuch und Neutralreiniger zu reinigen.",
+                "Nach der Aushärtung völlig geruchlos."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "BESONDERE VORSICHTSMASSNAHMEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Enthält Zement und Metallpartikel: Kontakt mit Augen und Haut vermeiden, Schleifstaub nicht einatmen.",
+                "Gummihandschuhe und Schutzbrille tragen.",
+                "Nicht bei Umgebungstemperaturen unter 5 °C oder über 30 °C verarbeiten.",
+                "Außerhalb der Reichweite von Kindern aufbewahren.",
+                "Leere Gebinde gemäß den geltenden gesetzlichen Vorschriften entsorgen."
               ]
             }
           ]
@@ -108,47 +139,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Produktdaten",
                   "rows": [
                     {
-                      "key": "Farbe",
-                      "value": "Metallic: Gold, Silver, Copper, Bronze. Farbig: Black und Pearl. Andere Farbtöne möglich."
+                      "key": "Zusammensetzung",
+                      "value": "Mikronisierte Quarze, Metallpulver und Harze"
                     },
+                    {
+                      "key": "Ausführungen",
+                      "value": "Brass, Bronze, Copper, Aluminium und Oxide"
+                    },
+                    {
+                      "key": "Dichte der Paste",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Anwendung",
+                  "rows": [
                     {
                       "key": "Verbrauch",
-                      "value": "50 ml/m² Produkt (je nach Untergrund)"
+                      "value": "300 g/m² pro Schicht, je nach Untergrund"
                     },
                     {
-                      "key": "Grifffest (20 °C)",
-                      "value": "> 12 h"
+                      "key": "Verarbeitungszeit",
+                      "value": "30 Minuten, je nach Wind, Temperatur und Feuchtigkeit"
                     },
                     {
-                      "key": "Eindringtiefe",
-                      "value": "Abhängig von der Porosität des Materials und der Witterung"
+                      "key": "Trocknung zwischen den Schichten",
+                      "value": "± 24 Stunden"
                     },
                     {
-                      "key": "Zusammensetzung",
-                      "value": "Wässrige Emulsion auf Wasserbasis"
+                      "key": "Verarbeitungstemperatur",
+                      "value": "Zwischen +5 °C und +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Leistungsmerkmale",
+                  "rows": [
+                    {
+                      "key": "Gebrauchstemperatur",
+                      "value": "Von -30 bis +60 °C"
                     },
                     {
-                      "key": "Dichte",
-                      "value": "ca. 0,78 g/cm³"
+                      "key": "Brandverhalten",
+                      "value": "Als Paste nicht entflammbar; trocken flammenlose Verbrennung bei 250 °C"
                     },
                     {
-                      "key": "Aussehen",
-                      "value": "Konzentrat"
-                    },
-                    {
-                      "key": "Flammpunkt",
-                      "value": "100 °C"
-                    },
-                    {
-                      "key": "Frostbeständigkeit",
-                      "value": "—"
+                      "key": "Gebinde",
+                      "value": "Eimer à 5 kg und 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "UNTERGRÜNDE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Haftet auf einer Vielzahl von Oberflächen:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, anstelle der Fein-Schicht.",
+                "Zementmörtel und glatter Sichtbeton ohne Trennmittelreste.",
+                "Hochwertige Gipsputze (nur innen), mit Zement Prime grundiert.",
+                "Faserzement, Massivholz, Spanplatten, Faserplatten und Metallpaneele."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Gestrichene oder lackierte Flächen bis auf festen, saugfähigen Grund abkratzen und Staub und Verunreinigungen abbürsten. Kunststoffbehälter verwenden."
             }
           ]
         },
@@ -158,7 +225,7 @@
             {
               "type": "packs",
               "items": [
-                "Gebinde à 5 L"
+                "Eimer à 5 kg und 2 kg"
               ]
             }
           ]
@@ -168,12 +235,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "In ungeöffnetem Originalgebinde bei Temperaturen zwischen -20 und +30 °C lagern. Nach dem Öffnen des Gebindes ist der gesamte Inhalt aufzubrauchen."
+              "text": "12 Monate ab Herstellungsdatum, in ungeöffneter Originalverpackung, vor Witterung und Feuchtigkeit geschützt."
             }
           ]
         },
         {
-          "title": "DATEN DES BINDEMITTELS",
+          "title": "VERARBEITUNG",
           "blocks": [
             {
               "type": "table",
@@ -182,36 +249,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Feststoffgehalt (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Grundierung",
+                      "value": "Zement Prime, verfestigt den Untergrund und reguliert die Saugfähigkeit (auf Gips unerlässlich)."
                     },
                     {
-                      "key": "Viskosität (DIN EN ISO 2555; Spindel 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Erste Schicht",
+                      "value": "Eimer öffnen, mit Edelstahlkelle auftragen und in den 30 Minuten Verarbeitungszeit glätten."
                     },
                     {
-                      "key": "pH-Wert (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Schleifen",
+                      "value": "Trocken (± 24 Std.) mit Körnung 400 schleifen, dann zweite Schicht auftragen."
                     },
                     {
-                      "key": "Partikelgröße (Dispersion)",
-                      "value": "Ca. 0,5 µm"
+                      "key": "4. Polieren",
+                      "value": "Nach 24 Std. mit steigender Körnung (240, 400, 600, 800, 1500, 3000, 6000, 8000 bis 10000) und nicht exzentrischer Schleifmaschine polieren."
                     },
                     {
-                      "key": "Mindestfilmbildungstemp., TMFP (DIN ISO 2115)",
-                      "value": "Ca. 0 °C"
-                    },
-                    {
-                      "key": "Dichte (ISO 8962)",
-                      "value": "Ca. 1 g/cm³"
-                    },
-                    {
-                      "key": "Film*: Aussehen",
-                      "value": "Nahezu klar, sehr klebrig"
-                    },
-                    {
-                      "key": "Glasübergangstemp. Tg (DIN 53 765; DSC; Aufheizrate 10 K/min)",
-                      "value": "Unter -65 °C"
+                      "key": "5. Schutz",
+                      "value": "Zwei Anstriche Protect Aqua 2K für natürlichen Effekt; bei stark beanspruchten Böden Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -219,25 +274,7 @@
             },
             {
               "type": "p",
-              "text": "* Film getrocknet im Normklima bei 23 °C und 50 % relativer Luftfeuchtigkeit (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Weitere Angaben: Diese Angaben dienen der näheren Charakterisierung des Produkts. Sie werden nicht regelmäßig ermittelt und sind nicht Bestandteil der Spezifikation."
-            }
-          ]
-        },
-        {
-          "title": "OBERFLÄCHENEFFEKT",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Nach jedem Schleifgang den schwarzen Staub mit einem feuchten Tuch entfernen, damit er das Metall nicht verdunkelt. Die Fläche von unten nach oben bearbeiten. Nicht bei Regen, starkem warmem Wind oder Temperaturen über 30 °C verarbeiten."
             }
           ]
         }
@@ -249,32 +286,40 @@
       "label": "TECHNICAL DATA SHEET",
       "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
       "name": "Zement Metallic",
-      "subtitle": "WATER-BASED METALLIC SEALING GLAZE",
+      "subtitle": "READY-TO-USE PURE METAL COATING",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² of product (depending on the substrate)"
+          "value": "300 g/m²",
+          "label": "Approximate consumption per coat (depending on substrate)"
         },
         {
-          "value": "> 12 h",
-          "label": "Touch dry (20 °C)"
+          "value": "2.3 kg/l",
+          "label": "Paste density"
         },
         {
-          "value": "1 h",
-          "label": "Minimum penetration time before polishing"
+          "value": "± 24 h",
+          "label": "Drying between coats before sanding"
         },
         {
-          "value": "5 L",
-          "label": "Container size"
+          "value": "5 / 2 kg",
+          "label": "Packaging formats"
         }
       ],
       "sections": [
         {
-          "title": "COMPOSITION",
+          "title": "PRODUCT",
           "blocks": [
             {
               "type": "lead",
-              "text": "The metallic-effect glazes (Gold, Silver, Copper and Bronze) and the colored glazes (Black and Pearl) work as a water-based sealer: they are applied to the surface of porous materials and protect them against the penetration of water, dissolved salts and oil stains."
+              "text": "Ready-to-apply paste combining micronised quartz with real metal powder and latest-generation resins. It is applied with a trowel like a microcement and, once sanded, leaves an authentic metal surface with a shine that no synthetic finish can match."
+            },
+            {
+              "type": "p",
+              "text": "Available in five finishes: Brass, Bronze, Copper, Aluminium and Oxide."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper and Aluminium meet the specifications of standard UNE-EN 15824 for coatings, within the prescribed limits of use."
             }
           ]
         },
@@ -282,63 +327,86 @@
           "title": "USES",
           "blocks": [
             {
-              "type": "p",
-              "text": "They adhere perfectly to any building substrate: mortars, concrete, natural stone, ceramics, fiber cement, etc., and especially to our range of mortars."
+              "type": "list",
+              "items": [
+                "Renovation of existing floors or replacement of carpets.",
+                "Walls and floors, thanks to its high adhesion.",
+                "Interior and exterior, on sound substrates with a good key.",
+                "Furniture, shelving and worktops.",
+                "Coating over ceramic tiles in bathrooms and kitchens."
+              ]
             }
           ]
         },
         {
-          "title": "PROPERTIES",
+          "title": "FIELD OF APPLICATION",
           "blocks": [
             {
               "type": "p",
-              "text": "They significantly reduce the water absorption of the treated materials and, as a result:"
+              "text": "Designed to decorate vertical and horizontal surfaces in commercial and residential spaces: shops, offices, restaurants, lobbies, exhibition areas, homes or theme parks."
+            },
+            {
+              "type": "p",
+              "text": "Suitable for floors with underfloor heating, provided the installation has its approved protections and suitable self-levelling mortars that do not transmit cracks to the upper layers."
+            }
+          ]
+        },
+        {
+          "title": "PERFORMANCE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Chemical resistance:"
             },
             {
               "type": "list",
               "items": [
-                "They preserve the natural color and finish of the surface.",
-                "Treated surfaces are completely safe for contact with food.",
-                "Minimal sensitivity to freeze-thaw cycles."
+                "Unaffected by marine environments and acid rain (sulphurous vapours).",
+                "Resists carbon pollution.",
+                "Withstands dilute alkaline and acid solutions."
               ]
-            }
-          ]
-        },
-        {
-          "title": "IMPORTANT",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Because of its alkaline nature, the materials used for storage and handling must be suitable for alkaline products; aluminum and light-metal alloys must be avoided. Do not apply on aluminum window frames, wood or light-alloy fittings."
-            }
-          ]
-        },
-        {
-          "title": "APPLICATION",
-          "blocks": [
+              "text": "Physical behaviour:"
+            },
             {
               "type": "list",
               "items": [
-                "Cover the entire surface generously (with a trowel, roller, sponge, etc.).",
-                "Allow the product to penetrate for at least 1 hour.",
-                "Remove the excess with a dry polishing cloth or with a machine felt disc.",
-                "Clean the tools with water."
+                "Resistant to ultraviolet radiation.",
+                "Retains its properties between -30 and +60 °C.",
+                "Non-flammable in paste form; when dry, slow flameless combustion at 250 °C.",
+                "Once dry and protected with varnish, it withstands washing and rain.",
+                "Seals pores and capillary microcracks in the substrate."
               ]
             }
           ]
         },
         {
-          "title": "GENERAL RECOMMENDATIONS",
+          "title": "ADVANTAGES",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "The surface must be clean, sound, free of dust and free of poorly adhering parts.",
-                "Surfaces must be completely dry before application.",
-                "On new cement, wait for a minimum curing time of 3 days.",
-                "The treated surface must remain undisturbed (rain, frost, condensation) for a minimum of 24 hours.",
-                "Avoid contact with moisture during the following 15 hours.",
-                "To clean sealed surfaces, use pH-neutral detergents dissolved in lukewarm water."
+                "Very good flow and workability.",
+                "Gives the substrate great hardness and strength.",
+                "Easy to clean with a damp cloth and neutral detergent.",
+                "Completely odourless once cured."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SPECIAL PRECAUTIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Contains cement and metal particles: avoid contact with eyes and skin and do not inhale sanding dust.",
+                "Wear rubber gloves and protective goggles.",
+                "Do not apply at ambient temperatures below 5 °C or above 30 °C.",
+                "Keep out of the reach of children.",
+                "Dispose of empty containers in accordance with current legislation."
               ]
             }
           ]
@@ -350,47 +418,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Product data",
                   "rows": [
                     {
-                      "key": "Color",
-                      "value": "Metallic: Gold, Silver, Copper, Bronze. Colored: Black and Pearl. Other colors possible."
-                    },
-                    {
-                      "key": "Coverage",
-                      "value": "50 ml/m² of product (depending on the substrate)"
-                    },
-                    {
-                      "key": "Touch dry (20 °C)",
-                      "value": "> 12 h"
-                    },
-                    {
-                      "key": "Penetration depth",
-                      "value": "Depends on the porosity of the material and the weather conditions"
-                    },
-                    {
                       "key": "Composition",
-                      "value": "Aqueous emulsion, water-based"
+                      "value": "Micronised quartz, metal powder and resins"
                     },
                     {
-                      "key": "Density",
-                      "value": "approx. 0.78 g/cm³"
+                      "key": "Finishes",
+                      "value": "Brass, Bronze, Copper, Aluminium and Oxide"
                     },
                     {
-                      "key": "Appearance",
-                      "value": "Concentrate"
+                      "key": "Paste density",
+                      "value": "2.3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Application",
+                  "rows": [
+                    {
+                      "key": "Consumption",
+                      "value": "300 g/m² per coat, depending on substrate"
                     },
                     {
-                      "key": "Flash point",
-                      "value": "100 °C"
+                      "key": "Working time",
+                      "value": "30 minutes, depending on wind, temperature and humidity"
                     },
                     {
-                      "key": "Freeze resistance",
-                      "value": "—"
+                      "key": "Drying between coats",
+                      "value": "± 24 hours"
+                    },
+                    {
+                      "key": "Application temperature",
+                      "value": "Between +5 °C and +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Performance",
+                  "rows": [
+                    {
+                      "key": "Service temperature",
+                      "value": "From -30 to +60 °C"
+                    },
+                    {
+                      "key": "Reaction to fire",
+                      "value": "Non-flammable as paste; flameless combustion at 250 °C when dry"
+                    },
+                    {
+                      "key": "Format",
+                      "value": "5 kg and 2 kg tubs"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "SUBSTRATES",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Adheres to a wide variety of surfaces:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, replacing the Fein coat.",
+                "Cement mortars and smooth fair-faced concrete, free of release agent residues.",
+                "Good-quality gypsum plasters (interior only), primed with Zement Prime.",
+                "Fibre cement, solid wood, chipboard, fibreboard and metal panels."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Scrape painted or varnished surfaces back to a solid, absorbent base, and brush the substrate to remove dust and impurities. Use plastic containers."
             }
           ]
         },
@@ -400,7 +504,7 @@
             {
               "type": "packs",
               "items": [
-                "5 L containers"
+                "5 kg and 2 kg tubs"
               ]
             }
           ]
@@ -410,12 +514,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Store in its original closed container, at temperatures between -20 and +30 °C. Once the container has been opened, all of the product must be used."
+              "text": "12 months from the date of manufacture, in its original closed packaging and protected from the weather and moisture."
             }
           ]
         },
         {
-          "title": "BINDER TECHNICAL DATA",
+          "title": "APPLICATION",
           "blocks": [
             {
               "type": "table",
@@ -424,36 +528,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Solids content (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Priming",
+                      "value": "Zement Prime, to consolidate the substrate and regulate its absorption (essential on gypsum)."
                     },
                     {
-                      "key": "Viscosity (DIN EN ISO 2555; spindle 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. First coat",
+                      "value": "Open the tub and apply with a stainless steel trowel. Smooth during the 30-minute working time."
                     },
                     {
-                      "key": "pH value (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Sanding",
+                      "value": "Once the coat is dry (± 24 h), sand with 400 grit and apply the second coat."
                     },
                     {
-                      "key": "Particle size (dispersion)",
-                      "value": "Approx. 0.5 µm"
+                      "key": "4. Polishing",
+                      "value": "After 24 h, polish with progressive abrasives (240, 400, 600, 800, 1500, 3000, 6000, 8000 up to 10000) and a non-eccentric sander."
                     },
                     {
-                      "key": "Min. film formation temp., MFFT (DIN ISO 2115)",
-                      "value": "Approx. 0 °C"
-                    },
-                    {
-                      "key": "Density (ISO 8962)",
-                      "value": "Approx. 1 g/cm³"
-                    },
-                    {
-                      "key": "Film*: appearance",
-                      "value": "Almost clear, very tacky"
-                    },
-                    {
-                      "key": "Glass transition temp. Tg (DIN 53 765; DSC; heating rate 10 K/min)",
-                      "value": "Below -65 °C"
+                      "key": "5. Protection",
+                      "value": "Two coats of Protect Aqua 2K for a natural effect; on more demanding floors, Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -461,25 +553,7 @@
             },
             {
               "type": "p",
-              "text": "* Film dried under standard climate conditions of 23 °C and 50 % relative humidity (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Other data: these data serve to characterize the product more fully. They are not determined on a regular basis and are not part of the specification."
-            }
-          ]
-        },
-        {
-          "title": "FINISH EFFECT",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "After each sanding, remove the black dust with a damp cloth so that it does not darken the metal. Work the surface from bottom to top. Do not apply in rain, strong hot wind or at temperatures above 30 °C."
             }
           ]
         }
@@ -491,32 +565,40 @@
       "label": "FICHA TÉCNICA",
       "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
       "name": "Zement Metallic",
-      "subtitle": "VELADURA METÁLICA SELLANTE AL AGUA",
+      "subtitle": "REVESTIMIENTO DE METAL PURO LISTO AL USO",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² de producto (según soporte)"
+          "value": "300 g/m²",
+          "label": "Consumo aproximado por capa (según soporte)"
         },
         {
-          "value": "> 12 h",
-          "label": "Secado al tacto (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Densidad en pasta"
         },
         {
-          "value": "1 h",
-          "label": "Penetración mínima antes de pulir"
+          "value": "± 24 h",
+          "label": "Secado entre capas antes de lijar"
         },
         {
-          "value": "5 L",
-          "label": "Formato del envase"
+          "value": "5 / 2 kg",
+          "label": "Formatos de envase"
         }
       ],
       "sections": [
         {
-          "title": "COMPOSICIÓN",
+          "title": "PRODUCTO",
           "blocks": [
             {
               "type": "lead",
-              "text": "Las veladuras de efecto metálico (Gold, Silver, Copper y Bronze) y de color (Black y Pearl) funcionan como un sellador al agua: se aplican sobre superficies de materiales porosos y los protegen de la penetración de agua, sales disueltas y manchas de aceite."
+              "text": "Pasta lista para aplicar que combina cuarzos micronizados con polvo de metal real y resinas de última generación. Se trabaja a llana como un microcemento y, una vez lijada, deja una superficie de metal auténtico con un brillo que ningún acabado sintético consigue."
+            },
+            {
+              "type": "p",
+              "text": "Disponible en cinco acabados: Brass (latón), Bronze (bronce), Copper (cobre), Aluminium (aluminio) y Oxide (óxido)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper y Aluminium cumplen las especificaciones de la norma UNE-EN 15824 para revestimientos, dentro de los límites de uso prescritos."
             }
           ]
         },
@@ -524,63 +606,86 @@
           "title": "USOS",
           "blocks": [
             {
-              "type": "p",
-              "text": "Se adhieren perfectamente a cualquier paramento de construcción: morteros, hormigones, piedras naturales, cerámicas, fibrocementos, etc., y de forma especial a nuestra gama de morteros."
+              "type": "list",
+              "items": [
+                "Renovación de suelos existentes o sustitución de moquetas.",
+                "Paredes y suelos, gracias a su gran adherencia.",
+                "Interior y exterior, sobre soportes firmes y con mordiente.",
+                "Muebles, estanterías y encimeras.",
+                "Revestimiento sobre cerámica en baños y cocinas."
+              ]
             }
           ]
         },
         {
-          "title": "PROPIEDADES",
+          "title": "CAMPO DE APLICACIÓN",
           "blocks": [
             {
               "type": "p",
-              "text": "Reducen de forma notable la absorción de agua de los materiales tratados y, en consecuencia:"
+              "text": "Pensado para decorar paramentos verticales y horizontales en espacios comerciales y residenciales: tiendas, oficinas, restaurantes, vestíbulos, zonas de exposición, viviendas o parques temáticos."
+            },
+            {
+              "type": "p",
+              "text": "Apto para suelos con calefacción radiante, siempre que la instalación cuente con sus protecciones homologadas y con morteros autonivelantes adecuados que no transmitan fisuras a las capas superiores."
+            }
+          ]
+        },
+        {
+          "title": "PRESTACIONES",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Resistencia química:"
             },
             {
               "type": "list",
               "items": [
-                "Mantienen el color natural y el acabado de la superficie.",
-                "Las superficies tratadas son completamente seguras para el contacto con alimentos.",
-                "Mínima sensibilidad a los ciclos de hielo-deshielo."
+                "No le afectan los ambientes marinos ni la lluvia ácida (vapores sulfurosos).",
+                "Resiste la polución carbónica.",
+                "Soporta soluciones alcalinas y ácidas diluidas."
               ]
-            }
-          ]
-        },
-        {
-          "title": "IMPORTANTE",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Por su carácter alcalino, los materiales empleados para el almacenamiento y la manipulación deben ser adecuados para productos alcalinos; hay que evitar el aluminio y las aleaciones de metales ligeros. No aplicar sobre carpinterías de aluminio, madera ni herrajes de aleaciones ligeras."
-            }
-          ]
-        },
-        {
-          "title": "MODO DE EMPLEO",
-          "blocks": [
+              "text": "Comportamiento físico:"
+            },
             {
               "type": "list",
               "items": [
-                "Cubrir generosamente toda la superficie (con llana, rodillo, esponja, etc.).",
-                "Dejar que el producto penetre al menos 1 hora.",
-                "Eliminar el exceso con un paño seco de pulir o con un disco de fieltro a máquina.",
-                "Limpiar los utensilios con agua."
+                "Resistente a la radiación ultravioleta.",
+                "Mantiene sus propiedades entre -30 y +60 °C.",
+                "No inflamable en estado pastoso; en seco, combustión lenta sin llama a 250 °C.",
+                "Seco y protegido con barniz, resiste el lavado y la lluvia.",
+                "Sella porosidades y microfisuras capilares del soporte."
               ]
             }
           ]
         },
         {
-          "title": "RECOMENDACIONES GENERALES",
+          "title": "VENTAJAS",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "La superficie debe estar limpia, sólida, libre de polvo y exenta de partes mal adheridas.",
-                "Las superficies deben estar completamente secas antes de la aplicación.",
-                "Sobre cemento reciente, esperar un curado mínimo de 3 días.",
-                "La superficie tratada debe permanecer sin alteraciones (lluvias, hielo, condensación) durante un mínimo de 24 horas.",
-                "Evitar el contacto con la humedad durante las 15 horas siguientes.",
-                "Para limpiar las superficies selladas, usar detergentes de pH neutro disueltos en agua templada."
+                "Muy buena fluidez y trabajabilidad.",
+                "Aporta gran dureza y resistencia al soporte.",
+                "Se limpia fácilmente con un paño húmedo y detergente neutro.",
+                "Totalmente inodoro una vez polimerizado."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRECAUCIONES ESPECIALES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Contiene cemento y partículas metálicas: evitar el contacto con ojos y piel y no inhalar el polvo del lijado.",
+                "Trabajar con guantes de goma y gafas de protección.",
+                "No aplicar con temperatura ambiente inferior a 5 °C ni superior a 30 °C.",
+                "Mantener fuera del alcance de los niños.",
+                "Eliminar los envases vacíos según la normativa vigente."
               ]
             }
           ]
@@ -592,47 +697,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Datos del producto",
                   "rows": [
                     {
-                      "key": "Color",
-                      "value": "Metálico: Gold, Silver, Copper, Bronze. De color: Black y Pearl. Posibilidad de otro color."
-                    },
-                    {
-                      "key": "Rendimiento",
-                      "value": "50 ml/m² de producto (según soporte)"
-                    },
-                    {
-                      "key": "Secado al tacto (20 °C)",
-                      "value": "> 12 h"
-                    },
-                    {
-                      "key": "Profundidad de penetración",
-                      "value": "Según la porosidad del material y la climatología"
-                    },
-                    {
                       "key": "Composición",
-                      "value": "Emulsión acuosa, base agua"
+                      "value": "Cuarzos micronizados, polvo de metal y resinas"
                     },
                     {
-                      "key": "Densidad",
-                      "value": "ca. 0,78 g/cm³"
+                      "key": "Acabados",
+                      "value": "Brass, Bronze, Copper, Aluminium y Oxide"
                     },
                     {
-                      "key": "Apariencia",
-                      "value": "Concentrado"
+                      "key": "Densidad en pasta",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Aplicación",
+                  "rows": [
+                    {
+                      "key": "Consumo",
+                      "value": "300 g/m² por capa, según soporte"
                     },
                     {
-                      "key": "Punto de inflamación",
-                      "value": "100 °C"
+                      "key": "Tiempo de trabajo",
+                      "value": "30 minutos, según viento, temperatura y humedad"
                     },
                     {
-                      "key": "Resistencia a la congelación",
-                      "value": "—"
+                      "key": "Secado entre capas",
+                      "value": "± 24 horas"
+                    },
+                    {
+                      "key": "Temperatura de aplicación",
+                      "value": "Entre +5 °C y +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prestaciones",
+                  "rows": [
+                    {
+                      "key": "Temperatura de servicio",
+                      "value": "De -30 a +60 °C"
+                    },
+                    {
+                      "key": "Reacción al fuego",
+                      "value": "No inflamable en pasta; combustión sin llama a 250 °C en seco"
+                    },
+                    {
+                      "key": "Formato",
+                      "value": "Botes de 5 kg y de 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "SOPORTES",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Se adhiere a una gran variedad de superficies:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, en sustitución de la capa de Fein.",
+                "Morteros de cemento y hormigón liso desencofrado, sin restos de desencofrante.",
+                "Enlucidos de yeso de buena calidad (solo interior), imprimados con Zement Prime.",
+                "Fibrocemento, madera maciza, aglomerados, tableros de fibras y paneles metálicos."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Rascar las superficies pintadas o barnizadas hasta dejar un fondo sólido y absorbente, y cepillar el soporte para retirar polvo e impurezas. Usar recipientes de plástico."
             }
           ]
         },
@@ -642,7 +783,7 @@
             {
               "type": "packs",
               "items": [
-                "Envases de 5 L"
+                "Botes de 5 kg y de 2 kg"
               ]
             }
           ]
@@ -652,12 +793,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Almacenar en su envase original cerrado, a temperaturas entre -20 y +30 °C. Una vez abierto el envase, hay que utilizar todo el producto."
+              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado y protegido de la intemperie y la humedad."
             }
           ]
         },
         {
-          "title": "DATOS TÉCNICOS DEL LIGANTE",
+          "title": "MODO DE EMPLEO",
           "blocks": [
             {
               "type": "table",
@@ -666,36 +807,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Contenido en sólidos (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Imprimación",
+                      "value": "Zement Prime, para consolidar el soporte y regular su absorción (imprescindible sobre yeso)."
                     },
                     {
-                      "key": "Viscosidad (DIN EN ISO 2555; husillo 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Primera capa",
+                      "value": "Abrir el bote y aplicar a llana de acero inoxidable. Alisar durante los 30 minutos de trabajo."
                     },
                     {
-                      "key": "Valor pH (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Lijado",
+                      "value": "Con la capa seca (± 24 h), lijar con grano 400 y aplicar la segunda capa."
                     },
                     {
-                      "key": "Tamaño de partícula (dispersión)",
-                      "value": "Aprox. 0,5 µm"
+                      "key": "4. Pulido",
+                      "value": "A las 24 h, pulir con lijas progresivas (240, 400, 600, 800, 1500, 3000, 6000, 8000 hasta 10000) y lijadora no excéntrica."
                     },
                     {
-                      "key": "Temp. mínima de formación de película, TMFP (DIN ISO 2115)",
-                      "value": "Aprox. 0 °C"
-                    },
-                    {
-                      "key": "Densidad (ISO 8962)",
-                      "value": "Aprox. 1 g/cm³"
-                    },
-                    {
-                      "key": "Película*: aspecto",
-                      "value": "Casi clara, muy pegajosa"
-                    },
-                    {
-                      "key": "Temp. de transición vítrea Tg (DIN 53 765; DSC; velocidad de calentamiento 10 K/min)",
-                      "value": "Por debajo de -65 °C"
+                      "key": "5. Protección",
+                      "value": "Dos manos de Protect Aqua 2K para un efecto natural; en suelos con más exigencia, Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -703,25 +832,7 @@
             },
             {
               "type": "p",
-              "text": "* Película secada en clima normalizado de 23 °C y 50 % de humedad relativa (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Otros datos: estos datos sirven para caracterizar mejor el producto. No se determinan con regularidad y no forman parte de la especificación."
-            }
-          ]
-        },
-        {
-          "title": "EFECTO ACABADO",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Después de cada lijado, retirar el polvo negro con un paño húmedo para que no oscurezca el metal. Trabajar la superficie de abajo hacia arriba. No aplicar con lluvia, viento cálido intenso ni temperaturas superiores a 30 °C."
             }
           ]
         }
@@ -733,32 +844,40 @@
       "label": "TEKNINEN TIETOLEHTI",
       "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
       "name": "Zement Metallic",
-      "subtitle": "VESIPOHJAINEN METALLIHOHTOINEN TIIVISTÄVÄ LASUURI",
+      "subtitle": "KÄYTTÖVALMIS PUHDAS METALLIPINNOITE",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² tuotetta (alustasta riippuen)"
+          "value": "300 g/m²",
+          "label": "Arvioitu kulutus kerrosta kohti (alustasta riippuen)"
         },
         {
-          "value": "> 12 h",
-          "label": "Kosketuskuiva (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Tiheys tahnana"
         },
         {
-          "value": "1 h",
-          "label": "Vähimmäisimeytymisaika ennen kiillotusta"
+          "value": "± 24 h",
+          "label": "Kuivumisaika kerrosten välillä ennen hiontaa"
         },
         {
-          "value": "5 L",
-          "label": "Pakkauskoko"
+          "value": "5 / 2 kg",
+          "label": "Pakkauskoot"
         }
       ],
       "sections": [
         {
-          "title": "KOOSTUMUS",
+          "title": "TUOTE",
           "blocks": [
             {
               "type": "lead",
-              "text": "Metallihohtoiset lasuurit (Gold, Silver, Copper ja Bronze) sekä värilliset lasuurit (Black ja Pearl) toimivat vesipohjaisena tiivistysaineena: ne levitetään huokoisten materiaalien pinnoille, ja ne suojaavat niitä veden, liuenneiden suolojen ja öljytahrojen tunkeutumiselta."
+              "text": "Käyttövalmis tahna, jossa yhdistyvät mikronisoitu kvartsi, aito metallijauhe ja uusimman sukupolven hartsit. Se levitetään teräslastalla kuten mikrosementti, ja hiottuna se jättää aidon metallipinnan, jonka kiiltoon mikään synteettinen pinnoite ei yllä."
+            },
+            {
+              "type": "p",
+              "text": "Saatavana viitenä sävynä: Brass (messinki), Bronze (pronssi), Copper (kupari), Aluminium (alumiini) ja Oxide (oksidi)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper ja Aluminium täyttävät pinnoitteita koskevan standardin UNE-EN 15824 vaatimukset määritetyissä käyttörajoissa."
             }
           ]
         },
@@ -766,63 +885,86 @@
           "title": "KÄYTTÖKOHTEET",
           "blocks": [
             {
-              "type": "p",
-              "text": "Tarttuvat erinomaisesti kaikkiin rakennuspintoihin: laasteihin, betoniin, luonnonkiveen, keramiikkaan, kuitusementtiin jne. ja erityisesti laastivalikoimaamme."
+              "type": "list",
+              "items": [
+                "Olemassa olevien lattioiden uusiminen tai kokolattiamattojen korvaaminen.",
+                "Seinät ja lattiat erinomaisen tartunnan ansiosta.",
+                "Sisä- ja ulkotilat, kiinteillä ja hyvin tarttuvilla alustoilla.",
+                "Huonekalut, hyllyt ja työtasot.",
+                "Pinnoitus keraamisten laattojen päälle kylpyhuoneissa ja keittiöissä."
+              ]
             }
           ]
         },
         {
-          "title": "OMINAISUUDET",
+          "title": "KÄYTTÖALUE",
           "blocks": [
             {
               "type": "p",
-              "text": "Vähentävät merkittävästi käsiteltyjen materiaalien vedenimeytymistä ja siten:"
+              "text": "Tarkoitettu pystysuorien ja vaakasuorien pintojen koristeluun liike- ja asuintiloissa: myymälät, toimistot, ravintolat, aulat, näyttelytilat, asunnot ja teemapuistot."
+            },
+            {
+              "type": "p",
+              "text": "Soveltuu lattialämmitettyihin lattioihin, kunhan järjestelmässä on hyväksytyt suojaukset ja sopivat itsestään tasoittuvat laastit, jotka eivät siirrä halkeamia ylempiin kerroksiin."
+            }
+          ]
+        },
+        {
+          "title": "SUORITUSKYKY",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kemiallinen kestävyys:"
             },
             {
               "type": "list",
               "items": [
-                "Säilyttävät pinnan luonnollisen värin ja viimeistelyn.",
-                "Käsitellyt pinnat ovat täysin turvallisia elintarvikkeiden kanssa kosketuksiin joutuessaan.",
-                "Erittäin vähäinen herkkyys jäätymis-sulamissykleille."
+                "Meri-ilmasto ja hapan sade (rikkipitoiset höyryt) eivät vaikuta siihen.",
+                "Kestää hiilipitoisia ilman epäpuhtauksia.",
+                "Kestää laimeita emäksisiä ja happamia liuoksia."
               ]
-            }
-          ]
-        },
-        {
-          "title": "TÄRKEÄÄ",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Emäksisen luonteensa vuoksi varastointiin ja käsittelyyn käytettävien materiaalien on sovelluttava emäksisille tuotteille; alumiinia ja kevytmetalliseoksia on vältettävä. Ei saa levittää alumiini- tai puuikkunakehyksille eikä kevytmetalliseoksista valmistetuille rakennustarvikkeille."
-            }
-          ]
-        },
-        {
-          "title": "KÄYTTÖOHJE",
-          "blocks": [
+              "text": "Fysikaaliset ominaisuudet:"
+            },
             {
               "type": "list",
               "items": [
-                "Peitä koko pinta runsaasti tuotteella (lastalla, telalla, sienellä jne.).",
-                "Anna tuotteen imeytyä vähintään 1 tunti.",
-                "Poista ylimäärä kuivalla kiillotusliinalla tai koneella huopalaikalla.",
-                "Puhdista työvälineet vedellä."
+                "Kestää UV-säteilyä.",
+                "Säilyttää ominaisuutensa -30 ... +60 °C:ssa.",
+                "Syttymätön tahnana; kuivana hidas liekitön palaminen 250 °C:ssa.",
+                "Kuivana ja lakalla suojattuna kestää pesua ja sadetta.",
+                "Tiivistää alustan huokoset ja hiushalkeamat."
               ]
             }
           ]
         },
         {
-          "title": "YLEISET SUOSITUKSET",
+          "title": "EDUT",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Pinnan on oltava puhdas, kiinteä, pölytön ja irtonaisista osista vapaa.",
-                "Pintojen on oltava täysin kuivia ennen levitystä.",
-                "Tuoreella sementtipinnalla on odotettava vähintään 3 vrk:n kovettumisaika.",
-                "Käsitelty pinta on suojattava häiriöiltä (sade, jää, kondensoituminen) vähintään 24 tunnin ajan.",
-                "Vältä kosketusta kosteuden kanssa seuraavien 15 tunnin aikana.",
-                "Tiivistettyjen pintojen puhdistukseen on käytettävä haaleaan veteen liuotettuja pH-neutraaleja puhdistusaineita."
+                "Erittäin hyvä juoksevuus ja työstettävyys.",
+                "Antaa alustalle suuren kovuuden ja lujuuden.",
+                "Helppo puhdistaa kostealla liinalla ja neutraalilla pesuaineella.",
+                "Täysin hajuton polymeroiduttuaan."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ERITYISET VAROTOIMET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Sisältää sementtiä ja metallihiukkasia: vältä kosketusta silmiin ja ihoon äläkä hengitä hiontapölyä.",
+                "Käytä kumikäsineitä ja suojalaseja.",
+                "Ei saa levittää, jos ympäristön lämpötila on alle 5 °C tai yli 30 °C.",
+                "Säilytä lasten ulottumattomissa.",
+                "Tyhjät pakkaukset on hävitettävä voimassa olevien säännösten mukaisesti."
               ]
             }
           ]
@@ -834,47 +976,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Tuotetiedot",
                   "rows": [
                     {
-                      "key": "Väri",
-                      "value": "Metallinen: Gold, Silver, Copper, Bronze. Värillinen: Black ja Pearl. Muu väri mahdollinen."
+                      "key": "Koostumus",
+                      "value": "Mikronisoitu kvartsi, metallijauhe ja hartsit"
                     },
+                    {
+                      "key": "Sävyt",
+                      "value": "Brass, Bronze, Copper, Aluminium ja Oxide"
+                    },
+                    {
+                      "key": "Tiheys tahnana",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Levitys",
+                  "rows": [
                     {
                       "key": "Kulutus",
-                      "value": "50 ml/m² tuotetta (alustasta riippuen)"
+                      "value": "300 g/m² kerrosta kohti, alustasta riippuen"
                     },
                     {
-                      "key": "Kosketuskuiva (20 °C)",
-                      "value": "> 12 h"
+                      "key": "Työstöaika",
+                      "value": "30 minuuttia, tuulen, lämpötilan ja kosteuden mukaan"
                     },
                     {
-                      "key": "Imeytymissyvyys",
-                      "value": "Materiaalin huokoisuudesta ja sääolosuhteista riippuen"
+                      "key": "Kuivumisaika kerrosten välillä",
+                      "value": "± 24 tuntia"
                     },
                     {
-                      "key": "Koostumus",
-                      "value": "Vesiemulsio, vesipohjainen"
+                      "key": "Levityslämpötila",
+                      "value": "+5 °C ... +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Suorituskyky",
+                  "rows": [
+                    {
+                      "key": "Käyttölämpötila",
+                      "value": "-30 ... +60 °C"
                     },
                     {
-                      "key": "Tiheys",
-                      "value": "n. 0,78 g/cm³"
+                      "key": "Palokäyttäytyminen",
+                      "value": "Syttymätön tahnana; kuivana liekitön palaminen 250 °C:ssa"
                     },
                     {
-                      "key": "Ulkonäkö",
-                      "value": "Konsentraatti"
-                    },
-                    {
-                      "key": "Leimahduspiste",
-                      "value": "100 °C"
-                    },
-                    {
-                      "key": "Pakkasenkestävyys",
-                      "value": "—"
+                      "key": "Pakkauskoko",
+                      "value": "5 kg:n ja 2 kg:n astiat"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "ALUSTAT",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Tarttuu monenlaisiin pintoihin:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, Fein-kerroksen sijaan.",
+                "Sementtilaastit ja sileä muottibetoni ilman muotinirrotusainejäämiä.",
+                "Laadukkaat kipsirappaukset (vain sisätiloissa), pohjustettuna Zement Primellä.",
+                "Kuitusementti, massiivipuu, lastulevyt, kuitulevyt ja metallipaneelit."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kaavi maalatut tai lakatut pinnat, kunnes pohja on kiinteä ja imukykyinen, ja harjaa alusta pölyn ja epäpuhtauksien poistamiseksi. Käytä muoviastioita."
             }
           ]
         },
@@ -884,7 +1062,7 @@
             {
               "type": "packs",
               "items": [
-                "5 L:n astiat"
+                "5 kg:n ja 2 kg:n astiat"
               ]
             }
           ]
@@ -894,12 +1072,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Säilytetään avaamattomassa alkuperäispakkauksessa, lämpötilassa -20…+30 °C. Pakkauksen avaamisen jälkeen koko tuote on käytettävä."
+              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa säältä ja kosteudelta suojattuna."
             }
           ]
         },
         {
-          "title": "SIDEAINEEN TEKNISET TIEDOT",
+          "title": "KÄYTTÖOHJE",
           "blocks": [
             {
               "type": "table",
@@ -908,36 +1086,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Kuiva-ainepitoisuus (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Pohjustus",
+                      "value": "Zement Prime alustan lujittamiseksi ja imukyvyn tasaamiseksi (välttämätön kipsin päällä)."
                     },
                     {
-                      "key": "Viskositeetti (DIN EN ISO 2555; karaa 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Ensimmäinen kerros",
+                      "value": "Avaa astia ja levitä ruostumattomalla teräslastalla. Tasoita 30 minuutin työstöajan kuluessa."
                     },
                     {
-                      "key": "pH-arvo (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Hionta",
+                      "value": "Kun kerros on kuivunut (± 24 h), hio karkeudella 400 ja levitä toinen kerros."
                     },
                     {
-                      "key": "Hiukkaskoko (dispersio)",
-                      "value": "Noin 0,5 µm"
+                      "key": "4. Kiillotus",
+                      "value": "24 h:n kuluttua kiillota asteittain hienommilla hiomapapereilla (240, 400, 600, 800, 1500, 3000, 6000, 8000 aina 10000:een asti) epäkeskottomalla hiomakoneella."
                     },
                     {
-                      "key": "Kalvonmuodostuksen alin lämpötila, TMFP (DIN ISO 2115)",
-                      "value": "Noin 0 °C"
-                    },
-                    {
-                      "key": "Tiheys (ISO 8962)",
-                      "value": "Noin 1 g/cm³"
-                    },
-                    {
-                      "key": "Kalvo*: ulkonäkö",
-                      "value": "Lähes kirkas, erittäin tahmea"
-                    },
-                    {
-                      "key": "Lasittumislämpötila Tg (DIN 53 765; DSC; lämmitysnopeus 10 K/min)",
-                      "value": "Alle -65 °C"
+                      "key": "5. Suojaus",
+                      "value": "Kaksi kerrosta Protect Aqua 2K:ta luonnollista vaikutelmaa varten; kovemmin rasitetuille lattioille Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -945,25 +1111,7 @@
             },
             {
               "type": "p",
-              "text": "* Kalvo kuivattu standardiolosuhteissa, 23 °C ja 50 % suhteellinen ilmankosteus (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Muut tiedot: nämä tiedot kuvaavat tuotetta tarkemmin. Niitä ei määritetä säännöllisesti, eivätkä ne kuulu eritelmään."
-            }
-          ]
-        },
-        {
-          "title": "PINTAEFEKTI",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Poista jokaisen hionnan jälkeen musta pöly kostealla liinalla, jotta se ei tummenna metallia. Työstä pintaa alhaalta ylöspäin. Ei saa levittää sateella, voimakkaalla lämpimällä tuulella eikä yli 30 °C:n lämpötilassa."
             }
           ]
         }
@@ -975,32 +1123,40 @@
       "label": "FICHE TECHNIQUE",
       "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
       "name": "Zement Metallic",
-      "subtitle": "LASURE MÉTALLIQUE HYDROFUGE À L'EAU",
+      "subtitle": "REVÊTEMENT EN MÉTAL PUR PRÊT À L'EMPLOI",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² de produit (selon le support)"
+          "value": "300 g/m²",
+          "label": "Consommation approximative par couche (selon le support)"
         },
         {
-          "value": "> 12 h",
-          "label": "Sec au toucher (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Masse volumique de la pâte"
         },
         {
-          "value": "1 h",
-          "label": "Pénétration minimale avant polissage"
+          "value": "± 24 h",
+          "label": "Séchage entre couches avant ponçage"
         },
         {
-          "value": "5 L",
-          "label": "Format du conditionnement"
+          "value": "5 / 2 kg",
+          "label": "Conditionnements"
         }
       ],
       "sections": [
         {
-          "title": "COMPOSITION",
+          "title": "PRODUIT",
           "blocks": [
             {
               "type": "lead",
-              "text": "Les lasures à effet métallique (Gold, Silver, Copper et Bronze) et colorées (Black et Pearl) agissent comme un fixateur à l'eau : elles s'appliquent sur des surfaces de matériaux poreux et les protègent contre la pénétration de l'eau, des sels dissous et des taches d'huile."
+              "text": "Pâte prête à l'emploi associant des quartz micronisés à de la poudre de métal véritable et à des résines de dernière génération. Elle s'applique à la lisseuse comme un microciment et, une fois poncée, offre une surface en métal authentique d'un éclat qu'aucune finition synthétique n'égale."
+            },
+            {
+              "type": "p",
+              "text": "Disponible en cinq finitions : Brass (laiton), Bronze (bronze), Copper (cuivre), Aluminium (aluminium) et Oxide (oxyde)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper et Aluminium satisfont aux spécifications de la norme UNE-EN 15824 pour les revêtements, dans les limites d'utilisation prescrites."
             }
           ]
         },
@@ -1008,63 +1164,86 @@
           "title": "UTILISATIONS",
           "blocks": [
             {
-              "type": "p",
-              "text": "Elles adhèrent parfaitement à tous les supports de construction : mortiers, bétons, pierres naturelles, céramiques, fibrociments, etc., et tout particulièrement à notre gamme de mortiers."
+              "type": "list",
+              "items": [
+                "Rénovation de sols existants ou remplacement de moquettes.",
+                "Murs et sols, grâce à sa grande adhérence.",
+                "Intérieur et extérieur, sur supports sains offrant une bonne accroche.",
+                "Meubles, étagères et plans de travail.",
+                "Revêtement sur carrelage dans les salles de bains et les cuisines."
+              ]
             }
           ]
         },
         {
-          "title": "PROPRIÉTÉS",
+          "title": "DOMAINE D'APPLICATION",
           "blocks": [
             {
               "type": "p",
-              "text": "Elles réduisent de manière notable l'absorption d'eau des matériaux traités et, par conséquent :"
+              "text": "Conçu pour décorer des parois verticales et horizontales dans les espaces commerciaux et résidentiels : boutiques, bureaux, restaurants, halls, zones d'exposition, logements ou parcs à thème."
+            },
+            {
+              "type": "p",
+              "text": "Convient aux sols chauffants, à condition que l'installation dispose de ses protections homologuées et de mortiers autonivelants adaptés qui ne transmettent pas de fissures aux couches supérieures."
+            }
+          ]
+        },
+        {
+          "title": "PERFORMANCES",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Résistance chimique :"
             },
             {
               "type": "list",
               "items": [
-                "Elles conservent la couleur naturelle et l'aspect de la surface.",
-                "Les surfaces traitées sont parfaitement sûres au contact des aliments.",
-                "Sensibilité minimale aux cycles de gel-dégel."
+                "Insensible aux ambiances marines et aux pluies acides (vapeurs sulfureuses).",
+                "Résiste à la pollution carbonée.",
+                "Supporte les solutions alcalines et acides diluées."
               ]
-            }
-          ]
-        },
-        {
-          "title": "IMPORTANT",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "En raison de son caractère alcalin, les matériaux utilisés pour le stockage et la manipulation doivent être adaptés aux produits alcalins ; éviter l'aluminium et les alliages de métaux légers. Ne pas appliquer sur les menuiseries en aluminium, le bois ni les ferrures en alliages légers."
-            }
-          ]
-        },
-        {
-          "title": "MODE D'EMPLOI",
-          "blocks": [
+              "text": "Comportement physique :"
+            },
             {
               "type": "list",
               "items": [
-                "Couvrir généreusement toute la surface (à la lisseuse, au rouleau, à l'éponge, etc.).",
-                "Laisser pénétrer le produit au moins 1 heure.",
-                "Éliminer l'excédent avec un chiffon de polissage sec ou avec un disque en feutre à la machine.",
-                "Nettoyer les outils à l'eau."
+                "Résistant au rayonnement ultraviolet.",
+                "Conserve ses propriétés entre -30 et +60 °C.",
+                "Ininflammable à l'état pâteux ; sec, combustion lente sans flamme à 250 °C.",
+                "Sec et protégé par un vernis, il résiste au lavage et à la pluie.",
+                "Colmate les porosités et les microfissures capillaires du support."
               ]
             }
           ]
         },
         {
-          "title": "RECOMMANDATIONS GÉNÉRALES",
+          "title": "AVANTAGES",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "La surface doit être propre, solide, exempte de poussière et de parties mal adhérentes.",
-                "Les surfaces doivent être parfaitement sèches avant l'application.",
-                "Sur ciment récent, attendre un temps de cure minimal de 3 jours.",
-                "La surface traitée doit rester à l'abri de toute altération (pluie, gel, condensation) pendant au moins 24 heures.",
-                "Éviter tout contact avec l'humidité pendant les 15 heures suivantes.",
-                "Pour nettoyer les surfaces traitées, utiliser des détergents à pH neutre dilués dans de l'eau tiède."
+                "Très bonne fluidité et maniabilité.",
+                "Confère au support une grande dureté et résistance.",
+                "Se nettoie facilement avec un chiffon humide et un détergent neutre.",
+                "Totalement inodore une fois polymérisé."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRÉCAUTIONS PARTICULIÈRES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Contient du ciment et des particules métalliques : éviter le contact avec les yeux et la peau et ne pas inhaler la poussière de ponçage.",
+                "Porter des gants en caoutchouc et des lunettes de protection.",
+                "Ne pas appliquer à une température ambiante inférieure à 5 °C ou supérieure à 30 °C.",
+                "Tenir hors de portée des enfants.",
+                "Éliminer les emballages vides conformément à la réglementation en vigueur."
               ]
             }
           ]
@@ -1076,47 +1255,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Données du produit",
                   "rows": [
                     {
-                      "key": "Couleur",
-                      "value": "Métallique : Gold, Silver, Copper, Bronze. Colorée : Black et Pearl. Autre couleur possible."
-                    },
-                    {
-                      "key": "Rendement",
-                      "value": "50 ml/m² de produit (selon le support)"
-                    },
-                    {
-                      "key": "Sec au toucher (20 °C)",
-                      "value": "> 12 h"
-                    },
-                    {
-                      "key": "Profondeur de pénétration",
-                      "value": "Selon la porosité du matériau et les conditions climatiques"
-                    },
-                    {
                       "key": "Composition",
-                      "value": "Émulsion aqueuse, à base d'eau"
+                      "value": "Quartz micronisés, poudre de métal et résines"
                     },
                     {
-                      "key": "Masse volumique",
-                      "value": "env. 0,78 g/cm³"
+                      "key": "Finitions",
+                      "value": "Brass, Bronze, Copper, Aluminium et Oxide"
                     },
                     {
-                      "key": "Aspect",
-                      "value": "Concentré"
+                      "key": "Masse volumique de la pâte",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Application",
+                  "rows": [
+                    {
+                      "key": "Consommation",
+                      "value": "300 g/m² par couche, selon le support"
                     },
                     {
-                      "key": "Point d'éclair",
-                      "value": "100 °C"
+                      "key": "Temps de travail",
+                      "value": "30 minutes, selon le vent, la température et l'humidité"
                     },
                     {
-                      "key": "Résistance au gel",
-                      "value": "—"
+                      "key": "Séchage entre couches",
+                      "value": "± 24 heures"
+                    },
+                    {
+                      "key": "Température d'application",
+                      "value": "Entre +5 °C et +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Performances",
+                  "rows": [
+                    {
+                      "key": "Température de service",
+                      "value": "De -30 à +60 °C"
+                    },
+                    {
+                      "key": "Réaction au feu",
+                      "value": "Ininflammable en pâte ; combustion sans flamme à 250 °C à sec"
+                    },
+                    {
+                      "key": "Conditionnement",
+                      "value": "Pots de 5 kg et de 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Adhère à une grande variété de surfaces :"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, en remplacement de la couche de Fein.",
+                "Mortiers de ciment et béton lisse de décoffrage, sans résidus d'huile de décoffrage.",
+                "Enduits de plâtre de bonne qualité (intérieur uniquement), imprimés avec Zement Prime.",
+                "Fibrociment, bois massif, agglomérés, panneaux de fibres et panneaux métalliques."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Gratter les surfaces peintes ou vernies jusqu'à obtenir un fond solide et absorbant, puis brosser le support pour éliminer la poussière et les impuretés. Utiliser des récipients en plastique."
             }
           ]
         },
@@ -1126,7 +1341,7 @@
             {
               "type": "packs",
               "items": [
-                "Bidons de 5 L"
+                "Pots de 5 kg et de 2 kg"
               ]
             }
           ]
@@ -1136,12 +1351,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Conserver dans son emballage d'origine fermé, à des températures comprises entre -20 et +30 °C. Une fois l'emballage ouvert, utiliser la totalité du produit."
+              "text": "12 mois à compter de la date de fabrication, dans l'emballage d'origine fermé, à l'abri des intempéries et de l'humidité."
             }
           ]
         },
         {
-          "title": "DONNÉES TECHNIQUES DU LIANT",
+          "title": "MODE D'EMPLOI",
           "blocks": [
             {
               "type": "table",
@@ -1150,36 +1365,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Extrait sec (DIN ISO 1625 ; 1 h ; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Impression",
+                      "value": "Zement Prime, pour consolider le support et réguler son absorption (indispensable sur plâtre)."
                     },
                     {
-                      "key": "Viscosité (DIN EN ISO 2555 ; broche 3 ; 20 min⁻¹ ; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Première couche",
+                      "value": "Ouvrir le pot et appliquer à la lisseuse inox. Lisser pendant les 30 minutes de temps de travail."
                     },
                     {
-                      "key": "Valeur du pH (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Ponçage",
+                      "value": "Couche sèche (± 24 h), poncer au grain 400 et appliquer la deuxième couche."
                     },
                     {
-                      "key": "Taille des particules (dispersion)",
-                      "value": "Env. 0,5 µm"
+                      "key": "4. Polissage",
+                      "value": "Après 24 h, polir avec des abrasifs progressifs (240, 400, 600, 800, 1500, 3000, 6000, 8000 jusqu'à 10000) et une ponceuse non excentrique."
                     },
                     {
-                      "key": "Temp. minimale de formation du film, TMFP (DIN ISO 2115)",
-                      "value": "Env. 0 °C"
-                    },
-                    {
-                      "key": "Masse volumique (ISO 8962)",
-                      "value": "Env. 1 g/cm³"
-                    },
-                    {
-                      "key": "Film* : aspect",
-                      "value": "Presque clair, très collant"
-                    },
-                    {
-                      "key": "Temp. de transition vitreuse Tg (DIN 53 765 ; DSC ; vitesse de chauffage 10 K/min)",
-                      "value": "Inférieure à -65 °C"
+                      "key": "5. Protection",
+                      "value": "Deux couches de Protect Aqua 2K pour un effet naturel ; sur les sols plus sollicités, Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -1187,25 +1390,7 @@
             },
             {
               "type": "p",
-              "text": "* Film séché en climat normalisé à 23 °C et 50 % d'humidité relative (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Autres données : ces données servent à mieux caractériser le produit. Elles ne sont pas déterminées régulièrement et ne font pas partie de la spécification."
-            }
-          ]
-        },
-        {
-          "title": "EFFET DE FINITION",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Après chaque ponçage, retirer la poussière noire avec un chiffon humide pour qu'elle n'assombrisse pas le métal. Travailler la surface de bas en haut. Ne pas appliquer par temps de pluie, de fort vent chaud ou à des températures supérieures à 30 °C."
             }
           ]
         }
@@ -1217,32 +1402,40 @@
       "label": "SCHEDA TECNICA",
       "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
       "name": "Zement Metallic",
-      "subtitle": "VELATURA METALLICA SIGILLANTE ALL'ACQUA",
+      "subtitle": "RIVESTIMENTO IN METALLO PURO PRONTO ALL'USO",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² di prodotto (a seconda del supporto)"
+          "value": "300 g/m²",
+          "label": "Consumo approssimativo per mano (a seconda del supporto)"
         },
         {
-          "value": "> 12 h",
-          "label": "Asciutto al tatto (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Densità in pasta"
         },
         {
-          "value": "1 h",
-          "label": "Penetrazione minima prima della lucidatura"
+          "value": "± 24 h",
+          "label": "Essiccazione tra le mani prima della levigatura"
         },
         {
-          "value": "5 L",
-          "label": "Formato della confezione"
+          "value": "5 / 2 kg",
+          "label": "Formati della confezione"
         }
       ],
       "sections": [
         {
-          "title": "COMPOSIZIONE",
+          "title": "PRODOTTO",
           "blocks": [
             {
               "type": "lead",
-              "text": "Le velature ad effetto metallico (Gold, Silver, Copper e Bronze) e colorate (Black e Pearl) funzionano come un sigillante all'acqua: si applicano su superfici di materiali porosi e le proteggono dalla penetrazione di acqua, sali disciolti e macchie di olio."
+              "text": "Pasta pronta all'uso che combina quarzi micronizzati con polvere di metallo vero e resine di ultima generazione. Si lavora a spatola come un microcemento e, una volta levigata, lascia una superficie di metallo autentico con una brillantezza che nessuna finitura sintetica riesce a ottenere."
+            },
+            {
+              "type": "p",
+              "text": "Disponibile in cinque finiture: Brass (ottone), Bronze (bronzo), Copper (rame), Aluminium (alluminio) e Oxide (ossido)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper e Aluminium soddisfano le specifiche della norma UNE-EN 15824 per i rivestimenti, entro i limiti d'uso prescritti."
             }
           ]
         },
@@ -1250,63 +1443,86 @@
           "title": "UTILIZZI",
           "blocks": [
             {
-              "type": "p",
-              "text": "Aderiscono perfettamente a qualsiasi supporto edile: malte, calcestruzzi, pietre naturali, ceramiche, fibrocementi, ecc., e in modo particolare alla nostra gamma di malte."
+              "type": "list",
+              "items": [
+                "Rinnovo di pavimenti esistenti o sostituzione di moquette.",
+                "Pareti e pavimenti, grazie alla sua elevata aderenza.",
+                "Interni ed esterni, su supporti solidi e con buon aggrappo.",
+                "Mobili, scaffalature e piani di lavoro.",
+                "Rivestimento su ceramica in bagni e cucine."
+              ]
             }
           ]
         },
         {
-          "title": "PROPRIETÀ",
+          "title": "CAMPO DI APPLICAZIONE",
           "blocks": [
             {
               "type": "p",
-              "text": "Riducono in modo notevole l'assorbimento d'acqua dei materiali trattati e, di conseguenza:"
+              "text": "Ideato per decorare superfici verticali e orizzontali in spazi commerciali e residenziali: negozi, uffici, ristoranti, atri, aree espositive, abitazioni o parchi tematici."
+            },
+            {
+              "type": "p",
+              "text": "Adatto a pavimenti con riscaldamento radiante, purché l'impianto disponga delle protezioni omologate e di massetti autolivellanti adeguati che non trasmettano fessure agli strati superiori."
+            }
+          ]
+        },
+        {
+          "title": "PRESTAZIONI",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Resistenza chimica:"
             },
             {
               "type": "list",
               "items": [
-                "Mantengono il colore naturale e la finitura della superficie.",
-                "Le superfici trattate sono completamente sicure per il contatto con gli alimenti.",
-                "Sensibilità minima ai cicli di gelo-disgelo."
+                "Non è attaccato da ambienti marini né dalla pioggia acida (vapori solforosi).",
+                "Resiste all'inquinamento carbonico.",
+                "Resiste a soluzioni alcaline e acide diluite."
               ]
-            }
-          ]
-        },
-        {
-          "title": "IMPORTANTE",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Per il suo carattere alcalino, i materiali utilizzati per lo stoccaggio e la manipolazione devono essere idonei ai prodotti alcalini; evitare l'alluminio e le leghe di metalli leggeri. Non applicare su serramenti in alluminio, legno né su ferramenta in leghe leggere."
-            }
-          ]
-        },
-        {
-          "title": "MODO D'USO",
-          "blocks": [
+              "text": "Comportamento fisico:"
+            },
             {
               "type": "list",
               "items": [
-                "Coprire generosamente l'intera superficie (con spatola, rullo, spugna, ecc.).",
-                "Lasciare penetrare il prodotto per almeno 1 ora.",
-                "Rimuovere l'eccesso con un panno asciutto per lucidare o con un disco in feltro a macchina.",
-                "Pulire gli attrezzi con acqua."
+                "Resistente alla radiazione ultravioletta.",
+                "Mantiene le sue proprietà tra -30 e +60 °C.",
+                "Non infiammabile allo stato pastoso; da secco, combustione lenta senza fiamma a 250 °C.",
+                "Asciutto e protetto con vernice, resiste al lavaggio e alla pioggia.",
+                "Sigilla porosità e microfessure capillari del supporto."
               ]
             }
           ]
         },
         {
-          "title": "RACCOMANDAZIONI GENERALI",
+          "title": "VANTAGGI",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "La superficie deve essere pulita, solida, priva di polvere e di parti poco aderenti.",
-                "Le superfici devono essere completamente asciutte prima dell'applicazione.",
-                "Su cemento fresco, attendere una stagionatura minima di 3 giorni.",
-                "La superficie trattata deve rimanere protetta da qualsiasi alterazione (pioggia, gelo, condensa) per almeno 24 ore.",
-                "Evitare il contatto con l'umidità nelle 15 ore successive.",
-                "Per pulire le superfici sigillate, utilizzare detergenti a pH neutro diluiti in acqua tiepida."
+                "Ottima scorrevolezza e lavorabilità.",
+                "Conferisce elevata durezza e resistenza al supporto.",
+                "Si pulisce facilmente con un panno umido e detergente neutro.",
+                "Completamente inodore una volta polimerizzato."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRECAUZIONI PARTICOLARI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Contiene cemento e particelle metalliche: evitare il contatto con occhi e pelle e non inalare la polvere di levigatura.",
+                "Lavorare con guanti di gomma e occhiali di protezione.",
+                "Non applicare con temperatura ambiente inferiore a 5 °C o superiore a 30 °C.",
+                "Tenere fuori dalla portata dei bambini.",
+                "Smaltire i contenitori vuoti in conformità alla normativa vigente."
               ]
             }
           ]
@@ -1318,47 +1534,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Dati del prodotto",
                   "rows": [
                     {
-                      "key": "Colore",
-                      "value": "Metallico: Gold, Silver, Copper, Bronze. Colorato: Black e Pearl. Possibilità di altri colori."
-                    },
-                    {
-                      "key": "Resa",
-                      "value": "50 ml/m² di prodotto (a seconda del supporto)"
-                    },
-                    {
-                      "key": "Asciutto al tatto (20 °C)",
-                      "value": "> 12 h"
-                    },
-                    {
-                      "key": "Profondità di penetrazione",
-                      "value": "In base alla porosità del materiale e alle condizioni climatiche"
-                    },
-                    {
                       "key": "Composizione",
-                      "value": "Emulsione acquosa, a base d'acqua"
+                      "value": "Quarzi micronizzati, polvere di metallo e resine"
                     },
                     {
-                      "key": "Massa volumica",
-                      "value": "ca. 0,78 g/cm³"
+                      "key": "Finiture",
+                      "value": "Brass, Bronze, Copper, Aluminium e Oxide"
                     },
                     {
-                      "key": "Aspetto",
-                      "value": "Concentrato"
+                      "key": "Densità in pasta",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Applicazione",
+                  "rows": [
+                    {
+                      "key": "Consumo",
+                      "value": "300 g/m² per mano, a seconda del supporto"
                     },
                     {
-                      "key": "Punto di infiammabilità",
-                      "value": "100 °C"
+                      "key": "Tempo di lavorabilità",
+                      "value": "30 minuti, a seconda di vento, temperatura e umidità"
                     },
                     {
-                      "key": "Resistenza al gelo",
-                      "value": "—"
+                      "key": "Essiccazione tra le mani",
+                      "value": "± 24 ore"
+                    },
+                    {
+                      "key": "Temperatura di applicazione",
+                      "value": "Tra +5 °C e +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prestazioni",
+                  "rows": [
+                    {
+                      "key": "Temperatura di esercizio",
+                      "value": "Da -30 a +60 °C"
+                    },
+                    {
+                      "key": "Reazione al fuoco",
+                      "value": "Non infiammabile in pasta; combustione senza fiamma a 250 °C da secco"
+                    },
+                    {
+                      "key": "Formato",
+                      "value": "Barattoli da 5 kg e da 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTI",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Aderisce a un'ampia varietà di superfici:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, in sostituzione dello strato di Fein.",
+                "Malte cementizie e calcestruzzo liscio disarmato, senza residui di disarmante.",
+                "Intonaci di gesso di buona qualità (solo interni), trattati con Zement Prime.",
+                "Fibrocemento, legno massiccio, agglomerati, pannelli di fibra e pannelli metallici."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Raschiare le superfici verniciate o pitturate fino a ottenere un fondo solido e assorbente, e spazzolare il supporto per rimuovere polvere e impurità. Utilizzare recipienti di plastica."
             }
           ]
         },
@@ -1368,7 +1620,7 @@
             {
               "type": "packs",
               "items": [
-                "Confezioni da 5 L"
+                "Barattoli da 5 kg e da 2 kg"
               ]
             }
           ]
@@ -1378,12 +1630,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Conservare nella confezione originale chiusa, a temperature comprese tra -20 e +30 °C. Una volta aperta la confezione, il prodotto va utilizzato interamente."
+              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa e al riparo dalle intemperie e dall'umidità."
             }
           ]
         },
         {
-          "title": "DATI TECNICI DEL LEGANTE",
+          "title": "MODO D'USO",
           "blocks": [
             {
               "type": "table",
@@ -1392,36 +1644,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Contenuto di solidi (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Primer",
+                      "value": "Zement Prime, per consolidare il supporto e regolarne l'assorbimento (indispensabile su gesso)."
                     },
                     {
-                      "key": "Viscosità (DIN EN ISO 2555; mandrino 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Prima mano",
+                      "value": "Aprire il barattolo e applicare con spatola in acciaio inox. Lisciare durante i 30 minuti di lavorabilità."
                     },
                     {
-                      "key": "Valore pH (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Levigatura",
+                      "value": "Con lo strato asciutto (± 24 h), levigare con grana 400 e applicare la seconda mano."
                     },
                     {
-                      "key": "Dimensione delle particelle (dispersione)",
-                      "value": "Circa 0,5 µm"
+                      "key": "4. Lucidatura",
+                      "value": "Dopo 24 h, lucidare con abrasivi progressivi (240, 400, 600, 800, 1500, 3000, 6000, 8000 fino a 10000) e levigatrice non eccentrica."
                     },
                     {
-                      "key": "Temp. minima di formazione del film, TMFP (DIN ISO 2115)",
-                      "value": "Circa 0 °C"
-                    },
-                    {
-                      "key": "Massa volumica (ISO 8962)",
-                      "value": "Circa 1 g/cm³"
-                    },
-                    {
-                      "key": "Film*: aspetto",
-                      "value": "Quasi trasparente, molto appiccicoso"
-                    },
-                    {
-                      "key": "Temp. di transizione vetrosa Tg (DIN 53 765; DSC; velocità di riscaldamento 10 K/min)",
-                      "value": "Inferiore a -65 °C"
+                      "key": "5. Protezione",
+                      "value": "Due mani di Protect Aqua 2K per un effetto naturale; su pavimenti più sollecitati, Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -1429,25 +1669,7 @@
             },
             {
               "type": "p",
-              "text": "* Film essiccato in clima normalizzato a 23 °C e 50 % di umidità relativa (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Altri dati: questi dati servono a caratterizzare meglio il prodotto. Non vengono determinati regolarmente e non fanno parte della specifica."
-            }
-          ]
-        },
-        {
-          "title": "EFFETTO DI FINITURA",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Dopo ogni levigatura, rimuovere la polvere nera con un panno umido affinché non scurisca il metallo. Lavorare la superficie dal basso verso l'alto. Non applicare con pioggia, forte vento caldo o temperature superiori a 30 °C."
             }
           ]
         }
@@ -1459,32 +1681,40 @@
       "label": "TEKNISK DATABLAD",
       "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
       "name": "Zement Metallic",
-      "subtitle": "FORSEGLENDE METALLISK LASUR PÅ VANNBASIS",
+      "subtitle": "BRUKSFERDIG BELEGG AV RENT METALL",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² produkt (avhengig av underlag)"
+          "value": "300 g/m²",
+          "label": "Omtrentlig forbruk per strøk (avhengig av underlag)"
         },
         {
-          "value": "> 12 h",
-          "label": "Berøringstørr (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Densitet i pastaform"
         },
         {
-          "value": "1 h",
-          "label": "Minste inntrengningstid før polering"
+          "value": "± 24 t",
+          "label": "Tørking mellom strøkene før sliping"
         },
         {
-          "value": "5 L",
-          "label": "Emballasjestørrelse"
+          "value": "5 / 2 kg",
+          "label": "Emballasjestørrelser"
         }
       ],
       "sections": [
         {
-          "title": "SAMMENSETNING",
+          "title": "PRODUKT",
           "blocks": [
             {
               "type": "lead",
-              "text": "Lasurene med metalliske effekter (Gold, Silver, Copper og Bronze) og fargede lasurer (Black og Pearl) fungerer som en vannbasert forsegler: De påføres overflater av porøse materialer og beskytter dem mot inntrengning av vann, oppløste salter og oljeflekker."
+              "text": "Bruksferdig pasta som kombinerer mikronisert kvarts med ekte metallpulver og harpikser av siste generasjon. Den påføres med stålbrett som en mikrosement, og etter sliping gir den en overflate av ekte metall med en glans som ingen syntetisk finish kan oppnå."
+            },
+            {
+              "type": "p",
+              "text": "Finnes i fem finisher: Brass (messing), Bronze (bronse), Copper (kobber), Aluminium (aluminium) og Oxide (rust)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper og Aluminium oppfyller kravene i standarden UNE-EN 15824 for belegg, innenfor de foreskrevne bruksgrensene."
             }
           ]
         },
@@ -1492,63 +1722,86 @@
           "title": "BRUK",
           "blocks": [
             {
-              "type": "p",
-              "text": "Hefter utmerket til alle byggeunderlag: mørtel, betong, naturstein, keramikk, fibersement osv., og særlig godt til vårt sortiment av mørtler."
+              "type": "list",
+              "items": [
+                "Renovering av eksisterende gulv eller erstatning av teppegulv.",
+                "Vegger og gulv, takket være den gode heften.",
+                "Innendørs og utendørs, på faste og ru underlag.",
+                "Møbler, hyller og benkeplater.",
+                "Belegg over keramiske fliser på bad og kjøkken."
+              ]
             }
           ]
         },
         {
-          "title": "EGENSKAPER",
+          "title": "BRUKSOMRÅDE",
           "blocks": [
             {
               "type": "p",
-              "text": "Reduserer vannopptaket i de behandlede materialene betydelig, og som en følge av dette:"
+              "text": "Beregnet for dekorasjon av vertikale og horisontale flater i nærings- og boligbygg: butikker, kontorer, restauranter, vestibyler, utstillingslokaler, boliger eller fornøyelsesparker."
+            },
+            {
+              "type": "p",
+              "text": "Egnet for gulv med gulvvarme, forutsatt at anlegget har godkjent beskyttelse og egnede selvutjevnende mørtler som ikke overfører riss til de øvre lagene."
+            }
+          ]
+        },
+        {
+          "title": "YTELSE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kjemisk bestandighet:"
             },
             {
               "type": "list",
               "items": [
-                "Materialets naturlige farge og overflatefinish bevares.",
-                "De behandlede overflatene er helt trygge ved kontakt med matvarer.",
-                "Minimal følsomhet for fryse-tine-sykluser."
+                "Påvirkes ikke av marint miljø eller sur nedbør (svoveldamp).",
+                "Tåler karbonholdig forurensning.",
+                "Tåler fortynnede alkaliske og sure løsninger."
               ]
-            }
-          ]
-        },
-        {
-          "title": "VIKTIG",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "På grunn av det alkaliske innholdet må materialer som brukes til oppbevaring og håndtering være egnet for alkaliske produkter; unngå aluminium og lettmetallegeringer. Må ikke påføres på aluminiumsvinduer og -dører, tre eller beslag av lettmetallegeringer."
-            }
-          ]
-        },
-        {
-          "title": "PÅFØRING",
-          "blocks": [
+              "text": "Fysiske egenskaper:"
+            },
             {
               "type": "list",
               "items": [
-                "Dekk hele overflaten rikelig (med sparkel, rulle, svamp osv.).",
-                "La produktet trekke inn i minst 1 time.",
-                "Fjern overskuddet med en tørr poleringsklut eller med en filtskive på maskin.",
-                "Rengjør verktøyet med vann."
+                "Bestandig mot ultrafiolett stråling.",
+                "Beholder egenskapene sine mellom -30 og +60 °C.",
+                "Ikke brennbar i pastaform; i tørr tilstand langsom forbrenning uten flamme ved 250 °C.",
+                "Tørr og beskyttet med lakk tåler den vask og regn.",
+                "Tetter porer og kapillære mikroriss i underlaget."
               ]
             }
           ]
         },
         {
-          "title": "GENERELLE ANBEFALINGER",
+          "title": "FORDELER",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Overflaten må være ren, fast, støvfri og fri for løse partier.",
-                "Overflatene må være helt tørre før påføring.",
-                "På fersk sement må man vente minst 3 dager med herding.",
-                "Den behandlede overflaten må ikke utsettes for påvirkning (regn, frost, kondens) i minst 24 timer.",
-                "Unngå kontakt med fuktighet de påfølgende 15 timene.",
-                "Til rengjøring av forseglede overflater brukes pH-nøytrale rengjøringsmidler oppløst i lunkent vann."
+                "Svært god flyteevne og bearbeidbarhet.",
+                "Gir underlaget høy hardhet og styrke.",
+                "Rengjøres enkelt med en fuktig klut og nøytralt rengjøringsmiddel.",
+                "Helt luktfri etter polymerisering."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SÆRLIGE FORHOLDSREGLER",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Inneholder sement og metallpartikler: unngå kontakt med øyne og hud, og ikke pust inn slipestøvet.",
+                "Bruk gummihansker og vernebriller.",
+                "Må ikke påføres ved lufttemperatur under 5 °C eller over 30 °C.",
+                "Oppbevares utilgjengelig for barn.",
+                "Tomme emballasjer skal kasseres i samsvar med gjeldende regelverk."
               ]
             }
           ]
@@ -1560,47 +1813,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Produktdata",
                   "rows": [
                     {
-                      "key": "Farge",
-                      "value": "Metallic: Gold, Silver, Copper, Bronze. Farget: Black og Pearl. Andre farger kan fås."
+                      "key": "Sammensetning",
+                      "value": "Mikronisert kvarts, metallpulver og harpikser"
                     },
+                    {
+                      "key": "Finisher",
+                      "value": "Brass, Bronze, Copper, Aluminium og Oxide"
+                    },
+                    {
+                      "key": "Densitet i pastaform",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Påføring",
+                  "rows": [
                     {
                       "key": "Forbruk",
-                      "value": "50 ml/m² produkt (avhengig av underlag)"
+                      "value": "300 g/m² per strøk, avhengig av underlag"
                     },
                     {
-                      "key": "Berøringstørr (20 °C)",
-                      "value": "> 12 h"
+                      "key": "Bearbeidingstid",
+                      "value": "30 minutter, avhengig av vind, temperatur og fuktighet"
                     },
                     {
-                      "key": "Inntrengningsdybde",
-                      "value": "Avhenger av materialets porøsitet og værforholdene"
+                      "key": "Tørking mellom strøkene",
+                      "value": "± 24 timer"
                     },
                     {
-                      "key": "Sammensetning",
-                      "value": "Vandig emulsjon, vannbasert"
+                      "key": "Påføringstemperatur",
+                      "value": "Mellom +5 °C og +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Ytelse",
+                  "rows": [
+                    {
+                      "key": "Brukstemperatur",
+                      "value": "Fra -30 til +60 °C"
                     },
                     {
-                      "key": "Densitet",
-                      "value": "ca. 0,78 g/cm³"
+                      "key": "Brannegenskaper",
+                      "value": "Ikke brennbar i pastaform; forbrenning uten flamme ved 250 °C i tørr tilstand"
                     },
                     {
-                      "key": "Utseende",
-                      "value": "Konsentrat"
-                    },
-                    {
-                      "key": "Flammepunkt",
-                      "value": "100 °C"
-                    },
-                    {
-                      "key": "Frostbestandighet",
-                      "value": "—"
+                      "key": "Leveringsform",
+                      "value": "Spann på 5 kg og 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "UNDERLAG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Hefter til en rekke ulike overflater:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, i stedet for laget med Fein.",
+                "Sementmørtler og glatt, avforskalet betong uten rester av forskalingsolje.",
+                "Gipspuss av god kvalitet (kun innendørs), grunnet med Zement Prime.",
+                "Fibersement, heltre, sponplater, fiberplater og metallpaneler."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Skrap malte eller lakkerte overflater ned til et fast og sugende underlag, og børst underlaget fritt for støv og urenheter. Bruk plastbeholdere."
             }
           ]
         },
@@ -1610,7 +1899,7 @@
             {
               "type": "packs",
               "items": [
-                "Beholdere på 5 L"
+                "Spann på 5 kg og 2 kg"
               ]
             }
           ]
@@ -1620,12 +1909,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Oppbevares i uåpnet originalemballasje ved temperaturer mellom -20 og +30 °C. Når emballasjen er åpnet, må hele innholdet brukes."
+              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje, beskyttet mot vær og fuktighet."
             }
           ]
         },
         {
-          "title": "TEKNISKE DATA FOR BINDEMIDLET",
+          "title": "PÅFØRING",
           "blocks": [
             {
               "type": "table",
@@ -1634,36 +1923,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Tørrstoffinnhold (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Grunning",
+                      "value": "Zement Prime, for å konsolidere underlaget og regulere sugeevnen (nødvendig på gips)."
                     },
                     {
-                      "key": "Viskositet (DIN EN ISO 2555; spindel 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Første strøk",
+                      "value": "Åpne spannet og påfør med brett i rustfritt stål. Glatt ut i løpet av de 30 minuttene bearbeidingstid."
                     },
                     {
-                      "key": "pH-verdi (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Sliping",
+                      "value": "Når strøket er tørt (± 24 t), slip med korn 400 og påfør andre strøk."
                     },
                     {
-                      "key": "Partikkelstørrelse (dispersjon)",
-                      "value": "Ca. 0,5 µm"
+                      "key": "4. Polering",
+                      "value": "Etter 24 t poleres med stadig finere slipepapir (240, 400, 600, 800, 1500, 3000, 6000, 8000 opptil 10000) og ikke-eksentrisk slipemaskin."
                     },
                     {
-                      "key": "Min. filmdannelsestemperatur, TMFP (DIN ISO 2115)",
-                      "value": "Ca. 0 °C"
-                    },
-                    {
-                      "key": "Densitet (ISO 8962)",
-                      "value": "Ca. 1 g/cm³"
-                    },
-                    {
-                      "key": "Film*: utseende",
-                      "value": "Nesten klar, svært klebrig"
-                    },
-                    {
-                      "key": "Glassovergangstemperatur Tg (DIN 53 765; DSC; oppvarmingshastighet 10 K/min)",
-                      "value": "Under -65 °C"
+                      "key": "5. Beskyttelse",
+                      "value": "To strøk Protect Aqua 2K for en naturlig effekt; på gulv med høyere belastning, Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -1671,25 +1948,7 @@
             },
             {
               "type": "p",
-              "text": "* Film tørket under normalklima 23 °C og 50 % relativ luftfuktighet (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Andre data: disse dataene brukes til å karakterisere produktet nærmere. De bestemmes ikke regelmessig og er ikke en del av spesifikasjonen."
-            }
-          ]
-        },
-        {
-          "title": "FINISHEFFEKT",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Etter hver sliping fjernes det svarte støvet med en fuktig klut, slik at det ikke gjør metallet mørkere. Arbeid nedenfra og opp. Må ikke påføres i regn, sterk varm vind eller ved temperaturer over 30 °C."
             }
           ]
         }
@@ -1701,32 +1960,40 @@
       "label": "KARTA TECHNICZNA",
       "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
       "name": "Zement Metallic",
-      "subtitle": "METALICZNA LAZURA USZCZELNIAJĄCA NA BAZIE WODY",
+      "subtitle": "GOTOWA DO UŻYCIA POWŁOKA Z CZYSTEGO METALU",
       "stats": [
         {
-          "value": "50",
-          "label": "ml/m² produktu (w zależności od podłoża)"
+          "value": "300 g/m²",
+          "label": "Przybliżone zużycie na warstwę (w zależności od podłoża)"
         },
         {
-          "value": "> 12 h",
-          "label": "Suchość na dotyk (20 °C)"
+          "value": "2,3 kg/l",
+          "label": "Gęstość pasty"
         },
         {
-          "value": "1 h",
-          "label": "Minimalny czas wnikania przed polerowaniem"
+          "value": "± 24 h",
+          "label": "Schnięcie między warstwami przed szlifowaniem"
         },
         {
-          "value": "5 L",
-          "label": "Pojemność opakowania"
+          "value": "5 / 2 kg",
+          "label": "Wielkości opakowań"
         }
       ],
       "sections": [
         {
-          "title": "SKŁAD",
+          "title": "PRODUKT",
           "blocks": [
             {
               "type": "lead",
-              "text": "Lazury o efekcie metalicznym (Gold, Silver, Copper i Bronze) oraz kolorowe (Black i Pearl) działają jak uszczelniacz na bazie wody: nakłada się je na powierzchnie materiałów porowatych, chroniąc je przed wnikaniem wody, rozpuszczonych soli i plam oleju."
+              "text": "Gotowa do nakładania pasta łącząca mikronizowany kwarc z prawdziwym proszkiem metalowym i żywicami najnowszej generacji. Nakłada się ją pacą jak mikrocement, a po zeszlifowaniu daje powierzchnię z prawdziwego metalu o połysku, którego nie osiągnie żadne wykończenie syntetyczne."
+            },
+            {
+              "type": "p",
+              "text": "Dostępna w pięciu wykończeniach: Brass (mosiądz), Bronze (brąz), Copper (miedź), Aluminium (aluminium) i Oxide (rdza)."
+            },
+            {
+              "type": "p",
+              "text": "Brass, Bronze, Copper i Aluminium spełniają wymagania normy UNE-EN 15824 dla powłok, w przewidzianych granicach stosowania."
             }
           ]
         },
@@ -1734,63 +2001,86 @@
           "title": "ZASTOSOWANIA",
           "blocks": [
             {
-              "type": "p",
-              "text": "Doskonale przywierają do wszelkich podłoży budowlanych: zapraw, betonów, kamienia naturalnego, ceramiki, płyt włóknisto-cementowych itp., a w szczególności do naszej gamy zapraw."
+              "type": "list",
+              "items": [
+                "Renowacja istniejących posadzek lub zastąpienie wykładzin dywanowych.",
+                "Ściany i posadzki, dzięki wysokiej przyczepności.",
+                "Wewnątrz i na zewnątrz, na nośnych i chropowatych podłożach.",
+                "Meble, regały i blaty.",
+                "Powłoka na płytkach ceramicznych w łazienkach i kuchniach."
+              ]
             }
           ]
         },
         {
-          "title": "WŁAŚCIWOŚCI",
+          "title": "ZAKRES ZASTOSOWANIA",
           "blocks": [
             {
               "type": "p",
-              "text": "Znacznie zmniejszają nasiąkliwość traktowanych materiałów, a w konsekwencji:"
+              "text": "Przeznaczona do dekoracji powierzchni pionowych i poziomych w obiektach handlowych i mieszkalnych: sklepach, biurach, restauracjach, holach, salonach wystawowych, mieszkaniach czy parkach rozrywki."
+            },
+            {
+              "type": "p",
+              "text": "Odpowiednia na posadzki z ogrzewaniem podłogowym, pod warunkiem że instalacja ma atestowane zabezpieczenia oraz odpowiednie zaprawy samopoziomujące, które nie przenoszą rys na wyższe warstwy."
+            }
+          ]
+        },
+        {
+          "title": "WŁAŚCIWOŚCI UŻYTKOWE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Odporność chemiczna:"
             },
             {
               "type": "list",
               "items": [
-                "Zachowują naturalny kolor i wykończenie powierzchni.",
-                "Powierzchnie po zabezpieczeniu są całkowicie bezpieczne w kontakcie z żywnością.",
-                "Minimalna wrażliwość na cykle zamrażania i rozmrażania."
+                "Odporna na środowisko morskie i kwaśne deszcze (opary siarkowe).",
+                "Odporna na zanieczyszczenia węglowe.",
+                "Odporna na rozcieńczone roztwory zasadowe i kwaśne."
               ]
-            }
-          ]
-        },
-        {
-          "title": "WAŻNE",
-          "blocks": [
+            },
             {
               "type": "p",
-              "text": "Ze względu na odczyn zasadowy materiały stosowane do przechowywania i obróbki muszą być odpowiednie dla produktów zasadowych; należy unikać aluminium i stopów metali lekkich. Nie stosować na stolarce aluminiowej, drewnie ani okuciach ze stopów lekkich."
-            }
-          ]
-        },
-        {
-          "title": "SPOSÓB UŻYCIA",
-          "blocks": [
+              "text": "Właściwości fizyczne:"
+            },
             {
               "type": "list",
               "items": [
-                "Pokryć obficie całą powierzchnię (pacą, wałkiem, gąbką itp.).",
-                "Pozostawić produkt do wniknięcia na co najmniej 1 godzinę.",
-                "Usunąć nadmiar suchą ściereczką do polerowania lub maszynowo tarczą filcową.",
-                "Narzędzia czyścić wodą."
+                "Odporna na promieniowanie ultrafioletowe.",
+                "Zachowuje swoje właściwości w zakresie od -30 do +60 °C.",
+                "Niepalna w postaci pasty; po wyschnięciu powolne spalanie bezpłomieniowe w 250 °C.",
+                "Sucha i zabezpieczona lakierem jest odporna na mycie i deszcz.",
+                "Uszczelnia pory i mikrorysy włoskowate podłoża."
               ]
             }
           ]
         },
         {
-          "title": "ZALECENIA OGÓLNE",
+          "title": "ZALETY",
           "blocks": [
             {
               "type": "list",
               "items": [
-                "Powierzchnia musi być czysta, nośna, wolna od kurzu i luźnych elementów.",
-                "Powierzchnie muszą być całkowicie suche przed aplikacją.",
-                "Na świeżym cemencie odczekać minimum 3 dni dojrzewania.",
-                "Powierzchnia po aplikacji musi pozostać nienaruszona (deszcz, mróz, kondensacja) przez co najmniej 24 godziny.",
-                "Unikać kontaktu z wilgocią w ciągu kolejnych 15 godzin.",
-                "Do czyszczenia uszczelnionych powierzchni stosować detergenty o neutralnym pH rozpuszczone w letniej wodzie."
+                "Bardzo dobra płynność i urabialność.",
+                "Nadaje podłożu wysoką twardość i wytrzymałość.",
+                "Łatwo się czyści wilgotną ściereczką i neutralnym detergentem.",
+                "Całkowicie bezwonna po polimeryzacji."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SZCZEGÓLNE ŚRODKI OSTROŻNOŚCI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Zawiera cement i cząstki metalu: unikać kontaktu z oczami i skórą, nie wdychać pyłu ze szlifowania.",
+                "Pracować w rękawicach gumowych i okularach ochronnych.",
+                "Nie nakładać w temperaturze otoczenia poniżej 5 °C ani powyżej 30 °C.",
+                "Przechowywać poza zasięgiem dzieci.",
+                "Puste opakowania utylizować zgodnie z obowiązującymi przepisami."
               ]
             }
           ]
@@ -1802,47 +2092,83 @@
               "type": "table",
               "groups": [
                 {
-                  "title": null,
+                  "title": "Dane produktu",
                   "rows": [
                     {
-                      "key": "Kolor",
-                      "value": "Metaliczne: Gold, Silver, Copper, Bronze. Kolorowe: Black i Pearl. Możliwość uzyskania innego koloru."
-                    },
-                    {
-                      "key": "Wydajność",
-                      "value": "50 ml/m² produktu (w zależności od podłoża)"
-                    },
-                    {
-                      "key": "Suchość na dotyk (20 °C)",
-                      "value": "> 12 h"
-                    },
-                    {
-                      "key": "Głębokość wnikania",
-                      "value": "W zależności od porowatości materiału i warunków atmosferycznych"
-                    },
-                    {
                       "key": "Skład",
-                      "value": "Emulsja wodna, na bazie wody"
+                      "value": "Mikronizowany kwarc, proszek metalowy i żywice"
                     },
                     {
-                      "key": "Gęstość",
-                      "value": "ok. 0,78 g/cm³"
+                      "key": "Wykończenia",
+                      "value": "Brass, Bronze, Copper, Aluminium i Oxide"
                     },
                     {
-                      "key": "Wygląd",
-                      "value": "Koncentrat"
+                      "key": "Gęstość pasty",
+                      "value": "2,3 kg/l"
+                    }
+                  ]
+                },
+                {
+                  "title": "Aplikacja",
+                  "rows": [
+                    {
+                      "key": "Zużycie",
+                      "value": "300 g/m² na warstwę, w zależności od podłoża"
                     },
                     {
-                      "key": "Temperatura zapłonu",
-                      "value": "100 °C"
+                      "key": "Czas obróbki",
+                      "value": "30 minut, w zależności od wiatru, temperatury i wilgotności"
                     },
                     {
-                      "key": "Odporność na zamarzanie",
-                      "value": "—"
+                      "key": "Schnięcie między warstwami",
+                      "value": "± 24 godziny"
+                    },
+                    {
+                      "key": "Temperatura aplikacji",
+                      "value": "Od +5 °C do +30 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Właściwości użytkowe",
+                  "rows": [
+                    {
+                      "key": "Temperatura eksploatacji",
+                      "value": "Od -30 do +60 °C"
+                    },
+                    {
+                      "key": "Reakcja na ogień",
+                      "value": "Niepalna w postaci pasty; po wyschnięciu spalanie bezpłomieniowe w 250 °C"
+                    },
+                    {
+                      "key": "Opakowanie",
+                      "value": "Pojemniki 5 kg i 2 kg"
                     }
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "title": "PODŁOŻA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Przywiera do wielu różnych powierzchni:"
+            },
+            {
+              "type": "list",
+              "items": [
+                "Basis 0,4 Aqua Mix, zamiast warstwy Fein.",
+                "Zaprawy cementowe i gładki beton po rozszalowaniu, bez resztek środka antyadhezyjnego.",
+                "Tynki gipsowe dobrej jakości (tylko wewnątrz), zagruntowane Zement Prime.",
+                "Płyty włóknisto-cementowe, drewno lite, płyty wiórowe i pilśniowe, panele metalowe."
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Farby i lakiery zeskrobać do nośnego, chłonnego podłoża, a kurz i brud usunąć szczotką. Używać pojemników z tworzywa."
             }
           ]
         },
@@ -1852,7 +2178,7 @@
             {
               "type": "packs",
               "items": [
-                "Opakowania 5 L"
+                "Pojemniki 5 kg i 2 kg"
               ]
             }
           ]
@@ -1862,12 +2188,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Przechowywać w oryginalnym, zamkniętym opakowaniu, w temperaturze od -20 do +30 °C. Po otwarciu opakowania należy zużyć cały produkt."
+              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu, chronione przed warunkami atmosferycznymi i wilgocią."
             }
           ]
         },
         {
-          "title": "DANE TECHNICZNE SPOIWA",
+          "title": "SPOSÓB UŻYCIA",
           "blocks": [
             {
               "type": "table",
@@ -1876,36 +2202,24 @@
                   "title": null,
                   "rows": [
                     {
-                      "key": "Zawartość części stałych (DIN ISO 1625; 1 h; 105 °C)",
-                      "value": "60 ± 1 %"
+                      "key": "1. Gruntowanie",
+                      "value": "Zement Prime, aby wzmocnić podłoże i wyrównać jego chłonność (niezbędne na gipsie)."
                     },
                     {
-                      "key": "Lepkość (DIN EN ISO 2555; wrzeciono 3; 20 min⁻¹; 23 °C)",
-                      "value": "3000 ± 1000 mPa·s"
+                      "key": "2. Pierwsza warstwa",
+                      "value": "Otworzyć pojemnik i nakładać pacą ze stali nierdzewnej. Wygładzać przez 30 minut czasu obróbki."
                     },
                     {
-                      "key": "Wartość pH (DIN ISO 976)",
-                      "value": "8 ± 1"
+                      "key": "3. Szlifowanie",
+                      "value": "Po wyschnięciu warstwy (± 24 h) zeszlifować papierem o gradacji 400 i nałożyć drugą warstwę."
                     },
                     {
-                      "key": "Wielkość cząstek (dyspersja)",
-                      "value": "Ok. 0,5 µm"
+                      "key": "4. Polerowanie",
+                      "value": "Po 24 h polerować papierami o rosnącej gradacji (240, 400, 600, 800, 1500, 3000, 6000, 8000 aż do 10000) szlifierką niemimośrodową."
                     },
                     {
-                      "key": "Min. temperatura tworzenia filmu, TMFP (DIN ISO 2115)",
-                      "value": "Ok. 0 °C"
-                    },
-                    {
-                      "key": "Gęstość (ISO 8962)",
-                      "value": "Ok. 1 g/cm³"
-                    },
-                    {
-                      "key": "Film*: wygląd",
-                      "value": "Prawie przezroczysty, bardzo lepki"
-                    },
-                    {
-                      "key": "Temp. zeszklenia Tg (DIN 53 765; DSC; szybkość nagrzewania 10 K/min)",
-                      "value": "Poniżej -65 °C"
+                      "key": "5. Ochrona",
+                      "value": "Dwie warstwy Protect Aqua 2K dla naturalnego efektu; na bardziej obciążonych posadzkach Protect Solvent Metallic 2K."
                     }
                   ]
                 }
@@ -1913,25 +2227,7 @@
             },
             {
               "type": "p",
-              "text": "* Film wysuszony w znormalizowanych warunkach klimatycznych: 23 °C i 50 % wilgotności względnej (DIN EN 23 270)."
-            },
-            {
-              "type": "p",
-              "text": "Pozostałe dane: dane te służą do lepszej charakterystyki produktu. Nie są oznaczane regularnie i nie stanowią części specyfikacji."
-            }
-          ]
-        },
-        {
-          "title": "EFEKT WYKOŃCZENIA",
-          "blocks": [
-            {
-              "type": "table",
-              "groups": [
-                {
-                  "title": "Gold · Silver",
-                  "rows": []
-                }
-              ]
+              "text": "Po każdym szlifowaniu usunąć czarny pył wilgotną ściereczką, aby nie przyciemniał metalu. Pracować na powierzchni od dołu do góry. Nie nakładać podczas deszczu, silnego ciepłego wiatru ani w temperaturze powyżej 30 °C."
             }
           ]
         }
@@ -1939,7 +2235,5 @@
       "pages": 2
     }
   },
-  "images": [
-    "zement-metallic.jpg"
-  ]
+  "images": []
 }

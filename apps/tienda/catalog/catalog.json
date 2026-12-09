@@ -876,7 +876,6 @@
       "key": "zement-prime-2k",
       "category": "imprimaciones-epoxidicas",
       "reference": null,
-      "sheet": false,
       "name": "Zement Prime 2K",
       "formats": [
         {
@@ -907,7 +906,6 @@
       "key": "zement-prime-pu-2k",
       "category": "imprimaciones-poliuretanicas",
       "reference": null,
-      "sheet": false,
       "name": "Zement Prime PU 2K",
       "formats": [
         {

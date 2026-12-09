@@ -31,7 +31,7 @@
     "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 bis 1 mm",
+    "thickness": "0,4 bis 0,8 mm",
     "format": "Eimer 20 kg",
     "stat": {
      "value": "2 Std.",
@@ -40,7 +40,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -55,7 +55,7 @@
     "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
-    "thickness": "0.5 to 1 mm",
+    "thickness": "0.4 to 0.8 mm",
     "format": "20 kg bucket",
     "stat": {
      "value": "2 h",
@@ -64,7 +64,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -79,7 +79,7 @@
     "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 a 1 mm",
+    "thickness": "0,4 a 0,8 mm",
     "format": "Cubo de 20 kg",
     "stat": {
      "value": "2 h",
@@ -88,7 +88,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -103,7 +103,7 @@
     "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5–1 mm",
+    "thickness": "0,4–0,8 mm",
     "format": "Sanko 20 kg",
     "stat": {
      "value": "2 h",
@@ -112,7 +112,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -127,7 +127,7 @@
     "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 à 1 mm",
+    "thickness": "0,4 à 0,8 mm",
     "format": "Seau de 20 kg",
     "stat": {
      "value": "2 h",
@@ -136,7 +136,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -151,7 +151,7 @@
     "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "da 0,5 a 1 mm",
+    "thickness": "da 0,4 a 0,8 mm",
     "format": "Secchio da 20 kg",
     "stat": {
      "value": "2 h",
@@ -160,7 +160,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -175,7 +175,7 @@
     "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 til 1 mm",
+    "thickness": "0,4 til 0,8 mm",
     "format": "Spann 20 kg",
     "stat": {
      "value": "2 t",
@@ -184,7 +184,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -199,7 +199,7 @@
     "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "od 0,5 do 1 mm",
+    "thickness": "od 0,4 do 0,8 mm",
     "format": "Wiadro 20 kg",
     "stat": {
      "value": "2 h",
@@ -208,7 +208,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C60-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -225,7 +225,7 @@
     "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 bis 1 mm",
+    "thickness": "0,4 bis 0,8 mm",
     "format": "Eimer 20 kg",
     "stat": {
      "value": "A1",
@@ -234,7 +234,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -249,7 +249,7 @@
     "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
-    "thickness": "0.5 to 1 mm",
+    "thickness": "0.4 to 0.8 mm",
     "format": "20 kg bucket",
     "stat": {
      "value": "A1",
@@ -258,7 +258,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -273,7 +273,7 @@
     "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 a 1 mm",
+    "thickness": "0,4 a 0,8 mm",
     "format": "Cubo de 20 kg",
     "stat": {
      "value": "A1",
@@ -282,7 +282,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -297,7 +297,7 @@
     "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5–1 mm",
+    "thickness": "0,4–0,8 mm",
     "format": "Sanko 20 kg",
     "stat": {
      "value": "A1",
@@ -306,7 +306,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -321,7 +321,7 @@
     "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 à 1 mm",
+    "thickness": "0,4 à 0,8 mm",
     "format": "Seau de 20 kg",
     "stat": {
      "value": "A1",
@@ -330,7 +330,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -345,7 +345,7 @@
     "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "da 0,5 a 1 mm",
+    "thickness": "da 0,4 a 0,8 mm",
     "format": "Secchio da 20 kg",
     "stat": {
      "value": "A1",
@@ -354,7 +354,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -369,7 +369,7 @@
     "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 til 1 mm",
+    "thickness": "0,4 til 0,8 mm",
     "format": "Spann 20 kg",
     "stat": {
      "value": "A1",
@@ -378,7 +378,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -393,7 +393,7 @@
     "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "od 0,5 do 1 mm",
+    "thickness": "od 0,4 do 0,8 mm",
     "format": "Wiadro 20 kg",
     "stat": {
      "value": "A1",
@@ -402,7 +402,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C55-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -419,7 +419,7 @@
     "layer": "Basis",
     "aggregate": "Körnung 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 bis 1 mm",
+    "thickness": "0,4 bis 0,8 mm",
     "format": "Set 20 kg",
     "stat": {
      "value": "A1",
@@ -439,7 +439,7 @@
     "layer": "Base",
     "aggregate": "Aggregate 0.4 mm",
     "aggregateValue": "0.4 mm",
-    "thickness": "0.5 to 1 mm",
+    "thickness": "0.4 to 0.8 mm",
     "format": "20 kg kit",
     "stat": {
      "value": "A1",
@@ -459,7 +459,7 @@
     "layer": "Base",
     "aggregate": "Árido 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 a 1 mm",
+    "thickness": "0,4 a 0,8 mm",
     "format": "Kit de 20 kg",
     "stat": {
      "value": "A1",
@@ -479,7 +479,7 @@
     "layer": "Pohja",
     "aggregate": "Raekoko 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5–1 mm",
+    "thickness": "0,4–0,8 mm",
     "format": "Sarja 20 kg",
     "stat": {
      "value": "A1",
@@ -499,7 +499,7 @@
     "layer": "Base",
     "aggregate": "Granulat 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 à 1 mm",
+    "thickness": "0,4 à 0,8 mm",
     "format": "Kit de 20 kg",
     "stat": {
      "value": "A1",
@@ -519,7 +519,7 @@
     "layer": "Base",
     "aggregate": "Granulometria 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "da 0,5 a 1 mm",
+    "thickness": "da 0,4 a 0,8 mm",
     "format": "Kit da 20 kg",
     "stat": {
      "value": "A1",
@@ -539,7 +539,7 @@
     "layer": "Grunn",
     "aggregate": "Tilslag 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "0,5 til 1 mm",
+    "thickness": "0,4 til 0,8 mm",
     "format": "Sett 20 kg",
     "stat": {
      "value": "A1",
@@ -559,7 +559,7 @@
     "layer": "Bazowa",
     "aggregate": "Kruszywo 0,4 mm",
     "aggregateValue": "0,4 mm",
-    "thickness": "od 0,5 do 1 mm",
+    "thickness": "od 0,4 do 0,8 mm",
     "format": "Zestaw 20 kg",
     "stat": {
      "value": "A1",
@@ -581,7 +581,7 @@
     "layer": "Basis",
     "aggregate": "Körnung 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "0,5 bis 1 mm",
+    "thickness": "0,6 bis 1 mm",
     "format": "Eimer 20 kg",
     "stat": {
      "value": "2 Std.",
@@ -590,7 +590,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -605,7 +605,7 @@
     "layer": "Base",
     "aggregate": "Aggregate 0.6 mm",
     "aggregateValue": "0.6 mm",
-    "thickness": "0.5 to 1 mm",
+    "thickness": "0.6 to 1 mm",
     "format": "20 kg bucket",
     "stat": {
      "value": "2 h",
@@ -614,7 +614,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -629,7 +629,7 @@
     "layer": "Base",
     "aggregate": "Árido 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "0,5 a 1 mm",
+    "thickness": "0,6 a 1 mm",
     "format": "Cubo de 20 kg",
     "stat": {
      "value": "2 h",
@@ -638,7 +638,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -653,7 +653,7 @@
     "layer": "Pohja",
     "aggregate": "Raekoko 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "0,5–1 mm",
+    "thickness": "0,6–1 mm",
     "format": "Sanko 20 kg",
     "stat": {
      "value": "2 h",
@@ -662,7 +662,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -677,7 +677,7 @@
     "layer": "Base",
     "aggregate": "Granulat 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "0,5 à 1 mm",
+    "thickness": "0,6 à 1 mm",
     "format": "Seau de 20 kg",
     "stat": {
      "value": "2 h",
@@ -686,7 +686,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -701,7 +701,7 @@
     "layer": "Base",
     "aggregate": "Granulometria 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "da 0,5 a 1 mm",
+    "thickness": "da 0,6 a 1 mm",
     "format": "Secchio da 20 kg",
     "stat": {
      "value": "2 h",
@@ -710,7 +710,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -725,7 +725,7 @@
     "layer": "Grunn",
     "aggregate": "Tilslag 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "0,5 til 1 mm",
+    "thickness": "0,6 til 1 mm",
     "format": "Spann 20 kg",
     "stat": {
      "value": "2 t",
@@ -734,7 +734,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -749,7 +749,7 @@
     "layer": "Bazowa",
     "aggregate": "Kruszywo 0,6 mm",
     "aggregateValue": "0,6 mm",
-    "thickness": "od 0,5 do 1 mm",
+    "thickness": "od 0,6 do 1 mm",
     "format": "Wiadro 20 kg",
     "stat": {
      "value": "2 h",
@@ -758,7 +758,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C70-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -775,7 +775,7 @@
     "layer": "Fein",
     "aggregate": "Körnung 0,02 bis 0,06 mm",
     "aggregateValue": "0,02 bis 0,06 mm",
-    "thickness": "0,1 bis 0,5 mm",
+    "thickness": "0,1 bis 0,3 mm",
     "format": "Eimer 15 kg",
     "stat": {
      "value": "2 Std.",
@@ -799,7 +799,7 @@
     "layer": "Fine",
     "aggregate": "Aggregate 0.02 to 0.06 mm",
     "aggregateValue": "0.02 to 0.06 mm",
-    "thickness": "0.1 to 0.5 mm",
+    "thickness": "0.1 to 0.3 mm",
     "format": "15 kg bucket",
     "stat": {
      "value": "2 h",
@@ -823,7 +823,7 @@
     "layer": "Fina",
     "aggregate": "Árido 0,02 a 0,06 mm",
     "aggregateValue": "0,02 a 0,06 mm",
-    "thickness": "0,1 a 0,5 mm",
+    "thickness": "0,1 a 0,3 mm",
     "format": "Cubo de 15 kg",
     "stat": {
      "value": "2 h",
@@ -847,7 +847,7 @@
     "layer": "Hieno",
     "aggregate": "Raekoko 0,02–0,06 mm",
     "aggregateValue": "0,02–0,06 mm",
-    "thickness": "0,1–0,5 mm",
+    "thickness": "0,1–0,3 mm",
     "format": "Sanko 15 kg",
     "stat": {
      "value": "2 h",
@@ -871,7 +871,7 @@
     "layer": "Fine",
     "aggregate": "Granulat 0,02 à 0,06 mm",
     "aggregateValue": "0,02 à 0,06 mm",
-    "thickness": "0,1 à 0,5 mm",
+    "thickness": "0,1 à 0,3 mm",
     "format": "Seau de 15 kg",
     "stat": {
      "value": "2 h",
@@ -895,7 +895,7 @@
     "layer": "Fine",
     "aggregate": "Granulometria da 0,02 a 0,06 mm",
     "aggregateValue": "da 0,02 a 0,06 mm",
-    "thickness": "da 0,1 a 0,5 mm",
+    "thickness": "da 0,1 a 0,3 mm",
     "format": "Secchio da 15 kg",
     "stat": {
      "value": "2 h",
@@ -919,7 +919,7 @@
     "layer": "Fin",
     "aggregate": "Tilslag 0,02 til 0,06 mm",
     "aggregateValue": "0,02 til 0,06 mm",
-    "thickness": "0,1 til 0,5 mm",
+    "thickness": "0,1 til 0,3 mm",
     "format": "Spann 15 kg",
     "stat": {
      "value": "2 t",
@@ -943,7 +943,7 @@
     "layer": "Drobna",
     "aggregate": "Kruszywo 0,02 do 0,06 mm",
     "aggregateValue": "0,02 do 0,06 mm",
-    "thickness": "od 0,1 do 0,5 mm",
+    "thickness": "od 0,1 do 0,3 mm",
     "format": "Wiadro 15 kg",
     "stat": {
      "value": "2 h",
@@ -1089,9 +1089,9 @@
     "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
     "formats": "Eimer 15 kg · Eimer 5 kg",
     "layer": "Fein",
-    "aggregate": "Körnung 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 bis 0,5 mm",
+    "aggregate": "Körnung 0,02 bis 0,06 mm",
+    "aggregateValue": "0,02 bis 0,06 mm",
+    "thickness": "0,1 bis 0,3 mm",
     "format": "Eimer 15 kg",
     "stat": {
      "value": "A1",
@@ -1100,7 +1100,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1113,9 +1113,9 @@
     "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
     "formats": "15 kg bucket · 5 kg bucket",
     "layer": "Fine",
-    "aggregate": "Aggregate 0.08 mm",
-    "aggregateValue": "0.08 mm",
-    "thickness": "0.1 to 0.5 mm",
+    "aggregate": "Aggregate 0.02 to 0.06 mm",
+    "aggregateValue": "0.02 to 0.06 mm",
+    "thickness": "0.1 to 0.3 mm",
     "format": "15 kg bucket",
     "stat": {
      "value": "A1",
@@ -1124,7 +1124,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1137,9 +1137,9 @@
     "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
     "formats": "Cubo de 15 kg · Cubo de 5 kg",
     "layer": "Fina",
-    "aggregate": "Árido 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 a 0,5 mm",
+    "aggregate": "Árido 0,02 a 0,06 mm",
+    "aggregateValue": "0,02 a 0,06 mm",
+    "thickness": "0,1 a 0,3 mm",
     "format": "Cubo de 15 kg",
     "stat": {
      "value": "A1",
@@ -1148,7 +1148,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1161,9 +1161,9 @@
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sanko 15 kg · Sanko 5 kg",
     "layer": "Hieno",
-    "aggregate": "Raekoko 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1–0,5 mm",
+    "aggregate": "Raekoko 0,02–0,06 mm",
+    "aggregateValue": "0,02–0,06 mm",
+    "thickness": "0,1–0,3 mm",
     "format": "Sanko 15 kg",
     "stat": {
      "value": "A1",
@@ -1172,7 +1172,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1185,9 +1185,9 @@
     "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
     "formats": "Seau de 15 kg · Seau de 5 kg",
     "layer": "Fine",
-    "aggregate": "Granulat 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 à 0,5 mm",
+    "aggregate": "Granulat 0,02 à 0,06 mm",
+    "aggregateValue": "0,02 à 0,06 mm",
+    "thickness": "0,1 à 0,3 mm",
     "format": "Seau de 15 kg",
     "stat": {
      "value": "A1",
@@ -1196,7 +1196,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1209,9 +1209,9 @@
     "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
     "formats": "Secchio da 15 kg · Secchio da 5 kg",
     "layer": "Fine",
-    "aggregate": "Granulometria 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "da 0,1 a 0,5 mm",
+    "aggregate": "Granulometria 0,02 a 0,06 mm",
+    "aggregateValue": "0,02 a 0,06 mm",
+    "thickness": "da 0,1 a 0,3 mm",
     "format": "Secchio da 15 kg",
     "stat": {
      "value": "A1",
@@ -1220,7 +1220,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1233,9 +1233,9 @@
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
     "formats": "Spann 15 kg · Spann 5 kg",
     "layer": "Fin",
-    "aggregate": "Tilslag 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 til 0,5 mm",
+    "aggregate": "Tilslag 0,02 til 0,06 mm",
+    "aggregateValue": "0,02 til 0,06 mm",
+    "thickness": "0,1 til 0,3 mm",
     "format": "Spann 15 kg",
     "stat": {
      "value": "A1",
@@ -1244,7 +1244,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1257,9 +1257,9 @@
     "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
     "formats": "Wiadro 15 kg · Wiadro 5 kg",
     "layer": "Drobna",
-    "aggregate": "Kruszywo 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "od 0,1 do 0,5 mm",
+    "aggregate": "Kruszywo 0,02 do 0,06 mm",
+    "aggregateValue": "0,02 do 0,06 mm",
+    "thickness": "od 0,1 do 0,3 mm",
     "format": "Wiadro 15 kg",
     "stat": {
      "value": "A1",
@@ -1268,7 +1268,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C45-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -1283,9 +1283,9 @@
     "subtitle": "ZWEIKOMPONENTEN-MIKROZEMENT",
     "formats": "Set 14+1 kg · Set 5 kg",
     "layer": "Fein",
-    "aggregate": "Körnung 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 bis 0,5 mm",
+    "aggregate": "Körnung 0,08 bis 0,125 mm",
+    "aggregateValue": "0,08 bis 0,125 mm",
+    "thickness": "0,1 bis 0,3 mm",
     "format": "Set 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1303,9 +1303,9 @@
     "subtitle": "TWO-COMPONENT MICROCEMENT",
     "formats": "14+1 kg kit · 5 kg kit",
     "layer": "Fine",
-    "aggregate": "Aggregate 0.08 mm",
-    "aggregateValue": "0.08 mm",
-    "thickness": "0.1 to 0.5 mm",
+    "aggregate": "Aggregate 0.08 to 0.125 mm",
+    "aggregateValue": "0.08 to 0.125 mm",
+    "thickness": "0.1 to 0.3 mm",
     "format": "14+1 kg kit",
     "stat": {
      "value": "A1",
@@ -1323,9 +1323,9 @@
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit de 14+1 kg · Kit de 5 kg",
     "layer": "Fina",
-    "aggregate": "Árido 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 a 0,5 mm",
+    "aggregate": "Árido 0,08 a 0,125 mm",
+    "aggregateValue": "0,08 a 0,125 mm",
+    "thickness": "0,1 a 0,3 mm",
     "format": "Kit de 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1343,9 +1343,9 @@
     "subtitle": "KAKSIKOMPONENTTINEN MIKROSEMENTTI",
     "formats": "Sarja 14+1 kg · Sarja 5 kg",
     "layer": "Hieno",
-    "aggregate": "Raekoko 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1–0,5 mm",
+    "aggregate": "Raekoko 0,08–0,125 mm",
+    "aggregateValue": "0,08–0,125 mm",
+    "thickness": "0,1–0,3 mm",
     "format": "Sarja 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1363,9 +1363,9 @@
     "subtitle": "MICROCIMENT BICOMPOSANT",
     "formats": "Kit de 14+1 kg · Kit de 5 kg",
     "layer": "Fine",
-    "aggregate": "Granulat 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 à 0,5 mm",
+    "aggregate": "Granulat 0,08 à 0,125 mm",
+    "aggregateValue": "0,08 à 0,125 mm",
+    "thickness": "0,1 à 0,3 mm",
     "format": "Kit de 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1383,9 +1383,9 @@
     "subtitle": "MICROCEMENTO BICOMPONENTE",
     "formats": "Kit da 14+1 kg · Kit da 5 kg",
     "layer": "Fine",
-    "aggregate": "Granulometria 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "da 0,1 a 0,5 mm",
+    "aggregate": "Granulometria 0,08 a 0,125 mm",
+    "aggregateValue": "0,08 a 0,125 mm",
+    "thickness": "da 0,1 a 0,3 mm",
     "format": "Kit da 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1403,9 +1403,9 @@
     "subtitle": "TOKOMPONENTS MIKROSEMENT",
     "formats": "Sett 14+1 kg · Sett 5 kg",
     "layer": "Fin",
-    "aggregate": "Tilslag 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "0,1 til 0,5 mm",
+    "aggregate": "Tilslag 0,08 til 0,125 mm",
+    "aggregateValue": "0,08 til 0,125 mm",
+    "thickness": "0,1 til 0,3 mm",
     "format": "Sett 14+1 kg",
     "stat": {
      "value": "A1",
@@ -1423,9 +1423,9 @@
     "subtitle": "MIKROCEMENT DWUSKŁADNIKOWY",
     "formats": "Zestaw 14+1 kg · Zestaw 5 kg",
     "layer": "Drobna",
-    "aggregate": "Kruszywo 0,08 mm",
-    "aggregateValue": "0,08 mm",
-    "thickness": "od 0,1 do 0,5 mm",
+    "aggregate": "Kruszywo 0,08 do 0,125 mm",
+    "aggregateValue": "0,08 do 0,125 mm",
+    "thickness": "od 0,1 do 0,3 mm",
     "format": "Zestaw 14+1 kg",
     "stat": {
      "value": "A1",
@@ -2106,7 +2106,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2130,7 +2130,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2154,7 +2154,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2178,7 +2178,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2202,7 +2202,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2226,7 +2226,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2250,7 +2250,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2274,7 +2274,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C50-F15-B2,0"
+      "value": "CT-C55-F15-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2422,7 +2422,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2446,7 +2446,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2470,7 +2470,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2494,7 +2494,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2518,7 +2518,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2542,7 +2542,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2566,7 +2566,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2590,7 +2590,7 @@
     "norms": [
      {
       "norm": "EN 13813",
-      "value": "CT-C40-F10-B2,0"
+      "value": "CT-C50-F10-B2,0"
      },
      {
       "norm": "EN 13501-1",
@@ -2607,7 +2607,7 @@
     "layer": "Mittel",
     "aggregate": "Körnung 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "0,5 bis 1 mm",
+    "thickness": "0,2 bis 0,5 mm",
     "format": "Set 20 kg",
     "stat": {
      "value": "A1",
@@ -2627,7 +2627,7 @@
     "layer": "Medium",
     "aggregate": "Aggregate 0.2 mm",
     "aggregateValue": "0.2 mm",
-    "thickness": "0.5 to 1 mm",
+    "thickness": "0.2 to 0.5 mm",
     "format": "20 kg kit",
     "stat": {
      "value": "A1",
@@ -2647,7 +2647,7 @@
     "layer": "Media",
     "aggregate": "Árido 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "0,5 a 1 mm",
+    "thickness": "0,2 a 0,5 mm",
     "format": "Kit de 20 kg",
     "stat": {
      "value": "A1",
@@ -2667,7 +2667,7 @@
     "layer": "Keskikarkea",
     "aggregate": "Raekoko 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "0,5–1 mm",
+    "thickness": "0,2–0,5 mm",
     "format": "Sarja 20 kg",
     "stat": {
      "value": "A1",
@@ -2687,7 +2687,7 @@
     "layer": "Moyenne",
     "aggregate": "Granulat 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "0,5 à 1 mm",
+    "thickness": "0,2 à 0,5 mm",
     "format": "Kit de 20 kg",
     "stat": {
      "value": "A1",
@@ -2707,7 +2707,7 @@
     "layer": "Media",
     "aggregate": "Granulometria 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "da 0,5 a 1 mm",
+    "thickness": "da 0,2 a 0,5 mm",
     "format": "Kit da 20 kg",
     "stat": {
      "value": "A1",
@@ -2727,7 +2727,7 @@
     "layer": "Middels",
     "aggregate": "Tilslag 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "0,5 til 1 mm",
+    "thickness": "0,2 til 0,5 mm",
     "format": "Sett 20 kg",
     "stat": {
      "value": "A1",
@@ -2747,7 +2747,7 @@
     "layer": "Średnia",
     "aggregate": "Kruszywo 0,2 mm",
     "aggregateValue": "0,2 mm",
-    "thickness": "od 0,5 do 1 mm",
+    "thickness": "od 0,2 do 0,5 mm",
     "format": "Zestaw 20 kg",
     "stat": {
      "value": "A1",
@@ -4430,7 +4430,7 @@
   },
   "zement-metallic": {
    "de": {
-    "subtitle": "VERSIEGELNDE METALLIC-LASUR AUF WASSERBASIS",
+    "subtitle": "GEBRAUCHSFERTIGE BESCHICHTUNG AUS REINEM METALL",
     "formats": "Dose 5 kg · Dose 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4438,14 +4438,14 @@
     "thickness": null,
     "format": "Dose 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² Produkt (je nach Untergrund)"
+     "value": "300 g/m²",
+     "label": "Ungefährer Verbrauch pro Schicht (je nach Untergrund)"
     },
     "norms": [],
     "pitch": "Metallic-Finish, der vor Wasser und Ölflecken schützt"
    },
    "en": {
-    "subtitle": "WATER-BASED METALLIC SEALING GLAZE",
+    "subtitle": "READY-TO-USE PURE METAL COATING",
     "formats": "5 kg tin · 2 kg tin",
     "layer": null,
     "aggregate": null,
@@ -4453,14 +4453,14 @@
     "thickness": null,
     "format": "5 kg tin",
     "stat": {
-     "value": "50",
-     "label": "ml/m² of product (depending on the substrate)"
+     "value": "300 g/m²",
+     "label": "Approximate consumption per coat (depending on substrate)"
     },
     "norms": [],
     "pitch": "Metallic finish that protects against water and oil stains"
    },
    "es": {
-    "subtitle": "VELADURA METÁLICA SELLANTE AL AGUA",
+    "subtitle": "REVESTIMIENTO DE METAL PURO LISTO AL USO",
     "formats": "Bote de 5 kg · Bote de 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4468,14 +4468,14 @@
     "thickness": null,
     "format": "Bote de 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² de producto (según soporte)"
+     "value": "300 g/m²",
+     "label": "Consumo aproximado por capa (según soporte)"
     },
     "norms": [],
     "pitch": "Acabado metálico que protege del agua y de las manchas de aceite"
    },
    "fi": {
-    "subtitle": "VESIPOHJAINEN METALLIHOHTOINEN TIIVISTÄVÄ LASUURI",
+    "subtitle": "KÄYTTÖVALMIS PUHDAS METALLIPINNOITE",
     "formats": "Purkki 5 kg · Purkki 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4483,14 +4483,14 @@
     "thickness": null,
     "format": "Purkki 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² tuotetta (alustasta riippuen)"
+     "value": "300 g/m²",
+     "label": "Arvioitu kulutus kerrosta kohti (alustasta riippuen)"
     },
     "norms": [],
     "pitch": "Metallipinta, joka suojaa vedeltä ja öljytahroilta"
    },
    "fr": {
-    "subtitle": "LASURE MÉTALLIQUE HYDROFUGE À L'EAU",
+    "subtitle": "REVÊTEMENT EN MÉTAL PUR PRÊT À L'EMPLOI",
     "formats": "Pot de 5 kg · Pot de 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4498,14 +4498,14 @@
     "thickness": null,
     "format": "Pot de 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² de produit (selon le support)"
+     "value": "300 g/m²",
+     "label": "Consommation approximative par couche (selon le support)"
     },
     "norms": [],
     "pitch": "Finition métallique qui protège de l’eau et des taches d’huile"
    },
    "it": {
-    "subtitle": "VELATURA METALLICA SIGILLANTE ALL'ACQUA",
+    "subtitle": "RIVESTIMENTO IN METALLO PURO PRONTO ALL'USO",
     "formats": "Barattolo da 5 kg · Barattolo da 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4513,14 +4513,14 @@
     "thickness": null,
     "format": "Barattolo da 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² di prodotto (a seconda del supporto)"
+     "value": "300 g/m²",
+     "label": "Consumo approssimativo per mano (a seconda del supporto)"
     },
     "norms": [],
     "pitch": "Finitura metallica che protegge da acqua e macchie d’olio"
    },
    "no": {
-    "subtitle": "FORSEGLENDE METALLISK LASUR PÅ VANNBASIS",
+    "subtitle": "BRUKSFERDIG BELEGG AV RENT METALL",
     "formats": "Boks 5 kg · Boks 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4528,14 +4528,14 @@
     "thickness": null,
     "format": "Boks 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² produkt (avhengig av underlag)"
+     "value": "300 g/m²",
+     "label": "Omtrentlig forbruk per strøk (avhengig av underlag)"
     },
     "norms": [],
     "pitch": "Metallisk finish som beskytter mot vann og oljeflekker"
    },
    "pl": {
-    "subtitle": "METALICZNA LAZURA USZCZELNIAJĄCA NA BAZIE WODY",
+    "subtitle": "GOTOWA DO UŻYCIA POWŁOKA Z CZYSTEGO METALU",
     "formats": "Puszka 5 kg · Puszka 2 kg",
     "layer": null,
     "aggregate": null,
@@ -4543,11 +4543,133 @@
     "thickness": null,
     "format": "Puszka 5 kg",
     "stat": {
-     "value": "50",
-     "label": "ml/m² produktu (w zależności od podłoża)"
+     "value": "300 g/m²",
+     "label": "Przybliżone zużycie na warstwę (w zależności od podłoża)"
     },
     "norms": [],
     "pitch": "Metaliczne wykończenie chroniące przed wodą i plamami oleju"
+   }
+  },
+  "zement-prime-2k": {
+   "de": {
+    "subtitle": "WASSERBASIERTE ZWEIKOMPONENTEN-EPOXIDBESCHICHTUNG, SELBSTNIVELLIEREND",
+    "formats": "Set 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Set 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Mischung A : B nach Gewicht"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "en": {
+    "subtitle": "TWO-COMPONENT WATER-BASED EPOXY COATING, SELF-LEVELLING",
+    "formats": "5 kg kit",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "5 kg kit",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Mix ratio A : B by weight"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "es": {
+    "subtitle": "RECUBRIMIENTO EPOXI BICOMPONENTE AL AGUA, AUTONIVELANTE",
+    "formats": "Kit de 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Mezcla A : B en peso"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fi": {
+    "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN EPOKSIPINNOITE, ITSETASOITTUVA",
+    "formats": "Sarja 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sarja 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Seos A : B painon mukaan"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fr": {
+    "subtitle": "REVÊTEMENT ÉPOXY BICOMPOSANT À L'EAU, AUTOLISSANT",
+    "formats": "Kit de 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Mélange A : B en poids"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "it": {
+    "subtitle": "RIVESTIMENTO EPOSSIDICO BICOMPONENTE ALL'ACQUA, AUTOLIVELLANTE",
+    "formats": "Kit da 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit da 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Miscela A : B in peso"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "no": {
+    "subtitle": "TOKOMPONENT EPOKSYBELEGG PÅ VANNBASIS, SELVUTJEVNENDE",
+    "formats": "Sett 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sett 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Blanding A : B etter vekt"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "pl": {
+    "subtitle": "DWUSKŁADNIKOWA EPOKSYDOWA POWŁOKA WODNA, SAMOPOZIOMUJĄCA",
+    "formats": "Zestaw 5 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Zestaw 5 kg",
+    "stat": {
+     "value": "100 : 12",
+     "label": "Mieszanka A : B wagowo"
+    },
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-prime-grip": {
@@ -4670,6 +4792,128 @@
     },
     "norms": [],
     "pitch": "Nadaje zaprawom i uszczelniaczom elastyczność i przyczepność"
+   }
+  },
+  "zement-prime-pu-2k": {
+   "de": {
+    "subtitle": "WASSERBASIERTE 2K-GRUNDIERUNG FÜR PORÖSE UNTERGRÜNDE",
+    "formats": "Set 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Set 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Mischung A+B : Wasser"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "en": {
+    "subtitle": "TWO-COMPONENT WATER-BASED PRIMER FOR POROUS SUBSTRATES",
+    "formats": "3+1 kg kit",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "3+1 kg kit",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Mix A+B : water"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "es": {
+    "subtitle": "IMPRIMACIÓN BICOMPONENTE AL AGUA PARA SOPORTES POROSOS",
+    "formats": "Kit de 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Mezcla A+B : agua"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fi": {
+    "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN POHJUSTE HUOKOISILLE ALUSTOILLE",
+    "formats": "Sarja 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sarja 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Seos A+B : vesi"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "fr": {
+    "subtitle": "PRIMAIRE BICOMPOSANT À L'EAU POUR SUPPORTS POREUX",
+    "formats": "Kit de 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit de 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Mélange A+B : eau"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "it": {
+    "subtitle": "PRIMER BICOMPONENTE ALL'ACQUA PER SUPPORTI POROSI",
+    "formats": "Kit da 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Kit da 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Miscela A+B : acqua"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "no": {
+    "subtitle": "VANNBASERT TOKOMPONENTS GRUNNING FOR PORØSE UNDERLAG",
+    "formats": "Sett 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Sett 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Blanding A+B : vann"
+    },
+    "norms": [],
+    "pitch": null
+   },
+   "pl": {
+    "subtitle": "WODNY GRUNT DWUSKŁADNIKOWY DO PODŁOŻY POROWATYCH",
+    "formats": "Zestaw 3+1 kg",
+    "layer": null,
+    "aggregate": null,
+    "aggregateValue": null,
+    "thickness": null,
+    "format": "Zestaw 3+1 kg",
+    "stat": {
+     "value": "1 : 2",
+     "label": "Mieszanina A+B : woda"
+    },
+    "norms": [],
+    "pitch": null
    }
   },
   "zement-prime-tack": {
@@ -5648,202 +5892,6 @@
     "pitch": "Epoksydowa paroizolacja do stale wilgotnych podłoży"
    }
   },
-  "zement-prime-2k": {
-   "es": {
-    "subtitle": null,
-    "formats": "Kit de 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "en": {
-    "subtitle": null,
-    "formats": "5 kg kit",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "5 kg kit",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "de": {
-    "subtitle": null,
-    "formats": "Set 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Set 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fr": {
-    "subtitle": null,
-    "formats": "Kit de 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "it": {
-    "subtitle": null,
-    "formats": "Kit da 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit da 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "pl": {
-    "subtitle": null,
-    "formats": "Zestaw 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Zestaw 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "no": {
-    "subtitle": null,
-    "formats": "Sett 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sett 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fi": {
-    "subtitle": null,
-    "formats": "Sarja 5 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sarja 5 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   }
-  },
-  "zement-prime-pu-2k": {
-   "es": {
-    "subtitle": null,
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "en": {
-    "subtitle": null,
-    "formats": "3+1 kg kit",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "3+1 kg kit",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "de": {
-    "subtitle": null,
-    "formats": "Set 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Set 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fr": {
-    "subtitle": null,
-    "formats": "Kit de 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit de 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "it": {
-    "subtitle": null,
-    "formats": "Kit da 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Kit da 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "pl": {
-    "subtitle": null,
-    "formats": "Zestaw 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Zestaw 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "no": {
-    "subtitle": null,
-    "formats": "Sett 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sett 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   },
-   "fi": {
-    "subtitle": null,
-    "formats": "Sarja 3+1 kg",
-    "layer": null,
-    "aggregate": null,
-    "aggregateValue": null,
-    "thickness": null,
-    "format": "Sarja 3+1 kg",
-    "stat": null,
-    "norms": [],
-    "pitch": null
-   }
-  },
   "metallic-direkt": {
    "es": {
     "subtitle": null,
@@ -5968,14 +6016,14 @@
   },
   "mittel-0-2-aqua-mix": {
    "mode": "coats",
-   "rate": 0.5,
+   "rate": 0.6,
    "rateUnit": "kg",
    "coats": 2,
    "pack": {
     "size": 20,
     "unit": "kg"
    },
-   "source": "Mittel: 0,3 a 0,5 kg por capa y m² (según soporte) · Cubo de 20 kg",
+   "source": "Mittel: 0,6 kg por capa y m² (según soporte) · Cubo de 20 kg",
    "packs": [
     {
      "size": 20,
@@ -6021,14 +6069,14 @@
   },
   "mittel-direkt-1k": {
    "mode": "coats",
-   "rate": 0.5,
+   "rate": 0.6,
    "rateUnit": "kg",
    "coats": 2,
    "pack": {
     "size": 20,
     "unit": "kg"
    },
-   "source": "Aplicar 2 capas · Consumo aproximado: 0,5 kg por capa y m² · Cubo de 20 kg",
+   "source": "Aplicar 2 capas · Consumo aproximado: 0,6 kg por capa y m² · Cubo de 20 kg",
    "packs": [
     {
      "size": 20,
@@ -6062,24 +6110,26 @@
    ]
   },
   "basis-direkt-2k": {
-   "mode": "area",
-   "rate": 1.5,
+   "mode": "coats",
+   "rate": 0.9,
    "rateUnit": "kg",
+   "coats": 2,
    "pack": {
     "size": 20,
     "unit": "kg"
    },
-   "source": "Consumo aproximado: 1 a 1,5 kg/m² (1 o 2 capas) · Cubo de 19 kg + botella de 1 kg"
+   "source": "1 o 2 capas · Consumo aproximado: 0,9 kg por capa y m² · Cubo de 19 kg + botella de 1 kg"
   },
   "mittel-direkt-2k": {
-   "mode": "area",
-   "rate": 0.7,
+   "mode": "coats",
+   "rate": 0.6,
    "rateUnit": "kg",
+   "coats": 2,
    "pack": {
     "size": 20,
     "unit": "kg"
    },
-   "source": "Consumo aproximado: 700 g/m² · Cubo de 19 kg + botella de 1 kg",
+   "source": "1 o 2 capas · Consumo aproximado: 0,6 kg por capa y m² · Cubo de 19 kg + botella de 1 kg",
    "packs": [
     {
      "size": 20,
@@ -6092,14 +6142,15 @@
    ]
   },
   "fein-direkt-2k": {
-   "mode": "area",
-   "rate": 0.5,
+   "mode": "coats",
+   "rate": 0.3,
    "rateUnit": "kg",
+   "coats": 2,
    "pack": {
     "size": 15,
     "unit": "kg"
    },
-   "source": "Consumo aproximado: 400 a 500 g/m² · Cubo de 14 kg + botella de 1 kg",
+   "source": "1 o 2 capas · Consumo aproximado: 0,3 kg por capa y m² · Cubo de 14 kg + botella de 1 kg",
    "packs": [
     {
      "size": 15,
@@ -6242,11 +6293,24 @@
   },
   "zement-metallic": {
    "mode": "coats",
-   "rate": 0.05,
-   "rateUnit": "L",
-   "coats": 1,
-   "pack": null,
-   "source": "Rendimiento: 50 ml/m² de producto (según soporte) · Envases de 5 L"
+   "rate": 0.3,
+   "rateUnit": "kg",
+   "coats": 2,
+   "pack": {
+    "size": 5,
+    "unit": "kg"
+   },
+   "source": "Consumo: 300 g/m² por capa, según soporte · 2 capas · Botes de 5 kg y de 2 kg",
+   "packs": [
+    {
+     "size": 5,
+     "unit": "kg"
+    },
+    {
+     "size": 2,
+     "unit": "kg"
+    }
+   ]
   },
   "metallic-lasur": {
    "mode": "coats",

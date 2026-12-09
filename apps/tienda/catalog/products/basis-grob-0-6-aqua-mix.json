@@ -18,7 +18,7 @@
           "label": "Offene Zeit"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
@@ -74,7 +74,7 @@
               "type": "list",
               "items": [
                 "Gute Fließfähigkeit und Verarbeitbarkeit.",
-                "Mindestschichtdicke pro Lage: 0,5 bis 1 mm.",
+                "Mindestschichtdicke pro Lage: 0,6 bis 1 mm.",
                 "Leicht zu reinigen mit feuchtem Tuch und neutralem Reinigungsmittel.",
                 "Verleiht dem Untergrund hohe Härte und Beständigkeit."
               ]
@@ -193,11 +193,11 @@
                     },
                     {
                       "key": "Schüttdichte, Pulver",
-                      "value": "1.300 kg/m³"
+                      "value": "1.500 kg/m³"
                     },
                     {
                       "key": "Rohdichte, ausgehärtet",
-                      "value": "1.800 kg/m³ (System)"
+                      "value": "2.100 kg/m³ (System)"
                     },
                     {
                       "key": "Verarbeitungszeit der Mischung",
@@ -218,11 +218,11 @@
                   "rows": [
                     {
                       "key": "Druckfestigkeit nach 28 Tagen",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Haftung auf Beton",
@@ -230,11 +230,11 @@
                     },
                     {
                       "key": "Maximale Auftragsdicke pro Lage",
-                      "value": "0,5 bis 1 mm"
+                      "value": "0,6 bis 1 mm"
                     },
                     {
                       "key": "Klassifizierung (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Brandverhalten (EN 13501-1)",
@@ -250,7 +250,7 @@
                     },
                     {
                       "key": "Anmachwasser",
-                      "value": "Bis eine homogene Paste entsteht ± 25 %"
+                      "value": "Bis eine homogene Paste entsteht ± 22 %"
                     }
                   ]
                 }
@@ -302,7 +302,7 @@
           "label": "Open time"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² compressive strength, 28 days"
         },
         {
@@ -358,7 +358,7 @@
               "type": "list",
               "items": [
                 "Good fluidity and workability.",
-                "Minimum thickness per coat of 0.5 to 1 mm.",
+                "Minimum thickness per coat of 0.6 to 1 mm.",
                 "Easy to clean with a damp cloth and neutral detergent.",
                 "Provides great hardness and resistance to the substrate."
               ]
@@ -477,11 +477,11 @@
                     },
                     {
                       "key": "Bulk density, powder",
-                      "value": "1,300 kg/m³"
+                      "value": "1,500 kg/m³"
                     },
                     {
                       "key": "Bulk density, hardened",
-                      "value": "1,800 kg/m³ (system)"
+                      "value": "2,100 kg/m³ (system)"
                     },
                     {
                       "key": "Mix life",
@@ -502,11 +502,11 @@
                   "rows": [
                     {
                       "key": "Compressive strength at 28 days",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Flexural strength at 28 days",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Adhesion to concrete",
@@ -514,11 +514,11 @@
                     },
                     {
                       "key": "Maximum application thickness per coat",
-                      "value": "0.5 to 1 mm"
+                      "value": "0.6 to 1 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Reaction to fire (EN 13501-1)",
@@ -534,7 +534,7 @@
                     },
                     {
                       "key": "Liquid mix",
-                      "value": "Until a homogeneous paste is obtained ± 25 %"
+                      "value": "Until a homogeneous paste is obtained ± 22 %"
                     }
                   ]
                 }
@@ -586,7 +586,7 @@
           "label": "Tiempo abierto"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² a compresión, 28 días"
         },
         {
@@ -642,7 +642,7 @@
               "type": "list",
               "items": [
                 "Buena fluidez y trabajabilidad.",
-                "Espesor mínimo por capa de 0,5 a 1 mm.",
+                "Espesor mínimo por capa de 0,6 a 1 mm.",
                 "Fácil de limpiar con un paño húmedo y detergente neutro.",
                 "Aporta gran dureza y resistencia al soporte."
               ]
@@ -761,11 +761,11 @@
                     },
                     {
                       "key": "Densidad aparente en polvo",
-                      "value": "1.300 kg/m³"
+                      "value": "1.500 kg/m³"
                     },
                     {
                       "key": "Densidad aparente endurecido",
-                      "value": "1.800 kg/m³ (sistema)"
+                      "value": "2.100 kg/m³ (sistema)"
                     },
                     {
                       "key": "Vida de la mezcla",
@@ -786,11 +786,11 @@
                   "rows": [
                     {
                       "key": "Compresión a 28 días",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Flexión a 28 días",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Adherencia al hormigón",
@@ -798,11 +798,11 @@
                     },
                     {
                       "key": "Espesor máximo de aplicación por capa",
-                      "value": "0,5 a 1 mm"
+                      "value": "0,6 a 1 mm"
                     },
                     {
                       "key": "Clasificación (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Reacción al fuego (EN 13501-1)",
@@ -818,7 +818,7 @@
                     },
                     {
                       "key": "Mezcla líquida",
-                      "value": "Hasta conseguir una pasta homogénea ± 25 %"
+                      "value": "Hasta conseguir una pasta homogénea ± 22 %"
                     }
                   ]
                 }
@@ -870,7 +870,7 @@
           "label": "Avoin aika"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
@@ -926,7 +926,7 @@
               "type": "list",
               "items": [
                 "Hyvä juoksevuus ja työstettävyys.",
-                "Pienin kerrospaksuus 0,5–1 mm.",
+                "Pienin kerrospaksuus 0,6–1 mm.",
                 "Helppo puhdistaa kostealla liinalla ja neutraalilla pesuaineella.",
                 "Antaa alustalle erinomaisen kovuuden ja lujuuden."
               ]
@@ -1045,11 +1045,11 @@
                     },
                     {
                       "key": "Irtotiheys jauheena",
-                      "value": "1 300 kg/m³"
+                      "value": "1 500 kg/m³"
                     },
                     {
                       "key": "Irtotiheys kovettuneena",
-                      "value": "1 800 kg/m³ (järjestelmä)"
+                      "value": "2 100 kg/m³ (järjestelmä)"
                     },
                     {
                       "key": "Seoksen käyttöaika",
@@ -1070,11 +1070,11 @@
                   "rows": [
                     {
                       "key": "Puristuslujuus 28 vrk",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Tartunta betoniin",
@@ -1082,11 +1082,11 @@
                     },
                     {
                       "key": "Suurin levityspaksuus kerrosta kohti",
-                      "value": "0,5–1 mm"
+                      "value": "0,6–1 mm"
                     },
                     {
                       "key": "Luokitus (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Palonkestävyys (EN 13501-1)",
@@ -1102,7 +1102,7 @@
                     },
                     {
                       "key": "Nestemäärä seoksessa",
-                      "value": "Kunnes massa on tasaista ± 25 %"
+                      "value": "Kunnes massa on tasaista ± 22 %"
                     }
                   ]
                 }
@@ -1154,7 +1154,7 @@
           "label": "Temps ouvert"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² en compression, 28 jours"
         },
         {
@@ -1210,7 +1210,7 @@
               "type": "list",
               "items": [
                 "Bonne fluidité et maniabilité.",
-                "Épaisseur minimale par couche de 0,5 à 1 mm.",
+                "Épaisseur minimale par couche de 0,6 à 1 mm.",
                 "Facile à nettoyer avec un chiffon humide et un détergent neutre.",
                 "Apporte une grande dureté et une grande résistance au support."
               ]
@@ -1329,11 +1329,11 @@
                     },
                     {
                       "key": "Masse volumique apparente en poudre",
-                      "value": "1 300 kg/m³"
+                      "value": "1 500 kg/m³"
                     },
                     {
                       "key": "Masse volumique apparente durci",
-                      "value": "1 800 kg/m³ (système)"
+                      "value": "2 100 kg/m³ (système)"
                     },
                     {
                       "key": "Durée de vie du mélange",
@@ -1354,11 +1354,11 @@
                   "rows": [
                     {
                       "key": "Compression à 28 jours",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Flexion à 28 jours",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Adhérence au béton",
@@ -1366,11 +1366,11 @@
                     },
                     {
                       "key": "Épaisseur maximale d'application par couche",
-                      "value": "0,5 à 1 mm"
+                      "value": "0,6 à 1 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Réaction au feu (EN 13501-1)",
@@ -1386,7 +1386,7 @@
                     },
                     {
                       "key": "Eau de gâchage",
-                      "value": "Jusqu'à obtention d'une pâte homogène ± 25 %"
+                      "value": "Jusqu'à obtention d'une pâte homogène ± 22 %"
                     }
                   ]
                 }
@@ -1438,7 +1438,7 @@
           "label": "Tempo aperto"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
@@ -1494,7 +1494,7 @@
               "type": "list",
               "items": [
                 "Buona fluidità e lavorabilità.",
-                "Spessore minimo per mano da 0,5 a 1 mm.",
+                "Spessore minimo per mano da 0,6 a 1 mm.",
                 "Facile da pulire con un panno umido e detergente neutro.",
                 "Conferisce al supporto elevata durezza e resistenza."
               ]
@@ -1613,11 +1613,11 @@
                     },
                     {
                       "key": "Massa volumica apparente in polvere",
-                      "value": "1.300 kg/m³"
+                      "value": "1.500 kg/m³"
                     },
                     {
                       "key": "Massa volumica apparente indurito",
-                      "value": "1.800 kg/m³ (sistema)"
+                      "value": "2.100 kg/m³ (sistema)"
                     },
                     {
                       "key": "Vita utile dell'impasto",
@@ -1638,11 +1638,11 @@
                   "rows": [
                     {
                       "key": "Compressione a 28 giorni",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Flessione a 28 giorni",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Aderenza al calcestruzzo",
@@ -1650,11 +1650,11 @@
                     },
                     {
                       "key": "Spessore massimo di applicazione per mano",
-                      "value": "da 0,5 a 1 mm"
+                      "value": "da 0,6 a 1 mm"
                     },
                     {
                       "key": "Classificazione (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Reazione al fuoco (EN 13501-1)",
@@ -1670,7 +1670,7 @@
                     },
                     {
                       "key": "Acqua d'impasto",
-                      "value": "Fino a ottenere un impasto omogeneo ± 25 %"
+                      "value": "Fino a ottenere un impasto omogeneo ± 22 %"
                     }
                   ]
                 }
@@ -1722,7 +1722,7 @@
           "label": "Åpen tid"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² trykkfasthet, 28 dager"
         },
         {
@@ -1778,7 +1778,7 @@
               "type": "list",
               "items": [
                 "God flyt og bearbeidbarhet.",
-                "Minimumstykkelse per lag på 0,5 til 1 mm.",
+                "Minimumstykkelse per lag på 0,6 til 1 mm.",
                 "Enkel rengjøring med fuktig klut og nøytralt vaskemiddel.",
                 "Gir underlaget stor hardhet og motstandsdyktighet."
               ]
@@ -1897,11 +1897,11 @@
                     },
                     {
                       "key": "Tilsynelatende densitet, pulver",
-                      "value": "1 300 kg/m³"
+                      "value": "1 500 kg/m³"
                     },
                     {
                       "key": "Tilsynelatende densitet, herdet",
-                      "value": "1 800 kg/m³ (system)"
+                      "value": "2 100 kg/m³ (system)"
                     },
                     {
                       "key": "Brukstid for blandingen",
@@ -1922,11 +1922,11 @@
                   "rows": [
                     {
                       "key": "Trykkfasthet 28 dager",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Heft til betong",
@@ -1934,11 +1934,11 @@
                     },
                     {
                       "key": "Maksimal påføringstykkelse per lag",
-                      "value": "0,5 til 1 mm"
+                      "value": "0,6 til 1 mm"
                     },
                     {
                       "key": "Klassifisering (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Brannreaksjon (EN 13501-1)",
@@ -1954,7 +1954,7 @@
                     },
                     {
                       "key": "Blandevæske",
-                      "value": "Til man får en ensartet masse ± 25 %"
+                      "value": "Til man får en ensartet masse ± 22 %"
                     }
                   ]
                 }
@@ -2006,7 +2006,7 @@
           "label": "Czas otwarty"
         },
         {
-          "value": "> 55",
+          "value": "> 70",
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
@@ -2062,7 +2062,7 @@
               "type": "list",
               "items": [
                 "Dobra płynność i urabialność.",
-                "Minimalna grubość warstwy od 0,5 do 1 mm.",
+                "Minimalna grubość warstwy od 0,6 do 1 mm.",
                 "Łatwy w czyszczeniu wilgotną szmatką i neutralnym detergentem.",
                 "Nadaje podłożu dużą twardość i odporność."
               ]
@@ -2181,11 +2181,11 @@
                     },
                     {
                       "key": "Gęstość nasypowa proszku",
-                      "value": "1 300 kg/m³"
+                      "value": "1 500 kg/m³"
                     },
                     {
                       "key": "Gęstość nasypowa po stwardnieniu",
-                      "value": "1 800 kg/m³ (system)"
+                      "value": "2 100 kg/m³ (system)"
                     },
                     {
                       "key": "Czas użyteczności mieszanki",
@@ -2206,11 +2206,11 @@
                   "rows": [
                     {
                       "key": "Wytrzymałość na ściskanie po 28 dniach",
-                      "value": "> 55 N/mm²"
+                      "value": "> 70 N/mm²"
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
-                      "value": "> 15 N/mm²"
+                      "value": "> 13 N/mm²"
                     },
                     {
                       "key": "Przyczepność do betonu",
@@ -2218,11 +2218,11 @@
                     },
                     {
                       "key": "Maksymalna grubość nakładania na warstwę",
-                      "value": "od 0,5 do 1 mm"
+                      "value": "od 0,6 do 1 mm"
                     },
                     {
                       "key": "Klasyfikacja (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C70-F10-B2,0"
                     },
                     {
                       "key": "Reakcja na ogień (EN 13501-1)",
@@ -2238,7 +2238,7 @@
                     },
                     {
                       "key": "Woda zarobowa",
-                      "value": "Do uzyskania jednorodnej pasty ± 25 %"
+                      "value": "Do uzyskania jednorodnej pasty ± 22 %"
                     }
                   ]
                 }

@@ -14,11 +14,11 @@
           "label": "Brandverhalten (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² Haftung auf Beton"
         },
         {
@@ -78,7 +78,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Ungefährer Verbrauch: 700 g/m²."
+              "text": "Ungefährer Verbrauch: 0,6 kg pro Lage und m² (je nach Untergrund)."
             }
           ]
         },
@@ -104,7 +104,7 @@
               "type": "list",
               "items": [
                 "Gute Fließfähigkeit und Verarbeitbarkeit.",
-                "Mindestschichtdicke pro Lage: 0,5 bis 1 mm.",
+                "Mindestschichtdicke pro Lage: 0,2 bis 0,5 mm.",
                 "Leicht zu reinigen mit feuchtem Tuch und neutralem Reinigungsmittel.",
                 "Verleiht dem Untergrund hohe Härte und Beständigkeit."
               ]
@@ -144,7 +144,7 @@
                     },
                     {
                       "key": "Rohdichte",
-                      "value": "1.500 kg/m³"
+                      "value": "1.550 kg/m³"
                     },
                     {
                       "key": "Verarbeitungszeit der Mischung",
@@ -161,19 +161,19 @@
                   "rows": [
                     {
                       "key": "Druckfestigkeit nach 28 Tagen",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Haftung auf Beton",
-                      "value": "28 Tage: > 5 N/mm²"
+                      "value": "28 Tage: > 5,0 N/mm²"
                     },
                     {
                       "key": "Maximale Auftragsdicke pro Lage",
-                      "value": "0,5 bis 1 mm"
+                      "value": "0,2 bis 0,5 mm"
                     },
                     {
                       "key": "Brandverhalten (EN 13501-1)",
@@ -248,11 +248,11 @@
           "label": "Reaction to fire (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² compressive strength, 28 days"
         },
         {
-          "value": "> 5",
+          "value": "> 5.0",
           "label": "N/mm² adhesion to concrete"
         },
         {
@@ -312,7 +312,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Approximate consumption: 700 g/m²."
+              "text": "Approximate consumption: 0.6 kg per coat and m² (depending on the substrate)."
             }
           ]
         },
@@ -338,7 +338,7 @@
               "type": "list",
               "items": [
                 "Good fluidity and workability.",
-                "Minimum thickness per coat of 0.5 to 1 mm.",
+                "Minimum thickness per coat of 0.2 to 0.5 mm.",
                 "Easy to clean with a damp cloth and neutral detergent.",
                 "Provides great hardness and resistance to the substrate."
               ]
@@ -378,7 +378,7 @@
                     },
                     {
                       "key": "Bulk density",
-                      "value": "1,500 kg/m³"
+                      "value": "1,550 kg/m³"
                     },
                     {
                       "key": "Mix life",
@@ -395,19 +395,19 @@
                   "rows": [
                     {
                       "key": "Compressive strength at 28 days",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Flexural strength at 28 days",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Adhesion to concrete",
-                      "value": "28 days: > 5 N/mm²"
+                      "value": "28 days: > 5.0 N/mm²"
                     },
                     {
                       "key": "Maximum application thickness per coat",
-                      "value": "0.5 to 1 mm"
+                      "value": "0.2 to 0.5 mm"
                     },
                     {
                       "key": "Reaction to fire (EN 13501-1)",
@@ -482,11 +482,11 @@
           "label": "Reacción al fuego (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² a compresión, 28 días"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² de adherencia al hormigón"
         },
         {
@@ -546,7 +546,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Consumo aproximado: 700 g/m²."
+              "text": "Consumo aproximado: 0,6 kg por capa y m² (según soporte)."
             }
           ]
         },
@@ -572,7 +572,7 @@
               "type": "list",
               "items": [
                 "Buena fluidez y trabajabilidad.",
-                "Espesor mínimo por capa de 0,5 a 1 mm.",
+                "Espesor mínimo por capa de 0,2 a 0,5 mm.",
                 "Fácil de limpiar con un paño húmedo y detergente neutro.",
                 "Aporta gran dureza y resistencia al soporte."
               ]
@@ -612,7 +612,7 @@
                     },
                     {
                       "key": "Densidad aparente",
-                      "value": "1.500 kg/m³"
+                      "value": "1.550 kg/m³"
                     },
                     {
                       "key": "Vida de la mezcla",
@@ -629,19 +629,19 @@
                   "rows": [
                     {
                       "key": "Compresión a 28 días",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Flexión a 28 días",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Adherencia al hormigón",
-                      "value": "28 días: > 5 N/mm²"
+                      "value": "28 días: > 5,0 N/mm²"
                     },
                     {
                       "key": "Espesor máximo por capa",
-                      "value": "0,5 a 1 mm"
+                      "value": "0,2 a 0,5 mm"
                     },
                     {
                       "key": "Reacción al fuego (EN 13501-1)",
@@ -716,11 +716,11 @@
           "label": "Palonkestävyys (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² tartunta betoniin"
         },
         {
@@ -780,7 +780,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Arvioitu kulutus: 700 g/m²."
+              "text": "Arvioitu kulutus: 0,6 kg kerrosta ja m² kohti (alustasta riippuen)."
             }
           ]
         },
@@ -806,7 +806,7 @@
               "type": "list",
               "items": [
                 "Hyvä juoksevuus ja työstettävyys.",
-                "Pienin kerrospaksuus 0,5–1 mm.",
+                "Pienin kerrospaksuus 0,2–0,5 mm.",
                 "Helppo puhdistaa kostealla liinalla ja neutraalilla pesuaineella.",
                 "Antaa alustalle erinomaisen kovuuden ja lujuuden."
               ]
@@ -846,7 +846,7 @@
                     },
                     {
                       "key": "Irtotiheys",
-                      "value": "1 500 kg/m³"
+                      "value": "1 550 kg/m³"
                     },
                     {
                       "key": "Seoksen käyttöaika",
@@ -863,19 +863,19 @@
                   "rows": [
                     {
                       "key": "Puristuslujuus 28 vrk",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Tartunta betoniin",
-                      "value": "28 vrk: > 5 N/mm²"
+                      "value": "28 vrk: > 5,0 N/mm²"
                     },
                     {
                       "key": "Suurin levityspaksuus kerrosta kohti",
-                      "value": "0,5–1 mm"
+                      "value": "0,2–0,5 mm"
                     },
                     {
                       "key": "Palonkestävyys (EN 13501-1)",
@@ -950,11 +950,11 @@
           "label": "Réaction au feu (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² en compression, 28 jours"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² d'adhérence au béton"
         },
         {
@@ -1014,7 +1014,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Consommation approximative : 700 g/m²."
+              "text": "Consommation approximative : 0,6 kg par couche et par m² (selon le support)."
             }
           ]
         },
@@ -1040,7 +1040,7 @@
               "type": "list",
               "items": [
                 "Bonne fluidité et maniabilité.",
-                "Épaisseur minimale par couche de 0,5 à 1 mm.",
+                "Épaisseur minimale par couche de 0,2 à 0,5 mm.",
                 "Facile à nettoyer avec un chiffon humide et un détergent neutre.",
                 "Apporte une grande dureté et une grande résistance au support."
               ]
@@ -1080,7 +1080,7 @@
                     },
                     {
                       "key": "Masse volumique apparente",
-                      "value": "1 500 kg/m³"
+                      "value": "1 550 kg/m³"
                     },
                     {
                       "key": "Durée de vie du mélange",
@@ -1097,19 +1097,19 @@
                   "rows": [
                     {
                       "key": "Compression à 28 jours",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Flexion à 28 jours",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Adhérence au béton",
-                      "value": "28 jours : > 5 N/mm²"
+                      "value": "28 jours : > 5,0 N/mm²"
                     },
                     {
                       "key": "Épaisseur maximale d'application par couche",
-                      "value": "0,5 à 1 mm"
+                      "value": "0,2 à 0,5 mm"
                     },
                     {
                       "key": "Réaction au feu (EN 13501-1)",
@@ -1184,11 +1184,11 @@
           "label": "Reazione al fuoco (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² di aderenza al calcestruzzo"
         },
         {
@@ -1248,7 +1248,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Consumo approssimativo: 700 g/m²."
+              "text": "Consumo approssimativo: 0,6 kg per mano e per m² (a seconda del supporto)."
             }
           ]
         },
@@ -1274,7 +1274,7 @@
               "type": "list",
               "items": [
                 "Buona fluidità e lavorabilità.",
-                "Spessore minimo per mano da 0,5 a 1 mm.",
+                "Spessore minimo per mano da 0,2 a 0,5 mm.",
                 "Facile da pulire con un panno umido e detergente neutro.",
                 "Conferisce al supporto elevata durezza e resistenza."
               ]
@@ -1314,7 +1314,7 @@
                     },
                     {
                       "key": "Massa volumica apparente",
-                      "value": "1.500 kg/m³"
+                      "value": "1.550 kg/m³"
                     },
                     {
                       "key": "Vita utile dell'impasto",
@@ -1331,19 +1331,19 @@
                   "rows": [
                     {
                       "key": "Compressione a 28 giorni",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Flessione a 28 giorni",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Aderenza al calcestruzzo",
-                      "value": "28 giorni: > 5 N/mm²"
+                      "value": "28 giorni: > 5,0 N/mm²"
                     },
                     {
                       "key": "Spessore massimo per mano",
-                      "value": "da 0,5 a 1 mm"
+                      "value": "da 0,2 a 0,5 mm"
                     },
                     {
                       "key": "Reazione al fuoco (EN 13501-1)",
@@ -1418,11 +1418,11 @@
           "label": "Brannreaksjon (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² trykkfasthet, 28 dager"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² heft til betong"
         },
         {
@@ -1482,7 +1482,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Omtrentlig forbruk: 700 g/m²."
+              "text": "Omtrentlig forbruk: 0,6 kg per lag og m² (avhengig av underlag)."
             }
           ]
         },
@@ -1508,7 +1508,7 @@
               "type": "list",
               "items": [
                 "God flyt og bearbeidbarhet.",
-                "Minimumstykkelse per lag på 0,5 til 1 mm.",
+                "Minimumstykkelse per lag på 0,2 til 0,5 mm.",
                 "Enkel rengjøring med fuktig klut og nøytralt vaskemiddel.",
                 "Gir underlaget stor hardhet og motstandsdyktighet."
               ]
@@ -1548,7 +1548,7 @@
                     },
                     {
                       "key": "Tilsynelatende densitet",
-                      "value": "1 500 kg/m³"
+                      "value": "1 550 kg/m³"
                     },
                     {
                       "key": "Brukstid for blandingen",
@@ -1565,19 +1565,19 @@
                   "rows": [
                     {
                       "key": "Trykkfasthet 28 dager",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Heft til betong",
-                      "value": "28 dager: > 5 N/mm²"
+                      "value": "28 dager: > 5,0 N/mm²"
                     },
                     {
                       "key": "Maksimal påføringstykkelse per lag",
-                      "value": "0,5 til 1 mm"
+                      "value": "0,2 til 0,5 mm"
                     },
                     {
                       "key": "Brannreaksjon (EN 13501-1)",
@@ -1652,11 +1652,11 @@
           "label": "Reakcja na ogień (EN 13501-1)"
         },
         {
-          "value": "> 65",
+          "value": "> 75",
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
-          "value": "> 5",
+          "value": "> 5,0",
           "label": "N/mm² przyczepności do betonu"
         },
         {
@@ -1716,7 +1716,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Przybliżone zużycie: 700 g/m²."
+              "text": "Przybliżone zużycie: 0,6 kg na warstwę i m² (w zależności od podłoża)."
             }
           ]
         },
@@ -1742,7 +1742,7 @@
               "type": "list",
               "items": [
                 "Dobra płynność i urabialność.",
-                "Minimalna grubość warstwy od 0,5 do 1 mm.",
+                "Minimalna grubość warstwy od 0,2 do 0,5 mm.",
                 "Łatwy w czyszczeniu wilgotną szmatką i neutralnym detergentem.",
                 "Nadaje podłożu dużą twardość i odporność."
               ]
@@ -1782,7 +1782,7 @@
                     },
                     {
                       "key": "Gęstość nasypowa",
-                      "value": "1 500 kg/m³"
+                      "value": "1 550 kg/m³"
                     },
                     {
                       "key": "Czas użyteczności mieszanki",
@@ -1799,19 +1799,19 @@
                   "rows": [
                     {
                       "key": "Wytrzymałość na ściskanie po 28 dniach",
-                      "value": "> 65 N/mm²"
+                      "value": "> 75 N/mm²"
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
-                      "value": "> 15 N/mm²"
+                      "value": "> 17 N/mm²"
                     },
                     {
                       "key": "Przyczepność do betonu",
-                      "value": "28 dni: > 5 N/mm²"
+                      "value": "28 dni: > 5,0 N/mm²"
                     },
                     {
                       "key": "Maksymalna grubość nakładania na warstwę",
-                      "value": "od 0,5 do 1 mm"
+                      "value": "od 0,2 do 0,5 mm"
                     },
                     {
                       "key": "Reakcja na ogień (EN 13501-1)",

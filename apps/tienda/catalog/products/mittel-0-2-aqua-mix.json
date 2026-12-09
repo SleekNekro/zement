@@ -18,11 +18,11 @@
           "label": "Offene Zeit"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² Haftung auf Beton"
         }
       ],
@@ -105,7 +105,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0,3 bis 0,5 kg pro Lage und m² (je nach Untergrund)"
+                      "value": "0,6 kg pro Lage und m² (je nach Untergrund)"
                     },
                     {
                       "key": "Fein",
@@ -219,7 +219,7 @@
                   "rows": [
                     {
                       "key": "Druckfestigkeit nach 28 Tagen",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
@@ -227,7 +227,7 @@
                     },
                     {
                       "key": "Haftung auf Beton",
-                      "value": "28 Tage: > 2,2 N/mm²"
+                      "value": "28 Tage: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maximale Auftragsdicke pro Lage",
@@ -235,7 +235,7 @@
                     },
                     {
                       "key": "Klassifizierung (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Brandverhalten (EN 13501-1)",
@@ -303,11 +303,11 @@
           "label": "Open time"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² compressive strength, 28 days"
         },
         {
-          "value": "> 2.2",
+          "value": "> 2.6",
           "label": "N/mm² adhesion to concrete"
         }
       ],
@@ -390,7 +390,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0.3 to 0.5 kg per coat and m² (depending on the substrate)"
+                      "value": "0.6 kg per coat and m² (depending on the substrate)"
                     },
                     {
                       "key": "Fein",
@@ -504,7 +504,7 @@
                   "rows": [
                     {
                       "key": "Compressive strength at 28 days",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Flexural strength at 28 days",
@@ -512,7 +512,7 @@
                     },
                     {
                       "key": "Adhesion to concrete",
-                      "value": "28 days: > 2.2 N/mm²"
+                      "value": "28 days: > 2.6 N/mm²"
                     },
                     {
                       "key": "Maximum application thickness per coat",
@@ -520,7 +520,7 @@
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Reaction to fire (EN 13501-1)",
@@ -588,11 +588,11 @@
           "label": "Tiempo abierto"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² a compresión, 28 días"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² de adherencia al hormigón"
         }
       ],
@@ -675,7 +675,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0,3 a 0,5 kg por capa y m² (según soporte)"
+                      "value": "0,6 kg por capa y m² (según soporte)"
                     },
                     {
                       "key": "Fein",
@@ -789,7 +789,7 @@
                   "rows": [
                     {
                       "key": "Compresión a 28 días",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Flexión a 28 días",
@@ -797,7 +797,7 @@
                     },
                     {
                       "key": "Adherencia al hormigón",
-                      "value": "28 días: > 2,2 N/mm²"
+                      "value": "28 días: > 2,6 N/mm²"
                     },
                     {
                       "key": "Espesor máximo de aplicación por capa",
@@ -805,7 +805,7 @@
                     },
                     {
                       "key": "Clasificación (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Reacción al fuego (EN 13501-1)",
@@ -873,11 +873,11 @@
           "label": "Avoin aika"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² tartunta betoniin"
         }
       ],
@@ -960,7 +960,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0,3–0,5 kg kerrosta ja m² kohti (alustasta riippuen)"
+                      "value": "0,6 kg kerrosta ja m² kohti (alustasta riippuen)"
                     },
                     {
                       "key": "Fein",
@@ -1074,7 +1074,7 @@
                   "rows": [
                     {
                       "key": "Puristuslujuus 28 vrk",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
@@ -1082,7 +1082,7 @@
                     },
                     {
                       "key": "Tartunta betoniin",
-                      "value": "28 vrk: > 2,2 N/mm²"
+                      "value": "28 vrk: > 2,6 N/mm²"
                     },
                     {
                       "key": "Suurin levityspaksuus kerrosta kohti",
@@ -1090,7 +1090,7 @@
                     },
                     {
                       "key": "Luokitus (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Palonkestävyys (EN 13501-1)",
@@ -1158,11 +1158,11 @@
           "label": "Temps ouvert"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² en compression, 28 jours"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² d'adhérence au béton"
         }
       ],
@@ -1245,7 +1245,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0,3 à 0,5 kg par couche et par m² (selon le support)"
+                      "value": "0,6 kg par couche et par m² (selon le support)"
                     },
                     {
                       "key": "Fein",
@@ -1359,7 +1359,7 @@
                   "rows": [
                     {
                       "key": "Compression à 28 jours",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Flexion à 28 jours",
@@ -1367,7 +1367,7 @@
                     },
                     {
                       "key": "Adhérence au béton",
-                      "value": "28 jours : > 2,2 N/mm²"
+                      "value": "28 jours : > 2,6 N/mm²"
                     },
                     {
                       "key": "Épaisseur maximale d'application par couche",
@@ -1375,7 +1375,7 @@
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Réaction au feu (EN 13501-1)",
@@ -1443,11 +1443,11 @@
           "label": "Tempo aperto"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² di aderenza al calcestruzzo"
         }
       ],
@@ -1530,7 +1530,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "da 0,3 a 0,5 kg per mano e per m² (a seconda del supporto)"
+                      "value": "da 0,6 kg per mano e per m² (a seconda del supporto)"
                     },
                     {
                       "key": "Fein",
@@ -1644,7 +1644,7 @@
                   "rows": [
                     {
                       "key": "Compressione a 28 giorni",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Flessione a 28 giorni",
@@ -1652,7 +1652,7 @@
                     },
                     {
                       "key": "Aderenza al calcestruzzo",
-                      "value": "28 giorni: > 2,2 N/mm²"
+                      "value": "28 giorni: > 2,6 N/mm²"
                     },
                     {
                       "key": "Spessore massimo di applicazione per mano",
@@ -1660,7 +1660,7 @@
                     },
                     {
                       "key": "Classificazione (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Reazione al fuoco (EN 13501-1)",
@@ -1728,11 +1728,11 @@
           "label": "Åpen tid"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² trykkfasthet, 28 dager"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² heft til betong"
         }
       ],
@@ -1815,7 +1815,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "0,3 til 0,5 kg per lag og m² (avhengig av underlag)"
+                      "value": "0,6 kg per lag og m² (avhengig av underlag)"
                     },
                     {
                       "key": "Fein",
@@ -1929,7 +1929,7 @@
                   "rows": [
                     {
                       "key": "Trykkfasthet 28 dager",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
@@ -1937,7 +1937,7 @@
                     },
                     {
                       "key": "Heft til betong",
-                      "value": "28 dager: > 2,2 N/mm²"
+                      "value": "28 dager: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maksimal påføringstykkelse per lag",
@@ -1945,7 +1945,7 @@
                     },
                     {
                       "key": "Klassifisering (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Brannreaksjon (EN 13501-1)",
@@ -2013,11 +2013,11 @@
           "label": "Czas otwarty"
         },
         {
-          "value": "> 55",
+          "value": "> 58",
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,6",
           "label": "N/mm² przyczepności do betonu"
         }
       ],
@@ -2100,7 +2100,7 @@
                     },
                     {
                       "key": "Mittel",
-                      "value": "od 0,3 do 0,5 kg na warstwę i m² (w zależności od podłoża)"
+                      "value": "od 0,6 kg na warstwę i m² (w zależności od podłoża)"
                     },
                     {
                       "key": "Fein",
@@ -2214,7 +2214,7 @@
                   "rows": [
                     {
                       "key": "Wytrzymałość na ściskanie po 28 dniach",
-                      "value": "> 55 N/mm²"
+                      "value": "> 58 N/mm²"
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
@@ -2222,7 +2222,7 @@
                     },
                     {
                       "key": "Przyczepność do betonu",
-                      "value": "28 dni: > 2,2 N/mm²"
+                      "value": "28 dni: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maksymalna grubość nakładania na warstwę",
@@ -2230,7 +2230,7 @@
                     },
                     {
                       "key": "Klasyfikacja (EN 13813)",
-                      "value": "CT-C50-F15-B2,0"
+                      "value": "CT-C55-F15-B2,0"
                     },
                     {
                       "key": "Reakcja na ogień (EN 13501-1)",

@@ -1,12 +1,12 @@
 {
   "key": "zement-seal",
-  "source": "ZEMENT SEAL",
+  "source": "ZEMENT SEAL 2K",
   "languages": {
     "de": {
-      "file": "ZEMENT SEAL ALEMÁN.pdf",
+      "file": "ZEMENT SEAL 2K ALEMÁN.pdf",
       "label": "TECHNISCHES DATENBLATT",
       "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "2K-EPOXIDGRUNDIERUNG, 100 % FESTSTOFFE, DAMPFSPERRE",
       "stats": [
         {
@@ -267,10 +267,10 @@
       "pages": 2
     },
     "en": {
-      "file": "ZEMENT SEAL INGLÉS.pdf",
+      "file": "ZEMENT SEAL 2K INGLÉS.pdf",
       "label": "TECHNICAL DATA SHEET",
       "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "TWO-COMPONENT EPOXY PRIMER, 100 % SOLIDS, VAPOUR BARRIER",
       "stats": [
         {
@@ -531,10 +531,10 @@
       "pages": 2
     },
     "es": {
-      "file": "ZEMENT SEAL ESPAÑOL.pdf",
+      "file": "ZEMENT SEAL 2K ESPAÑOL.pdf",
       "label": "FICHA TÉCNICA",
       "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "IMPRIMACIÓN EPOXI BICOMPONENTE 100 % SÓLIDOS, BARRERA DE VAPOR",
       "stats": [
         {
@@ -795,10 +795,10 @@
       "pages": 2
     },
     "fi": {
-      "file": "ZEMENT SEAL FINLANDÉS.pdf",
+      "file": "ZEMENT SEAL 2K FINLANDÉS.pdf",
       "label": "TEKNINEN TIETOLEHTI",
       "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "2K-EPOKSIPOHJUSTE, 100 % KUIVA-AINE, HÖYRYNSULKU",
       "stats": [
         {
@@ -1038,7 +1038,7 @@
                       "value": "2-3 minuuttia, kunnes seos on tasalaatuista."
                     },
                     {
-                      "key": "Ensimmäine n kerros",
+                      "key": "Ensimmäinen kerros",
                       "value": "Enintään 10 % laimennus BV-liuottimella."
                     },
                     {
@@ -1059,10 +1059,10 @@
       "pages": 2
     },
     "fr": {
-      "file": "ZEMENT SEAL FRANCÉS.pdf",
+      "file": "ZEMENT SEAL 2K FRANCÉS.pdf",
       "label": "FICHE TECHNIQUE",
       "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "PRIMAIRE ÉPOXY BICOMPOSANT 100 % EXTRAIT SEC, PARE-VAPEUR",
       "stats": [
         {
@@ -1323,10 +1323,10 @@
       "pages": 2
     },
     "it": {
-      "file": "ZEMENT SEAL ITALIANO.pdf",
+      "file": "ZEMENT SEAL 2K ITALIANO.pdf",
       "label": "SCHEDA TECNICA",
       "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "PRIMER EPOSSIDICO BICOMPONENTE 100 % SOLIDI, BARRIERA VAPORE",
       "stats": [
         {
@@ -1562,7 +1562,7 @@
                       "value": "100:60 in peso (2,5 + 1,5 kg)."
                     },
                     {
-                      "key": "Miscelazion e",
+                      "key": "Miscelazione",
                       "value": "2-3 minuti, fino a un aspetto uniforme."
                     },
                     {
@@ -1587,10 +1587,10 @@
       "pages": 2
     },
     "no": {
-      "file": "ZEMENT SEAL NORUEGO.pdf",
+      "file": "ZEMENT SEAL 2K NORUEGO.pdf",
       "label": "TEKNISK DATABLAD",
       "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "TOKOMPONENT EPOKSYGRUNNING, 100 % TØRRSTOFF, DAMPSPERRE",
       "stats": [
         {
@@ -1851,10 +1851,10 @@
       "pages": 2
     },
     "pl": {
-      "file": "ZEMENT SEAL POLACO.pdf",
+      "file": "ZEMENT SEAL 2K POLACO.pdf",
       "label": "KARTA TECHNICZNA",
       "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
-      "name": "Zement Seal",
+      "name": "Zement Seal 2K",
       "subtitle": "GRUNT EPOKSYDOWY 2K, 100 % CZĘŚCI STAŁYCH, PAROIZOLACJA",
       "stats": [
         {

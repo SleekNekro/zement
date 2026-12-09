@@ -4473,6 +4473,33 @@ a.zm-chip {
   font-size: 1rem;
 }
 
+/* Hoja de seguridad: bajo la ficha técnica, como enlace discreto con sus idiomas o sus colores. */
+.zm-sheet-download--safety {
+  margin-top: 0.75rem;
+}
+
+.zm-sheet-download__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.875rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zm-sheet-download__colors-label {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  color: var(--zm-color-navy);
+  font-size: 0.8125rem;
+}
+
+.zm-sheet-download__colors-label .material-icons {
+  font-size: 1rem;
+}
+
 @media (width < 576px) {
   .product__actions-qty-add {
     flex-direction: column;

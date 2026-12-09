@@ -14,11 +14,11 @@
           "label": "Brandverhalten (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² Haftung auf Beton"
         },
         {
@@ -103,7 +103,7 @@
                 "Undurchlässig für Wasser, Fett und Öle.",
                 "Hohe mechanische Festigkeit.",
                 "UV-beständig.",
-                "Schichtdicke pro Lage: 0,1 bis 0,5 mm."
+                "Schichtdicke pro Lage: 0,1 bis 0,3 mm."
               ]
             }
           ]
@@ -142,11 +142,11 @@
                     },
                     {
                       "key": "Rohdichte",
-                      "value": "1.400 kg/m³"
+                      "value": "1.300 kg/m³"
                     },
                     {
                       "key": "Rohdichte, ausgehärtet",
-                      "value": "2.000 kg/m³ (System)"
+                      "value": "1.900 kg/m³ (System)"
                     },
                     {
                       "key": "Offene Zeit",
@@ -154,7 +154,7 @@
                     },
                     {
                       "key": "Maximale Korngröße",
-                      "value": "0,08 mm"
+                      "value": "0,02 bis 0,06 mm"
                     }
                   ]
                 },
@@ -163,23 +163,23 @@
                   "rows": [
                     {
                       "key": "Druckfestigkeit nach 28 Tagen",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Haftung auf Beton",
-                      "value": "28 Tage: > 2,5 N/mm²"
+                      "value": "28 Tage: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maximale Auftragsdicke pro Lage",
-                      "value": "0,1 bis 0,5 mm"
+                      "value": "0,1 bis 0,3 mm"
                     },
                     {
                       "key": "Klassifizierung (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Brandverhalten (EN 13501-1)",
@@ -253,11 +253,11 @@
           "label": "Reaction to fire (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² compressive strength, 28 days"
         },
         {
-          "value": "> 2.5",
+          "value": "> 2.6",
           "label": "N/mm² adhesion to concrete"
         },
         {
@@ -342,7 +342,7 @@
                 "Impermeable to water, grease and oils.",
                 "High mechanical strength.",
                 "Stable under ultraviolet radiation.",
-                "Thickness per coat of 0.1 to 0.5 mm."
+                "Thickness per coat of 0.1 to 0.3 mm."
               ]
             }
           ]
@@ -381,11 +381,11 @@
                     },
                     {
                       "key": "Bulk density",
-                      "value": "1,400 kg/m³"
+                      "value": "1,300 kg/m³"
                     },
                     {
                       "key": "Bulk density, hardened",
-                      "value": "2,000 kg/m³ (system)"
+                      "value": "1,900 kg/m³ (system)"
                     },
                     {
                       "key": "Open time",
@@ -393,7 +393,7 @@
                     },
                     {
                       "key": "Maximum aggregate size",
-                      "value": "0.08 mm"
+                      "value": "0.02 to 0.06 mm"
                     }
                   ]
                 },
@@ -402,23 +402,23 @@
                   "rows": [
                     {
                       "key": "Compressive strength at 28 days",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Flexural strength at 28 days",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Adhesion to concrete",
-                      "value": "28 days: > 2.5 N/mm²"
+                      "value": "28 days: > 2.6 N/mm²"
                     },
                     {
                       "key": "Maximum application thickness per coat",
-                      "value": "0.1 to 0.5 mm"
+                      "value": "0.1 to 0.3 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Reaction to fire (EN 13501-1)",
@@ -492,11 +492,11 @@
           "label": "Reacción al fuego (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² a compresión, 28 días"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² de adherencia al hormigón"
         },
         {
@@ -581,7 +581,7 @@
                 "Impermeable al agua, a la grasa y a los aceites.",
                 "Elevada resistencia mecánica.",
                 "Estable frente a los rayos ultravioleta.",
-                "Espesor por capa de 0,1 a 0,5 mm."
+                "Espesor por capa de 0,1 a 0,3 mm."
               ]
             }
           ]
@@ -620,11 +620,11 @@
                     },
                     {
                       "key": "Densidad aparente",
-                      "value": "1.400 kg/m³"
+                      "value": "1.300 kg/m³"
                     },
                     {
                       "key": "Densidad aparente endurecido",
-                      "value": "2.000 kg/m³ (sistema)"
+                      "value": "1.900 kg/m³ (sistema)"
                     },
                     {
                       "key": "Tiempo abierto",
@@ -632,7 +632,7 @@
                     },
                     {
                       "key": "Tamaño máximo del árido",
-                      "value": "0,08 mm"
+                      "value": "0,02 a 0,06 mm"
                     }
                   ]
                 },
@@ -641,23 +641,23 @@
                   "rows": [
                     {
                       "key": "Compresión a 28 días",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Flexión a 28 días",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Adherencia al hormigón",
-                      "value": "28 días: > 2,5 N/mm²"
+                      "value": "28 días: > 2,6 N/mm²"
                     },
                     {
                       "key": "Espesor máximo por capa",
-                      "value": "0,1 a 0,5 mm"
+                      "value": "0,1 a 0,3 mm"
                     },
                     {
                       "key": "Clasificación (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Reacción al fuego (EN 13501-1)",
@@ -731,11 +731,11 @@
           "label": "Palonkestävyys (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² tartunta betoniin"
         },
         {
@@ -820,7 +820,7 @@
                 "Vesi-, rasva- ja öljytiivis.",
                 "Korkea mekaaninen lujuus.",
                 "UV-säteilyä kestävä.",
-                "Kerrospaksuus 0,1–0,5 mm."
+                "Kerrospaksuus 0,1–0,3 mm."
               ]
             }
           ]
@@ -859,11 +859,11 @@
                     },
                     {
                       "key": "Irtotiheys",
-                      "value": "1 400 kg/m³"
+                      "value": "1 300 kg/m³"
                     },
                     {
                       "key": "Irtotiheys kovettuneena",
-                      "value": "2 000 kg/m³ (järjestelmä)"
+                      "value": "1 900 kg/m³ (järjestelmä)"
                     },
                     {
                       "key": "Avoin aika",
@@ -871,7 +871,7 @@
                     },
                     {
                       "key": "Runkoaineen enimmäisraekoko",
-                      "value": "0,08 mm"
+                      "value": "0,02–0,06 mm"
                     }
                   ]
                 },
@@ -880,23 +880,23 @@
                   "rows": [
                     {
                       "key": "Puristuslujuus 28 vrk",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Tartunta betoniin",
-                      "value": "28 vrk: > 2,5 N/mm²"
+                      "value": "28 vrk: > 2,6 N/mm²"
                     },
                     {
                       "key": "Suurin levityspaksuus kerrosta kohti",
-                      "value": "0,1–0,5 mm"
+                      "value": "0,1–0,3 mm"
                     },
                     {
                       "key": "Luokitus (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Palonkestävyys (EN 13501-1)",
@@ -970,11 +970,11 @@
           "label": "Réaction au feu (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² en compression, 28 jours"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² d'adhérence au béton"
         },
         {
@@ -1059,7 +1059,7 @@
                 "Imperméable à l'eau, à la graisse et aux huiles.",
                 "Haute résistance mécanique.",
                 "Stable aux rayons ultraviolets.",
-                "Épaisseur par couche de 0,1 à 0,5 mm."
+                "Épaisseur par couche de 0,1 à 0,3 mm."
               ]
             }
           ]
@@ -1098,11 +1098,11 @@
                     },
                     {
                       "key": "Masse volumique apparente",
-                      "value": "1 400 kg/m³"
+                      "value": "1 300 kg/m³"
                     },
                     {
                       "key": "Masse volumique apparente durci",
-                      "value": "2 000 kg/m³ (système)"
+                      "value": "1 900 kg/m³ (système)"
                     },
                     {
                       "key": "Temps ouvert",
@@ -1110,7 +1110,7 @@
                     },
                     {
                       "key": "Taille maximale des granulats",
-                      "value": "0,08 mm"
+                      "value": "0,02 à 0,06 mm"
                     }
                   ]
                 },
@@ -1119,23 +1119,23 @@
                   "rows": [
                     {
                       "key": "Compression à 28 jours",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Flexion à 28 jours",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Adhérence au béton",
-                      "value": "28 jours : > 2,5 N/mm²"
+                      "value": "28 jours : > 2,6 N/mm²"
                     },
                     {
                       "key": "Épaisseur maximale d'application par couche",
-                      "value": "0,1 à 0,5 mm"
+                      "value": "0,1 à 0,3 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Réaction au feu (EN 13501-1)",
@@ -1209,11 +1209,11 @@
           "label": "Reazione al fuoco (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² di aderenza al calcestruzzo"
         },
         {
@@ -1298,7 +1298,7 @@
                 "Impermeabile all'acqua, al grasso e agli oli.",
                 "Elevata resistenza meccanica.",
                 "Stabile ai raggi ultravioletti.",
-                "Spessore per mano da 0,1 a 0,5 mm."
+                "Spessore per mano da 0,1 a 0,3 mm."
               ]
             }
           ]
@@ -1337,11 +1337,11 @@
                     },
                     {
                       "key": "Massa volumica apparente",
-                      "value": "1.400 kg/m³"
+                      "value": "1.300 kg/m³"
                     },
                     {
                       "key": "Massa volumica apparente indurito",
-                      "value": "2.000 kg/m³ (sistema)"
+                      "value": "1.900 kg/m³ (sistema)"
                     },
                     {
                       "key": "Tempo aperto",
@@ -1349,7 +1349,7 @@
                     },
                     {
                       "key": "Dimensione massima dell'aggregato",
-                      "value": "0,08 mm"
+                      "value": "0,02 a 0,06 mm"
                     }
                   ]
                 },
@@ -1358,23 +1358,23 @@
                   "rows": [
                     {
                       "key": "Compressione a 28 giorni",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Flessione a 28 giorni",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Aderenza al calcestruzzo",
-                      "value": "28 giorni: > 2,5 N/mm²"
+                      "value": "28 giorni: > 2,6 N/mm²"
                     },
                     {
                       "key": "Spessore massimo per mano",
-                      "value": "da 0,1 a 0,5 mm"
+                      "value": "da 0,1 a 0,3 mm"
                     },
                     {
                       "key": "Classificazione (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Reazione al fuoco (EN 13501-1)",
@@ -1448,11 +1448,11 @@
           "label": "Brannreaksjon (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² trykkfasthet, 28 dager"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² heft til betong"
         },
         {
@@ -1537,7 +1537,7 @@
                 "Tett mot vann, fett og oljer.",
                 "Høy mekanisk fasthet.",
                 "Stabilt mot UV-stråling.",
-                "Tykkelse per lag på 0,1 til 0,5 mm."
+                "Tykkelse per lag på 0,1 til 0,3 mm."
               ]
             }
           ]
@@ -1576,11 +1576,11 @@
                     },
                     {
                       "key": "Tilsynelatende densitet",
-                      "value": "1 400 kg/m³"
+                      "value": "1 300 kg/m³"
                     },
                     {
                       "key": "Tilsynelatende densitet, herdet",
-                      "value": "2 000 kg/m³ (system)"
+                      "value": "1 900 kg/m³ (system)"
                     },
                     {
                       "key": "Åpen tid",
@@ -1588,7 +1588,7 @@
                     },
                     {
                       "key": "Største tilslagsstørrelse",
-                      "value": "0,08 mm"
+                      "value": "0,02 til 0,06 mm"
                     }
                   ]
                 },
@@ -1597,23 +1597,23 @@
                   "rows": [
                     {
                       "key": "Trykkfasthet 28 dager",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Heft til betong",
-                      "value": "28 dager: > 2,5 N/mm²"
+                      "value": "28 dager: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maksimal påføringstykkelse per lag",
-                      "value": "0,1 til 0,5 mm"
+                      "value": "0,1 til 0,3 mm"
                     },
                     {
                       "key": "Klassifisering (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Brannreaksjon (EN 13501-1)",
@@ -1687,11 +1687,11 @@
           "label": "Reakcja na ogień (EN 13501-1)"
         },
         {
-          "value": "> 40",
+          "value": "> 45",
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
-          "value": "> 2,5",
+          "value": "> 2,6",
           "label": "N/mm² przyczepności do betonu"
         },
         {
@@ -1776,7 +1776,7 @@
                 "Nieprzepuszczalny dla wody, tłuszczów i olejów.",
                 "Wysoka wytrzymałość mechaniczna.",
                 "Odporny na promieniowanie UV.",
-                "Grubość warstwy od 0,1 do 0,5 mm."
+                "Grubość warstwy od 0,1 do 0,3 mm."
               ]
             }
           ]
@@ -1815,11 +1815,11 @@
                     },
                     {
                       "key": "Gęstość nasypowa",
-                      "value": "1 400 kg/m³"
+                      "value": "1 300 kg/m³"
                     },
                     {
                       "key": "Gęstość nasypowa po stwardnieniu",
-                      "value": "2 000 kg/m³ (system)"
+                      "value": "1 900 kg/m³ (system)"
                     },
                     {
                       "key": "Czas otwarty",
@@ -1827,7 +1827,7 @@
                     },
                     {
                       "key": "Maksymalny wymiar kruszywa",
-                      "value": "0,08 mm"
+                      "value": "0,02 do 0,06 mm"
                     }
                   ]
                 },
@@ -1836,23 +1836,23 @@
                   "rows": [
                     {
                       "key": "Wytrzymałość na ściskanie po 28 dniach",
-                      "value": "> 40 N/mm²"
+                      "value": "> 45 N/mm²"
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
-                      "value": "> 12 N/mm²"
+                      "value": "> 15 N/mm²"
                     },
                     {
                       "key": "Przyczepność do betonu",
-                      "value": "28 dni: > 2,5 N/mm²"
+                      "value": "28 dni: > 2,6 N/mm²"
                     },
                     {
                       "key": "Maksymalna grubość nakładania na warstwę",
-                      "value": "od 0,1 do 0,5 mm"
+                      "value": "od 0,1 do 0,3 mm"
                     },
                     {
                       "key": "Klasyfikacja (EN 13813)",
-                      "value": "CT-C40-F10-B2,0"
+                      "value": "CT-C45-F15-B2,0"
                     },
                     {
                       "key": "Reakcja na ogień (EN 13501-1)",

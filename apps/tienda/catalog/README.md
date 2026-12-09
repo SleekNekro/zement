@@ -1,6 +1,6 @@
 # Catálogo de la tienda
 
-El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (40 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI). Los PDF no se guardan en Git (≈ 200 MB): se pasan como carpeta al importar.
+El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (41 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI; edición del 09/12/2026). Cada producto lleva también sus **hojas de seguridad** en PDF. Los PDF no se guardan en Git (≈ 200 MB de fichas y otro tanto de hojas): se pasan como carpetas al importar.
 
 ```
 catalog/
@@ -10,6 +10,7 @@ catalog/
 └── scripts/
     ├── extract_sheets.py      PDF → products/*.json + images/
     ├── install-languages.php  Instala los 8 idiomas con sus paquetes oficiales
+    ├── stage_pdfs.py          Da a cada PDF (ficha y hoja de seguridad) su nombre estable
     ├── import-catalog.php     Crea o actualiza familias, productos, imagen y PDF por idioma
     ├── ZementSheetHtml.php    JSON de la ficha → HTML de la página de producto
     └── import.sh              Prepara los ficheros y lo ejecuta todo en el contenedor
@@ -24,13 +25,21 @@ catalog/
    .venv-catalog/bin/python -I apps/tienda/catalog/scripts/extract_sheets.py "<carpeta de fichas>" apps/tienda/catalog
    ```
 
-   Los PDF se llaman `<PRODUCTO> <IDIOMA>.pdf` (p. ej. `ZEMENT PRIME ESPAÑOL.pdf`). Un producto nuevo hay que añadirlo también a `catalog.json` con su familia. Solo se venden los productos de `catalog.json`: los Protect Solvent (2K, Grip 2K y Metallic 2K) no se comercializan, así que si la carpeta trae sus PDF hay que borrar los JSON que se generen.
+   Los PDF se llaman `<PRODUCTO> <IDIOMA>.pdf` (p. ej. `ZEMENT PRIME ESPAÑOL.pdf`), sueltos o en una subcarpeta por producto. Un producto nuevo hay que añadirlo también a `catalog.json` con su familia. Solo se venden los productos de `catalog.json`: los Protect Solvent (2K, Grip 2K y Metallic 2K) no se comercializan y la extracción se salta sus PDF (`NOT_SOLD`). Si una ficha cambia de nombre, `RENAMED` la guarda con la clave de siempre (la URL de la tienda): `ZEMENT SEAL 2K` → `zement-seal`, `ZEMENT DUNE 2K` → `zement-dune`.
+
+   Para revisar una extracción nueva: los 8 idiomas de cada producto deben tener las mismas secciones, bloques y filas. Con las fichas del 09/12/2026 solo difieren, como antes, los envases de Zement Dune 2K y 3K y Zement Level Floor (en algunos idiomas la ficha parte un envase en dos líneas) y un párrafo de Zement Dune 2K. Las fichas nuevas de Zement Seal 2K y Zement Metallic tienen los títulos con las letras espaciadas y más interlineado; la extracción ya los reconoce.
 
 2. **Importar en la tienda local** (idempotente: se puede repetir):
 
    ```sh
-   pnpm tienda:catalog "<carpeta de fichas>"
+   pnpm tienda:catalog "<carpeta de fichas>" --safety "<carpeta de hojas de seguridad>"
    ```
+
+   Sin `--safety` se importan solo las fichas técnicas y el producto se queda sin hojas de seguridad.
+
+   **Hojas de seguridad**: se llaman `HOJA DE SEGURIDAD <PRODUCTO> [<COLOR>] <IDIOMA>.pdf`. El producto se reconoce por el nombre de su ficha técnica; lo que sobra es el color (Color Lab y Zement Metallic traen una por color). Se adjuntan como `<clave>-sds-<idioma>.pdf` o `<clave>-sds--<color>-<idioma>.pdf`. En la ficha del producto salen bajo la ficha técnica: «Hoja de seguridad · PDF» con los demás idiomas, o «Hoja de seguridad:» y un enlace por color (en el idioma de la página, si no en inglés). Los colores de Color Lab vienen en español y se traducen en `import-catalog.php` (`SAFETY_COLORS`). El ZIP y el correo de la calculadora (`sheets`) las incluyen solas.
+
+   Con la tanda del 09/12/2026 tienen hoja 37 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
 
    El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, precios, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor.
 
@@ -70,7 +79,9 @@ catalog/
 ## Pendiente (TODO: contenido real)
 
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
-- **Productos nuevos sin ficha ni precio** (lista del 01/12/2026): Zement Prime 2K y Zement Prime PU 2K. Se ven solo con el nombre y «Solicitar presupuesto»; faltan la ficha técnica, los textos, la imagen, los formatos y el precio.
+- **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026; falta la foto.
+- **Basis Grob Direkt 1K**: ficha técnica y hoja de seguridad del 09/12/2026, pero no está en `catalog.json` (no sale en la tarifa ni en la lista de productos): pendiente de decidir si se vende.
+- **Zement Dune Fix** (desactivado): la tanda del 09/12/2026 no trae su ficha, así que se queda sin PDF.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.
 - **Metallic Direkt**: está en la tarifa, pero aún no tiene ficha técnica. Se vende con nombre, formatos y colores (Gold, Silver, Copper, Bronze); faltan los textos y el PDF.
@@ -78,7 +89,7 @@ catalog/
   - Mittel Direkt Level 2K: kit de 14+1 kg en la tarifa; 19 + 1 kg en la ficha.
   - Protect Sanitary 2K: kit de 3+1 kg en la tarifa; 4 + 1 kg en la ficha.
   - Prime: garrafa de 5 kg y bote de 1 kg en la tarifa; garrafas de 5 L y 25 L en la ficha. Prime Tack: garrafa de 5 kg; 5 L y 25 L en la ficha. Prime Grip: solo cubo de 5 kg; también 10 kg en la ficha.
-  - Zement Metallic y Metallic Lasur: botes de 5 y 2 kg en la tarifa; envases de 5 L en la ficha.
+  - Metallic Lasur: botes de 5 y 2 kg en la tarifa; envases de 5 L en la ficha (la de Zement Metallic ya dice botes de 5 y 2 kg).
   - Zement Seal 2K: garrafa de 5 L en la tarifa; envases metálicos (A + B) en la ficha.
   - Formatos nuevos de la tarifa, sin dato en la ficha: cubos de 5 kg de Fein y Mittel (Aqua Mix y Direkt 1K) y kits de 5 kg de Fein y Mittel Direkt 2K.
   - Protectores: la tarifa calcula el €/kg con el diluyente o el agua que se añade en destino («+ 1 L agua», «+ 1 en destino»); el formato que se vende es el kit de 3+1 kg.
