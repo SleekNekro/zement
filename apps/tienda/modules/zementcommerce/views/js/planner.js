@@ -29,8 +29,6 @@
   const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
   const DECORS = ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'];
   const GLOSS = ['Matt', 'Satin', 'Gloss'];
-  // Cómo se eligen los envases: los que menos sobran (material) o los más baratos (money).
-  const FITS = ['material', 'money'];
   const number = new Intl.NumberFormat(config.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(config.locale, {
     style: 'currency',
@@ -78,6 +76,7 @@
     seqOpen: false,
     whyOpen: false,
     notes: '',
+    folded: false,
   });
 
   const load = () => {
@@ -96,7 +95,6 @@
         return {
           zones,
           margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
-          fit: FITS.includes(saved.fit) ? saved.fit : FITS[0],
           removed: Array.isArray(saved.removed) ? saved.removed.map(String) : [],
           adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
         };
@@ -108,7 +106,6 @@
     return {
       zones: [newZone()],
       margin: rules.margin.default,
-      fit: FITS[0],
       adjust: {},
       removed: [],
     };
@@ -123,7 +120,6 @@
         JSON.stringify({
           zones: state.zones,
           margin: state.margin,
-          fit: state.fit,
           adjust: state.adjust,
           removed: state.removed,
         }),
@@ -328,16 +324,37 @@
     return `<div class="zm-pz__photo-status" role="status">${status}</div>`;
   };
 
-  /** Botón de icono (cámara) junto al soporte; el texto va en la etiqueta accesible y el título. */
+  /** Tarjeta «Haz o sube una foto»: lo primero del soporte, para quien no sabe qué tiene. */
   const photoHtml = (zone) => {
+    if (!config.photo) {
+      return '';
+    }
     const working = photos.get(zone.id)?.status === 'working';
-    const label = words(S.photoButton, '·', S.photoHint);
 
-    return `<label class="zm-pz__photo-button${working ? ' is-busy' : ''}" title="${esc(label)}">${CAMERA}
-        <span class="visually-hidden">${esc(label)}</span>
+    return `<label class="zm-pz__photo-cta${working ? ' is-busy' : ''}">
+        <span class="zm-pz__photo-cta-icon">${CAMERA}</span>
+        <span class="zm-pz__photo-cta-text">
+          <span class="zm-pz__photo-cta-title">${esc(S.photoButton)}</span>
+          <span class="zm-pz__photo-cta-hint">${esc(S.photoHint)}</span>
+        </span>
         <input type="file" accept="image/*" class="visually-hidden" data-zm-photo${working ? ' disabled' : ''}>
       </label>`;
   };
+
+  /** Soporte con nombres cortos (el nombre completo, en el título); el consejo va debajo. */
+  const supportPicker = (zone) => `<fieldset class="zm-pz__supports">
+      <legend class="zm-pz__label">${esc(config.photo ? S.supportOr : S.support)}</legend>
+      <div class="zm-pz__support-list">
+        ${SUPPORTS.map(
+          (
+            support,
+          ) => `<label class="zm-pz__support-option" title="${esc(S[`support_${support}`])}">
+            <input type="radio" class="visually-hidden" name="zone-support-${zone.id}" value="${support}" data-field="support"${support === zone.support ? ' checked' : ''}>
+            <span>${esc(S[`supportShort_${support}`])}</span>
+          </label>`,
+        ).join('')}
+      </div>
+    </fieldset>`;
 
   /** La foto, reducida a config.photo.maxSide px en JPEG (sin metadatos), en base64. */
   const photoData = async (file) => {
@@ -582,26 +599,12 @@
   const surfaceFields = (zone, type) => {
     const fields = [
       sectionHtml(S.sectionSupport),
-      config.photo
-        ? `<div class="zm-pz__support">
-          ${select(
-            'support',
-            S.support,
-            SUPPORTS.map((s) => [s, S[`support_${s}`]]),
-            zone.support,
-          )}
-          ${photoHtml(zone)}
-          <span class="zm-pz__hint">${esc(S[`supportHint_${zone.support}`])}</span>
-          <span class="zm-pz__hint zm-pz__photo-hint">${CAMERA}${esc(S.photoHint)}</span>
-          ${photoStatusHtml(zone)}
-        </div>`
-        : select(
-            'support',
-            S.support,
-            SUPPORTS.map((s) => [s, S[`support_${s}`]]),
-            zone.support,
-            S[`supportHint_${zone.support}`],
-          ),
+      `<div class="zm-pz__support">
+        ${photoHtml(zone)}
+        ${config.photo ? photoStatusHtml(zone) : ''}
+        ${supportPicker(zone)}
+        <span class="zm-pz__hint">${esc(S[`supportHint_${zone.support}`])}</span>
+      </div>`,
     ];
 
     if (zone.support === 'weak') {
@@ -954,12 +957,38 @@
   const removeHtml = (zone, index) =>
     `<button type="button" class="zm-pz__remove" data-zm-remove aria-label="${esc(words(S.removeZone, String(index + 1), '·', S[`zone_${zone.type}`]))}" title="${esc(S.removeZone)}">${TRASH}</button>`;
 
+  /** Plegar o desplegar la zona (con varias zonas, la que no se edita se queda en una línea). */
+  const foldHtml = (zone, index, folded) =>
+    `<button type="button" class="zm-pz__fold" data-zm-fold aria-expanded="${!folded}" aria-label="${esc(words(folded ? S.editZone : S.foldZone, String(index + 1), '·', S[`zone_${zone.type}`]))}" title="${esc(folded ? S.editZone : S.foldZone)}">${CHEVRON}</button>`;
+
+  /** Zona plegada: soporte y acabado en una línea; al pulsarla se despliega. */
+  const foldedHtml = (zone) => {
+    const r = resolved(zone);
+    const config = rules.zones[r.type] ?? rules.zones.floor;
+    const parts = config.pool
+      ? [S[`zone_${r.type}`]]
+      : [S[`supportShort_${r.support}`], nameOf(r.finish ?? config.finish)];
+
+    return `<button type="button" class="zm-pz__folded" data-zm-fold>
+        <span class="zm-pz__folded-text">${esc(parts.filter(Boolean).join(' · '))}</span>
+        <span class="zm-pz__folded-edit">${esc(S.editZone)}</span>
+      </button>`;
+  };
+
   const zoneHtml = (zone, index) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     const plan = calc.zonePlan(rules, zone);
     const removable = isRemovable(zone);
+    const foldable = state.zones.length > 1;
+    const folded = foldable && zone.folded;
+    const classes = [
+      'zm-pz',
+      removable ? 'zm-pz--removable' : '',
+      foldable ? 'zm-pz--foldable' : '',
+      folded ? 'is-folded' : '',
+    ].filter(Boolean);
 
-    return `<li class="zm-pz${removable ? ' zm-pz--removable' : ''}" data-zone="${zone.id}">
+    return `<li class="${classes.join(' ')}" data-zone="${zone.id}">
       <fieldset class="zm-pz__box">
         <legend class="zm-pz__legend">
           <span class="visually-hidden">${esc(t('zoneN', index + 1))}</span>
@@ -967,14 +996,16 @@
           <span class="zm-pz__kind">${esc(S[`zone_${zone.type}`])}</span>
           <span class="zm-pz__area" data-zm-area>${esc(areaText(zone))}</span>
         </legend>
+        ${foldable ? foldHtml(zone, index, folded) : ''}
         ${removable ? removeHtml(zone, index) : ''}
-        <div class="zm-pz__grid">
+        ${folded ? foldedHtml(zone) : ''}
+        <div class="zm-pz__grid"${folded ? ' hidden' : ''}>
           ${typePicker(zone)}
           ${numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required')}
           ${type.pool ? poolFields(zone) : surfaceFields(zone, type)}
           ${remarksHtml(zone)}
         </div>
-        <div class="zm-pz__seq">
+        <div class="zm-pz__seq"${folded ? ' hidden' : ''}>
           ${zone.area > 0 ? seqHtml(zone, plan) + whyHtml(zone) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
           ${notesHtml(plan)}
         </div>
@@ -1075,6 +1106,63 @@
 
   const rowId = (row) => `${row.key}|${row.variant ?? ''}`;
 
+  // Información del producto en una ventana emergente (Popover API: se cierra al pulsar fuera o
+  // con Escape). Sin ella (navegadores antiguos), el texto se abre debajo del producto.
+  const POPOVER = typeof HTMLElement !== 'undefined' && 'popover' in HTMLElement.prototype;
+
+  /** Botón «i» y su ventana: qué es el producto (subtítulo y resumen de la ficha) y enlace. */
+  const aboutHtml = (row) => {
+    const about = row.product?.about;
+    if (!about) {
+      return { button: '', panel: '' };
+    }
+    const id = `zm-about-${rowId(row).replace(/[^a-z0-9]+/giu, '-')}`;
+    const label = t('aboutProduct', row.product.name);
+    const target = POPOVER
+      ? `popovertarget="${id}"`
+      : `aria-expanded="false" aria-controls="${id}" data-zm-info`;
+
+    return {
+      button: `<button type="button" class="zm-pr__info" ${target} aria-label="${esc(label)}" title="${esc(label)}">${INFO}</button>`,
+      panel: `<div class="zm-pr__about" id="${id}" ${POPOVER ? 'popover' : 'hidden'} role="dialog" aria-label="${esc(row.product.name)}">
+          <div class="zm-pr__about-head">
+            <p class="zm-pr__about-name">${esc(row.product.name)}</p>
+            ${POPOVER ? `<button type="button" class="zm-pr__about-close" popovertarget="${id}" popovertargetaction="hide" aria-label="${esc(S.close)}">×</button>` : ''}
+          </div>
+          ${about.title ? `<p class="zm-pr__about-title">${esc(about.title)}</p>` : ''}
+          ${about.text ? `<p>${esc(about.text)}</p>` : ''}
+          <a class="zm-pr__about-link" href="${esc(row.product.url)}">${esc(S.aboutSheet)}</a>
+        </div>`,
+    };
+  };
+
+  /** En pantallas anchas, la ventana se coloca junto a su botón (en móvil, hoja inferior por CSS). */
+  const WIDE_SCREEN = window.matchMedia('(min-width: 48rem)');
+  let aboutOpen = null;
+
+  const placeAbout = () => {
+    if (!aboutOpen?.isConnected || !WIDE_SCREEN.matches) {
+      aboutOpen?.style.removeProperty('top');
+      aboutOpen?.style.removeProperty('left');
+      return;
+    }
+    const button = resultBody.querySelector(`[popovertarget="${aboutOpen.id}"].zm-pr__info`);
+    if (!button) {
+      return;
+    }
+    const gap = 8;
+    const at = button.getBoundingClientRect();
+    const box = aboutOpen.getBoundingClientRect();
+    const left = Math.max(gap, Math.min(at.right - box.width, window.innerWidth - box.width - gap));
+    const below = at.bottom + gap;
+    const top =
+      below + box.height <= window.innerHeight - gap
+        ? below
+        : Math.max(gap, at.top - box.height - gap);
+    aboutOpen.style.left = `${left}px`;
+    aboutOpen.style.top = `${top}px`;
+  };
+
   /** Productos quitados: se pueden volver a añadir; aviso de que el sistema queda incompleto. */
   const removedHtml = (rows) =>
     rows.length === 0
@@ -1132,6 +1220,9 @@
     if (row.derived) {
       details.push(`<span>${esc(S.sandRule)}</span>`);
     }
+    if (row.overlap > 0) {
+      details.push(`<span>${esc(t('meshOverlap', fmt(row.overlap * 100)))}</span>`);
+    }
     const price =
       product?.orderable && row.purchase.cost > 0
         ? money.format(row.purchase.cost)
@@ -1139,10 +1230,15 @@
           ? S.quoteOnly
           : '';
 
+    const about = aboutHtml(row);
+
     return `<li class="zm-pr">
       <span class="zm-pr__media">${image}</span>
       <span class="zm-pr__text">
-        ${product ? `<a class="zm-pr__name" href="${esc(product.url)}">${esc(product.name + variant)}</a>` : `<span class="zm-pr__name">${esc(nameOf(row.key) + variant)}</span>`}
+        <span class="zm-pr__head">
+          ${product ? `<a class="zm-pr__name" href="${esc(product.url)}">${esc(product.name + variant)}</a>` : `<span class="zm-pr__name">${esc(nameOf(row.key) + variant)}</span>`}
+          ${about.button}
+        </span>
         <span class="zm-pr__need">${esc(t('need', need))}</span>
         ${details.map((d) => `<span class="zm-pr__detail">${d}</span>`).join('')}
         ${product && row.purchase.items.length > 0 ? packsHtml(row) : ''}
@@ -1151,6 +1247,7 @@
         <span class="zm-pr__price">${esc(price)}</span>
         <button type="button" class="zm-pr__remove" data-zm-drop="${esc(rowId(row))}" aria-label="${esc(t('removeProduct', product?.name ?? nameOf(row.key)))}" title="${esc(t('removeProduct', product?.name ?? nameOf(row.key)))}">${TRASH}</button>
       </span>
+      ${about.panel}
     </li>`;
   };
 
@@ -1350,30 +1447,6 @@
     }
   };
 
-  const FIT_ICONS = {
-    material:
-      '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M6 9h16l-1.6 14.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 9h18M10 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 15.5h11.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>',
-    money:
-      '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17.6 10.2a4.6 4.6 0 1 0 0 7.6M8.6 12.8h6.6M8.6 15.4h6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
-  };
-
-  /** Selector «Menos material / Más económico»: cómo se eligen los formatos de envase. */
-  const fitHtml = () => `<fieldset class="zm-planner__fit">
-      <legend class="zm-pz__label">${esc(S.fitTitle)}</legend>
-      <div class="zm-planner__fit-options">
-        ${FITS.map(
-          (fit) => `<label class="zm-planner__fit-option">
-          <input class="visually-hidden" type="radio" name="fit" value="${fit}" data-zm-fit${state.fit === fit ? ' checked' : ''}>
-          <span class="zm-planner__fit-icon">${FIT_ICONS[fit]}</span>
-          <span class="zm-planner__fit-text">
-            <span class="zm-planner__fit-name">${esc(S[`fit_${fit}`])}</span>
-            <span class="zm-planner__fit-hint">${esc(S[`fitHint_${fit}`])}</span>
-          </span>
-        </label>`,
-        ).join('')}
-      </div>
-    </fieldset>`;
-
   const renderResult = (plans) => {
     const zones = state.zones.map(resolved);
     const total = zones.reduce((sum, zone) => sum + zone.area, 0);
@@ -1385,7 +1458,7 @@
       return;
     }
 
-    const all = applyAdjust(calc.shoppingList(rules, products, plans, state.margin, state.fit));
+    const all = applyAdjust(calc.shoppingList(rules, products, plans, state.margin));
     // Productos que el cliente quita de la lista: no se compran ni van al presupuesto ni a las
     // fichas. Se olvidan si el producto deja de salir en el cálculo.
     state.removed = state.removed.filter((id) => all.some((row) => rowId(row) === id));
@@ -1413,7 +1486,6 @@
         <input class="form-control" type="number" inputmode="decimal" name="margin" min="0" max="${rules.margin.max}" step="1" value="${esc(state.margin)}" data-zm-margin>
         <span class="zm-pz__hint">${esc(S.marginHint)}</span>
       </label>
-      ${fitHtml()}
       <p class="zm-planner__summary">${esc(t('summary', fmt(total), state.zones.length))}</p>
       <ul class="zm-planner__rows">${rows.map(resultRowHtml).join('')}</ul>
       ${removedHtml(removedRows)}
@@ -1467,7 +1539,7 @@
       }
       const fresh = document.createElement('div');
       fresh.innerHTML = zoneHtml(resolved(zone), i);
-      box.querySelector(':scope > .zm-pz__seq').replaceWith(fresh.querySelector('.zm-pz__seq'));
+      box.querySelector(':scope > .zm-pz__seq')?.replaceWith(fresh.querySelector('.zm-pz__seq'));
       box.querySelector('[data-zm-area]').textContent = areaText(resolved(zone));
       // La papelera aparece (o se va) al escribir los m² de la única zona.
       const button = box.querySelector(':scope > [data-zm-remove]');
@@ -1563,8 +1635,8 @@
     render();
     list
       .querySelector(
-        name === 'type'
-          ? `[data-zone="${zone.id}"] [data-field="type"]:checked`
+        name === 'type' || name === 'support'
+          ? `[data-zone="${zone.id}"] [data-field="${name}"]:checked`
           : `[data-zone="${zone.id}"] [name="${name}"]`,
       )
       ?.focus();
@@ -1584,6 +1656,14 @@
   );
 
   list.addEventListener('click', (event) => {
+    const fold = event.target.closest('[data-zm-fold]');
+    if (fold) {
+      const zone = zoneOf(fold);
+      zone.folded = !zone.folded;
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] .zm-pz__fold`)?.focus();
+      return;
+    }
     const photoAnswer = event.target.closest('[data-zm-photo-ok], [data-zm-photo-undo]');
     if (photoAnswer) {
       const zone = zoneOf(photoAnswer);
@@ -1592,7 +1672,7 @@
       }
       photos.delete(zone.id);
       render();
-      list.querySelector(`[data-zone="${zone.id}"] [name="support"]`)?.focus();
+      list.querySelector(`[data-zone="${zone.id}"] [data-field="support"]:checked`)?.focus();
       return;
     }
     if (event.target.closest('[data-zm-review]')) {
@@ -1644,17 +1724,13 @@
 
   addButton.addEventListener('click', () => {
     const zone = newZone(state.zones.at(-1)?.type === 'bath-wall' ? 'bath-floor' : 'wall');
+    // Las zonas ya hechas se pliegan para dejar sitio a la nueva.
+    state.zones.forEach((other) => {
+      other.folded = true;
+    });
     state.zones.push(zone);
     render();
     list.querySelector(`[data-zone="${zone.id}"] [name="area"]`)?.focus();
-  });
-
-  resultBody.addEventListener('change', (event) => {
-    if (event.target.matches('[data-zm-fit]')) {
-      state.fit = FITS.includes(event.target.value) ? event.target.value : FITS[0];
-      refresh();
-      resultBody.querySelector(`[data-zm-fit][value="${state.fit}"]`)?.focus();
-    }
   });
 
   resultBody.addEventListener('input', (event) => {
@@ -1669,6 +1745,24 @@
   });
 
   // Campo de cantidad vacío al salir: vuelve a la cantidad que tenía.
+  // «toggle» de las ventanas no burbujea: se escucha en captura.
+  resultBody.addEventListener(
+    'toggle',
+    (event) => {
+      if (!event.target.matches?.('.zm-pr__about')) {
+        return;
+      }
+      aboutOpen = event.newState === 'open' ? event.target : null;
+      placeAbout();
+    },
+    true,
+  );
+  window.addEventListener('resize', placeAbout, { passive: true });
+  document.addEventListener('scroll', () => requestAnimationFrame(placeAbout), {
+    passive: true,
+    capture: true,
+  });
+
   resultBody.addEventListener('focusout', (event) => {
     if (event.target.matches('[data-zm-qty]') && event.target.value === '') {
       refresh();
@@ -1882,6 +1976,13 @@
     if (step) {
       const input = resultBody.querySelector(`[data-zm-qty][data-key="${step.dataset.key}"]`);
       setQty(input, Number(input.value) + Number(step.dataset.zmQtyStep));
+    }
+    // Sin Popover API: el texto se abre y se cierra debajo del producto.
+    const info = event.target.closest('[data-zm-info]');
+    if (info) {
+      const open = info.getAttribute('aria-expanded') !== 'true';
+      info.setAttribute('aria-expanded', String(open));
+      document.getElementById(info.getAttribute('aria-controls')).hidden = !open;
     }
     const drop = event.target.closest('[data-zm-drop]');
     if (drop) {
