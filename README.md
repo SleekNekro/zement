@@ -100,11 +100,14 @@ pnpm dev                                          # web Astro en http://localhos
 
 «Calcula tu proyecto» (`/calculadora`, controlador `planner` del módulo `zementcommerce`) arma la lista de la compra de una obra por zonas:
 
-- **Zonas:** el cliente elige el tipo con iconos (suelo y pared interior, suelo y pared de baño, exterior, fachada o piscina), los m² y el soporte. Cada zona propone su sistema (imprimación, malla, capas, acabado, sellado) con las reglas de `data/commerce.json` → `planner`.
-- **Foto del soporte:** el cliente sube una foto y Claude propone el tipo de soporte y de zona, y avisa si ve humedad o fisuras; el cliente lo confirma. La foto no se guarda.
+- **Zonas:** el cliente elige el tipo con iconos (suelo y pared interior, suelo y pared de baño, exterior, fachada o piscina), los m² y el soporte. Cada zona propone su sistema (imprimación, malla, capas, acabado, sellado) con las reglas de `data/commerce.json` → `planner`. Una papelera en la cabecera quita la zona (si es la única, la vacía) y rehace la lista.
+- **Foto del soporte:** con el botón de cámara junto al soporte, el cliente sube una foto y Claude propone el tipo de soporte y de zona, y avisa si ve humedad o fisuras; el cliente lo confirma. La foto no se guarda.
 - **Observaciones por zona:** texto libre (hasta 500 caracteres). «Revisar con Asistente» lo manda a Claude (`ZementZoneReview`), que solo puede cambiar campos permitidos por las reglas de esa zona (soporte, refuerzo, acabado, método, brillo, decoración, protección de fachada, sistema de piscina), avisa de cada cambio y convierte en aviso lo que no puede aplicar. Rechaza las preguntas que no tratan de la obra: no sirve de chat general.
 - **«¿Por qué este sistema?»:** razones personalizadas según la zona, el soporte y el acabado elegidos.
-- **Lista y compra:** cantidades editables, «Añadir al carrito» y «Añadir y seguir comprando».
+- **Cantidades:** Q = consumo × m² × capas × (1 + margen), con el 10 % de margen por defecto. Si el consumo es un rango (barniz según cómo se aplique), se compra para el consumo medio y el rango se muestra como referencia. El cálculo está en `views/js/planner-calc.js`.
+- **Envases:** «Cómo elegimos los envases» ofrece «Menos material» (por defecto: los formatos con los que menos sobra; a igualdad, los más baratos) o «Más económico» (el menor importe, aunque sobre algo más).
+- **Lista y compra:** cada producto muestra todos sus formatos para elegir cantidades a mano, con lo que sobra o falta respecto al cálculo (los cambios se descartan si cambia el cálculo de ese producto). Una papelera quita el producto de la lista; los quitados se ven tachados con «Volver a añadir» y no van al carrito, al presupuesto ni a las fichas. «Añadir todo al carrito» y «Añadir y seguir comprando».
+- **Proyecto guardado:** zonas, margen, modo de envases, cantidades a mano y productos quitados se guardan en el navegador (`localStorage`).
 - **Presupuesto:** PDF con zonas, observaciones y avisos (`ZementQuote`), descargable o por correo.
 - **Fichas técnicas y de seguridad** de los productos de la lista: un ZIP o un correo con todas (controlador `sheets`). Se eligen por idioma con el sufijo del PDF adjunto (`-es.pdf`, `-en.pdf`…), con inglés y español de reserva; entran también las hojas de seguridad (`-sds-es.pdf`…).
 
