@@ -1,9 +1,11 @@
 """Prepara lo que sabe el asistente de la tienda (ZementAssistant, módulo zementcommerce).
 
 Junta en un solo texto, en español, lo que el asistente puede contar al cliente:
+- las respuestas del equipo técnico (assistant-faq.md), que mandan sobre todo lo demás;
 - el sistema de microcemento (apps/web/src/content/systems.json);
-- de cada producto del catálogo, su familia, formatos y la ficha técnica completa
-  (products/*.json → es), sin precios: el asistente no da precios;
+- de cada producto del catálogo, su familia, qué es y sus formatos, sin precios: el asistente no
+  da precios. El texto de las fichas técnicas NO entra (09/12/2026): son sobre todo comerciales y
+  el criterio técnico lo da el equipo en assistant-faq.md;
 - las reglas de la calculadora de proyecto (planner.json), que citan el manual técnico.
 
 Uso: python3 apps/tienda/catalog/scripts/build_assistant.py
@@ -19,6 +21,7 @@ CATALOG = Path(__file__).resolve().parent.parent
 ROOT = CATALOG.parent.parent.parent
 OUTPUT = CATALOG.parent / "modules" / "zementcommerce" / "data" / "assistant.md"
 SYSTEMS = ROOT / "apps" / "web" / "src" / "content" / "systems.json"
+FAQ = CATALOG / "assistant-faq.md"
 
 
 def es(value: object) -> str:
@@ -48,34 +51,15 @@ def spanish_only(value: object) -> object:
     return value
 
 
-def block_lines(block: dict) -> list[str]:
-    kind = block.get("type")
-    if kind in ("lead", "p"):
-        return [block["text"]]
-    if kind in ("list", "packs"):
-        return [f"- {item}" for item in block["items"]]
-    if kind == "table":
-        lines = []
-        for group in block["groups"]:
-            if group.get("title"):
-                lines.append(f"{group['title']}:")
-            lines.extend(f"- {row['key']}: {row['value']}" for row in group["rows"])
-        return lines
-    return []
-
-
-def sheet(content: dict) -> list[str]:
-    lines = []
-    if content.get("subtitle"):
-        lines.append(content["subtitle"].capitalize())
-    if content.get("stats"):
-        lines.append("Datos clave: " + "; ".join(f"{s['value']} {s['label']}" for s in content["stats"]))
-    for section in content["sections"]:
-        body = [line for block in section["blocks"] for line in block_lines(block)]
-        if body:
-            lines.append(f"\n#### {section['title'].capitalize()}")
-            lines.extend(body)
-    return lines
+def team_answers() -> list[str]:
+    """Respuestas del equipo técnico (assistant-faq.md) sin el comentario de cabecera; [] si no hay."""
+    if not FAQ.exists():
+        return []
+    text = FAQ.read_text(encoding="utf-8")
+    if "-->" in text:
+        text = text.split("-->", 1)[1]
+    text = text.strip()
+    return text.splitlines() if text else []
 
 
 def main() -> None:
@@ -88,8 +72,26 @@ def main() -> None:
     out = [
         "# Conocimiento de Zement para el asistente",
         "",
-        "Fuente: fichas técnicas, web y manual técnico de Zement. Generado por "
+        "Fuente: respuestas del equipo técnico, web, catálogo y manual técnico de Zement. Generado por "
         "apps/tienda/catalog/scripts/build_assistant.py: no editar a mano.",
+        "",
+        "Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato que solo da la "
+        "ficha (resistencias, normas, tiempos concretos de un producto), dile que puede descargar la "
+        "ficha técnica y la hoja de seguridad en la página del producto en la tienda, o pasa la consulta "
+        "al equipo.",
+    ]
+    answers = team_answers()
+    if answers:
+        out += [
+            "",
+            "## Respuestas del equipo técnico de Zement",
+            "",
+            "Criterio del equipo técnico: si algo de aquí no coincide con el resto del conocimiento, "
+            "manda esto.",
+            "",
+            *answers,
+        ]
+    out += [
         "",
         "## El sistema de microcemento",
         "",
@@ -124,12 +126,12 @@ def main() -> None:
                 if product.get("active", True) and formats
                 else "No está a la venta en la tienda ahora mismo."
             )
-            out += ["", f"### {name} (clave: {product['key']})", sale]
-            if content:
-                out += sheet(content)
-            else:
+            out += ["", f"### {name} (clave: {product['key']})"]
+            if content and content.get("subtitle"):
+                out.append(f"Qué es: {content['subtitle'].capitalize()}.")
+            out.append(sale)
+            if not content:
                 missing.append(product["key"])
-                out.append("Sin ficha técnica publicada: para detalles, el equipo de Zement.")
 
     out += [
         "",
@@ -144,7 +146,10 @@ def main() -> None:
     ]
 
     OUTPUT.write_text("\n".join(out), encoding="utf-8")
-    print(f"{OUTPUT.relative_to(ROOT)}: {len(catalog['products'])} productos, {len(OUTPUT.read_text(encoding='utf-8'))} caracteres")
+    print(
+        f"{OUTPUT.relative_to(ROOT)}: {len(catalog['products'])} productos, "
+        f"{len(answers)} líneas del equipo técnico, {len(OUTPUT.read_text(encoding='utf-8'))} caracteres"
+    )
     if missing:
         print(f"Sin ficha: {', '.join(missing)}")
 
