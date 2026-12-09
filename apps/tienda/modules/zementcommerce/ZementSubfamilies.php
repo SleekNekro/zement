@@ -3,10 +3,11 @@
 /**
  * Subfamilias de la tienda como filtro de su familia: una subfamilia no tiene página propia, se ve
  * en la de su familia con `?sub=<clave>` (la clave de catalog.json, estable entre instalaciones).
+ * Las familias tampoco se enseñan en su página: homeUrl() da la portada con la familia filtrada.
  *
  * Fuente: ZEMENT_CATEGORIES (clave => id_category, lo guarda import-catalog.php). Es subfamilia
  * toda categoría de la lista cuyo padre no es la categoría de inicio. La usan zementcommerce
- * (filtro, migas de pan, redirecciones y enlaces estables) y zementhome (menú «Compra por familia»).
+ * (filtro, migas de pan, redirecciones y enlaces estables).
  */
 
 declare(strict_types=1);
@@ -82,6 +83,43 @@ final class ZementSubfamilies
         ) ?: [];
 
         return array_map('intval', array_column($rows, 'id_category'));
+    }
+
+    /**
+     * Familia de una categoría del catálogo (ella misma, o la familia de una subfamilia), o null si
+     * no es del catálogo de Zement.
+     */
+    public static function familyOf(int $categoryId): ?int
+    {
+        if (self::isSubfamily($categoryId)) {
+            return self::all()[$categoryId]['family'];
+        }
+        $keys = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
+        if (!in_array($categoryId, array_map('intval', $keys), true)) {
+            return null;
+        }
+        $parent = (int) Db::getInstance()->getValue(
+            'SELECT id_parent FROM `' . _DB_PREFIX_ . 'category` WHERE id_category = ' . $categoryId
+        );
+
+        return $parent === (int) Configuration::get('PS_HOME_CATEGORY') ? $categoryId : null;
+    }
+
+    /**
+     * Portada de la tienda con el catálogo filtrado por la familia de la categoría
+     * (`/#microcemento`: la clave es la dirección amigable de la familia en ese idioma, la que usa
+     * el filtro de la portada, zementhome/home.tpl). Null si la categoría no es del catálogo.
+     */
+    public static function homeUrl(Link $link, int $categoryId, ?int $idLang = null): ?string
+    {
+        $family = self::familyOf($categoryId);
+        if ($family === null) {
+            return null;
+        }
+        $idLang ??= (int) Context::getContext()->language->id;
+        $slug = (string) (new Category($family, $idLang))->link_rewrite;
+
+        return $link->getPageLink('index', null, $idLang) . '#' . rawurlencode($slug);
     }
 
     /** Página de la familia con la subfamilia filtrada. */

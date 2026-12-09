@@ -36,10 +36,6 @@
         <section class="zm-home-row zm-home-catalog container" id="zm-home-catalog" aria-labelledby="zm-home-catalog-title" data-zm-catalog>
             <div class="zm-home-row__head">
                 <h2 class="zm-home-row__title" id="zm-home-catalog-title">{$zementCatalog.title}</h2>
-                <a class="zm-home-row__all" href="" data-zm-catalog-all data-zm-off>
-                    {l s='All products' d='Shop.Theme.Catalog'} (<span data-zm-catalog-count></span>)
-                    <span class="visually-hidden">· <span data-zm-catalog-name></span></span>
-                </a>
             </div>
 
             {* Sin JavaScript el filtro no se muestra (lo enseña el script de abajo). *}
@@ -48,8 +44,7 @@
                     {$zementCatalog.all} <span class="zm-filter__count">{$zementCatalog.count}</span>
                 </button>
                 {foreach from=$zementFilters item=family}
-                    <button class="zm-filter__chip" type="button" aria-pressed="false" data-zm-filter="{$family.slug}"
-                        data-zm-url="{$family.url}" data-zm-count="{$family.count}" data-zm-name="{$family.name}">
+                    <button class="zm-filter__chip" type="button" aria-pressed="false" data-zm-filter="{$family.slug}">
                         {$family.name} <span class="zm-filter__count">{$family.count}</span>
                     </button>
                 {/foreach}
@@ -83,8 +78,9 @@
     <script>
         {*
          * Filtro rápido del catálogo: muestra solo la familia elegida, sin recargar ni cambiar de
-         * página. La familia va en la dirección (#microcemento) con replaceState, para que al volver
-         * de un producto siga elegida. Los productos que quedan a la vista entran en cascada con la
+         * página (no hay páginas de familia: las suyas llevan aquí, zementcommerce). La familia va
+         * en la dirección (#microcemento) con replaceState, para que al volver de un producto siga
+         * elegida. Los productos que quedan a la vista entran en cascada con la
          * misma transición que al desplazarse (clase `motion`, motion.js); sin ella, cambian sin más.
          *}
         (function () {
@@ -93,7 +89,6 @@
             var filters = catalog.querySelector('[data-zm-catalog-filters]');
             var chips = [].slice.call(filters.querySelectorAll('[data-zm-filter]'));
             var groups = [].slice.call(catalog.querySelectorAll('[data-zm-family]'));
-            var all = catalog.querySelector('[data-zm-catalog-all]');
             var slugs = chips.map(function (chip) { return chip.getAttribute('data-zm-filter'); });
 
             var cascade = function () {
@@ -117,13 +112,6 @@
                 groups.forEach(function (group) {
                     group.hidden = slug !== '' && group.getAttribute('data-zm-family') !== slug;
                 });
-                var chip = chips[slugs.indexOf(slug)];
-                all.toggleAttribute('data-zm-off', slug === '');
-                if (slug !== '') {
-                    all.href = chip.getAttribute('data-zm-url');
-                    all.querySelector('[data-zm-catalog-count]').textContent = chip.getAttribute('data-zm-count');
-                    all.querySelector('[data-zm-catalog-name]').textContent = chip.getAttribute('data-zm-name');
-                }
                 if (animate) cascade();
             };
 
