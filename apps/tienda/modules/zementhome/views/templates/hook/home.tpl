@@ -51,10 +51,15 @@
             </div>
 
             <div class="zm-home-catalog__grid">
+                {* Una sección por familia, con su título y su número de productos. *}
                 {foreach from=$zementFamilies item=family}
-                    <div class="zm-home-catalog__family" data-zm-family="{$family.slug}">
+                    <section class="zm-home-catalog__family" data-zm-family="{$family.slug}" aria-labelledby="zm-family-{$family.slug}">
+                        <h3 class="zm-home-catalog__heading" id="zm-family-{$family.slug}">
+                            {$family.name}
+                            <span class="zm-home-catalog__count">{$family.count}</span>
+                        </h3>
                         {include file='catalog/_partials/productlist.tpl' products=$family.products}
-                    </div>
+                    </section>
                 {/foreach}
             </div>
         </section>
