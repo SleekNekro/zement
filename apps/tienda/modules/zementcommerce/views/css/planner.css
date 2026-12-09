@@ -572,6 +572,17 @@
   grid-column: 1;
 }
 
+.zm-pz__photo-hint {
+  display: flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.zm-pz__photo-hint .zm-pz__photo-icon {
+  flex: none;
+  width: 0.875rem;
+}
+
 .zm-pz__support > .zm-pz__hint,
 .zm-pz__support > .zm-pz__photo-status {
   grid-column: 1 / -1;

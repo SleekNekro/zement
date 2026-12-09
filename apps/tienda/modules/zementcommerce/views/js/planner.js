@@ -582,6 +582,7 @@
           )}
           ${photoHtml(zone)}
           <span class="zm-pz__hint">${esc(S[`supportHint_${zone.support}`])}</span>
+          <span class="zm-pz__hint zm-pz__photo-hint">${CAMERA}${esc(S.photoHint)}</span>
           ${photoStatusHtml(zone)}
         </div>`
         : select(
