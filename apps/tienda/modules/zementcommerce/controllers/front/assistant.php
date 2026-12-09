@@ -127,8 +127,8 @@ class ZementCommerceAssistantModuleFrontController extends ModuleFrontController
     private function webNote(bool $systemPage): string
     {
         $note = 'Channel: the chat window of the Zement brand website, where visitors discover the microcement systems before buying. '
-            . 'Think in systems: work out where it goes (floor, wall, wet area, outdoors), the substrate and the look they want, then recommend the complete Zement system with its layers in order (preparation and primer, base coats, finish coats, varnish) and name each product. '
-            . 'When you recommend products, end with one short line inviting them to buy in the online shop or to plan the full shopping list with the shop\'s project calculator. Buttons for the shop, the calculator and each product you name appear under your reply, so do not write URLs. '
+            . 'Think in systems: work out where it goes (floor, wall, wet area, outdoors), the substrate and the look they want, then recommend the complete Zement system as a short numbered list of layers in order (primer, base, finish, varnish), one product name per line, with no explanations. '
+            . 'When you recommend products, end with a few words inviting them to the online shop or its project calculator. Buttons for the shop, the calculator and each product you name appear under your reply, so do not write URLs. '
             . 'The team cannot write back in this chat: after hand_off ask the customer to email or phone the team; buttons with the email and phone appear under your reply, so do not list the contact details yourself.';
         if ($systemPage) {
             $note .= "\nThe visitor is reading the page of the Zement microcement system.";
