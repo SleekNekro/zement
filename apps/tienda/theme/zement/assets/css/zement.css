@@ -1712,6 +1712,139 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
+ * Isla del filtro de la portada (zementhome, home.tpl): con una familia elegida, flota abajo en
+ * el centro (por encima de la burbuja del asistente). Abierta: nombre, número de productos y
+ * resumen en dos líneas; recogida: una pastilla con el nombre. Es redonda a propósito, como la
+ * isla de un móvil: la única excepción a «Todo recto» junto al número del carrito.
+ */
+.zm-island {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 50%;
+  z-index: 1030;
+  width: max-content;
+  max-width: min(34rem, calc(100vw - 2rem));
+  border-radius: 1.375rem !important;
+  color: var(--zm-color-paper);
+  background: var(--zm-color-night);
+  translate: -50% 0;
+}
+
+.zm-island[hidden] {
+  display: none;
+}
+
+.zm-island.is-away {
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 1rem;
+}
+
+.zm-island__bar {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.875rem 0 1.25rem;
+  border: 0;
+  color: inherit;
+  background: none;
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.zm-island__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zm-island__count {
+  color: var(--zm-color-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.zm-island__chevron {
+  margin-left: auto;
+  font-size: 1.125rem;
+}
+
+.zm-island.is-open .zm-island__chevron {
+  rotate: 180deg;
+}
+
+.zm-island__bar:focus-visible {
+  border-radius: 1.375rem !important;
+  outline: 2px solid var(--zm-color-gold);
+  outline-offset: 2px;
+}
+
+/*
+ * Resumen: se despliega con la altura (0fr → 1fr), en dos líneas como mucho. No cuenta para el
+ * ancho de la isla (contain): recogida, mide lo que la pastilla.
+ */
+.zm-island__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  contain: inline-size;
+}
+
+.zm-island.is-open .zm-island__body {
+  grid-template-rows: 1fr;
+}
+
+.zm-island__text {
+  display: -webkit-box;
+  min-height: 0;
+  margin: 0;
+  padding-inline: 1.25rem;
+  overflow: hidden;
+  color: var(--zm-color-sand);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.zm-island.is-open .zm-island__text {
+  padding-bottom: 1rem;
+}
+
+/* Abierta, la isla toma todo su ancho; recogida, el de la pastilla. */
+.zm-island.is-open {
+  width: min(34rem, calc(100vw - 2rem));
+}
+
+.motion .zm-island {
+  interpolate-size: allow-keywords;
+  transition:
+    width var(--zm-duration) var(--zm-ease),
+    opacity var(--zm-duration-fast) var(--zm-ease),
+    translate var(--zm-duration-fast) var(--zm-ease);
+}
+
+.motion .zm-island__body,
+.motion .zm-island__text {
+  transition:
+    grid-template-rows var(--zm-duration) var(--zm-ease),
+    padding var(--zm-duration) var(--zm-ease);
+}
+
+.motion .zm-island__chevron {
+  transition: rotate var(--zm-duration-fast) var(--zm-ease);
+}
+
+@media (hover: hover) {
+  .zm-island__bar:hover .zm-island__chevron {
+    color: var(--zm-color-gold);
+  }
+}
+
+/*
  * Filtro rápido por familia: botones rectos con filete, el elegido relleno de azul marino. En
  * escritorio pasan a otra línea si no caben; en móvil, una sola línea que se desliza.
  */
