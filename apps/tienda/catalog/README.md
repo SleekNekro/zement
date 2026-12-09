@@ -81,6 +81,7 @@ catalog/
 
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
 - **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026.
+- **Zement Prime PU 2K**: ficha corregida el 09/12/2026 por la tarde (carpeta aparte, `ZEMENT PRIME PU 2K`). El kit pasa de 3 + 1 kg a **14 + 1 kg** (catalizador al 7 %, ≈ 45 L de imprimación por kit) y se vende al mismo precio que el anterior (139,85 €, decisión del 09/12/2026). Al importar, usar esta carpeta en lugar de la de la tanda de la mañana. No tiene foto del kit nuevo todavía: la del de 3 + 1 kg se quitó porque su etiqueta dice «3 kg».
 - **Basis Grob Direkt 1K**: producto nuevo de las fichas del 09/12/2026 (cubo de 20 kg, 36 por palé). No está en la tarifa: se ve con «Solicitar presupuesto» hasta tener precio. Su foto de cubo (09/12/2026) se compuso con la etiqueta de Basis Grob 0,6 Aqua Mix y el «DIREKT 1K» de la de Basis Direkt 1K; cambiarla por una foto real cuando la haya.
 - **Zement Dune Fix** (desactivado): la tanda del 09/12/2026 no trae su ficha, así que se queda sin PDF.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.

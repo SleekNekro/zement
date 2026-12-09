@@ -3,7 +3,7 @@
   "source": "ZEMENT PRIME PU 2K",
   "languages": {
     "de": {
-      "file": "ZEMENT PRIME PU 2K ALEMÁN.pdf",
+      "file": "ZEMENT PRIME PU 2K ALEMÁN.pdf",
       "label": "TECHNISCHES DATENBLATT",
       "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
       "name": "Zement Prime PU 2K",
@@ -22,7 +22,7 @@
           "label": "Ergiebigkeit je kg A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Gebrauchsfertig je Set (ca.)"
         }
       ],
@@ -32,7 +32,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Wasserbasierte Zweikomponenten-Grundierung für poröse, stark saugende Untergründe. Sie entsteht durch Verdünnen der A + B-Mischung von Protect Aqua 2K mit zwei Teilen Wasser und ist damit ein eigenständiges Produkt."
+              "text": "Wasserbasierte Zweikomponenten-Grundierung für poröse, stark saugende Untergründe."
             },
             {
               "type": "list",
@@ -74,7 +74,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Komponente B in Komponente A einrühren (Katalysator 25-30 %) und bis zur vollständigen Homogenisierung aufrühren, von Hand oder mit einem Rührwerk bei niedriger Drehzahl, damit das Material nicht schäumt."
+              "text": "Komponente B in Komponente A einrühren (Katalysator 7 %) und bis zur vollständigen Homogenisierung aufrühren, von Hand oder mit einem Rührwerk bei niedriger Drehzahl, damit das Material nicht schäumt."
             },
             {
               "type": "p",
@@ -147,7 +147,7 @@
                     },
                     {
                       "key": "Mischungsanteil",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -160,7 +160,7 @@
                     },
                     {
                       "key": "Gebrauchsfertig je Set",
-                      "value": "≈ 12 L (Set mit 4 kg + 8 L Wasser)"
+                      "value": "≈ 45 L (Set mit 15 kg + 30 L Wasser)"
                     }
                   ]
                 },
@@ -209,7 +209,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Komponente A: 3 kg", "Komponente B (Katalysator): 1 kg"]
+              "items": [
+                "Komponente A: 14 kg",
+                "Komponente B (Katalysator): 1 kg"
+              ]
             }
           ]
         },
@@ -233,15 +236,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (Katalysator 25-30 %)."
+                      "value": "14 kg + 1 kg (Katalysator 7 %)."
                     },
                     {
                       "key": "Verdünnung",
-                      "value": "1 Teil A + B auf 2 Teile Wasser: Set mit 4 kg + 8 L Wasser."
+                      "value": "1 Teil A + B auf 2 Teile Wasser: Set mit 15 kg + 30 L Wasser."
                     },
                     {
                       "key": "Gebrauchsfertig",
-                      "value": "≈ 12 L je Set."
+                      "value": "≈ 45 L je Set."
                     },
                     {
                       "key": "Ergiebigkeit",
@@ -261,7 +264,7 @@
       "pages": 2
     },
     "en": {
-      "file": "ZEMENT PRIME PU 2K INGLÉS.pdf",
+      "file": "ZEMENT PRIME PU 2K INGLÉS.pdf",
       "label": "TECHNICAL DATA SHEET",
       "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
       "name": "Zement Prime PU 2K",
@@ -280,7 +283,7 @@
           "label": "Coverage per kg of A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Ready per kit (approx.)"
         }
       ],
@@ -290,7 +293,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Water-based, two-component primer for porous, highly absorbent substrates. It is obtained by thinning the A + B mix of Protect Aqua 2K with two parts of water, which makes it a different product."
+              "text": "Water-based, two-component primer for porous, highly absorbent substrates."
             },
             {
               "type": "list",
@@ -332,7 +335,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Mix component B into A (catalyst 25-30 %) and stir until perfectly homogeneous, by hand or with a mechanical mixer at low speed to avoid foaming the material."
+              "text": "Mix component B into A (catalyst 7 %) and stir until perfectly homogeneous, by hand or with a mechanical mixer at low speed to avoid foaming the material."
             },
             {
               "type": "p",
@@ -405,7 +408,7 @@
                     },
                     {
                       "key": "Ratio",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -418,7 +421,7 @@
                     },
                     {
                       "key": "Ready product per kit",
-                      "value": "≈ 12 L (4 kg kit + 8 L of water)"
+                      "value": "≈ 45 L (15 kg kit + 30 L of water)"
                     }
                   ]
                 },
@@ -467,7 +470,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Component A: 3 kg", "Component B (catalyst): 1 kg"]
+              "items": [
+                "Component A: 14 kg",
+                "Component B (catalyst): 1 kg"
+              ]
             }
           ]
         },
@@ -491,15 +497,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (catalyst 25-30 %)."
+                      "value": "14 kg + 1 kg (catalyst 7 %)."
                     },
                     {
                       "key": "Thinning",
-                      "value": "1 part of A + B to 2 of water: 4 kg kit + 8 L of water."
+                      "value": "1 part of A + B to 2 of water: 15 kg kit + 30 L of water."
                     },
                     {
                       "key": "Ready product",
-                      "value": "≈ 12 L per kit."
+                      "value": "≈ 45 L per kit."
                     },
                     {
                       "key": "Coverage",
@@ -519,7 +525,7 @@
       "pages": 2
     },
     "es": {
-      "file": "ZEMENT PRIME PU 2K ESPAÑOL.pdf",
+      "file": "ZEMENT PRIME PU 2K ESPAÑOL.pdf",
       "label": "FICHA TÉCNICA",
       "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
       "name": "Zement Prime PU 2K",
@@ -538,7 +544,7 @@
           "label": "Rendimiento por kg de A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Listo por kit (aprox.)"
         }
       ],
@@ -548,7 +554,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Imprimación de base acuosa y dos componentes para soportes porosos y muy absorbentes. Se obtiene diluyendo la mezcla A + B de Protect Aqua 2K con dos partes de agua, lo que la convierte en un producto distinto."
+              "text": "Imprimación de base acuosa y dos componentes para soportes porosos y muy absorbentes."
             },
             {
               "type": "list",
@@ -590,7 +596,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Mezclar el componente B con el A (catalizador 25-30 %) y agitar hasta su perfecta homogeneización, a mano o con mezclador mecánico a bajas revoluciones para no espumar el material."
+              "text": "Mezclar el componente B con el A (catalizador 7 %) y agitar hasta su perfecta homogeneización, a mano o con mezclador mecánico a bajas revoluciones para no espumar el material."
             },
             {
               "type": "p",
@@ -663,7 +669,7 @@
                     },
                     {
                       "key": "Proporción",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -676,7 +682,7 @@
                     },
                     {
                       "key": "Producto listo por kit",
-                      "value": "≈ 12 L (kit de 4 kg + 8 L de agua)"
+                      "value": "≈ 45 L (kit de 15 kg + 30 L de agua)"
                     }
                   ]
                 },
@@ -725,7 +731,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Componente A: 3 kg", "Componente B (catalizador): 1 kg"]
+              "items": [
+                "Componente A: 14 kg",
+                "Componente B (catalizador): 1 kg"
+              ]
             }
           ]
         },
@@ -749,15 +758,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (catalizador 25-30 %)."
+                      "value": "14 kg + 1 kg (catalizador 7 %)."
                     },
                     {
                       "key": "Dilución",
-                      "value": "1 parte de A + B por 2 de agua: kit de 4 kg + 8 L de agua."
+                      "value": "1 parte de A + B por 2 de agua: kit de 15 kg + 30 L de agua."
                     },
                     {
                       "key": "Producto listo",
-                      "value": "≈ 12 L por kit."
+                      "value": "≈ 45 L por kit."
                     },
                     {
                       "key": "Rendimiento",
@@ -777,7 +786,7 @@
       "pages": 2
     },
     "fi": {
-      "file": "ZEMENT PRIME PU 2K FINLANDÉS.pdf",
+      "file": "ZEMENT PRIME PU 2K FINLANDÉS.pdf",
       "label": "TEKNINEN TIETOLEHTI",
       "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
       "name": "Zement Prime PU 2K",
@@ -796,7 +805,7 @@
           "label": "Kate / kg A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Valmista tuotetta / sarja"
         }
       ],
@@ -806,7 +815,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Vesipohjainen kaksikomponenttinen pohjuste huokoisille ja erittäin imeville alustoille. Se saadaan ohentamalla Protect Aqua 2K:n A + B -seos kahdella osalla vettä, mikä tekee siitä erillisen tuotteen."
+              "text": "Vesipohjainen kaksikomponenttinen pohjuste huokoisille ja erittäin imeville alustoille."
             },
             {
               "type": "list",
@@ -848,7 +857,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Sekoita komponentti B komponenttiin A (katalyytti 25–30 %) ja sekoita huolellisesti tasaiseksi käsin tai sähkösekoittimella pienellä kierrosnopeudella, jotta tuote ei vaahtoa."
+              "text": "Sekoita komponentti B komponenttiin A (katalyytti 7 %) ja sekoita huolellisesti tasaiseksi käsin tai sähkösekoittimella pienellä kierrosnopeudella, jotta tuote ei vaahtoa."
             },
             {
               "type": "p",
@@ -921,7 +930,7 @@
                     },
                     {
                       "key": "Sekoitussuhde",
-                      "value": "25–30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -934,7 +943,7 @@
                     },
                     {
                       "key": "Valmis tuote / sarja",
-                      "value": "≈ 12 L (sarja 4 kg + 8 L vettä)"
+                      "value": "≈ 45 L (sarja 15 kg + 30 L vettä)"
                     }
                   ]
                 },
@@ -972,7 +981,9 @@
           "blocks": [
             {
               "type": "list",
-              "items": ["Laadunvalvonnan parametrit on eritelty tuotteen eritelmälehdessä."]
+              "items": [
+                "Laadunvalvonnan parametrit on eritelty tuotteen eritelmälehdessä."
+              ]
             }
           ]
         },
@@ -981,7 +992,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Komponentti A: 3 kg", "Komponentti B (katalyytti): 1 kg"]
+              "items": [
+                "Komponentti A: 14 kg",
+                "Komponentti B (katalyytti): 1 kg"
+              ]
             }
           ]
         },
@@ -1005,15 +1019,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (katalyytti 25–30 %)."
+                      "value": "14 kg + 1 kg (katalyytti 7 %)."
                     },
                     {
                       "key": "Ohennus",
-                      "value": "1 osa A + B kahta osaa vettä kohti: sarja 4 kg + 8 L vettä."
+                      "value": "1 osa A + B kahta osaa vettä kohti: sarja 15 kg + 30 L vettä."
                     },
                     {
                       "key": "Valmis tuote",
-                      "value": "≈ 12 L / sarja."
+                      "value": "≈ 45 L / sarja."
                     },
                     {
                       "key": "Kulutus",
@@ -1033,7 +1047,7 @@
       "pages": 2
     },
     "fr": {
-      "file": "ZEMENT PRIME PU 2K FRANCÉS.pdf",
+      "file": "ZEMENT PRIME PU 2K FRANCÉS.pdf",
       "label": "FICHE TECHNIQUE",
       "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
       "name": "Zement Prime PU 2K",
@@ -1052,7 +1066,7 @@
           "label": "Rendement par kg de A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Prêt par kit (env.)"
         }
       ],
@@ -1062,7 +1076,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Primaire à base d'eau et bicomposant pour supports poreux et très absorbants. Il s'obtient en diluant le mélange A + B de Protect Aqua 2K avec deux parties d'eau, ce qui en fait un produit distinct."
+              "text": "Primaire à base d'eau et bicomposant pour supports poreux et très absorbants."
             },
             {
               "type": "list",
@@ -1104,7 +1118,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Mélanger le composant B au composant A (catalyseur 25-30 %) et remuer jusqu'à parfaite homogénéisation, à la main ou au malaxeur à basse vitesse pour éviter de faire mousser le produit."
+              "text": "Mélanger le composant B au composant A (catalyseur 7 %) et remuer jusqu'à parfaite homogénéisation, à la main ou au malaxeur à basse vitesse pour éviter de faire mousser le produit."
             },
             {
               "type": "p",
@@ -1177,7 +1191,7 @@
                     },
                     {
                       "key": "Proportion",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -1190,7 +1204,7 @@
                     },
                     {
                       "key": "Produit prêt par kit",
-                      "value": "≈ 12 L (kit de 4 kg + 8 L d'eau)"
+                      "value": "≈ 45 L (kit de 15 kg + 30 L d'eau)"
                     }
                   ]
                 },
@@ -1239,7 +1253,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Composant A : 3 kg", "Composant B (catalyseur) : 1 kg"]
+              "items": [
+                "Composant A : 14 kg",
+                "Composant B (catalyseur) : 1 kg"
+              ]
             }
           ]
         },
@@ -1263,15 +1280,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (catalyseur 25-30 %)."
+                      "value": "14 kg + 1 kg (catalyseur 7 %)."
                     },
                     {
                       "key": "Dilution",
-                      "value": "1 partie de A + B pour 2 d'eau : kit de 4 kg + 8 L d'eau."
+                      "value": "1 partie de A + B pour 2 d'eau : kit de 15 kg + 30 L d'eau."
                     },
                     {
                       "key": "Produit prêt",
-                      "value": "≈ 12 L par kit."
+                      "value": "≈ 45 L par kit."
                     },
                     {
                       "key": "Rendement",
@@ -1310,7 +1327,7 @@
           "label": "Resa per kg di A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Pronto per kit (ca.)"
         }
       ],
@@ -1320,7 +1337,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Primer all'acqua bicomponente per supporti porosi e molto assorbenti. Si ottiene diluendo la miscela A + B di Protect Aqua 2K con due parti di acqua, il che lo rende un prodotto distinto."
+              "text": "Primer all'acqua bicomponente per supporti porosi e molto assorbenti."
             },
             {
               "type": "list",
@@ -1362,7 +1379,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Mescolare il componente B con l'A (catalizzatore 25-30 %) fino a perfetta omogeneizzazione, a mano o con miscelatore meccanico a bassi giri per non fare schiuma."
+              "text": "Mescolare il componente B con l'A (catalizzatore 7 %) fino a perfetta omogeneizzazione, a mano o con miscelatore meccanico a bassi giri per non fare schiuma."
             },
             {
               "type": "p",
@@ -1435,7 +1452,7 @@
                     },
                     {
                       "key": "Rapporto",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -1448,7 +1465,7 @@
                     },
                     {
                       "key": "Prodotto pronto per kit",
-                      "value": "≈ 12 L (kit da 4 kg + 8 L di acqua)"
+                      "value": "≈ 45 L (kit da 15 kg + 30 L di acqua)"
                     }
                   ]
                 },
@@ -1497,7 +1514,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Componente A: 3 kg", "Componente B (catalizzatore): 1 kg"]
+              "items": [
+                "Componente A: 14 kg",
+                "Componente B (catalizzatore): 1 kg"
+              ]
             }
           ]
         },
@@ -1521,15 +1541,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (catalizzatore 25-30 %)."
+                      "value": "14 kg + 1 kg (catalizzatore 7 %)."
                     },
                     {
                       "key": "Diluizione",
-                      "value": "1 parte di A + B ogni 2 di acqua: kit da 4 kg + 8 L di acqua."
+                      "value": "1 parte di A + B ogni 2 di acqua: kit da 15 kg + 30 L di acqua."
                     },
                     {
                       "key": "Prodotto pronto",
-                      "value": "≈ 12 L per kit."
+                      "value": "≈ 45 L per kit."
                     },
                     {
                       "key": "Resa",
@@ -1568,7 +1588,7 @@
           "label": "Dekning per kg A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Ferdig per sett (ca.)"
         }
       ],
@@ -1578,7 +1598,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Vannbasert tokomponents grunning for porøse og svært sugende underlag. Den fås ved å fortynne A + B-blandingen av Protect Aqua 2K med to deler vann, noe som gjør den til et eget produkt."
+              "text": "Vannbasert tokomponents grunning for porøse og svært sugende underlag."
             },
             {
               "type": "list",
@@ -1620,7 +1640,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Bland komponent B i A (katalysator 25-30 %) og rør til blandingen er helt homogen, for hånd eller med mekanisk rører ved lavt turtall for å unngå at materialet skummer."
+              "text": "Bland komponent B i A (katalysator 7 %) og rør til blandingen er helt homogen, for hånd eller med mekanisk rører ved lavt turtall for å unngå at materialet skummer."
             },
             {
               "type": "p",
@@ -1693,7 +1713,7 @@
                     },
                     {
                       "key": "Andel",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -1706,7 +1726,7 @@
                     },
                     {
                       "key": "Ferdig produkt per sett",
-                      "value": "≈ 12 L (sett à 4 kg + 8 L vann)"
+                      "value": "≈ 45 L (sett à 15 kg + 30 L vann)"
                     }
                   ]
                 },
@@ -1755,7 +1775,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Komponent A: 3 kg", "Komponent B (katalysator): 1 kg"]
+              "items": [
+                "Komponent A: 14 kg",
+                "Komponent B (katalysator): 1 kg"
+              ]
             }
           ]
         },
@@ -1779,15 +1802,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (katalysator 25-30 %)."
+                      "value": "14 kg + 1 kg (katalysator 7 %)."
                     },
                     {
                       "key": "Fortynning",
-                      "value": "1 del A + B til 2 deler vann: sett à 4 kg + 8 L vann."
+                      "value": "1 del A + B til 2 deler vann: sett à 15 kg + 30 L vann."
                     },
                     {
                       "key": "Ferdig produkt",
-                      "value": "≈ 12 L per sett."
+                      "value": "≈ 45 L per sett."
                     },
                     {
                       "key": "Dekning",
@@ -1826,7 +1849,7 @@
           "label": "Wydajność na kg A+B"
         },
         {
-          "value": "12 L",
+          "value": "45 L",
           "label": "Gotowy z zestawu (ok.)"
         }
       ],
@@ -1836,7 +1859,7 @@
           "blocks": [
             {
               "type": "lead",
-              "text": "Dwuskładnikowy grunt na bazie wodnej do podłoży porowatych i bardzo chłonnych. Otrzymuje się go przez rozcieńczenie mieszaniny A + B produktu Protect Aqua 2K dwiema częściami wody, co czyni go produktem odrębnym."
+              "text": "Dwuskładnikowy grunt na bazie wodnej do podłoży porowatych i bardzo chłonnych."
             },
             {
               "type": "list",
@@ -1878,7 +1901,7 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Wymieszać składnik B ze składnikiem A (katalizator 25-30 %) do uzyskania pełnej jednorodności, ręcznie lub mieszadłem mechanicznym przy niskich obrotach, aby materiał się nie pienił."
+              "text": "Wymieszać składnik B ze składnikiem A (katalizator 7 %) do uzyskania pełnej jednorodności, ręcznie lub mieszadłem mechanicznym przy niskich obrotach, aby materiał się nie pienił."
             },
             {
               "type": "p",
@@ -1951,7 +1974,7 @@
                     },
                     {
                       "key": "Proporcja",
-                      "value": "25-30 %"
+                      "value": "7 %"
                     }
                   ]
                 },
@@ -1964,7 +1987,7 @@
                     },
                     {
                       "key": "Produkt gotowy z zestawu",
-                      "value": "≈ 12 L (zestaw 4 kg + 8 L wody)"
+                      "value": "≈ 45 L (zestaw 15 kg + 30 L wody)"
                     }
                   ]
                 },
@@ -2013,7 +2036,10 @@
           "blocks": [
             {
               "type": "packs",
-              "items": ["Składnik A: 3 kg", "Składnik B (katalizator): 1 kg"]
+              "items": [
+                "Składnik A: 14 kg",
+                "Składnik B (katalizator): 1 kg"
+              ]
             }
           ]
         },
@@ -2037,15 +2063,15 @@
                   "rows": [
                     {
                       "key": "A + B",
-                      "value": "3 kg + 1 kg (katalizator 25-30 %)."
+                      "value": "14 kg + 1 kg (katalizator 7 %)."
                     },
                     {
                       "key": "Rozcieńczenie",
-                      "value": "1 część A + B na 2 części wody: zestaw 4 kg + 8 L wody."
+                      "value": "1 część A + B na 2 części wody: zestaw 15 kg + 30 L wody."
                     },
                     {
                       "key": "Produkt gotowy",
-                      "value": "≈ 12 L z zestawu."
+                      "value": "≈ 45 L z zestawu."
                     },
                     {
                       "key": "Wydajność",
