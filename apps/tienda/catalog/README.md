@@ -1,6 +1,6 @@
 # Catálogo de la tienda
 
-El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (41 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI; edición del 09/12/2026). Cada producto lleva también sus **hojas de seguridad** en PDF. Los PDF no se guardan en Git (≈ 200 MB de fichas y otro tanto de hojas): se pasan como carpetas al importar.
+El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de Zement (42 fichas × 8 idiomas: ES, EN, DE, FR, IT, PL, NO, FI; edición del 09/12/2026). Cada producto lleva también sus **hojas de seguridad** en PDF. Los PDF no se guardan en Git (≈ 200 MB de fichas y otro tanto de hojas): se pasan como carpetas al importar.
 
 ```
 catalog/
@@ -39,7 +39,7 @@ catalog/
 
    **Hojas de seguridad**: se llaman `HOJA DE SEGURIDAD <PRODUCTO> [<COLOR>] <IDIOMA>.pdf`. El producto se reconoce por el nombre de su ficha técnica; lo que sobra es el color (Color Lab y Zement Metallic traen una por color). Se adjuntan como `<clave>-sds-<idioma>.pdf` o `<clave>-sds--<color>-<idioma>.pdf`. En la ficha del producto salen bajo la ficha técnica: «Hoja de seguridad · PDF» con los demás idiomas, o «Hoja de seguridad:» y un enlace por color (en el idioma de la página, si no en inglés). Los colores de Color Lab vienen en español y se traducen en `import-catalog.php` (`SAFETY_COLORS`). El ZIP y el correo de la calculadora (`sheets`) las incluyen solas.
 
-   Con la tanda del 09/12/2026 tienen hoja 37 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
+   Con la tanda del 09/12/2026 tienen hoja 38 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
 
    El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, precios, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor.
 
@@ -51,7 +51,7 @@ catalog/
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Reparadores (`morteros`)                  | Correctores (`correctores`): Repair 10, 20 y 40, Flex Sanitary, Latex Flex, Malla 160G, Malla 80G · Niveladores de soporte (`niveladores`): Zement Level Floor                                                                                                                 |
 | Imprimaciones (`imprimaciones`)           | Acrílicas (`imprimaciones-acrilicas`): Prime, Prime Tack, Prime Grip · Epoxídicas (`imprimaciones-epoxidicas`): Seal 2K, Prime 2K, Quartz Sand · Poliuretánicas (`imprimaciones-poliuretanicas`): Prime PU 2K                                                                  |
-| Microcemento (`microcemento`)             | En polvo (`aqua-mix`): Basis Grob 0,6, Basis 0,4, Mittel 0,2 y Fein 0,02/0,06 Aqua Mix · Listo al uso (`direkt-1k`): Basis, Mittel y Fein Direkt 1K · Listo al uso 2K (`direkt-2k`): Basis, Mittel y Fein Direkt 2K · 2K Level floor (`direkt-level-2k`): Fein Direkt Level 2K |
+| Microcemento (`microcemento`)             | En polvo (`aqua-mix`): Basis Grob 0,6, Basis 0,4, Mittel 0,2 y Fein 0,02/0,06 Aqua Mix · Listo al uso (`direkt-1k`): Basis Grob, Basis, Mittel y Fein Direkt 1K · Listo al uso 2K (`direkt-2k`): Basis, Mittel y Fein Direkt 2K · 2K Level floor (`direkt-level-2k`): Fein Direkt Level 2K |
 | Barnices y tapaporos (`proteccion`)       | Sin subfamilias: Seal Pore, Protect Aqua 2K (acabado Matt, Satin, Gloss), Protect Repel                                                                                                                                                                                        |
 | Metálicos (`metalicos`)                   | Veladuras (`veladuras`): Metallic Lasur (Gold, Silver, Copper, Bronze) · Metal puro (`metal-puro`): Zement Metallic (Brass, Bronze, Copper, Aluminium, Oxide) · Metal sintético (`metal-sintetico`): oculta, sin producto                                                      |
 | Aislamiento térmico y acústico (`corcho`) | Corcho para revestimientos y pavimentos (`corcho-pavimentos`): Fein 0,02/0,06 y Mittel 0,2 Kork · Revestimiento térmico y acústico (`corcho-termico`): Grob 3/4 mm Kork                                                                                                        |
@@ -78,9 +78,9 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
-- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K y las mallas de 80 y 160 g. Se ven con «Solicitar presupuesto».
+- **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
 - **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026; falta la foto.
-- **Basis Grob Direkt 1K**: ficha técnica y hoja de seguridad del 09/12/2026, pero no está en `catalog.json` (no sale en la tarifa ni en la lista de productos): pendiente de decidir si se vende.
+- **Basis Grob Direkt 1K**: producto nuevo de las fichas del 09/12/2026 (cubo de 20 kg, 36 por palé). No está en la tarifa: se ve con «Solicitar presupuesto» hasta tener precio; falta la foto del envase.
 - **Zement Dune Fix** (desactivado): la tanda del 09/12/2026 no trae su ficha, así que se queda sin PDF.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.

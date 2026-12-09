@@ -45,6 +45,17 @@
       },
       "source": "Fein: 0,3 kg por capa y m² (según soporte) · Cubo de 15 kg"
     },
+    "basis-grob-direkt-1k": {
+      "mode": "coats",
+      "rate": 1.2,
+      "rateUnit": "kg",
+      "coats": 2,
+      "pack": {
+        "size": 20,
+        "unit": "kg"
+      },
+      "source": "Aplicar 2 capas · Consumo aproximado: 1,2 kg por capa y m² · Cubo de 20 kg"
+    },
     "basis-direkt-1k": {
       "mode": "coats",
       "rate": 0.9,
@@ -750,6 +761,16 @@
       "pl": "Drobne wykończenie z efektem chmurek na podłogi i ściany",
       "no": "Fin finish med skyet effekt for gulv og vegger",
       "fi": "Hieno pinta pilvikuvioinnilla lattioille ja seinille"
+    },
+    "basis-grob-direkt-1k": {
+      "es": "Capa base de grano grueso lista al uso: abres el cubo y aplicas",
+      "en": "Coarse-grain ready-to-use base coat: open the tub and apply",
+      "de": "Grobkörnige gebrauchsfertige Grundschicht: Eimer öffnen und auftragen",
+      "fr": "Couche de base à grain grossier prête à l’emploi : ouvrir le seau et appliquer",
+      "it": "Strato di base a grana grossa pronto all’uso: apri il secchio e applica",
+      "pl": "Gruboziarnista, gotowa do użycia warstwa bazowa: otwórz wiadro i nakładaj",
+      "no": "Grovkornet, bruksklart grunnstrøk: åpne spannet og påfør",
+      "fi": "Karkearakeinen käyttövalmis pohjakerros: avaa astia ja levitä"
     },
     "basis-direkt-1k": {
       "es": "Capa base lista al uso: abres el cubo y aplicas",

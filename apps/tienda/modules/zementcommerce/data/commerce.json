@@ -768,6 +768,200 @@
     "pitch": "Gruboziarnista warstwa bazowa na podłogi i ściany, z wodą"
    }
   },
+  "basis-grob-direkt-1k": {
+   "de": {
+    "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
+    "formats": "Eimer à 20 kg",
+    "layer": "Basis",
+    "aggregate": "Körnung 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "0,6 bis 1 mm",
+    "format": "Eimer à 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Brandverhalten (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Grobkörnige gebrauchsfertige Grundschicht: Eimer öffnen und auftragen"
+   },
+   "en": {
+    "subtitle": "READY-TO-USE MONOCOMPONENT MICROCEMENT",
+    "formats": "20 kg bucket",
+    "layer": "Base",
+    "aggregate": "Aggregate 0.6 mm",
+    "aggregateValue": "0.6 mm",
+    "thickness": "0.6 to 1 mm",
+    "format": "20 kg bucket",
+    "stat": {
+     "value": "A1",
+     "label": "Reaction to fire (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Coarse-grain ready-to-use base coat: open the tub and apply"
+   },
+   "es": {
+    "subtitle": "MICROCEMENTO MONOCOMPONENTE LISTO AL USO",
+    "formats": "Cubo de 20 kg",
+    "layer": "Base",
+    "aggregate": "Árido 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "0,6 a 1 mm",
+    "format": "Cubo de 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Reacción al fuego (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Capa base de grano grueso lista al uso: abres el cubo y aplicas"
+   },
+   "fi": {
+    "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
+    "formats": "20 kg:n sanko",
+    "layer": "Pohja",
+    "aggregate": "Raekoko 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "0,6–1 mm",
+    "format": "20 kg:n sanko",
+    "stat": {
+     "value": "A1",
+     "label": "Palonkestävyys (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Karkearakeinen käyttövalmis pohjakerros: avaa astia ja levitä"
+   },
+   "fr": {
+    "subtitle": "MICROCIMENT MONOCOMPOSANT PRÊT À L'EMPLOI",
+    "formats": "Seau de 20 kg",
+    "layer": "Base",
+    "aggregate": "Granulat 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "0,6 à 1 mm",
+    "format": "Seau de 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Réaction au feu (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Couche de base à grain grossier prête à l’emploi : ouvrir le seau et appliquer"
+   },
+   "it": {
+    "subtitle": "MICROCEMENTO MONOCOMPONENTE PRONTO ALL'USO",
+    "formats": "Secchio da 20 kg",
+    "layer": "Base",
+    "aggregate": "Granulometria 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "da 0,6 a 1 mm",
+    "format": "Secchio da 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Reazione al fuoco (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Strato di base a grana grossa pronto all’uso: apri il secchio e applica"
+   },
+   "no": {
+    "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
+    "formats": "Bøtte på 20 kg",
+    "layer": "Grunn",
+    "aggregate": "Tilslag 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "0,6 til 1 mm",
+    "format": "Bøtte på 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Brannreaksjon (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Grovkornet, bruksklart grunnstrøk: åpne spannet og påfør"
+   },
+   "pl": {
+    "subtitle": "MIKROCEMENT JEDNOSKŁADNIKOWY GOTOWY DO UŻYCIA",
+    "formats": "Wiadro 20 kg",
+    "layer": "Bazowa",
+    "aggregate": "Kruszywo 0,6 mm",
+    "aggregateValue": "0,6 mm",
+    "thickness": "od 0,6 do 1 mm",
+    "format": "Wiadro 20 kg",
+    "stat": {
+     "value": "A1",
+     "label": "Reakcja na ogień (EN 13501-1)"
+    },
+    "norms": [
+     {
+      "norm": "EN 13813",
+      "value": "CT-C60-F10-B2,0"
+     },
+     {
+      "norm": "EN 13501-1",
+      "value": "A1"
+     }
+    ],
+    "pitch": "Gruboziarnista, gotowa do użycia warstwa bazowa: otwórz wiadro i nakładaj"
+   }
+  },
   "fein-0-02-0-06-aqua-mix": {
    "de": {
     "subtitle": "EINKOMPONENTEN-MIKROZEMENT",
@@ -6055,6 +6249,17 @@
      "unit": "kg"
     }
    ]
+  },
+  "basis-grob-direkt-1k": {
+   "mode": "coats",
+   "rate": 1.2,
+   "rateUnit": "kg",
+   "coats": 2,
+   "pack": {
+    "size": 20,
+    "unit": "kg"
+   },
+   "source": "Aplicar 2 capas · Consumo aproximado: 1,2 kg por capa y m² · Cubo de 20 kg"
   },
   "basis-direkt-1k": {
    "mode": "coats",

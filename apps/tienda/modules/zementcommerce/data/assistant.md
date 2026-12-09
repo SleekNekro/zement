@@ -1533,6 +1533,78 @@ Resistencias mecánicas (EN 13892-2 / -8):
 ### Familia: Listo al uso 1K (Direkt 1K)
 Listo al uso: abres el cubo y aplicas, en base (Basis) o en acabado medio (Mittel) y fino (Fein).
 
+### Basis Grob Direkt 1K (clave: basis-grob-direkt-1k)
+No está a la venta en la tienda ahora mismo.
+Microcemento monocomponente listo al uso
+Datos clave: A1 Reacción al fuego (EN 13501-1); > 60 N/mm² a compresión, 28 días; > 2,0 N/mm² de adherencia al hormigón; 0 COV: sin compuestos orgánicos volátiles
+
+#### Producto
+Microcemento listo al uso, con base cementosa de cuarzo de granulometría controlada y alta resistencia, de excelente trabajabilidad y dureza, gracias a una combinación de resinas de última generación desarrolladas en exclusiva para nuestra gama. Acabado a una mano, sin aguas, estucado al estilo francés.
+- Bajo contenido en sales solubles.
+- Elevada permeabilidad al vapor de agua.
+
+#### Descripción
+Pasta a base de cemento, lista para usar, para el revestimiento de suelos y paredes.
+
+#### Aplicación
+Abrir el cubo y remover con una batidora mecánica hasta lograr una mezcla completamente homogénea. No requiere añadir agua ni endurecedor.
+Aplicar 2 capas, según el espesor requerido, con llana de acero inclinada unos 45° y ejerciendo cierta presión sobre el material.
+Según la temperatura, la humedad y el método de trabajo, el producto puede adaptarse en secado, dureza, trabajabilidad y granulometría a la petición del cliente.
+
+#### Consumo
+Consumo aproximado: 1,2 kg por capa y m² (según soporte).
+
+#### Usos
+- Renueva suelos existentes o sustituye moquetas.
+- Se aplica tanto en suelos como en paredes gracias a su gran adherencia.
+- Se adhiere a soportes firmes con mordiente.
+- Apto para interior y exterior.
+- Disponible en una amplia gama de colores.
+
+#### Ventajas
+- Gran resistencia a la abrasión.
+- Impermeable al agua, a la grasa y a los aceites.
+- Elevada resistencia mecánica.
+- Estable frente a los rayos ultravioleta.
+- Espesor por capa de 0,6 a 1 mm.
+
+#### Precauciones especiales
+- Contiene cemento. Evitar el contacto con los ojos y la piel y no inhalar el polvo.
+- Usar guantes de goma y gafas de seguridad.
+- Mantener fuera del alcance de los niños.
+- No aplicar con temperatura ambiente inferior a 5 °C ni superior a 30 °C.
+- Eliminar los envases vacíos conforme a la normativa legal vigente.
+
+#### Características
+- Tipo: Pasta lista al uso
+- Aspecto: Pasta blanca
+- Densidad aparente: 1.600 kg/m³
+- Densidad aparente endurecido: 2.100 kg/m³ (sistema)
+- Tiempo abierto: Aprox. 2 horas
+- Tamaño máximo del árido: 0,6 mm
+Resistencias mecánicas (EN 13892-2 / -8):
+- Compresión a 28 días: > 60 N/mm²
+- Flexión a 28 días: > 12 N/mm²
+- Adherencia al hormigón: 28 días: > 2,0 N/mm²
+- Espesor máximo por capa: 0,6 a 1 mm
+- Clasificación (EN 13813): CT-C60-F10-B2,0
+- Reacción al fuego (EN 13501-1): A1
+- Formato: 20 kg, monocomponente
+- COV: No contiene compuestos orgánicos volátiles (COV)
+
+#### Certificados
+- Marca CE – UNE-EN 13813:2003.
+- Resistencia a la adherencia, UNE-EN 13892-8:2003.
+- Resistencia a compresión y flexión, UNE-EN 13892-2:2003.
+- Clasificación de reacción al fuego de revestimientos de suelos, UNE-EN 13501-1:2007 + A1:2010.
+
+#### Presentación
+- Cubo de 20 kg
+- Palé de 36 unidades
+
+#### Conservación
+12 meses desde la fecha de fabricación, en su envase original cerrado, al abrigo de la humedad y de la intemperie. Almacenar entre 5 y 35 °C.
+
 ### Basis Direkt 1K (clave: basis-direkt-1k)
 Formatos a la venta: Cubo de 20 kg.
 Microcemento monocomponente listo al uso

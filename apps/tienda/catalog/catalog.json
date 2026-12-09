@@ -986,6 +986,12 @@
       "pallet": 36
     },
     {
+      "key": "basis-grob-direkt-1k",
+      "category": "direkt-1k",
+      "reference": null,
+      "pallet": 36
+    },
+    {
       "key": "basis-direkt-1k",
       "category": "direkt-1k",
       "reference": null,
