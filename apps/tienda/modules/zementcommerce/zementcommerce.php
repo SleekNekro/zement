@@ -39,6 +39,7 @@ require_once __DIR__ . '/ZementSubfamilies.php';
 require_once __DIR__ . '/ZementSupportPhoto.php';
 require_once __DIR__ . '/ZementZoneReview.php';
 require_once __DIR__ . '/ZementAssistant.php';
+require_once __DIR__ . '/ZementAssistantBubble.php';
 
 class ZementCommerce extends Module
 {
@@ -53,6 +54,7 @@ class ZementCommerce extends Module
         'displayReassurance',
         'displayShoppingCart',
         'displayAfterBodyOpeningTag',
+        'displayBeforeBodyClosingTag',
         'displayZementQuote',
         'displayZementNoPhoto',
         'displayZementListingTools',
@@ -513,6 +515,20 @@ class ZementCommerce extends Module
             ['position' => 'bottom', 'priority' => 200]
         );
 
+        // Burbuja del asistente: solo el botón; el chat se carga al abrirla (ZementAssistantBubble).
+        if ((new ZementAssistantBubble($this->context, $this))->visible()) {
+            $this->context->controller->registerStylesheet(
+                'zementcommerce-assistant-bubble',
+                'modules/' . $this->name . '/views/css/assistant-bubble.css',
+                ['media' => 'all', 'priority' => 260]
+            );
+            $this->context->controller->registerJavascript(
+                'zementcommerce-assistant-bubble',
+                'modules/' . $this->name . '/views/js/assistant-bubble.js',
+                ['position' => 'bottom', 'priority' => 240]
+            );
+        }
+
         if ($this->context->controller->php_self === 'category') {
             $this->context->controller->registerJavascript(
                 'zementcommerce-listing',
@@ -782,6 +798,22 @@ class ZementCommerce extends Module
         $json = json_encode($config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 
         return '<script type="application/json" id="zm-consent-config">' . $json . '</script>';
+    }
+
+    /** Burbuja del asistente (ZementAssistantBubble): botón flotante y hueco para el chat. */
+    public function hookDisplayBeforeBodyClosingTag(): string
+    {
+        $bubble = new ZementAssistantBubble($this->context, $this);
+        if (!$bubble->visible()) {
+            return '';
+        }
+        $config = $bubble->config();
+        $this->context->smarty->assign([
+            'zementBubble' => $config,
+            'zementBubbleJson' => json_encode($config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_THROW_ON_ERROR),
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/assistant-bubble.tpl');
     }
 
     /**

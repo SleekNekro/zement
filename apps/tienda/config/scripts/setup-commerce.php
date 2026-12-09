@@ -102,6 +102,12 @@ foreach (Language::getLanguages(false) as $language) {
     $cookies[(int) $language['id_lang']] = $webUrl . ($webRoutes[$language['iso_code']] ?? $webRoutes['en'])['cookies'];
 }
 Configuration::updateValue('ZEMENT_COOKIES_URL', $cookies);
+// Política de privacidad de la web en cada idioma: enlace del aviso del asistente (burbuja).
+$privacy = [];
+foreach (Language::getLanguages(false) as $language) {
+    $privacy[(int) $language['id_lang']] = $webUrl . ($webRoutes[$language['iso_code']] ?? $webRoutes['en'])['privacy'];
+}
+Configuration::updateValue('ZEMENT_PRIVACY_URL', $privacy);
 Configuration::updateValue('ZEMENT_GA4_ID', (string) ($company['ga4Id'] ?? ''));
 echo '· aviso de cookies' . (empty($company['ga4Id']) ? ' (sin Google Analytics: TODO ga4Id)' : " con Google Analytics {$company['ga4Id']}") . "\n";
 Configuration::updateValue('ZEMENT_COMPANY', json_encode($company, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

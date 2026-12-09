@@ -264,3 +264,13 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
 - Pruebas en local: Meta solo envía a una dirección pública con HTTPS. En modo desarrollo, «API de Meta simulada» manda las respuestas a otra URL para probar sin enviar nada.
 - Tabla: `pnpm tienda:commerce` (`setup-commerce.php`), o al guardar el formulario.
 - Antes de abrirlo al público: añadir a Meta y la conservación de 24 horas a la política de privacidad (`docs/LEGAL.md`).
+
+## Burbuja del asistente en la tienda (09/12/2026)
+
+- Botón flotante abajo a la derecha (`ZementAssistantBubble`, hook `displayBeforeBodyClosingTag`) en todas las páginas salvo el pago. Solo sale si el asistente puede contestar (clave de API o respuesta simulada).
+- Al abrirla se carga el chat (`views/js/assistant-chat.js`) y llama al mismo controlador `/module/zementcommerce/assistant` (POST). Los límites son los del asistente: 30 mensajes por IP y hora, y 1500 al día en total.
+- En la ficha de un producto, el chat manda su id y el asistente sabe qué producto se está viendo.
+- La conversación se guarda solo en el navegador (`sessionStorage`) mientras dura la pestaña: la tienda no la guarda.
+- Paso al equipo: por este chat el equipo no contesta. Debajo de la respuesta salen «Escríbenos» (correo con el resumen ya escrito) y «Llámanos».
+- Aviso «te contesta una IA» con enlace a la política de privacidad de la web (`ZEMENT_PRIVACY_URL`, lo guarda `pnpm tienda:commerce`).
+- Si hay que activarla o tocarla en el módulo instalado: `pnpm tienda:commerce` registra el hook nuevo.
