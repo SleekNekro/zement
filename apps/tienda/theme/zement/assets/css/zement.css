@@ -2789,6 +2789,51 @@ a.zm-chip {
 }
 
 /*
+ * Menú de la cuenta (ps_customersignin, con la sesión iniciada): como el de idiomas, papel con
+ * filete azul marino y enlaces en azul marino a tamaño de lectura. Sin él heredaba de la barra
+ * oscura el texto arena en mayúsculas, que sobre papel apenas se leía.
+ */
+.ps-customersignin .dropdown-menu {
+  min-width: 14rem;
+  margin-top: 0.5rem !important;
+  padding: 0.5rem 0;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  background: var(--zm-color-paper);
+  color: var(--zm-color-navy);
+  font-weight: var(--zm-weight-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ps-customersignin .dropdown-item,
+.header-top .ps-customersignin .dropdown-item {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding: 0.25rem 1rem;
+  color: var(--zm-color-navy);
+  font-size: 0.875rem;
+  white-space: normal;
+}
+
+.ps-customersignin .dropdown-item .material-icons {
+  color: var(--zm-color-muted);
+  font-size: 1.125rem;
+}
+
+.ps-customersignin .dropdown-item:hover,
+.ps-customersignin .dropdown-item:focus-visible {
+  background: var(--zm-color-stone);
+  color: var(--zm-color-navy);
+}
+
+.ps-customersignin .dropdown-divider {
+  margin-block: 0.375rem;
+  border-color: var(--zm-color-stone);
+  opacity: 1;
+}
+
+/*
  * Selector de idioma con banderas (modules/ps_languageselector): un menú de enlaces como el de la
  * web. En la barra oscura se despliega encima; en el menú móvil, la lista va en línea.
  */
