@@ -1637,17 +1637,6 @@ img[src*='/img/p/'][src*='-default-'] {
   font-size: clamp(1.35rem, 2.4vw, 2rem);
 }
 
-.zm-home-row__all {
-  display: inline-flex;
-  min-height: 1.5rem;
-  align-items: center;
-  color: var(--zm-color-navy);
-  font-size: 0.6875rem;
-  font-weight: var(--zm-weight-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 /*
  * Catálogo de la portada (zementhome): todos los productos en una rejilla, 4 columnas en
  * escritorio, 3 en tableta y 2 en móvil. Cada familia va en su propio bloque (para el filtro),
@@ -1686,11 +1675,6 @@ img[src*='/img/p/'][src*='-default-'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 1rem;
   }
-}
-
-/* «Todos los productos» de la familia elegida: con «Todos» guarda su sitio, sin mover nada. */
-.zm-home-catalog [data-zm-catalog-all][data-zm-off] {
-  visibility: hidden;
 }
 
 /*
@@ -2704,12 +2688,6 @@ a.zm-chip {
   transition: transform var(--zm-duration) var(--zm-ease);
 }
 
-.zm-home-row .zm-home-row__all {
-  background: linear-gradient(currentcolor, currentcolor) right bottom / 0 var(--zm-hairline)
-    no-repeat;
-  transition: background-size var(--zm-duration) var(--zm-ease);
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .product-miniature:hover .product-miniature__image,
   .product-miniature:hover .zm-no-photo {
@@ -2732,11 +2710,6 @@ a.zm-chip {
 
   .zm-project:hover .zm-project__media img {
     transform: scale(1.12);
-  }
-
-  .zm-home-row__all:hover {
-    background-position: left bottom;
-    background-size: 100% var(--zm-hairline);
   }
 }
 

@@ -1,14 +1,15 @@
 /**
- * Volver a la familia desde la ficha y desde el carrito, sin perder el sitio.
+ * Volver al catálogo de la portada desde la ficha y desde el carrito, sin perder el sitio. No hay
+ * páginas de familia: el catálogo de la portada se filtra por familia (#microcemento en la
+ * dirección, zementhome/home.tpl).
  *
- * - Al pasar por una familia se guarda su dirección (con el filtro que lleve: listing.js lo
- *   pone en la dirección) y la posición de la página.
- * - Ficha de producto, «Volver a <familia>» ([data-zm-back]): si se llegó a la ficha desde la
- *   familia del botón, lleva a ella con su filtro y a la misma altura; si no (desde otra
- *   familia, la portada, la búsqueda o de fuera), a la familia que nombra el botón.
+ * - En la portada se guarda su dirección (con el filtro que lleve) y la posición de la página.
+ * - Ficha de producto, «Volver a productos» ([data-zm-back]): si se llegó a la ficha desde la
+ *   portada, vuelve a ella con el mismo filtro y a la misma altura; si no (búsqueda, otra ficha o
+ *   de fuera), al catálogo filtrado por la familia del producto, que es lo que trae el botón.
  *   No usa el historial: elegir envase o color añade pasos al historial de la ficha.
- * - Carrito, [data-zm-last-listing] («Continuar comprando», «Volver a la tienda»): a la última
- *   familia vista en vez de a la portada.
+ * - Carrito, [data-zm-last-listing] («Continuar comprando», «Ir a la portada»): a la portada tal
+ *   como se dejó (filtro y altura).
  */
 (() => {
   const LISTING = 'zm-last-listing';
@@ -33,8 +34,8 @@
     }
   };
 
-  if (document.body.id === 'category') {
-    // Vuelta desde la ficha: a la altura a la que se dejó la familia.
+  if (document.body.id === 'index') {
+    // Vuelta desde la ficha o el carrito: a la altura a la que se dejó el catálogo.
     const restore = read(RESTORE);
     storage.removeItem(RESTORE);
     if (restore && restore.url === location.href) {
@@ -50,11 +51,12 @@
       }
     }
 
+    // El filtro cambia la dirección sin recargar: se lee al salir o al pulsar un enlace.
     const remember = () =>
       storage.setItem(LISTING, JSON.stringify({ url: location.href, y: window.scrollY }));
-    remember();
     window.addEventListener('pagehide', remember);
     document.addEventListener('click', remember, true);
+    return;
   }
 
   const listing = read(LISTING);
@@ -62,21 +64,23 @@
     return;
   }
 
+  const home = new URL(listing.url, location.href);
+  const isHome = (url) => url.host === home.host && url.pathname === home.pathname;
+  const restoreOnClick = (link) =>
+    link.addEventListener('click', () => storage.setItem(RESTORE, JSON.stringify(listing)));
+
   for (const link of document.querySelectorAll('[data-zm-last-listing]')) {
     link.href = listing.url;
+    restoreOnClick(link);
   }
 
   const back = document.querySelector('[data-zm-back]');
   if (!back) {
     return;
   }
+  // Solo si se llegó a la ficha desde la portada: una visita anterior no cuenta.
   try {
-    const family = new URL(back.href, location.href);
-    const last = new URL(listing.url, location.href);
-    // Solo si se llegó a la ficha desde esa familia: una visita anterior no cuenta.
-    const from = new URL(document.referrer || 'about:blank');
-    const isSame = (a, b) => a.host === b.host && a.pathname === b.pathname;
-    if (!isSame(last, family) || !isSame(from, last)) {
+    if (!isHome(new URL(document.referrer || 'about:blank'))) {
       return;
     }
   } catch {
@@ -84,5 +88,5 @@
   }
 
   back.href = listing.url;
-  back.addEventListener('click', () => storage.setItem(RESTORE, JSON.stringify(listing)));
+  restoreOnClick(back);
 })();

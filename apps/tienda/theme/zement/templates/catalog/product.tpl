@@ -10,9 +10,9 @@
  *   abre el formulario de contacto con el producto y el envase elegido ya escritos.
  * - Módulo zementcommerce: normas de la ficha bajo el resumen (displayZementProductBadges) y,
  *   tras la compra, «Completa tu sistema» (displayZementProductTools).
- * - Encima de la ficha, «Volver a <familia>»: abre la familia del producto (si es una subfamilia,
- *   su familia con el filtro aplicado). Si se llegó desde ella, vuelve con el mismo filtro y a la
- *   misma altura (assets/js/zement-nav.js).
+ * - Encima de la ficha, «Volver a productos»: no hay páginas de familia, así que lleva al catálogo
+ *   de la portada filtrado por la familia del producto. Si se llegó desde la portada, vuelve con
+ *   el filtro que hubiera y a la misma altura (assets/js/zement-nav.js).
  * - «Sobre el producto»: desplegable cerrado con la descripción larga (apartados de la ficha
  *   técnica): cifras destacadas y lo que se lee (descripción, usos, ventajas, aplicación,
  *   consumo…) en dos columnas; lo que se consulta (características, normas, precauciones, envase,
@@ -22,14 +22,11 @@
 {extends file='parent:catalog/product.tpl'}
 
 {block name='content' prepend}
-    {if $product.id_category_default}
-        {* Una subfamilia no tiene página propia: «Volver a…» lleva a su familia filtrada. *}
-        {capture name='zm_back_url'}{url entity='category' id=$product.id_category_default}{/capture}
-        <a class="zm-back" href="{$modules.zementcommerce.subfamilyUrls[$product.id_category_default]|default:($smarty.capture.zm_back_url|trim)}" data-zm-back>
-            <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C4;</i>
-            <span>{l s='Back to %category%' sprintf=['%category%' => $product.category_name] d='Shop.Theme.Catalog'}</span>
-        </a>
-    {/if}
+    {* Al catálogo de la portada con la familia del producto (sin ella, al catálogo entero). *}
+    <a class="zm-back" href="{$modules.zementcommerce.homeUrls[$product.id_category_default]|default:"`$urls.pages.index`#zm-home-catalog"}" data-zm-back>
+        <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C4;</i>
+        <span>{l s='Back to products' d='Shop.Theme.Catalog'}</span>
+    </a>
 {/block}
 
 {block name='product_description'}

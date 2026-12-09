@@ -349,27 +349,28 @@ class ZementCommerce extends Module
         return $this->fetch('module:' . $this->name . '/views/templates/hook/pallet.tpl');
     }
 
-    /** Las URL antiguas de subfamilia llevan (301) a su familia con el filtro aplicado. */
+    /**
+     * Sin páginas de familia: las de familia y subfamilia (también las direcciones antiguas)
+     * llevan (301) a la portada con la familia filtrada en el catálogo.
+     */
     public function hookActionFrontControllerInitBefore(array $params): void
     {
         $controller = $params['controller'] ?? null;
-        $id = (int) Tools::getValue('id_category');
-        if (!$controller instanceof CategoryController || Tools::getValue('ajax') || !ZementSubfamilies::isSubfamily($id)) {
+        if (!$controller instanceof CategoryController || Tools::getValue('ajax')) {
             return;
         }
         // El idioma aún no está en el contexto: el de la URL (lo deja el Dispatcher en id_lang).
         $idLang = (int) Tools::getValue('id_lang') ?: null;
-        $url = ZementSubfamilies::url($this->context->link, $id, $idLang);
+        $url = ZementSubfamilies::homeUrl($this->context->link, (int) Tools::getValue('id_category'), $idLang);
         if ($url !== null) {
             Tools::redirect($url, __PS_BASE_URI__, null, ['HTTP/1.1 301 Moved Permanently']);
         }
     }
 
     /**
-     * Subfamilias en todas las páginas: las migas de pan (ficha de producto) llevan a la familia
-     * filtrada; las plantillas reciben la dirección de cada subfamilia por su id
-     * (`subfamilyUrls`, para «Volver a…») y, en una familia, su filtro (`subfamilyFilter`). Con una subfamilia
-     * elegida, el título de la página es «Familia · Subfamilia».
+     * Sin páginas de familia, en todas las páginas: las migas de pan (ficha de producto) de una
+     * familia o subfamilia llevan a la portada con la familia filtrada, y las plantillas reciben
+     * esa dirección por id de categoría (`homeUrls`, para «Volver a productos»).
      *
      * @return array<string, mixed> en las plantillas, $modules.zementcommerce
      */
@@ -378,10 +379,12 @@ class ZementCommerce extends Module
         $link = $this->context->link;
         $links = [];
         $urls = [];
-        foreach (ZementSubfamilies::all() as $id => $sub) {
-            if ($sub['active']) {
-                $urls[$id] = ZementSubfamilies::url($link, $id);
-                $links[$link->getCategoryLink($id)] = $urls[$id];
+        $keys = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
+        foreach (array_map('intval', $keys) as $id) {
+            $home = ZementSubfamilies::homeUrl($link, $id);
+            if ($home !== null) {
+                $urls[$id] = $home;
+                $links[$link->getCategoryLink($id)] = $home;
             }
         }
 
@@ -400,7 +403,7 @@ class ZementCommerce extends Module
         // Grupo de atributos «Formato» (import-catalog.php): la ficha lo rotula «Envase».
         $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
 
-        return ['subfamilyUrls' => $urls, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
+        return ['homeUrls' => $urls, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
     }
 
     /**
@@ -1322,11 +1325,8 @@ class ZementCommerce extends Module
         }
 
         $id = $this->categoryId($key);
-        if ($id !== null && ZementSubfamilies::isSubfamily($id)) {
-            return ZementSubfamilies::url($this->context->link, $id);
-        }
 
-        return $id ? $this->context->link->getCategoryLink($id) : null;
+        return $id ? ZementSubfamilies::homeUrl($this->context->link, $id) : null;
     }
 
     /**
