@@ -7,6 +7,9 @@
  *                                   de la página); se enseña la del idioma, o la inglesa o la española
  * La descripción de las hojas de seguridad es «Hoja de seguridad» en el idioma de la página.
  *
+ * Cada idioma lleva su bandera (decorativa: el código va al lado en texto), las mismas del
+ * selector de idioma (assets/img/flags).
+ *
  * Parámetros: product, withLanguages (bool), buttonClass, variant ('link': enlace discreto bajo
  * la compra, en vez de botón).
  *}
@@ -64,7 +67,10 @@
                                 lang="{$other.iso}"
                                 title="{$other.attachment.name}"
                                 aria-label="{l s='Download %attachment_name%' sprintf=['%attachment_name%' => $other.attachment.name] d='Shop.Theme.Actions'}"
-                            >{$other.iso|upper}</a>
+                            >
+                                <img class="zm-flag" src="{$urls.child_img_url}flags/{$other.iso|escape:'html':'UTF-8'}.svg" alt="" width="18" height="12">
+                                {$other.iso|upper}
+                            </a>
                         </li>
                     {/foreach}
                 </ul>
@@ -96,7 +102,10 @@
                                     lang="{$other.iso}"
                                     title="{$other.attachment.name}"
                                     aria-label="{l s='Download %attachment_name%' sprintf=['%attachment_name%' => $other.attachment.name] d='Shop.Theme.Actions'}"
-                                >{$other.iso|upper}</a>
+                                >
+                                    <img class="zm-flag" src="{$urls.child_img_url}flags/{$other.iso|escape:'html':'UTF-8'}.svg" alt="" width="18" height="12">
+                                    {$other.iso|upper}
+                                </a>
                             </li>
                         {/if}
                     {/foreach}
