@@ -903,6 +903,7 @@ img[src*='/img/p/'][src*='-default-'] {
   font-size: 1.25rem;
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
+  letter-spacing: var(--zm-tracking-display);
   line-height: 1.15;
   text-decoration: none;
 }
@@ -933,6 +934,7 @@ img[src*='/img/p/'][src*='-default-'] {
   font-size: clamp(1.35rem, 2vw, 1.85rem);
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
+  letter-spacing: var(--zm-tracking-display);
   line-height: 1.2;
   text-wrap: balance;
 }
@@ -1031,7 +1033,7 @@ img[src*='/img/p/'][src*='-default-'] {
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
   line-height: 1.2;
-  letter-spacing: normal;
+  letter-spacing: var(--zm-tracking-display);
   text-transform: none;
   text-wrap: balance;
 }
@@ -1651,9 +1653,11 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 /*
- * Catálogo de la portada (zementhome): una sección por familia, con su título (y su número de
- * productos) encima de un filete y, con el filtro puesto, su resumen debajo; y sus productos en una rejilla de 4 columnas en escritorio, 3 en
- * tableta y 2 en móvil. El filtro deja a la vista solo la sección elegida.
+ * Catálogo de la portada (zementhome): una sección por familia. Su título va en la letra de
+ * titulares, como en la web, más grande que los nombres de producto, con su número de productos
+ * y encima de un filete; con el filtro puesto, su resumen debajo. Los productos, en una rejilla
+ * de 4 columnas en escritorio, 3 en tableta y 2 en móvil. El filtro deja a la vista solo la
+ * sección elegida.
  */
 .zm-home-catalog__grid {
   display: grid;
@@ -1672,7 +1676,12 @@ img[src*='/img/p/'][src*='-default-'] {
   padding-bottom: 0.75rem;
   border-bottom: 2px solid var(--zm-color-navy);
   color: var(--zm-color-navy);
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-family: var(--zm-font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: var(--zm-weight-display);
+  font-stretch: var(--zm-stretch-display);
+  letter-spacing: var(--zm-tracking-display);
+  line-height: 1.1;
 }
 
 .zm-home-catalog__count {
