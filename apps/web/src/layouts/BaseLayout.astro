@@ -4,6 +4,7 @@ import SiteHeader from '../components/layout/SiteHeader.astro';
 import SiteFooter from '../components/layout/SiteFooter.astro';
 import ShopBar from '../components/layout/ShopBar.astro';
 import CookieConsent from '../components/layout/CookieConsent.astro';
+import AssistantBubble from '../components/layout/AssistantBubble.astro';
 import { locales, localePath, ogLocales, type Locale } from '../i18n/locales';
 import { isIndexable } from '../lib/seo';
 import favicon from '@zement/design-tokens/brand/zement-favicon.svg?url';
@@ -19,9 +20,11 @@ interface Props {
   paths?: Record<Locale, string>;
   /** Fuera de buscadores aunque la web se publique (p. ej. borradores legales, 404). */
   noindex?: boolean;
+  /** Nombre del sistema si la página es la de un sistema (saludo de la burbuja del asistente). */
+  system?: string;
 }
 
-const { locale, title, description, path = '/', paths, noindex = false } = Astro.props;
+const { locale, title, description, path = '/', paths, noindex = false, system } = Astro.props;
 const alternates: Record<Locale, string> =
   paths ??
   (Object.fromEntries(locales.map((code) => [code, localePath(code, path)])) as Record<
@@ -159,6 +162,10 @@ const organization = JSON.stringify({
     </main>
     <SiteFooter locale={locale} />
     <ShopBar locale={locale} />
+    <AssistantBubble
+      locale={locale}
+      system={system}
+    />
     <CookieConsent locale={locale} />
     <script src="../scripts/motion.ts"></script>
   </body>

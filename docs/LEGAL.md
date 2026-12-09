@@ -77,6 +77,7 @@ La foto del soporte de la calculadora y el asistente de la tienda mandan la foto
   - La conversación se guarda en la tienda 24 horas, con el número cifrado, para que el asistente tenga el contexto. Después se borra. La política dice hoy que Zement no conserva la conversación del asistente: hay que ajustarlo.
   - Si el asistente deriva al equipo, el número y un resumen llegan por correo a info@zement.es.
 - Burbuja del asistente en la tienda (hecha el 09/12/2026, sin publicar): el chat sale en todas las páginas de la tienda. Los mensajes van a la API de Anthropic y la conversación solo se guarda en el navegador del cliente mientras dura la pestaña. El aviso del chat enlaza a la política de privacidad: comprobar que la sección del asistente cubre este uso.
+- Burbuja del asistente en la web de marca (hecha el 09/12/2026, sin publicar): el mismo chat en todas las páginas de la web; los mensajes van a la tienda y de ahí a la API de Anthropic. La conversación solo se guarda en el navegador. El aviso del chat enlaza a la política de privacidad de la web.
 
 ## Pendientes técnicos
 

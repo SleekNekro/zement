@@ -108,6 +108,16 @@ foreach (Language::getLanguages(false) as $language) {
     $privacy[(int) $language['id_lang']] = $webUrl . ($webRoutes[$language['iso_code']] ?? $webRoutes['en'])['privacy'];
 }
 Configuration::updateValue('ZEMENT_PRIVACY_URL', $privacy);
+// Orígenes desde los que la web de marca puede usar el asistente (su burbuja): el de la web y los
+// de ZEMENT_WEB_ORIGINS (separados por comas), p. ej. otro puerto de desarrollo.
+$origins = [];
+foreach ([$webUrl, ...explode(',', (string) getenv('ZEMENT_WEB_ORIGINS'))] as $url) {
+    $parts = parse_url(trim($url));
+    if (isset($parts['scheme'], $parts['host'])) {
+        $origins[] = $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
+    }
+}
+Configuration::updateValue('ZEMENT_WEB_ORIGINS', implode(',', array_unique($origins)));
 Configuration::updateValue('ZEMENT_GA4_ID', (string) ($company['ga4Id'] ?? ''));
 echo '· aviso de cookies' . (empty($company['ga4Id']) ? ' (sin Google Analytics: TODO ga4Id)' : " con Google Analytics {$company['ga4Id']}") . "\n";
 Configuration::updateValue('ZEMENT_COMPANY', json_encode($company, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
