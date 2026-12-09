@@ -236,6 +236,7 @@
   margin-bottom: 0.5rem;
   color: var(--zm-color-white);
   background: var(--zm-color-navy);
+  transform-origin: bottom right;
 }
 
 .zm-chat__message--user::after {
@@ -248,6 +249,7 @@
   align-self: flex-start;
   margin-bottom: 0.5rem;
   background: var(--zm-color-stone);
+  transform-origin: bottom left;
 }
 
 .zm-chat__message--assistant::after,
@@ -263,15 +265,6 @@
 
 .motion .zm-chat__message {
   animation: zm-message-in var(--zm-duration-fast) var(--zm-ease) both;
-}
-
-.zm-chat__message--user {
-  transform-origin: bottom right;
-}
-
-.zm-chat__message--assistant,
-.zm-chat__message--error {
-  transform-origin: bottom left;
 }
 
 @keyframes zm-message-in {
