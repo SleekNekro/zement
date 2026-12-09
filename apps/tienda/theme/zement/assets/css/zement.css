@@ -2085,10 +2085,20 @@ button.zm-buy__format {
   display: none;
 }
 
-/* La parte izquierda de la barra toma el ancho que necesite (la derecha es corta), sin saltos de línea. */
+/*
+ * La parte izquierda de la barra toma el ancho que necesite (la derecha es corta), sin saltos de
+ * línea; y la barra, siempre en una línea: la izquierda cede sitio a idioma, cuenta y carrito (con
+ * la sesión iniciada, el nombre de la cuenta ocupa más que «Iniciar sesión»).
+ */
+.header-top .row {
+  flex-wrap: nowrap;
+}
+
 .header-top__left {
   flex: 1 1 auto;
+  flex-wrap: nowrap;
   width: auto;
+  min-width: 0;
   white-space: nowrap;
 }
 
@@ -2097,10 +2107,18 @@ button.zm-buy__format {
   width: auto;
 }
 
-/* En pantallas medianas no caben los tres enlaces: el teléfono sigue en el pie y en el menú móvil. */
+/*
+ * En pantallas medianas no caben todos los enlaces: el teléfono sigue en el pie y en el menú móvil;
+ * «Profesionales», en el pie, en la portada (botón y banda) y en el menú móvil.
+ */
 @media (width < 1200px) {
-  .header-top__left > [id='_desktop_ps_contactinfo'] {
+  .header-top__left > [id='_desktop_ps_contactinfo'],
+  .header-top__left > [id='_desktop_zement_pro'] {
     display: none;
+  }
+
+  .header-top {
+    letter-spacing: 0.05em;
   }
 }
 

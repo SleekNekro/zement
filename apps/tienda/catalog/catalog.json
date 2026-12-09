@@ -1470,11 +1470,11 @@
     }
   },
   "discounts": {
-    "$comment": "Descuentos de la tarifa en % sobre el PVP web. No se suman: cada cliente paga el mejor que le corresponda (26/11/2026). Uso interno: solo los ve quien tiene derecho.",
+    "$comment": "Descuentos de la tarifa en % sobre el PVP web. No se suman: cada cliente paga el mejor que le corresponda (26/11/2026). Uso interno: solo los ve quien tiene derecho. Distribuidor: el −40 % solo en pedidos desde 1.000 € sin IVA, en el carrito (09/12/2026).",
     "pallet": 22,
     "groups": {
       "Aplicador": 12,
-      "Distribuidor": 40
+      "Distribuidor": { "percent": 40, "minOrder": 1000 }
     }
   },
   "tax": {
