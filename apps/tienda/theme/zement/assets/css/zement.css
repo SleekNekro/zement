@@ -192,9 +192,42 @@ h5,
   color: var(--zm-color-sand);
 }
 
-.header-top .header-block__badge {
-  background: var(--zm-color-paper);
+/*
+ * Número del carrito: solo la cifra, sin casilla. En escritorio va tras «Carrito» en la barra
+ * oscura, en dorado y con la misma letra de las etiquetas; en móvil, pequeña y arriba a la derecha
+ * del icono. Con el carrito vacío no se pinta (el número sigue en la etiqueta accesible del enlace).
+ */
+.header-block__badge {
+  display: inline-block;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
   color: var(--zm-color-navy);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  line-height: 1;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.blockcart.inactive .header-block__badge {
+  display: none;
+}
+
+.header-top .header-block__badge {
+  margin-left: 0.375rem;
+  color: var(--zm-color-gold);
+}
+
+.header-bottom .header-block__action-btn {
+  position: relative;
+}
+
+.header-bottom .header-block__badge {
+  position: absolute;
+  top: 0.125rem;
+  left: calc(100% - 0.375rem);
 }
 
 /* Selectores de idioma y moneda sobre la barra oscura. */
@@ -210,7 +243,7 @@ h5,
   color: var(--zm-color-navy);
 }
 
-/* Relativa: de ella cuelga el panel de «Compra por familia». */
+/* Relativa: de ella cuelga el panel del «☰ Menú» de móvil. */
 .header-bottom {
   position: relative;
   background: var(--zm-color-paper);
