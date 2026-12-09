@@ -371,7 +371,8 @@ class ZementCommerce extends Module
      * Sin páginas de familia, en todas las páginas: las migas de pan (ficha de producto) de una
      * familia o subfamilia llevan a la portada con la familia filtrada, y las plantillas reciben
      * esa dirección por id de categoría (`homeUrls`, para «Volver a productos»), y el nombre de
-     * la familia (`familyNames`, sobre el nombre del producto en tarjetas y ficha).
+     * la familia (`familyNames`, sobre el nombre del producto en la ficha). También si el cliente
+     * es profesional (`isPro`): sin «Ofertas especiales» ni sellos de descuento, que serían su tarifa.
      *
      * @return array<string, mixed> en las plantillas, $modules.zementcommerce
      */
@@ -415,7 +416,7 @@ class ZementCommerce extends Module
         // Grupo de atributos «Formato» (import-catalog.php): la ficha lo rotula «Envase».
         $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
 
-        return ['homeUrls' => $urls, 'familyNames' => $familyNames, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
+        return ['homeUrls' => $urls, 'familyNames' => $familyNames, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup, 'isPro' => $this->isProCustomer()];
     }
 
     /**
@@ -756,7 +757,8 @@ class ZementCommerce extends Module
         require_once __DIR__ . '/ZementPlannerStrings.php';
         $this->context->smarty->assign([
             'zementWebUrl' => $webUrl,
-            'zementProfessionalsUrl' => $professionalsUrl,
+            // A quien ya es profesional no se le ofrece la tarifa ni el alta.
+            'zementProfessionalsUrl' => $this->isProCustomer() ? null : $professionalsUrl,
             'zementPlannerUrl' => $this->context->link->getModuleLink($this->name, 'planner'),
             'zementPlannerLabel' => ZementPlannerStrings::forLanguage($this->context->language->iso_code)['title'],
             'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
@@ -844,28 +846,80 @@ class ZementCommerce extends Module
         return $this->fetch('module:' . $this->name . '/views/templates/hook/trust.tpl');
     }
 
-    /** Carrito: cuánto falta para el envío gratuito (solo si hay importe configurado). */
+    /**
+     * Carrito: cuánto falta para el envío gratuito (si hay importe configurado) y, al cliente de un
+     * grupo con descuento desde un importe del pedido (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor),
+     * cuánto le falta sin IVA para que se aplique.
+     */
     public function hookDisplayShoppingCart(): string
     {
-        $threshold = $this->freeShippingThreshold();
         $cart = $this->context->cart;
-
-        if (!$threshold || !Validate::isLoadedObject($cart) || !$cart->nbProducts()) {
+        if (!Validate::isLoadedObject($cart) || !$cart->nbProducts()) {
             return '';
         }
 
-        $total = (float) $cart->getOrderTotal(true, Cart::BOTH_WITHOUT_SHIPPING);
-        $missing = max(0.0, $threshold - $total);
         $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
+        $goals = [];
 
-        $this->context->smarty->assign([
-            'zementFreeShipping' => [
+        $order = $this->orderDiscount();
+        if ($order !== null) {
+            $total = (float) $cart->getOrderTotal(false, Cart::ONLY_PRODUCTS);
+            $minimum = (float) Tools::convertPrice($order['minOrder'], $this->context->currency);
+            $percent = rtrim(rtrim(number_format($order['percent'], 2, ',', ''), '0'), ',');
+            $missing = max(0.0, $minimum - $total);
+            $goals[] = [
+                'text' => $missing > 0 ? sprintf($strings['proDiscountLeft'], $this->formatPrice($missing), $percent) : sprintf($strings['proDiscountDone'], $percent),
+                'progress' => (int) round(min(1, $total / $minimum) * 100),
+            ];
+        }
+
+        $threshold = $this->freeShippingThreshold();
+        if ($threshold) {
+            $total = (float) $cart->getOrderTotal(true, Cart::BOTH_WITHOUT_SHIPPING);
+            $missing = max(0.0, $threshold - $total);
+            $goals[] = [
                 'text' => $missing > 0 ? sprintf($strings['freeShippingLeft'], $this->formatPrice($missing)) : $strings['freeShippingDone'],
                 'progress' => (int) round(min(1, $total / $threshold) * 100),
-            ],
-        ]);
+            ];
+        }
+
+        if ($goals === []) {
+            return '';
+        }
+
+        $this->context->smarty->assign('zementCartGoals', $goals);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/free-shipping.tpl');
+    }
+
+    /** Cliente con sesión en un grupo profesional (ZEMENT_PRO_GROUPS, módulo zementpro). */
+    private function isProCustomer(): bool
+    {
+        $customer = $this->context->customer;
+        if (!$customer || !$customer->isLogged()) {
+            return false;
+        }
+        $groups = array_map('intval', json_decode((string) Configuration::get('ZEMENT_PRO_GROUPS'), true) ?: []);
+
+        return in_array((int) $customer->id_default_group, $groups, true);
+    }
+
+    /**
+     * Descuento del grupo del cliente que solo se aplica desde un importe del pedido (regla de
+     * carrito de la importación del catálogo), o null.
+     *
+     * @return array{percent: float, minOrder: float}|null
+     */
+    private function orderDiscount(): ?array
+    {
+        $customer = $this->context->customer;
+        if (!$customer || !$customer->isLogged()) {
+            return null;
+        }
+        $rules = json_decode((string) Configuration::get('ZEMENT_ORDER_DISCOUNTS'), true) ?: [];
+        $rule = $rules[(int) $customer->id_default_group] ?? null;
+
+        return $rule === null ? null : ['percent' => (float) $rule['percent'], 'minOrder' => (float) $rule['minOrder']];
     }
 
     /**

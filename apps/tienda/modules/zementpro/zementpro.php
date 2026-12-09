@@ -14,7 +14,7 @@
  *   comprobación al enviar.
  * - El documento se descarga solo desde el panel y se borra al decidir, al borrar el cliente o a
  *   los 60 días en revisión.
- * - Distribuidor (−40 %): además, tipo de negocio, dirección de la tienda o almacén y persona de
+ * - Distribuidor (−40 % en pedidos desde 1.000 € sin IVA): además, tipo de negocio, dirección de la tienda o almacén y persona de
  *   contacto con teléfono, obligatorios, para poder comprobar el negocio.
  * - «Quiero ser distribuidor de Zement» (tipo candidate): solicitud comercial aparte que no activa
  *   ninguna tarifa ni grupo (contacto y por qué le interesa). El NIF pasa por VIES solo como
@@ -610,6 +610,20 @@ class ZementPro extends Module
         return $type === false ? null : (string) $type;
     }
 
+    /**
+     * Descuento del grupo del cliente que solo se aplica desde un importe del pedido (lo crea la
+     * importación del catálogo como regla de carrito), o null si su tarifa va en cada precio.
+     *
+     * @return array{percent: float, minOrder: float}|null
+     */
+    private function orderDiscountOf(int $idCustomer): ?array
+    {
+        $rules = json_decode((string) Configuration::get('ZEMENT_ORDER_DISCOUNTS'), true) ?: [];
+        $rule = $rules[(int) Customer::getDefaultGroupId($idCustomer)] ?? null;
+
+        return $rule === null ? null : ['percent' => (float) $rule['percent'], 'minOrder' => (float) $rule['minOrder']];
+    }
+
     /* ---------- Mi cuenta ---------- */
 
     public function hookDisplayCustomerAccountTop(): string
@@ -623,6 +637,16 @@ class ZementPro extends Module
         if ($proType !== null) {
             $status = 'approved';
             $text = sprintf($strings['statusApproved'], $strings[$proType] ?? $proType);
+            // Tarifa solo desde un importe del pedido (regla de carrito, ZEMENT_ORDER_DISCOUNTS).
+            $order = $this->orderDiscountOf((int) $customer->id);
+            if ($order !== null) {
+                $text = sprintf(
+                    $strings['statusApprovedOrder'],
+                    $strings[$proType] ?? $proType,
+                    rtrim(rtrim(number_format($order['percent'], 2, ',', ''), '0'), ','),
+                    $this->context->getCurrentLocale()->formatPrice($order['minOrder'], $this->context->currency->iso_code)
+                );
+            }
         } elseif ($request?->status === ZementProRequest::PENDING && $request->isCandidate()) {
             $status = 'pending';
             $text = $strings['statusCandidate'];
