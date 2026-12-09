@@ -29,6 +29,8 @@
   const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
   const DECORS = ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'];
   const GLOSS = ['Matt', 'Satin', 'Gloss'];
+  // Cómo se eligen los envases: los que menos sobran (material) o los más baratos (money).
+  const FITS = ['material', 'money'];
   const number = new Intl.NumberFormat(config.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(config.locale, {
     style: 'currency',
@@ -36,6 +38,7 @@
   });
   const list = root.querySelector('[data-zm-zones]');
   const addButton = root.querySelector('[data-zm-add]');
+  const clearButton = root.querySelector('[data-zm-clear]');
   const result = root.querySelector('[data-zm-result]');
   const resultBody = root.querySelector('[data-zm-result-body]');
 
@@ -94,6 +97,7 @@
         return {
           zones,
           margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
+          fit: FITS.includes(saved.fit) ? saved.fit : FITS[0],
           adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
         };
       }
@@ -101,7 +105,7 @@
       // Proyecto guardado ilegible: se empieza de cero.
     }
 
-    return { zones: [newZone()], margin: rules.margin.default, adjust: {} };
+    return { zones: [newZone()], margin: rules.margin.default, fit: FITS[0], adjust: {} };
   };
 
   const state = load();
@@ -110,7 +114,12 @@
     try {
       localStorage.setItem(
         STORAGE,
-        JSON.stringify({ zones: state.zones, margin: state.margin, adjust: state.adjust }),
+        JSON.stringify({
+          zones: state.zones,
+          margin: state.margin,
+          fit: state.fit,
+          adjust: state.adjust,
+        }),
       );
     } catch {
       // Sin almacenamiento (modo privado): el cálculo funciona igual.
@@ -280,10 +289,8 @@
   const CAMERA =
     '<svg class="zm-pz__photo-icon" width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" focusable="false"><path d="M2 5.25h3.5L7 2.75h6l1.5 2.5H18v10.5H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.25" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
-  const photoHtml = (zone) => {
-    if (!config.photo) {
-      return '';
-    }
+  /** Lo que devuelve la foto (analizando, propuesta o error), debajo del soporte. */
+  const photoStatusHtml = (zone) => {
     const photo = photos.get(zone.id);
     const working = photo?.status === 'working';
     const note = photo?.note ? `<p class="zm-pz__photo-note">${esc(photo.note)}</p>` : '';
@@ -308,13 +315,18 @@
       status = `<p class="zm-pz__photo-message">${esc(photo.message)}</p>${note}`;
     }
 
-    return `<div class="zm-pz__photo">
-        <label class="zm-pz__photo-button${working ? ' is-busy' : ''}">${CAMERA}<span>${esc(S.photoButton)}</span>
-          <input type="file" accept="image/*" class="visually-hidden" data-zm-photo${working ? ' disabled' : ''}>
-        </label>
-        <span class="zm-pz__hint">${esc(S.photoHint)}</span>
-        <div class="zm-pz__photo-status" role="status">${status}</div>
-      </div>`;
+    return `<div class="zm-pz__photo-status" role="status">${status}</div>`;
+  };
+
+  /** Botón de icono (cámara) junto al soporte; el texto va en la etiqueta accesible y el título. */
+  const photoHtml = (zone) => {
+    const working = photos.get(zone.id)?.status === 'working';
+    const label = words(S.photoButton, '·', S.photoHint);
+
+    return `<label class="zm-pz__photo-button${working ? ' is-busy' : ''}" title="${esc(label)}">${CAMERA}
+        <span class="visually-hidden">${esc(label)}</span>
+        <input type="file" accept="image/*" class="visually-hidden" data-zm-photo${working ? ' disabled' : ''}>
+      </label>`;
   };
 
   /** La foto, reducida a config.photo.maxSide px en JPEG (sin metadatos), en base64. */
@@ -560,14 +572,25 @@
   const surfaceFields = (zone, type) => {
     const fields = [
       sectionHtml(S.sectionSupport),
-      select(
-        'support',
-        S.support,
-        SUPPORTS.map((s) => [s, S[`support_${s}`]]),
-        zone.support,
-        S[`supportHint_${zone.support}`],
-      ),
-      photoHtml(zone),
+      config.photo
+        ? `<div class="zm-pz__support">
+          ${select(
+            'support',
+            S.support,
+            SUPPORTS.map((s) => [s, S[`support_${s}`]]),
+            zone.support,
+          )}
+          ${photoHtml(zone)}
+          <span class="zm-pz__hint">${esc(S[`supportHint_${zone.support}`])}</span>
+          ${photoStatusHtml(zone)}
+        </div>`
+        : select(
+            'support',
+            S.support,
+            SUPPORTS.map((s) => [s, S[`support_${s}`]]),
+            zone.support,
+            S[`supportHint_${zone.support}`],
+          ),
     ];
 
     if (zone.support === 'weak') {
@@ -952,23 +975,30 @@
 
   /**
    * Cantidades cambiadas a mano (state.adjust: envase → { base: lo calculado, qty }). Si el
-   * cálculo de ese envase cambia (otra superficie, otra zona), el cambio se descarta. Rehace el
-   * importe, lo que se compra y lo que sobra con las cantidades finales.
+   * cálculo de ese producto cambia (otra superficie, otra zona), el cambio se descarta. Se
+   * ofrecen todos los formatos del producto (también los que el cálculo no usa), para que el
+   * cliente elija, p. ej., cubos de 5 kg en lugar de uno de 20 kg. Rehace el importe, lo que se
+   * compra y lo que sobra o falta con las cantidades finales.
    */
   const applyAdjust = (rows) => {
     const used = new Set();
     const result = rows.map((row) => {
-      if (!row.product || row.purchase.items.length === 0) {
+      if (!row.product || row.purchase.items.length === 0 || row.packs.length === 0) {
         return row;
       }
-      const items = row.purchase.items.map((item) => {
-        const key = qtyKey(row, item);
+      const calcOf = (pack) =>
+        row.purchase.items.find((item) => item.pack.id === pack.id)?.count ?? 0;
+      // Firma del cálculo del producto: si cambia cualquier formato, se descartan los cambios.
+      const base = row.packs.map(calcOf).join(',');
+      const items = row.packs.map((pack) => {
+        const calc = calcOf(pack);
+        const key = qtyKey(row, { pack });
         const saved = state.adjust[key];
-        if (saved && saved.base === item.count && saved.qty !== item.count) {
+        if (saved && saved.base === base && saved.qty !== calc) {
           used.add(key);
-          return { ...item, calc: item.count, count: saved.qty };
+          return { pack, calc, count: saved.qty, base };
         }
-        return { ...item, calc: item.count };
+        return { pack, calc, count: calc, base };
       });
       const supplied = items.reduce((sum, item) => sum + item.count * item.pack.size, 0);
       const cost = items.reduce((sum, item) => sum + item.count * (item.pack.price || 0), 0);
@@ -976,7 +1006,8 @@
       return {
         ...row,
         purchase: { ...row.purchase, items, supplied, cost },
-        leftover: Math.max(0, supplied - row.need[1]),
+        leftover: Math.max(0, supplied - row.target),
+        shortfall: Math.max(0, row.target - supplied),
         changed: items.some((item) => item.count !== item.calc),
       };
     });
@@ -996,7 +1027,7 @@
           <span class="zm-pr__pack">${esc(item.pack.label)}</span>
           <span class="zm-pr__stepper">
             <button type="button" class="zm-pr__step" data-zm-qty-step="-1" data-key="${esc(key)}" aria-label="${esc(words(S.less, '·', label))}"${item.count <= 0 ? ' disabled' : ''}>−</button>
-            <input class="zm-pr__input" type="number" inputmode="numeric" min="0" max="${QTY_MAX}" step="1" value="${item.count}" data-zm-qty data-key="${esc(key)}" data-base="${item.calc}" aria-label="${esc(label)}">
+            <input class="zm-pr__input" type="number" inputmode="numeric" min="0" max="${QTY_MAX}" step="1" value="${item.count}" data-zm-qty data-key="${esc(key)}" data-base="${esc(item.base)}" data-calc="${item.calc}" aria-label="${esc(label)}">
             <button type="button" class="zm-pr__step" data-zm-qty-step="1" data-key="${esc(key)}" aria-label="${esc(words(S.more, '·', label))}"${item.count >= QTY_MAX ? ' disabled' : ''}>+</button>
           </span>
           ${
@@ -1029,8 +1060,12 @@
     const unit = unitLabel(row.packUnit);
     const need =
       Math.abs(row.need[1] - row.need[0]) < 0.005
-        ? words(fmt(row.need[1]), unit)
-        : t('needRange', words(`${fmt(row.need[0])}–${fmt(row.need[1])}`, unit));
+        ? words(fmt(row.target), unit)
+        : t(
+            'needRange',
+            words(fmt(row.target), unit),
+            words(`${fmt(row.need[0])}–${fmt(row.need[1])}`, unit),
+          );
     const variant = row.variant ? ' · ' + (S[`gloss_${row.variant}`] ?? row.variant) : '';
     const image = product?.image
       ? `<img src="${esc(product.image)}" alt="" width="64" height="64" loading="lazy">`
@@ -1040,17 +1075,22 @@
     if (!product) {
       details.push(`<span class="zm-pr__warn">${esc(S.unavailable)}</span>`);
     } else if (row.purchase.items.length > 0) {
-      if (row.leftover >= 0.01 && !row.changed) {
-        details.push(`<span>${esc(t('leftover', words(fmt(row.leftover), unit)))}</span>`);
+      if (row.changed && row.shortfall >= 0.01) {
+        details.push(
+          `<span class="zm-pr__warn">${esc(t('shortfall', words(fmt(row.shortfall), unit)))}</span>`,
+        );
+      } else if (row.leftover >= 0.01) {
+        const text = row.changed ? 'leftoverChanged' : 'leftover';
+        details.push(`<span>${esc(t(text, words(fmt(row.leftover), unit)))}</span>`);
       }
     }
     const water = waterText(row);
     if (water) {
       details.push(`<span>${esc(water)}</span>`);
     }
-    if (row.split && row.need[1] > 0) {
+    if (row.split && row.target > 0) {
       details.push(
-        `<span>${esc(t('aquaSplit', fmt(row.need[1] * 0.75), fmt(row.need[1] * 0.25)))}</span>`,
+        `<span>${esc(t('aquaSplit', fmt(row.target * 0.75), fmt(row.target * 0.25)))}</span>`,
       );
     }
     if (row.derived) {
@@ -1083,7 +1123,7 @@
       S.quoteTitle,
       ...rows.map(
         (row) =>
-          `${words(nameOf(row.key), row.variant ?? '')}: ${packText(row) || words(fmt(row.need[1]), unitLabel(row.packUnit))}`,
+          `${words(nameOf(row.key), row.variant ?? '')}: ${packText(row) || words(fmt(row.target), unitLabel(row.packUnit))}`,
       ),
       ...(notes.length > 0 ? [`${S.pdfNotes}: ${notes.join(' / ')}`] : []),
     ];
@@ -1271,7 +1311,37 @@
     }
   };
 
+  const FIT_ICONS = {
+    material:
+      '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M6 9h16l-1.6 14.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5 9h18M10 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 15.5h11.6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>',
+    money:
+      '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M17.6 10.2a4.6 4.6 0 1 0 0 7.6M8.6 12.8h6.6M8.6 15.4h6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  };
+
+  /** Selector «Menos material / Más económico»: cómo se eligen los formatos de envase. */
+  const fitHtml = () => `<fieldset class="zm-planner__fit">
+      <legend class="zm-pz__label">${esc(S.fitTitle)}</legend>
+      <div class="zm-planner__fit-options">
+        ${FITS.map(
+          (fit) => `<label class="zm-planner__fit-option">
+          <input class="visually-hidden" type="radio" name="fit" value="${fit}" data-zm-fit${state.fit === fit ? ' checked' : ''}>
+          <span class="zm-planner__fit-icon">${FIT_ICONS[fit]}</span>
+          <span class="zm-planner__fit-text">
+            <span class="zm-planner__fit-name">${esc(S[`fit_${fit}`])}</span>
+            <span class="zm-planner__fit-hint">${esc(S[`fitHint_${fit}`])}</span>
+          </span>
+        </label>`,
+        ).join('')}
+      </div>
+    </fieldset>`;
+
   const renderResult = (plans) => {
+    // Solo hay algo que borrar si el proyecto ya no es una zona vacía.
+    clearButton.hidden =
+      state.zones.length === 1 &&
+      !(state.zones[0].area > 0) &&
+      state.zones[0].notes.trim() === '' &&
+      Object.keys(state.adjust).length === 0;
     const zones = state.zones.map(resolved);
     const total = zones.reduce((sum, zone) => sum + zone.area, 0);
     result.hidden = false;
@@ -1282,7 +1352,7 @@
       return;
     }
 
-    const rows = applyAdjust(calc.shoppingList(rules, products, plans, state.margin));
+    const rows = applyAdjust(calc.shoppingList(rules, products, plans, state.margin, state.fit));
     current = rows;
     const changed = rows.some((row) => row.changed);
     const cost = rows.reduce(
@@ -1305,6 +1375,7 @@
         <input class="form-control" type="number" inputmode="decimal" name="margin" min="0" max="${rules.margin.max}" step="1" value="${esc(state.margin)}" data-zm-margin>
         <span class="zm-pz__hint">${esc(S.marginHint)}</span>
       </label>
+      ${fitHtml()}
       <p class="zm-planner__summary">${esc(t('summary', fmt(total), state.zones.length))}</p>
       <ul class="zm-planner__rows">${rows.map(resultRowHtml).join('')}</ul>
       ${
@@ -1515,11 +1586,35 @@
     addButton.focus();
   });
 
+  // Borrar el proyecto: zonas, observaciones, fotos, revisiones, margen y cantidades a mano. Los
+  // datos del presupuesto (cliente o profesional) se guardan aparte y se conservan.
+  clearButton.addEventListener('click', () => {
+    if (!window.confirm(S.clearConfirm)) {
+      return;
+    }
+    state.zones = [newZone()];
+    state.margin = rules.margin.default;
+    state.fit = FITS[0];
+    state.adjust = {};
+    photos.clear();
+    reviews.clear();
+    render();
+    list.querySelector('[name="area"]')?.focus();
+  });
+
   addButton.addEventListener('click', () => {
     const zone = newZone(state.zones.at(-1)?.type === 'bath-wall' ? 'bath-floor' : 'wall');
     state.zones.push(zone);
     render();
     list.querySelector(`[data-zone="${zone.id}"] [name="area"]`)?.focus();
+  });
+
+  resultBody.addEventListener('change', (event) => {
+    if (event.target.matches('[data-zm-fit]')) {
+      state.fit = FITS.includes(event.target.value) ? event.target.value : FITS[0];
+      refresh();
+      resultBody.querySelector(`[data-zm-fit][value="${state.fit}"]`)?.focus();
+    }
   });
 
   resultBody.addEventListener('input', (event) => {
@@ -1529,7 +1624,7 @@
       refresh();
     }
     if (event.target.matches('[data-zm-qty]') && event.target.value !== '') {
-      setQty(event.target.dataset.key, Number(event.target.dataset.base), event.target.value);
+      setQty(event.target, event.target.value);
     }
   });
 
@@ -1540,12 +1635,14 @@
     }
   });
 
-  const setQty = (key, base, value) => {
+  /** Cantidad de un formato (input: su campo, con la firma del cálculo y lo calculado). */
+  const setQty = (input, value) => {
+    const { key, base } = input.dataset;
     const qty = Math.min(QTY_MAX, Math.max(0, Math.round(Number(value) || 0)));
     state.adjust = Object.fromEntries(
       Object.entries(state.adjust).filter(([other]) => other !== key),
     );
-    if (qty !== base) {
+    if (qty !== Number(input.dataset.calc)) {
       state.adjust[key] = { base, qty };
     }
     refresh();
@@ -1744,16 +1841,12 @@
     const step = event.target.closest('[data-zm-qty-step]');
     if (step) {
       const input = resultBody.querySelector(`[data-zm-qty][data-key="${step.dataset.key}"]`);
-      setQty(
-        step.dataset.key,
-        Number(input.dataset.base),
-        Number(input.value) + Number(step.dataset.zmQtyStep),
-      );
+      setQty(input, Number(input.value) + Number(step.dataset.zmQtyStep));
     }
     const reset = event.target.closest('[data-zm-qty-reset]');
     if (reset) {
       const input = resultBody.querySelector(`[data-zm-qty][data-key="${reset.dataset.key}"]`);
-      setQty(reset.dataset.key, Number(input.dataset.base), input.dataset.base);
+      setQty(input, input.dataset.calc);
       resultBody.querySelector(`[data-zm-qty][data-key="${reset.dataset.key}"]`)?.focus();
     }
     const go = event.target.closest('[data-zm-quote-go]');

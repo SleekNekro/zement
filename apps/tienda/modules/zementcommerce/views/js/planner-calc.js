@@ -6,8 +6,11 @@
  * las fija el manual (no las elige el cliente): barniz, las de su forma de aplicar; hidrorrepelente,
  * la primera de su lista; piscina H2, las capas del sistema.
  * Lista de compra: se suman las referencias idénticas (producto y color o acabado), se aplica
- * el margen, Q = teórico × (1 + margen/100), y se redondea a envases completos buscando el
- * menor importe. El agua de obra se calcula sobre Q y se informa aparte. Reglas y consumos:
+ * el margen, Q = teórico × (1 + margen/100), y se redondea a envases completos con los
+ * formatos que mejor se ajustan (lo que menos sobra; a igualdad, lo más barato) o, si el
+ * cliente lo elige, con los más baratos. Si el consumo
+ * es un rango (barniz según cómo se aplique), se compra para el consumo medio: el margen ya
+ * cubre la variación, y pedir el extremo alto más el margen sobraba material. El agua de obra se calcula sobre Q y se informa aparte. Reglas y consumos:
  * data/commerce.json → planner (apps/tienda/catalog/planner.json).
  */
 (() => {
@@ -228,10 +231,12 @@
   };
 
   /**
-   * Envases completos para cubrir `need`: la combinación de formatos más barata (sin precio,
-   * la que menos sobra); a igualdad, la que menos sobra y con menos envases.
+   * Envases completos para cubrir `need`. Con fit 'material' (por defecto), la combinación de
+   * formatos que mejor se ajusta (la que menos sobra); a igualdad, la más barata y con menos
+   * envases. Con 'money', la más barata; a igualdad, la que menos sobra. Sin precios, siempre
+   * la que menos sobra.
    */
-  const choosePacks = (need, packs) => {
+  const choosePacks = (need, packs, fit = 'material') => {
     const sorted = [...packs].sort((a, b) => b.size - a.size);
     const priced = sorted.every((pack) => pack.price > 0);
     let best = null;
@@ -242,7 +247,9 @@
           return;
         }
         const total = counts.reduce((sum, count) => sum + count, 0);
-        const score = [priced ? cost : supplied, supplied, total];
+        const price = priced ? cost : 0;
+        const score =
+          fit === 'money' && priced ? [cost, supplied, total] : [supplied, price, total];
         if (best === null || isBetter(score, best.score)) {
           best = { score, counts: [...counts], supplied, cost };
         }
@@ -291,7 +298,7 @@
    * Lista de compra de todas las zonas: referencias idénticas sumadas, margen, envases, agua y
    * sobrante. Quartz Sand: un saco por cada 25 kg de Zement Prime 2K previstos.
    */
-  const shoppingList = (rules, products, plans, margin) => {
+  const shoppingList = (rules, products, plans, margin, fit = 'material') => {
     const factor = 1 + Math.max(0, margin) / 100;
     const rows = new Map();
 
@@ -336,7 +343,15 @@
         const packUnit = packs[0]?.unit ?? (row.unit === 'm2' ? 'm²' : row.unit);
         const need = toPackUnit(row.qty[1], row.unit, packUnit, row.density);
         const needMin = toPackUnit(row.qty[0], row.unit, packUnit, row.density);
-        const purchase = product ? choosePacks(need, packs) : { items: [], supplied: 0, cost: 0 };
+        const target = (needMin + need) / 2;
+        // Con consumo en rango, el agua también se da para el consumo medio que se compra.
+        const waterQty =
+          need - needMin > 1e-9
+            ? Array(2).fill((row.waterQty[0] + row.waterQty[1]) / 2)
+            : row.waterQty;
+        const purchase = product
+          ? choosePacks(target, packs, fit)
+          : { items: [], supplied: 0, cost: 0 };
 
         return {
           ...row,
@@ -344,8 +359,11 @@
           product,
           packUnit,
           need: [needMin, need],
+          target,
+          packs: [...packs].sort((a, b) => b.size - a.size),
+          waterQty,
           purchase,
-          leftover: Math.max(0, purchase.supplied - need),
+          leftover: Math.max(0, purchase.supplied - target),
         };
       });
   };
