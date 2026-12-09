@@ -22,7 +22,7 @@
           "label": "N/mm² Druckfestigkeit, 28 Tage"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² Haftung auf Beton"
         }
       ],
@@ -74,7 +74,7 @@
               "type": "list",
               "items": [
                 "Gute Fließfähigkeit und Verarbeitbarkeit.",
-                "Schichtdicke pro Lage: 0,1 bis 0,5 mm.",
+                "Schichtdicke pro Lage: 0,1 bis 0,3 mm.",
                 "Leicht zu reinigen mit feuchtem Tuch und neutralem Reinigungsmittel.",
                 "Verleiht dem Untergrund hohe Härte und Beständigkeit."
               ]
@@ -222,15 +222,15 @@
                     },
                     {
                       "key": "Biegefestigkeit nach 28 Tagen",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Haftung auf Beton",
-                      "value": "28 Tage: > 2,2 N/mm²"
+                      "value": "28 Tage: > 2,8 N/mm²"
                     },
                     {
                       "key": "Maximale Auftragsdicke pro Lage",
-                      "value": "0,1 bis 0,5 mm"
+                      "value": "0,1 bis 0,3 mm"
                     },
                     {
                       "key": "Klassifizierung (EN 13813)",
@@ -306,7 +306,7 @@
           "label": "N/mm² compressive strength, 28 days"
         },
         {
-          "value": "> 2.2",
+          "value": "> 2.8",
           "label": "N/mm² adhesion to concrete"
         }
       ],
@@ -358,7 +358,7 @@
               "type": "list",
               "items": [
                 "Good fluidity and workability.",
-                "Thickness per coat of 0.1 to 0.5 mm.",
+                "Thickness per coat of 0.1 to 0.3 mm.",
                 "Easy to clean with a damp cloth and neutral detergent.",
                 "Provides great hardness and resistance to the substrate."
               ]
@@ -506,15 +506,15 @@
                     },
                     {
                       "key": "Flexural strength at 28 days",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Adhesion to concrete",
-                      "value": "28 days: > 2.2 N/mm²"
+                      "value": "28 days: > 2.8 N/mm²"
                     },
                     {
                       "key": "Maximum application thickness per coat",
-                      "value": "0.1 to 0.5 mm"
+                      "value": "0.1 to 0.3 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
@@ -590,7 +590,7 @@
           "label": "N/mm² a compresión, 28 días"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² de adherencia al hormigón"
         }
       ],
@@ -642,7 +642,7 @@
               "type": "list",
               "items": [
                 "Buena fluidez y trabajabilidad.",
-                "Espesor por capa de 0,1 a 0,5 mm.",
+                "Espesor por capa de 0,1 a 0,3 mm.",
                 "Fácil de limpiar con un paño húmedo y detergente neutro.",
                 "Aporta gran dureza y resistencia al soporte."
               ]
@@ -790,15 +790,15 @@
                     },
                     {
                       "key": "Flexión a 28 días",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Adherencia al hormigón",
-                      "value": "28 días: > 2,2 N/mm²"
+                      "value": "28 días: > 2,8 N/mm²"
                     },
                     {
                       "key": "Espesor máximo de aplicación por capa",
-                      "value": "0,1 a 0,5 mm"
+                      "value": "0,1 a 0,3 mm"
                     },
                     {
                       "key": "Clasificación (EN 13813)",
@@ -874,7 +874,7 @@
           "label": "N/mm² puristuslujuus, 28 vrk"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² tartunta betoniin"
         }
       ],
@@ -926,7 +926,7 @@
               "type": "list",
               "items": [
                 "Hyvä juoksevuus ja työstettävyys.",
-                "Kerrospaksuus 0,1–0,5 mm.",
+                "Kerrospaksuus 0,1–0,3 mm.",
                 "Helppo puhdistaa kostealla liinalla ja neutraalilla pesuaineella.",
                 "Antaa alustalle erinomaisen kovuuden ja lujuuden."
               ]
@@ -1074,15 +1074,15 @@
                     },
                     {
                       "key": "Taivutuslujuus 28 vrk",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Tartunta betoniin",
-                      "value": "28 vrk: > 2,2 N/mm²"
+                      "value": "28 vrk: > 2,8 N/mm²"
                     },
                     {
                       "key": "Suurin levityspaksuus kerrosta kohti",
-                      "value": "0,1–0,5 mm"
+                      "value": "0,1–0,3 mm"
                     },
                     {
                       "key": "Luokitus (EN 13813)",
@@ -1158,7 +1158,7 @@
           "label": "N/mm² en compression, 28 jours"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² d'adhérence au béton"
         }
       ],
@@ -1210,7 +1210,7 @@
               "type": "list",
               "items": [
                 "Bonne fluidité et maniabilité.",
-                "Épaisseur par couche de 0,1 à 0,5 mm.",
+                "Épaisseur par couche de 0,1 à 0,3 mm.",
                 "Facile à nettoyer avec un chiffon humide et un détergent neutre.",
                 "Apporte une grande dureté et une grande résistance au support."
               ]
@@ -1358,15 +1358,15 @@
                     },
                     {
                       "key": "Flexion à 28 jours",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Adhérence au béton",
-                      "value": "28 jours : > 2,2 N/mm²"
+                      "value": "28 jours : > 2,8 N/mm²"
                     },
                     {
                       "key": "Épaisseur maximale d'application par couche",
-                      "value": "0,1 à 0,5 mm"
+                      "value": "0,1 à 0,3 mm"
                     },
                     {
                       "key": "Classification (EN 13813)",
@@ -1442,7 +1442,7 @@
           "label": "N/mm² a compressione, 28 giorni"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² di aderenza al calcestruzzo"
         }
       ],
@@ -1494,7 +1494,7 @@
               "type": "list",
               "items": [
                 "Buona fluidità e lavorabilità.",
-                "Spessore per mano da 0,1 a 0,5 mm.",
+                "Spessore per mano da 0,1 a 0,3 mm.",
                 "Facile da pulire con un panno umido e detergente neutro.",
                 "Conferisce al supporto elevata durezza e resistenza."
               ]
@@ -1642,15 +1642,15 @@
                     },
                     {
                       "key": "Flessione a 28 giorni",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Aderenza al calcestruzzo",
-                      "value": "28 giorni: > 2,2 N/mm²"
+                      "value": "28 giorni: > 2,8 N/mm²"
                     },
                     {
                       "key": "Spessore massimo di applicazione per mano",
-                      "value": "da 0,1 a 0,5 mm"
+                      "value": "da 0,1 a 0,3 mm"
                     },
                     {
                       "key": "Classificazione (EN 13813)",
@@ -1726,7 +1726,7 @@
           "label": "N/mm² trykkfasthet, 28 dager"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² heft til betong"
         }
       ],
@@ -1778,7 +1778,7 @@
               "type": "list",
               "items": [
                 "God flyt og bearbeidbarhet.",
-                "Tykkelse per lag på 0,1 til 0,5 mm.",
+                "Tykkelse per lag på 0,1 til 0,3 mm.",
                 "Enkel rengjøring med fuktig klut og nøytralt vaskemiddel.",
                 "Gir underlaget stor hardhet og motstandsdyktighet."
               ]
@@ -1926,15 +1926,15 @@
                     },
                     {
                       "key": "Bøyefasthet 28 dager",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Heft til betong",
-                      "value": "28 dager: > 2,2 N/mm²"
+                      "value": "28 dager: > 2,8 N/mm²"
                     },
                     {
                       "key": "Maksimal påføringstykkelse per lag",
-                      "value": "0,1 til 0,5 mm"
+                      "value": "0,1 til 0,3 mm"
                     },
                     {
                       "key": "Klassifisering (EN 13813)",
@@ -2010,7 +2010,7 @@
           "label": "N/mm² wytrzymałości na ściskanie po 28 dniach"
         },
         {
-          "value": "> 2,2",
+          "value": "> 2,8",
           "label": "N/mm² przyczepności do betonu"
         }
       ],
@@ -2062,7 +2062,7 @@
               "type": "list",
               "items": [
                 "Dobra płynność i urabialność.",
-                "Grubość warstwy od 0,1 do 0,5 mm.",
+                "Grubość warstwy od 0,1 do 0,3 mm.",
                 "Łatwy w czyszczeniu wilgotną szmatką i neutralnym detergentem.",
                 "Nadaje podłożu dużą twardość i odporność."
               ]
@@ -2210,15 +2210,15 @@
                     },
                     {
                       "key": "Wytrzymałość na zginanie po 28 dniach",
-                      "value": "> 15 N/mm²"
+                      "value": "> 16 N/mm²"
                     },
                     {
                       "key": "Przyczepność do betonu",
-                      "value": "28 dni: > 2,2 N/mm²"
+                      "value": "28 dni: > 2,8 N/mm²"
                     },
                     {
                       "key": "Maksymalna grubość nakładania na warstwę",
-                      "value": "od 0,1 do 0,5 mm"
+                      "value": "od 0,1 do 0,3 mm"
                     },
                     {
                       "key": "Klasyfikacja (EN 13813)",

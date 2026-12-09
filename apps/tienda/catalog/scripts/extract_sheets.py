@@ -4,7 +4,8 @@ Uso (desde la raíz del repo, con PyMuPDF instalado en un entorno virtual):
 
     python -I apps/tienda/catalog/scripts/extract_sheets.py "<carpeta de fichas>" apps/tienda/catalog
 
-Cada PDF se llama «<PRODUCTO> <IDIOMA>.pdf» (p. ej. «ZEMENT PRIME ESPAÑOL.pdf»). Se genera un
+Cada PDF se llama «<PRODUCTO> <IDIOMA>.pdf» (p. ej. «ZEMENT PRIME ESPAÑOL.pdf»), suelto o en una
+subcarpeta por producto. Se genera un
 JSON por producto en `<salida>/products/<slug>.json` con el contenido de los 8 idiomas.
 
 Las fichas comparten maqueta, así que el contenido se reconoce por tipografía, tamaño y color:
@@ -36,6 +37,14 @@ LANGUAGES = {
     "NORUEGO": "no",
     "FINLANDÉS": "fi",
 }
+
+# Productos cuya ficha cambió de nombre: se guardan con la clave de siempre (= URL de la tienda).
+RENAMED = {
+    "zement-seal-2k": "zement-seal",
+    "zement-dune-2k": "zement-dune",
+}
+# Fichas de productos que no se venden (no están en catalog.json): se ignoran.
+NOT_SOLD = {"protect-solvent-2k", "protect-solvent-grip-2k", "protect-solvent-metallic-2k"}
 
 HEADER_LIMIT = 60
 FOOTER_LIMIT = 740
@@ -112,6 +121,11 @@ def unspace(value: str) -> str:
     """«I M P R I M A C I Ó N  S E L L A D O R A» → «IMPRIMACIÓN SELLADORA»."""
     words = re.split(r"\s{2,}", value.strip())
     return " ".join(word.replace(" ", "") for word in words)
+
+
+def is_spaced(value: str) -> bool:
+    """Encabezado con las letras espaciadas: «P R O D U C T O» o «U S O S  Y  V E N T A J A S»."""
+    return "  " in value or re.fullmatch(r"\S( \S)+", value.strip()) is not None
 
 
 def is_font(span: Span, family: str, low: float, high: float) -> bool:
@@ -389,7 +403,9 @@ def build_blocks(section: Section) -> list[dict]:
             previous = current_para[-1]
             gap = line.y0 - previous.y0
             same_style = abs(previous.first.size - first.size) < 0.3
-            if gap > first.size * 1.6 or not same_style:
+            # Interlineado de hasta ~1,65 × cuerpo en las fichas nuevas (Seal 2K, Metallic): un
+            # salto mayor de 1,75 × cuerpo ya es otro párrafo.
+            if gap > first.size * 1.75 or not same_style:
                 flush_para()
 
         current_para.append(line)
@@ -467,7 +483,7 @@ def extract(path: Path) -> dict:
 
         page_sections = [
             Section(
-                unspace(h.text) if "  " in h.text else h.text.strip(),
+                unspace(h.text) if is_spaced(h.text) else h.text.strip(),
                 page_number,
                 h.column,
                 h.x0,
@@ -539,7 +555,8 @@ def main() -> None:
     output = Path(sys.argv[2])
     products: dict[str, dict] = {}
 
-    for pdf in sorted(source.glob("*.pdf")):
+    # La carpeta puede traer los PDF sueltos o en una subcarpeta por producto.
+    for pdf in sorted(source.rglob("*.pdf")):
         stem = unicodedata.normalize("NFC", pdf.stem)
         product, _, language = stem.rpartition(" ")
 
@@ -548,6 +565,9 @@ def main() -> None:
             continue
 
         slug = slugify(product)
+        if slug in NOT_SOLD:
+            continue
+        slug = RENAMED.get(slug, slug)
         entry = products.setdefault(slug, {"key": slug, "source": product, "languages": {}})
         entry["languages"][LANGUAGES[language]] = extract(pdf)
 

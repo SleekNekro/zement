@@ -1,0 +1,2039 @@
+{
+  "key": "zement-prime-2k",
+  "source": "ZEMENT PRIME 2K",
+  "languages": {
+    "de": {
+      "file": "ZEMENT PRIME 2K ALEMÁN.pdf",
+      "label": "TECHNISCHES DATENBLATT",
+      "disclaimer": "Diese Angaben entsprechen dem aktuellen Stand unseres Wissens und informieren über unsere Produkte und deren Anwendungsmöglichkeiten. Sie dienen daher nicht der Zusicherung bestimmter Produkteigenschaften oder der Eignung für einen konkreten Anwendungszweck. Bestehende gewerbliche Schutzrechte sind zu beachten. Die Qualitätskontrollparameter werden im Spezifikationsblatt des jeweiligen Produkts aufgeführt.",
+      "name": "Zement Prime 2K",
+      "subtitle": "WASSERBASIERTE ZWEIKOMPONENTEN-EPOXIDBESCHICHTUNG, SELBSTNIVELLIEREND",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Mischung A : B nach Gewicht"
+        },
+        {
+          "value": "60 Min.",
+          "label": "Topfzeit bei 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Shore-D-Härte"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Verbrauch für 2 mm trocken"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Zweikomponentige Epoxidbeschichtung auf Wasserbasis zum Schutz von Betonflächen und -böden. Selbstnivellierend und einfach zu verarbeiten; ohne Füllstoffe auf leicht feuchten Untergründen oder bei Restfeuchte auftragbar."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Wasserundurchlässig und dampfdurchlässig: der Untergrund atmet, Blasenbildung wird vermieden.",
+                "Beständig bis 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VERWENDUNG",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Selbstnivellierende Schutzbeschichtung für Betonböden im Innenbereich.",
+                "Industrieräume, schlecht belüftete Bereiche, Parkhäuser und Lager."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNTERGRÜNDE",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Eben, nivelliert, kompakt und tragfähig (Haftzugfestigkeit mind. 1,5 N/mm², Pull-off), gleichmäßige und feine Oberfläche.",
+                "Frei von Rissen (vorher ausbessern), sauber und trocken, ohne Staub, lose Teile, Zementschlämme, Fette, Öle und Moos.",
+                "Beton mechanisch vorbereiten (Strahlen oder Fräsen), bis die Poren offen sind; Unebenheiten mit der Schleifmaschine entfernen und Staub mit Pinsel, Besen oder Staubsauger beseitigen."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UMGEBUNGSBEDINGUNGEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Untergrund 3 °C über dem Taupunkt; Umgebung 15 bis 40 °C und relative Luftfeuchtigkeit unter 80 %.",
+                "Diese Bedingungen während der Trocknung einhalten.",
+                "Mit reichlich Frischluft oder geeigneter Be- und Entlüftung verarbeiten."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VERARBEITUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Komponente B zur zuvor homogenisierten Komponente A geben (A = 100, B = 12 nach Gewicht) und maschinell mischen, bis eine einheitliche Farbe und eine fließfähige, emulsionsartige Konsistenz erreicht sind. Bei Bedarf bis zu 10 % Wasser zugeben."
+            },
+            {
+              "type": "p",
+              "text": "Mit einer 5-mm-Zahnkelle auftragen, um eine trockene Endschichtdicke von 2 mm zu erreichen; Verbrauch 3 bis 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Werkzeuge vor dem Aushärten mit Wasser reinigen."
+            }
+          ]
+        },
+        {
+          "title": "EMPFEHLUNGEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponente B ist potenziell sensibilisierend, nicht reagiertes A reizend: Sicherheitsdatenblatt beachten, Haut und Augen schützen.",
+                "Nur für den industriellen und gewerblichen Gebrauch; nicht für Heimwerker.",
+                "Leere Gebinde wie volle behandeln und einem zugelassenen Entsorger übergeben; Reste nicht mit anderen Produkten mischen.",
+                "Reste von A und B dürfen gemischt werden, sodass ein inerter Feststoff entsteht, nie mehr als 5 Liter auf einmal (Wärmeentwicklung)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EIGENSCHAFTEN",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Vor der Verarbeitung",
+                  "rows": [
+                    {
+                      "key": "Zusammensetzung",
+                      "value": "A: pigmentierter Polyamin-Härter auf Wasserbasis; B: modifiziertes Epoxidharz, farblos bis leicht gelblich; beide flüssig"
+                    },
+                    {
+                      "key": "Feststoffgehalt",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Flammpunkt",
+                      "value": "A und B > 120 °C"
+                    },
+                    {
+                      "key": "Dichte (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viskosität (25 °C)",
+                      "value": "A 1.500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "VOC",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mischung A+B",
+                  "rows": [
+                    {
+                      "key": "Mischungsverhältnis",
+                      "value": "A = 100, B = 12 (nach Gewicht)"
+                    },
+                    {
+                      "key": "Farben",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 und 8001; andere auf Anfrage"
+                    },
+                    {
+                      "key": "Feststoffe und Topfzeit",
+                      "value": "82 Gew.-%; 60 Min. bei 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Endprodukt",
+                  "rows": [
+                    {
+                      "key": "Endzustand",
+                      "value": "Harter, gleichmäßiger, pigmentierter Film; Shore-D-Härte 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Bruchdehnung / Zugfestigkeit",
+                      "value": "Max. 4 % / max. 27 MPa"
+                    },
+                    {
+                      "key": "UV-Beständigkeit",
+                      "value": "Leichtes Vergilben in der Sonne, ohne Verlust der mechanischen Eigenschaften"
+                    },
+                    {
+                      "key": "Haftung (MPa)",
+                      "value": "Mit Feuchtigkeitsgrundierung > 4,9; mit Epoxidgrundierung > 5; ohne Grundierung 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MASSGEBLICHE PRÜFNORMEN",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-D-Härte: ISO 868. Qualitätskontrollparameter im Spezifikationsblatt."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LIEFERFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Set A + B, 25 kg",
+                "A 22,3 kg (Kunststoffgebinde) + B 2,7 kg",
+                "(Metallgebinde)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LAGERUNG",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 Monate ab Herstellungsdatum, in der ungeöffneten Originalverpackung. Zwischen 10 und 30 °C lagern; frostempfindlich. Kristallisiert Komponente B, auf 70-80 °C erwärmen und vollständig homogenisieren."
+            }
+          ]
+        },
+        {
+          "title": "TROCKNUNGSZEIT",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % rel. LF: 10 Std.; 50 % rel. LF: 6 Std.; 20 % rel. LF: 5 Std."
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % rel. LF: 2 Std.; 40 % rel. LF: 2 Std."
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % rel. LF: 20 Std.; 80 % rel. LF: 50 Std."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Grifffest bei 4 kg/m². Begehbar nach 24-48 Stunden (außer bei niedriger Temperatur); Endhärte nach 7 Tagen."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "en": {
+      "file": "ZEMENT PRIME 2K INGLÉS.pdf",
+      "label": "TECHNICAL DATA SHEET",
+      "disclaimer": "This information reflects the current state of our knowledge and provides information about our products and their possible applications. Its purpose is therefore not to guarantee specific properties of the products or their suitability for a particular application. Any existing industrial property rights must be respected. Quality control parameters will be detailed in the specification sheet of each product.",
+      "name": "Zement Prime 2K",
+      "subtitle": "TWO-COMPONENT WATER-BASED EPOXY COATING, SELF-LEVELLING",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Mix ratio A : B by weight"
+        },
+        {
+          "value": "60 min",
+          "label": "Pot life at 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Shore hardness"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Coverage for 2 mm dry"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Two-component water-based epoxy coating for protecting concrete surfaces and pavements. Self-levelling and easy to apply, it can be applied unfilled on slightly damp substrates or substrates with residual moisture."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Waterproof and vapour-permeable: the substrate breathes and blistering is avoided.",
+                "Stable up to 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "USES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Self-levelling protective coating for indoor concrete floors.",
+                "Industrial premises, poorly ventilated areas, car parks and warehouses."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUBSTRATES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Level, compact and cohesive (minimum tensile strength of 1.5 N/mm², pull-off), with a regular, fine surface.",
+                "Free of cracks and fissures (repair them beforehand), clean and dry, free of dust, loose particles, laitance, grease, oils and moss.",
+                "Prepare the concrete mechanically (shot blasting or scarifying) until the pores are open; remove irregularities with a grinder and remove dust with a brush, broom or vacuum cleaner."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "AMBIENT CONDITIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Substrate 3 °C above the dew point; air temperature 15 to 40 °C; relative humidity below 80 %.",
+                "Maintain these conditions during drying.",
+                "Apply with plenty of fresh air or with adequate ventilation/extraction."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Pour component B into the previously homogenised component A (A = 100, B = 12 by weight) and mix mechanically until a uniform colour and a fluid, emulsion-like consistency are obtained. If necessary, add up to 10 % water."
+            },
+            {
+              "type": "p",
+              "text": "Apply with a 5 mm notched trowel to achieve a final dry thickness of 2 mm, with a coverage of 3 to 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Clean the tools with water before the product hardens."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMENDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Component B is a potential sensitiser and unreacted A is an irritant: follow the safety data sheet and protect skin and eyes.",
+                "For industrial and professional use only; not suitable for DIY.",
+                "Treat empty containers as full and hand them over to an authorised waste manager; do not mix leftovers with other products.",
+                "Leftovers of A and B may be mixed to obtain an inert solid, never more than 5 litres at a time (heat generation)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARACTERISTICS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Before application",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "A: water-based polyamine hardener, pigmented; B: modified epoxy resin, colourless or slightly yellow; both liquid"
+                    },
+                    {
+                      "key": "Non-volatile content",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Flash point",
+                      "value": "A and B > 120 °C"
+                    },
+                    {
+                      "key": "Density (25 °C)",
+                      "value": "A 1.10 g/cm³; B 1.14 g/cm³"
+                    },
+                    {
+                      "key": "Viscosity (25 °C)",
+                      "value": "A 1,500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "VOC",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "A+B mixture",
+                  "rows": [
+                    {
+                      "key": "Mix ratio",
+                      "value": "A = 100, B = 12 (by weight)"
+                    },
+                    {
+                      "key": "Colours",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 and 8001; others on request"
+                    },
+                    {
+                      "key": "Solids and pot life",
+                      "value": "82 % by weight; 60 min at 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Final product",
+                  "rows": [
+                    {
+                      "key": "Final state",
+                      "value": "Rigid, uniform, pigmented film; Shore hardness 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Elongation / tensile strength",
+                      "value": "Max. 4 % / max. 27 MPa"
+                    },
+                    {
+                      "key": "UV resistance",
+                      "value": "Slight yellowing in sunlight, with no loss of mechanical properties"
+                    },
+                    {
+                      "key": "Adhesion (MPa)",
+                      "value": "With moisture primer > 4.9; with epoxy primer > 5; without primer 2.6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERENCE TEST STANDARDS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore hardness: ISO 868. Quality control parameters in the specification sheet."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PACKAGING",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "25 kg A + B kit",
+                "A 22.3 kg (plastic container) + B 2.7 kg",
+                "(metal container)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "STORAGE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 months from the manufacturing date, in its original sealed container. Store between 10 and 30 °C; sensitive to frost. If component B crystallises, heat to 70-80 °C and homogenise thoroughly."
+            }
+          ]
+        },
+        {
+          "title": "DRYING TIME",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % RH: 10 h; 50 % RH: 6 h; 20 % RH: 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % RH: 2 h; 40 % RH: 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % RH: 20 h; 80 % RH: 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Touch dry at 4 kg/m². Walkable after 24-48 hours (except at low temperatures); final hardness after 7 days."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "es": {
+      "file": "ZEMENT PRIME 2K ESPAÑOL.pdf",
+      "label": "FICHA TÉCNICA",
+      "disclaimer": "La información contenida en esta ficha refleja el estado actual de nuestros conocimientos y describe nuestros productos y sus posibilidades de aplicación. No pretende garantizar propiedades determinadas ni la idoneidad para una aplicación concreta. Deben respetarse los derechos de propiedad industrial existentes. Los parámetros de control de calidad se detallan en la hoja de especificaciones de cada producto.",
+      "name": "Zement Prime 2K",
+      "subtitle": "RECUBRIMIENTO EPOXI BICOMPONENTE AL AGUA, AUTONIVELANTE",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Mezcla A : B en peso"
+        },
+        {
+          "value": "60 min",
+          "label": "Pot life a 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Dureza Shore"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Consumo para 2 mm secos"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUCTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Recubrimiento epoxídico de dos componentes en base agua para proteger superficies y pavimentos de hormigón. Autonivelante y de fácil aplicación, se puede aplicar sin cargas sobre soportes ligeramente húmedos o con humedad residual."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Impermeable al agua y permeable al vapor: el soporte transpira y se evitan las ampollas.",
+                "Estable hasta 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "USOS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Recubrimiento autonivelante y protector de suelos de hormigón en interior.",
+                "Locales industriales, zonas poco ventiladas, parkings y almacenes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SOPORTES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Nivelados, cohesivos y compactos (tracción mínima de 1,5 N/mm², pull-off), de aspecto regular y fino.",
+                "Sin fisuras ni grietas (tratarlas antes), limpios y secos, sin polvo, partículas sueltas, lechadas, grasas, aceites ni musgos.",
+                "Preparar el hormigón mecánicamente (chorro abrasivo o escarificado) hasta abrir el poro; eliminar las irregularidades con pulidora y quitar el polvo con brocha, escoba o aspirador."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDICIONES AMBIENTALES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Soporte 3 °C por encima del punto de rocío; aire entre 15 y 40 °C; humedad relativa inferior al 80 %.",
+                "Mantener estas condiciones durante el secado.",
+                "Aplicar con abundante aporte de aire o con ventilación/extracción adecuada."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APLICACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Verter el componente B sobre el A previamente homogeneizado (A = 100, B = 12 en peso) y mezclar mecánicamente hasta obtener color uniforme y consistencia de emulsión fluida. Si hace falta, añadir hasta un 10 % de agua."
+            },
+            {
+              "type": "p",
+              "text": "Aplicar con llana dentada de 5 mm para lograr un espesor seco final de 2 mm, con un consumo de 3 a 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Limpiar las herramientas con agua antes del endurecimiento."
+            }
+          ]
+        },
+        {
+          "title": "RECOMENDACIONES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "El componente B tiene potencial sensibilizante y el A sin reaccionar es irritante: seguir la hoja de seguridad y proteger piel y ojos.",
+                "Solo para uso industrial y profesional; no apto para bricolaje.",
+                "Tratar los envases vacíos como llenos y entregarlos a un gestor autorizado; no mezclar los restos con otros productos.",
+                "Los restos de A y B pueden mezclarse para obtener un sólido inerte, nunca más de 5 litros a la vez (generación de calor)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTERÍSTICAS",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Antes de la aplicación",
+                  "rows": [
+                    {
+                      "key": "Composición",
+                      "value": "A: endurecedor de poliamina en base agua, pigmentado; B: resina epoxi modificada, incolora o ligeramente amarilla; ambos líquidos"
+                    },
+                    {
+                      "key": "Contenido en sólidos",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Punto de inflamación",
+                      "value": "A y B > 120 °C"
+                    },
+                    {
+                      "key": "Densidad (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viscosidad (25 °C)",
+                      "value": "A 1.500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "COV",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mezcla A+B",
+                  "rows": [
+                    {
+                      "key": "Relación A/B",
+                      "value": "A = 100, B = 12 (en peso)"
+                    },
+                    {
+                      "key": "Colores",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 y 8001; otros bajo pedido"
+                    },
+                    {
+                      "key": "Sólidos y pot life",
+                      "value": "82 % en peso; 60 min a 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Producto final",
+                  "rows": [
+                    {
+                      "key": "Estado final",
+                      "value": "Film rígido y uniforme, pigmentado; dureza Shore 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Elongación / tracción",
+                      "value": "Máx. 4 % / máx. 27 MPa"
+                    },
+                    {
+                      "key": "Resistencia UV",
+                      "value": "Ligero amarilleamiento al sol, sin pérdida de propiedades mecánicas"
+                    },
+                    {
+                      "key": "Adhesión (MPa)",
+                      "value": "Con imprimación de humedad > 4,9; con imprimación epoxi > 5; sin imprimación 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMAS DE ENSAYO DE REFERENCIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dureza Shore: ISO 868. Parámetros de control de calidad en la hoja de especificaciones."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRESENTACIÓN",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Kit A + B de 25 kg",
+                "A 22,3 kg (envase plástico) + B 2,7 kg",
+                "(envase metálico)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVACIÓN",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 meses desde la fecha de fabricación, en su envase original cerrado. Almacenar entre 10 y 30 °C; sensible a las heladas. Si el componente B cristaliza, calentar a 70-80 °C y homogeneizar por completo."
+            }
+          ]
+        },
+        {
+          "title": "TIEMPO DE SECADO",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % HR: 10 h; 50 % HR: 6 h; 20 % HR: 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % HR: 2 h; 40 % HR: 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % HR: 20 h; 80 % HR: 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Secado al tacto con 4 kg/m². Transitable en 24-48 horas (salvo a baja temperatura); dureza final a los 7 días."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fi": {
+      "file": "ZEMENT PRIME 2K FINLANDÉS.pdf",
+      "label": "TEKNINEN TIETOLEHTI",
+      "disclaimer": "Nämä tiedot vastaavat nykyistä tietämystämme ja antavat tietoa tuotteistamme sekä niiden käyttömahdollisuuksista. Niiden tarkoituksena ei siten ole taata tuotteille tiettyjä ominaisuuksia tai soveltuvuutta tiettyyn käyttötarkoitukseen. Mahdolliset olemassa olevat teollisoikeudet on otettava huomioon. Laadunvalvonnan parametrit on eritelty kunkin tuotteen eritelmälehdessä.",
+      "name": "Zement Prime 2K",
+      "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN EPOKSIPINNOITE, ITSETASOITTUVA",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Seos A : B painon mukaan"
+        },
+        {
+          "value": "60 min",
+          "label": "Työaika 20 °C:ssa"
+        },
+        {
+          "value": "65 D",
+          "label": "Shore D -kovuus"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Riittoisuus 2 mm kuivana"
+        }
+      ],
+      "sections": [
+        {
+          "title": "TUOTE",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Vesipohjainen kaksikomponenttinen epoksipinnoite betonipintojen ja -lattioiden suojaamiseen. Itsetasoittuva ja helppo levittää; voidaan levittää ilman täyteaineita hieman kosteille tai jäännöskosteutta sisältäville alustoille."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Vettä läpäisemätön ja höyryä läpäisevä: alusta hengittää ja kuplien muodostuminen estetään.",
+                "Kestää 80 °C:een asti."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "KÄYTTÖKOHTEET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Betonilattioiden itsetasoittava ja suojaava pinnoite sisätiloissa.",
+                "Teollisuustilat, huonosti tuuletetut tilat, pysäköintihallit ja varastot."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ALUSTAT",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Tasaiset, koheesiolujat ja tiiviit (vetolujuus väh. 1,5 N/mm², pull-off), pinnaltaan tasaiset ja hienot.",
+                "Ei halkeamia eikä railoja (korjaa ne ensin); puhtaat ja kuivat, ei pölyä, irtonaisia osia, sementtiliimaa, rasvoja, öljyjä eikä sammalta.",
+                "Esikäsittele betoni mekaanisesti (hiekkapuhallus tai jyrsintä), kunnes huokoset avautuvat; poista epätasaisuudet hiomakoneella ja pölyt siveltimellä, harjalla tai imurilla."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "YMPÄRISTÖOLOSUHTEET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Alusta 3 °C kastepisteen yläpuolella; ilman lämpötila 15-40 °C; suhteellinen kosteus alle 80 %.",
+                "Pidä nämä olosuhteet yllä kuivumisen aikana.",
+                "Levitä runsaalla ilmanvaihdolla tai riittävällä tuuletuksella/poistoilmalla."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LEVITYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Kaada komponentti B aiemmin tasaiseksi sekoitettuun komponenttiin A (A = 100, B = 12 painon mukaan) ja sekoita koneellisesti, kunnes väri on tasainen ja koostumus juoksevaa emulsiota. Tarvittaessa lisää enintään 10 % vettä."
+            },
+            {
+              "type": "p",
+              "text": "Levitä 5 mm:n hammaslastalla, jolloin lopullinen kuivakalvon paksuus on 2 mm ja kulutus 3-4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Puhdista työvälineet vedellä ennen kovettumista."
+            }
+          ]
+        },
+        {
+          "title": "SUOSITUKSET",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponentilla B on herkistävä vaikutus ja reagoimaton A on ärsyttävä: noudata käyttöturvallisuustiedotetta ja suojaa iho ja silmät.",
+                "Vain teolliseen ja ammattikäyttöön; ei sovellu itse tehtäväksi.",
+                "Käsittele tyhjät pakkaukset täysien tavoin ja toimita ne valtuutetulle jätehuoltoyritykselle; älä sekoita jäämiä muihin tuotteisiin.",
+                "A:n ja B:n jäämät voi sekoittaa keskenään inertiksi kiinteäksi aineeksi, aina enintään 5 litraa kerrallaan (lämmöntuotto)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OMINAISUUDET",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Ennen levitystä",
+                  "rows": [
+                    {
+                      "key": "Koostumus",
+                      "value": "A: vesipohjainen polyamiinikovete, pigmentoitu; B: muunnettu epoksihartsi, väritön tai hieman keltainen; molemmat nesteitä"
+                    },
+                    {
+                      "key": "Kiintoainepitoisuus",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Leimahduspiste",
+                      "value": "A ja B > 120 °C"
+                    },
+                    {
+                      "key": "Tiheys (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viskositeetti (25 °C)",
+                      "value": "A 1 500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "VOC",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "A+B-seos",
+                  "rows": [
+                    {
+                      "key": "Sekoitussuhde",
+                      "value": "A = 100, B = 12 (painon mukaan)"
+                    },
+                    {
+                      "key": "Värit",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 ja 8001; muut tilauksesta"
+                    },
+                    {
+                      "key": "Kiintoaine ja pot life",
+                      "value": "82 painoprosenttia; 60 min 20 °C:ssa"
+                    }
+                  ]
+                },
+                {
+                  "title": "Lopputuote",
+                  "rows": [
+                    {
+                      "key": "Lopputila",
+                      "value": "Jäykkä ja tasainen kalvo, pigmentoitu; Shore D -kovuus 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Murtovenymä / vetolujuus",
+                      "value": "Enintään 4 % / enintään 27 MPa"
+                    },
+                    {
+                      "key": "UV-kestävyys",
+                      "value": "Lievä kellastuminen auringonvalossa, mekaaniset ominaisuudet säilyvät"
+                    },
+                    {
+                      "key": "Tartunta (MPa)",
+                      "value": "Kosteuspohjusteella > 4,9; epoksipohjusteella > 5; ilman pohjustetta 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "VIITESTANDARDIT",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-kovuus: ISO 868. Laadunvalvonnan parametrit on eritelty eritelmälehdessä."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PAKKAUS",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "A + B -pakkaus, 25 kg",
+                "A 22,3 kg (muovipakkaus) + B 2,7 kg",
+                "(metallipakkaus)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SÄILYTYS",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 kuukautta valmistuspäivästä alkaen, avaamattomassa alkuperäispakkauksessa. Säilytä 10-30 °C:ssa; herkkä pakkaselle. Jos komponentti B kiteytyy, lämmitä 70-80 °C:seen ja sekoita tasaiseksi kokonaan."
+            }
+          ]
+        },
+        {
+          "title": "KUIVUMISAIKA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % RH: 10 h; 50 % RH: 6 h; 20 % RH: 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % RH: 2 h; 40 % RH: 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % RH: 20 h; 80 % RH: 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Kosketuskuiva 4 kg/m² kulutuksella. Kävelykelpoinen 24-48 tunnissa (paitsi matalassa lämpötilassa); lopullinen kovuus 7 vuorokaudessa."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "fr": {
+      "file": "ZEMENT PRIME 2K FRANCÉS.pdf",
+      "label": "FICHE TECHNIQUE",
+      "disclaimer": "Ces informations correspondent à l'état actuel de nos connaissances et renseignent sur nos produits et leurs possibilités d'application. Elles n'ont donc pas pour objet de garantir des propriétés déterminées des produits ni leur adéquation à une application concrète. Les éventuels droits de propriété industrielle existants doivent être respectés. Les paramètres de contrôle qualité sont détaillés dans la fiche de spécification de chaque produit.",
+      "name": "Zement Prime 2K",
+      "subtitle": "REVÊTEMENT ÉPOXY BICOMPOSANT À L'EAU, AUTOLISSANT",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Mélange A : B en poids"
+        },
+        {
+          "value": "60 min",
+          "label": "Pot life à 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Dureté Shore"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Rendement pour 2 mm secs"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUIT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Revêtement époxy bicomposant en phase aqueuse pour protéger les surfaces et sols en béton. Autolissant et facile à appliquer, il peut être posé sans charges sur des supports légèrement humides ou à humidité résiduelle."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Imperméable à l'eau et perméable à la vapeur : le support respire et les cloques sont évitées.",
+                "Stable jusqu'à 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UTILISATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Revêtement autolissant et protecteur pour sols en béton à l'intérieur.",
+                "Locaux industriels, zones peu ventilées, parkings et entrepôts."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Plans, nivelés, compacts et cohésifs (traction minimale de 1,5 N/mm², pull-off), à surface régulière et fine.",
+                "Sans fissures ni fentes (les traiter au préalable), propres et secs, exempts de poussière, de particules non adhérentes, de laitance, de graisses, d'huiles et de mousses.",
+                "Préparer mécaniquement le béton (grenaillage ou scarification) jusqu'à ouvrir les pores ; éliminer les irrégularités à la ponceuse et dépoussiérer au pinceau, au balai ou à l'aspirateur."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDITIONS AMBIANTES",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Support à 3 °C au-dessus du point de rosée ; air entre 15 et 40 °C ; humidité relative inférieure à 80 %.",
+                "Maintenir ces conditions pendant le séchage.",
+                "Appliquer avec un large apport d'air ou avec une ventilation/extraction adaptée."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Verser le composant B sur le composant A préalablement homogénéisé (A = 100, B = 12 en poids) et mélanger mécaniquement jusqu'à obtenir une couleur uniforme et une consistance d'émulsion fluide. Si nécessaire, ajouter jusqu'à 10 % d'eau."
+            },
+            {
+              "type": "p",
+              "text": "Appliquer à la spatule crantée de 5 mm pour obtenir une épaisseur sèche finale de 2 mm, avec un rendement de 3 à 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Nettoyer les outils à l'eau avant durcissement."
+            }
+          ]
+        },
+        {
+          "title": "RECOMMANDATIONS",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Le composant B a un potentiel sensibilisant et le composant A non réagi est irritant : suivre la fiche de données de sécurité et protéger la peau et les yeux.",
+                "Réservé à un usage industriel et professionnel ; ne convient pas au bricolage.",
+                "Traiter les emballages vides comme pleins et les remettre à un gestionnaire de déchets agréé ; ne pas mélanger les restes avec d'autres produits.",
+                "Les restes de A et B peuvent être mélangés pour obtenir un solide inerte, jamais plus de 5 litres à la fois (dégagement de chaleur)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARACTÉRISTIQUES",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Avant application",
+                  "rows": [
+                    {
+                      "key": "Composition",
+                      "value": "A : durcisseur polyamine en phase aqueuse, pigmenté ; B : résine époxy modifiée, incolore ou légèrement jaune ; tous deux liquides"
+                    },
+                    {
+                      "key": "Extrait sec",
+                      "value": "A 80 % ; B 100 %"
+                    },
+                    {
+                      "key": "Point d'éclair",
+                      "value": "A et B > 120 °C"
+                    },
+                    {
+                      "key": "Densité (25 °C)",
+                      "value": "A 1,10 g/cm³ ; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viscosité (25 °C)",
+                      "value": "A 1 500 mPa·s ; B 170 mPa·s"
+                    },
+                    {
+                      "key": "COV",
+                      "value": "A < 25 g/L ; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mélange A+B",
+                  "rows": [
+                    {
+                      "key": "Rapport de mélange",
+                      "value": "A = 100, B = 12 (en poids)"
+                    },
+                    {
+                      "key": "Couleurs",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 et 8001 ; autres sur demande"
+                    },
+                    {
+                      "key": "Extrait sec et pot life",
+                      "value": "82 % en poids ; 60 min à 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Produit final",
+                  "rows": [
+                    {
+                      "key": "État final",
+                      "value": "Film rigide et uniforme, pigmenté ; dureté Shore 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Allongement / traction",
+                      "value": "Max. 4 % / max. 27 MPa"
+                    },
+                    {
+                      "key": "Résistance aux UV",
+                      "value": "Léger jaunissement au soleil, sans perte de propriétés mécaniques"
+                    },
+                    {
+                      "key": "Adhérence (MPa)",
+                      "value": "Avec primaire d'humidité > 4,9 ; avec primaire époxy > 5 ; sans primaire 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMES D'ESSAI DE RÉFÉRENCE",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Dureté Shore : ISO 868. Paramètres de contrôle qualité dans la fiche de spécification."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDITIONNEMENT",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Kit A + B de 25 kg",
+                "A 22,3 kg (emballage plastique) + B 2,7",
+                "kg (emballage métallique)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVATION",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mois à compter de la date de fabrication, dans son emballage d'origine fermé. Stocker entre 10 et 30 °C ; craint le gel. Si le composant B cristallise, le chauffer à 70-80 °C et l'homogénéiser complètement."
+            }
+          ]
+        },
+        {
+          "title": "TEMPS DE SÉCHAGE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % HR : 10 h ; 50 % HR : 6 h ; 20 % HR : 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % HR : 2 h ; 40 % HR : 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % HR : 20 h ; 80 % HR : 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Sec au toucher avec 4 kg/m². Circulable après 24-48 heures (sauf à basse température) ; dureté finale après 7 jours."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "it": {
+      "file": "ZEMENT PRIME 2K ITALIANO.pdf",
+      "label": "SCHEDA TECNICA",
+      "disclaimer": "Le presenti informazioni corrispondono allo stato attuale delle nostre conoscenze e forniscono informazioni sui nostri prodotti e sulle loro possibilità di applicazione. Non hanno quindi lo scopo di garantire determinate proprietà dei prodotti né la loro idoneità a un'applicazione specifica. Devono essere rispettati gli eventuali diritti di proprietà industriale esistenti. I parametri di controllo qualità sono dettagliati nella scheda di specifica di ciascun prodotto.",
+      "name": "Zement Prime 2K",
+      "subtitle": "RIVESTIMENTO EPOSSIDICO BICOMPONENTE ALL'ACQUA, AUTOLIVELLANTE",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Miscela A : B in peso"
+        },
+        {
+          "value": "60 min",
+          "label": "Pot life a 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Durezza Shore"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Consumo per 2 mm a secco"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODOTTO",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Rivestimento epossidico bicomponente all'acqua per proteggere superfici e pavimentazioni in calcestruzzo. Autolivellante e facile da applicare, può essere steso senza cariche su supporti leggermente umidi o con umidità residua."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Impermeabile all'acqua e permeabile al vapore: il supporto traspira e si evitano le bolle.",
+                "Stabile fino a 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UTILIZZI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Rivestimento autolivellante e protettivo per pavimenti in calcestruzzo per interni.",
+                "Locali industriali, aree poco ventilate, parcheggi e magazzini."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SUPPORTI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Livellati, coesivi e compatti (trazione minima di 1,5 N/mm², pull-off), con superficie uniforme e fine.",
+                "Privi di crepe e fessure (ripararle prima), puliti e asciutti, senza polvere, particelle incoerenti, lattime, grassi, oli né muschi.",
+                "Preparare meccanicamente il calcestruzzo (pallinatura o scarifica) fino ad aprire il poro; eliminare le irregolarità con la levigatrice e rimuovere la polvere con pennello, scopa o aspiratore."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONDIZIONI AMBIENTALI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Supporto a 3 °C sopra il punto di rugiada; aria da 15 a 40 °C; umidità relativa inferiore all'80 %.",
+                "Mantenere queste condizioni durante l'essiccazione.",
+                "Applicare con abbondante ricambio d'aria o con adeguata ventilazione/aspirazione."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APPLICAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Versare il componente B nel componente A precedentemente omogeneizzato (A = 100, B = 12 in peso) e miscelare meccanicamente fino a ottenere un colore uniforme e una consistenza di emulsione fluida. Se necessario, aggiungere fino al 10 % di acqua."
+            },
+            {
+              "type": "p",
+              "text": "Stendere con spatola dentata da 5 mm per ottenere uno spessore finale a secco di 2 mm, con un consumo da 3 a 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Pulire gli attrezzi con acqua prima dell'indurimento."
+            }
+          ]
+        },
+        {
+          "title": "RACCOMANDAZIONI",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Il componente B ha potenziale sensibilizzante e il componente A non reagito è irritante: seguire la scheda di sicurezza e proteggere pelle e occhi.",
+                "Solo per uso industriale e professionale; non adatto al fai da te.",
+                "Trattare i contenitori vuoti come pieni e consegnarli a un gestore di rifiuti autorizzato; non miscelare i residui con altri prodotti.",
+                "I residui di A e B possono essere miscelati per ottenere un solido inerte, mai più di 5 litri alla volta (sviluppo di calore)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CARATTERISTICHE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Prima dell'applicazione",
+                  "rows": [
+                    {
+                      "key": "Composizione",
+                      "value": "A: indurente poliammidico all'acqua, pigmentato; B: resina epossidica modificata, incolore o leggermente gialla; entrambi liquidi"
+                    },
+                    {
+                      "key": "Contenuto di solidi",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Punto di infiammabilità",
+                      "value": "A e B > 120 °C"
+                    },
+                    {
+                      "key": "Densità (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viscosità (25 °C)",
+                      "value": "A 1.500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "COV",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Miscela A+B",
+                  "rows": [
+                    {
+                      "key": "Rapporto di miscelazione",
+                      "value": "A = 100, B = 12 (in peso)"
+                    },
+                    {
+                      "key": "Colori",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 e 8001; altri su richiesta"
+                    },
+                    {
+                      "key": "Solidi e pot life",
+                      "value": "82 % in peso; 60 min a 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Prodotto finale",
+                  "rows": [
+                    {
+                      "key": "Stato finale",
+                      "value": "Film rigido e uniforme, pigmentato; durezza Shore 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Allungamento / trazione",
+                      "value": "Max. 4 % / max. 27 MPa"
+                    },
+                    {
+                      "key": "Resistenza ai raggi UV",
+                      "value": "Leggero ingiallimento al sole, senza perdita di proprietà meccaniche"
+                    },
+                    {
+                      "key": "Adesione (MPa)",
+                      "value": "Con primer anti-umidità > 4,9; con primer epossidico > 5; senza primer 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORME DI PROVA DI RIFERIMENTO",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Durezza Shore: ISO 868. Parametri di controllo qualità nella scheda di specifica."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONFEZIONE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Kit A + B da 25 kg",
+                "A 22,3 kg (contenitore in plastica) + B",
+                "2,7 kg (contenitore metallico)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CONSERVAZIONE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 mesi dalla data di fabbricazione, nella confezione originale chiusa. Conservare tra 10 e 30 °C; sensibile al gelo. Se il componente B cristallizza, riscaldare a 70-80 °C e omogeneizzare completamente."
+            }
+          ]
+        },
+        {
+          "title": "TEMPO DI ESSICCAZIONE",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % UR: 10 h; 50 % UR: 6 h; 20 % UR: 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % UR: 2 h; 40 % UR: 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % UR: 20 h; 80 % UR: 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Asciutto al tatto con 4 kg/m². Calpestabile in 24-48 ore (tranne a bassa temperatura); durezza finale dopo 7 giorni."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "no": {
+      "file": "ZEMENT PRIME 2K NORUEGO.pdf",
+      "label": "TEKNISK DATABLAD",
+      "disclaimer": "Denne informasjonen tilsvarer vår nåværende kunnskapsstand og gir opplysninger om produktene våre og deres bruksmuligheter. Hensikten er derfor ikke å garantere bestemte egenskaper ved produktene eller deres egnethet for en konkret anvendelse. Eventuelle eksisterende industrielle eiendomsrettigheter må respekteres. Kvalitetskontrollparametrene er nærmere beskrevet i spesifikasjonsarket for hvert enkelt produkt.",
+      "name": "Zement Prime 2K",
+      "subtitle": "TOKOMPONENT EPOKSYBELEGG PÅ VANNBASIS, SELVUTJEVNENDE",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Blanding A : B etter vekt"
+        },
+        {
+          "value": "60 min",
+          "label": "Brukstid ved 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Shore-hardhet"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Forbruk for 2 mm tørr film"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Tokomponent epoksybelegg på vannbasis for beskyttelse av betongoverflater og -gulv. Selvutjevnende og enkelt å påføre; kan påføres uten tilslag på lett fuktige underlag eller underlag med restfuktighet."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Vanntett og dampåpent: underlaget puster, og blæredannelse unngås.",
+                "Stabil opptil 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "BRUK",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Selvutjevnende og beskyttende belegg for betonggulv innendørs.",
+                "Industrilokaler, dårlig ventilerte områder, parkeringsanlegg og lagre."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNDERLAG",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Plane, sammenhengende og kompakte (minste strekkfasthet 1,5 N/mm², pull-off), med jevn og fin overflate.",
+                "Uten sprekker og riss (utbedres på forhånd), rene og tørre, uten støv, løse partikler, sementslam, fett, olje og mose.",
+                "Klargjør betongen mekanisk (sandblåsing eller skarifisering) til porene er åpnet; fjern ujevnheter med slipemaskin og fjern støv med børste, kost eller støvsuger."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OMGIVELSESFORHOLD",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Underlaget 3 °C over duggpunktet; lufttemperatur 15 til 40 °C og relativ fuktighet under 80 %.",
+                "Oppretthold disse forholdene under tørkingen.",
+                "Påfør med rikelig lufttilførsel eller tilstrekkelig ventilasjon/avtrekk."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PÅFØRING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Hell komponent B over i forhåndsrørt komponent A (A = 100, B = 12 etter vekt) og bland mekanisk til jevn farge og konsistens som en flytende emulsjon. Ved behov kan opptil 10 % vann tilsettes."
+            },
+            {
+              "type": "p",
+              "text": "Påfør med 5 mm tannet sparkel for en endelig tørr tykkelse på 2 mm, med et forbruk på 3 til 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Rengjør verktøyet med vann før herding."
+            }
+          ]
+        },
+        {
+          "title": "ANBEFALINGER",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Komponent B kan virke sensibiliserende, og ureagert A er irriterende: følg sikkerhetsdatabladet og beskytt hud og øyne.",
+                "Kun til industriell og profesjonell bruk; ikke egnet for gjør-det-selv.",
+                "Behandle tomme emballasjer som fulle og lever dem til et godkjent avfallsmottak; ikke bland rester med andre produkter.",
+                "Rester av A og B kan blandes til et inert fast stoff, aldri mer enn 5 liter om gangen (varmeutvikling)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "EGENSKAPER",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Før påføring",
+                  "rows": [
+                    {
+                      "key": "Sammensetning",
+                      "value": "A: pigmentert polyaminherder på vannbasis; B: modifisert epoksyharpiks, fargeløs eller svakt gul; begge væsker"
+                    },
+                    {
+                      "key": "Tørrstoffinnhold",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Flammepunkt",
+                      "value": "A og B > 120 °C"
+                    },
+                    {
+                      "key": "Densitet (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Viskositet (25 °C)",
+                      "value": "A 1 500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "VOC",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Blanding A+B",
+                  "rows": [
+                    {
+                      "key": "Blandingsforhold",
+                      "value": "A = 100, B = 12 (etter vekt)"
+                    },
+                    {
+                      "key": "Farger",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 og 8001; andre på forespørsel"
+                    },
+                    {
+                      "key": "Tørrstoff og brukstid",
+                      "value": "82 vekt-%; 60 min ved 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Ferdig produkt",
+                  "rows": [
+                    {
+                      "key": "Sluttilstand",
+                      "value": "Hard og jevn film, pigmentert; Shore-hardhet 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Forlengelse / strekkfasthet",
+                      "value": "Maks. 4 % / maks. 27 MPa"
+                    },
+                    {
+                      "key": "UV-bestandighet",
+                      "value": "Lett gulning i sollys, uten tap av mekaniske egenskaper"
+                    },
+                    {
+                      "key": "Heft (MPa)",
+                      "value": "Med fuktprimer > 4,9; med epoksyprimer > 5; uten primer 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REFERANSESTANDARDER FOR PRØVING",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Shore-hardhet: ISO 868. Kvalitetskontrollparametere i spesifikasjonsarket."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LEVERINGSFORM",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Sett A + B på 25 kg",
+                "A 22,3 kg (plastbeholder) + B 2,7 kg",
+                "(metallbeholder)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OPPBEVARING",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 måneder fra produksjonsdato, i uåpnet originalemballasje. Oppbevares mellom 10 og 30 °C; frostfølsom. Hvis komponent B krystalliserer, varmes den til 70-80 °C og homogeniseres fullstendig."
+            }
+          ]
+        },
+        {
+          "title": "TØRKETID",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % RF: 10 t; 50 % RF: 6 t; 20 % RF: 5 t"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % RF: 2 t; 40 % RF: 2 t"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % RF: 20 t; 80 % RF: 50 t"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Berøringstørr ved 4 kg/m². Kan gås på etter 24-48 timer (unntatt ved lav temperatur); endelig hardhet etter 7 dager."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    },
+    "pl": {
+      "file": "ZEMENT PRIME 2K POLACO.pdf",
+      "label": "KARTA TECHNICZNA",
+      "disclaimer": "Niniejsze informacje odpowiadają aktualnemu stanowi naszej wiedzy i dostarczają informacji o naszych produktach oraz możliwościach ich zastosowania. Nie mają one zatem na celu zagwarantowania określonych właściwości produktów ani ich przydatności do konkretnego zastosowania. Należy przestrzegać istniejących praw własności przemysłowej. Parametry kontroli jakości są szczegółowo opisane w karcie specyfikacji każdego produktu.",
+      "name": "Zement Prime 2K",
+      "subtitle": "DWUSKŁADNIKOWA EPOKSYDOWA POWŁOKA WODNA, SAMOPOZIOMUJĄCA",
+      "stats": [
+        {
+          "value": "100 : 12",
+          "label": "Mieszanka A : B wagowo"
+        },
+        {
+          "value": "60 min",
+          "label": "Pot life w 20 °C"
+        },
+        {
+          "value": "65 D",
+          "label": "Twardość Shore'a"
+        },
+        {
+          "value": "3-4 kg/m²",
+          "label": "Zużycie na 2 mm suchej warstwy"
+        }
+      ],
+      "sections": [
+        {
+          "title": "PRODUKT",
+          "blocks": [
+            {
+              "type": "lead",
+              "text": "Dwuskładnikowa epoksydowa powłoka na bazie wody do ochrony powierzchni i posadzek betonowych. Samopoziomująca i łatwa w aplikacji; można ją nakładać bez wypełniaczy na podłoża lekko wilgotne lub z wilgocią resztkową."
+            },
+            {
+              "type": "list",
+              "items": [
+                "Wodoszczelna i paroprzepuszczalna: podłoże oddycha, co zapobiega powstawaniu pęcherzy.",
+                "Stabilna do 80 °C."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "ZASTOSOWANIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Samopoziomująca powłoka ochronna posadzek betonowych wewnątrz pomieszczeń.",
+                "Obiekty przemysłowe, miejsca słabo wentylowane, parkingi i magazyny."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PODŁOŻA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Równe, wypoziomowane, zwarte i spoiste (minimalna wytrzymałość na odrywanie 1,5 N/mm², pull-off), o jednolitej i drobnej powierzchni.",
+                "Bez rys i pęknięć (naprawić je wcześniej), czyste i suche, bez pyłu, luźnych cząstek, mleczka cementowego, tłuszczów, olejów i mchów.",
+                "Beton przygotować mechanicznie (piaskowanie lub frezowanie) do otwarcia porów; nierówności usunąć szlifierką, a pył zebrać pędzlem, miotłą lub odkurzaczem."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "WARUNKI OTOCZENIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Temperatura podłoża o 3 °C powyżej punktu rosy; temperatura powietrza od 15 do 40 °C; wilgotność względna poniżej 80 %.",
+                "Utrzymać te warunki podczas schnięcia.",
+                "Aplikować przy dużym dopływie powietrza lub z odpowiednią wentylacją/wyciągiem."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "APLIKACJA",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Wlać składnik B do wcześniej ujednorodnionego składnika A (A = 100, B = 12 wagowo) i mieszać mechanicznie do uzyskania jednolitego koloru i konsystencji płynnej emulsji. W razie potrzeby dodać do 10 % wody."
+            },
+            {
+              "type": "p",
+              "text": "Nakładać pacą zębatą 5 mm, aby uzyskać końcową grubość suchej warstwy 2 mm, przy zużyciu od 3 do 4 kg/m²."
+            },
+            {
+              "type": "p",
+              "text": "Narzędzia czyścić wodą przed utwardzeniem."
+            }
+          ]
+        },
+        {
+          "title": "ZALECENIA",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Składnik B może działać uczulająco, a nieprzereagowany składnik A jest drażniący: przestrzegać karty charakterystyki i chronić skórę oraz oczy.",
+                "Wyłącznie do użytku przemysłowego i profesjonalnego; nie nadaje się do prac amatorskich.",
+                "Puste opakowania traktować jak pełne i przekazać autoryzowanemu podmiotowi zajmującemu się odpadami; nie mieszać resztek z innymi produktami.",
+                "Resztki A i B można połączyć, aby uzyskać obojętne ciało stałe, nigdy więcej niż 5 litrów naraz (wydzielanie ciepła)."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CHARAKTERYSTYKA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": "Przed aplikacją",
+                  "rows": [
+                    {
+                      "key": "Skład",
+                      "value": "A: utwardzacz poliaminowy na bazie wody, pigmentowany; B: modyfikowana żywica epoksydowa, bezbarwna lub lekko żółta; oba w postaci cieczy"
+                    },
+                    {
+                      "key": "Zawartość części stałych",
+                      "value": "A 80 %; B 100 %"
+                    },
+                    {
+                      "key": "Temperatura zapłonu",
+                      "value": "A i B > 120 °C"
+                    },
+                    {
+                      "key": "Gęstość (25 °C)",
+                      "value": "A 1,10 g/cm³; B 1,14 g/cm³"
+                    },
+                    {
+                      "key": "Lepkość (25 °C)",
+                      "value": "A 1 500 mPa·s; B 170 mPa·s"
+                    },
+                    {
+                      "key": "LZO",
+                      "value": "A < 25 g/L; B < 2 g/L"
+                    }
+                  ]
+                },
+                {
+                  "title": "Mieszanka A+B",
+                  "rows": [
+                    {
+                      "key": "Proporcja mieszania",
+                      "value": "A = 100, B = 12 (wagowo)"
+                    },
+                    {
+                      "key": "Kolory",
+                      "value": "RAL 1001, 3009, 5015, 6021, 7001, 7011, 9003, 9004, 6002 i 8001; inne na zamówienie"
+                    },
+                    {
+                      "key": "Części stałe i pot life",
+                      "value": "82 % wagowo; 60 min w 20 °C"
+                    }
+                  ]
+                },
+                {
+                  "title": "Produkt końcowy",
+                  "rows": [
+                    {
+                      "key": "Stan końcowy",
+                      "value": "Sztywna i jednolita powłoka, pigmentowana; twardość Shore'a 65 D (ISO 868)"
+                    },
+                    {
+                      "key": "Wydłużenie / rozciąganie",
+                      "value": "Maks. 4 % / maks. 27 MPa"
+                    },
+                    {
+                      "key": "Odporność na UV",
+                      "value": "Lekkie żółknięcie na słońcu, bez utraty właściwości mechanicznych"
+                    },
+                    {
+                      "key": "Przyczepność (MPa)",
+                      "value": "Z gruntem na wilgoć > 4,9; z gruntem epoksydowym > 5; bez gruntu 2,6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "NORMY BADAŃ REFERENCYJNYCH",
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                "Twardość Shore'a: ISO 868. Parametry kontroli jakości w karcie specyfikacji."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OPAKOWANIE",
+          "blocks": [
+            {
+              "type": "packs",
+              "items": [
+                "Zestaw A + B 25 kg",
+                "A 22,3 kg (pojemnik plastikowy) + B 2,7",
+                "kg (pojemnik metalowy)"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "PRZECHOWYWANIE",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "12 miesięcy od daty produkcji, w oryginalnym, zamkniętym opakowaniu. Przechowywać w temperaturze od 10 do 30 °C; wrażliwy na mróz. Jeśli składnik B skrystalizuje, podgrzać do 70-80 °C i dokładnie ujednorodnić."
+            }
+          ]
+        },
+        {
+          "title": "CZAS SCHNIĘCIA",
+          "blocks": [
+            {
+              "type": "table",
+              "groups": [
+                {
+                  "title": null,
+                  "rows": [
+                    {
+                      "key": "20 °C",
+                      "value": "70 % wilg. wzgl.: 10 h; 50 % wilg. wzgl.: 6 h; 20 % wilg. wzgl.: 5 h"
+                    },
+                    {
+                      "key": "35 °C",
+                      "value": "20 % wilg. wzgl.: 2 h; 40 % wilg. wzgl.: 2 h"
+                    },
+                    {
+                      "key": "7 °C",
+                      "value": "50 % wilg. wzgl.: 20 h; 80 % wilg. wzgl.: 50 h"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "Suchość na dotyk przy 4 kg/m². Dostępna dla ruchu pieszego po 24-48 godzinach (z wyjątkiem niskich temperatur); końcowa twardość po 7 dniach."
+            }
+          ]
+        }
+      ],
+      "pages": 2
+    }
+  },
+  "images": []
+}
