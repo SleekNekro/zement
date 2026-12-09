@@ -95,12 +95,14 @@ final class ZementAssistant
      *
      * @param list<array{role: string, text: string}> $conversation mensajes en orden; el último, del cliente
      * @param string $visitor identificador del cliente para los límites (IP, número de teléfono…)
+     * @param string|null $context nota del canal para el modelo (p. ej. el chat de la tienda y el
+     *                             producto que se está viendo); va en inglés, detrás del idioma
      *
      * @return array{reply: string, handoff: array{reason: string, summary: string}|null}
      *
      * @throws ZementAssistantException assistantInvalid, assistantLimit o assistantError
      */
-    public function reply(array $conversation, string $iso, string $visitor): array
+    public function reply(array $conversation, string $iso, string $visitor, ?string $context = null): array
     {
         $messages = $this->messages($conversation);
         $this->countRequest($visitor);
@@ -109,7 +111,7 @@ final class ZementAssistant
             return $this->mockReply($messages);
         }
 
-        return $this->ask($messages, self::LANGUAGES[$iso] ?? self::LANGUAGES['es']);
+        return $this->ask($messages, self::LANGUAGES[$iso] ?? self::LANGUAGES['es'], $context);
     }
 
     /**
@@ -152,7 +154,7 @@ final class ZementAssistant
      *
      * @return array{reply: string, handoff: array{reason: string, summary: string}|null}
      */
-    private function ask(array $messages, string $language): array
+    private function ask(array $messages, string $language, ?string $context = null): array
     {
         require_once __DIR__ . '/vendor/autoload.php';
 
@@ -166,6 +168,9 @@ final class ZementAssistant
             ['type' => 'text', 'text' => $this->knowledge(), 'cacheControl' => ['type' => 'ephemeral']],
             ['type' => 'text', 'text' => "Default language when the customer's is unclear: {$language}."],
         ];
+        if ($context !== null && $context !== '') {
+            $system[] = ['type' => 'text', 'text' => $context];
+        }
         $handoff = null;
 
         try {
