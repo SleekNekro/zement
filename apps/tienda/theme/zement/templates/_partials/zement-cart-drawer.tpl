@@ -1,6 +1,7 @@
 {**
  * Carrito lateral (Zement): panel a la derecha con los productos (foto sobre blanco, o la firma si
- * no hay foto; quitar con papelera), el envío gratuito, el subtotal y los botones de finalizar la
+ * no hay foto; envase o color con desplegable para cambiarlo; cantidad con −/+; quitar con
+ * papelera), el envío gratuito, el subtotal y los botones de finalizar la
  * compra, ver el carrito y seguir comprando.
  *
  * Es el «modal» del carrito de Hummingbird (data-ps-ref="blockcart-modal"), así que lo abre y lo
@@ -46,10 +47,29 @@
                 </a>
                 <div class="zm-cart__info">
                   <a class="zm-cart__name" href="{$line.url}">{$line.name}</a>
-                  {foreach from=$line.attributes key=property item=value}
-                    <span class="zm-cart__attr">{$property}: {$value}</span>
-                  {/foreach}
-                  <span class="zm-cart__qty">{$line.quantity} × {$line.price}</span>
+                  {* Envase o color: desplegable para cambiarlo (zementcommerce); si no hay, el texto. *}
+                  {capture name='zmSwap'}{hook h='displayZementCartSwap' product=$line}{/capture}
+                  {if $smarty.capture.zmSwap|trim}
+                    {$smarty.capture.zmSwap nofilter}
+                  {else}
+                    {foreach from=$line.attributes key=property item=value}
+                      <span class="zm-cart__attr">{$property}: {$value}</span>
+                    {/foreach}
+                  {/if}
+                  {* Cantidad con −/+ (zement-cart.js, sin recargar; sin JavaScript, enlaces del carrito). *}
+                  <div class="zm-cart__qty">
+                    <a class="zm-cart__step" rel="nofollow" href="{$line.down_quantity_url}" data-zm-cart-step
+                      {if $line.quantity <= max(1, $line.minimal_quantity|intval)}aria-disabled="true" tabindex="-1"{/if}
+                      aria-label="{l s='Decrease quantity of %product_name%' sprintf=['%product_name%' => $line.name] d='Shop.Theme.Actions'}">
+                      <i class="material-icons" aria-hidden="true">&#xE15B;</i>
+                    </a>
+                    <span class="zm-cart__qty-value">{$line.quantity}</span>
+                    <a class="zm-cart__step" rel="nofollow" href="{$line.up_quantity_url}" data-zm-cart-step
+                      aria-label="{l s='Increase quantity of %product_name%' sprintf=['%product_name%' => $line.name] d='Shop.Theme.Actions'}">
+                      <i class="material-icons" aria-hidden="true">&#xE145;</i>
+                    </a>
+                    <span class="zm-cart__each">× {$line.price}</span>
+                  </div>
                   <a class="zm-cart__remove" rel="nofollow" href="{$line.remove_from_cart_url}" data-zm-cart-remove
                     aria-label="{l s='Remove %productName% from cart' sprintf=['%productName%' => $line.name] d='Shop.Theme.Checkout'}">
                     <i class="material-icons" aria-hidden="true">&#xE872;</i>

@@ -62,6 +62,7 @@ class ZementCommerce extends Module
         'displayProductActions',
         'displayZementPallet',
         'displayCartExtraProductInfo',
+        'displayZementCartSwap',
         'displayZementSheetShare',
         'actionFrontControllerInitBefore',
         'actionFrontControllerSetVariables',
@@ -444,6 +445,72 @@ class ZementCommerce extends Module
             . htmlspecialchars($text, ENT_QUOTES) . '</p>';
     }
 
+    /**
+     * Carrito (lateral y página): en cada línea de un producto con varias combinaciones, un
+     * desplegable para cambiar de envase o de color sin quitarla y volver a añadirla. Cada opción
+     * es una combinación («Cubo de 20 kg · Gold», en el orden de la ficha); el precio por unidad ya
+     * sale en la línea.
+     * El cambio lo hace views/js/cart-swap.js: añade la nueva con la misma cantidad y quita la
+     * vieja. Sin JavaScript no se ofrece (el tema enseña el envase y el color como texto).
+     */
+    public function hookDisplayZementCartSwap(array $params): string
+    {
+        $line = $params['product'] ?? null;
+        if (!$line || !empty($line['is_gift']) || (int) ($line['id_customization'] ?? 0) > 0) {
+            return '';
+        }
+        $productId = (int) $line['id_product'];
+        $current = (int) ($line['id_product_attribute'] ?? 0);
+        if ($current === 0) {
+            return '';
+        }
+
+        $idLang = (int) $this->context->language->id;
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.id_product_attribute, agl.name AS group_name, al.name
+            FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+            JOIN `' . _DB_PREFIX_ . 'product_attribute_shop` pas ON pas.id_product_attribute = pa.id_product_attribute
+                AND pas.id_shop = ' . (int) $this->context->shop->id . '
+            JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
+            JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute
+            JOIN `' . _DB_PREFIX_ . 'attribute_group` ag ON ag.id_attribute_group = a.id_attribute_group
+            JOIN `' . _DB_PREFIX_ . 'attribute_group_lang` agl ON agl.id_attribute_group = ag.id_attribute_group
+                AND agl.id_lang = ' . $idLang . '
+            JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute
+                AND al.id_lang = ' . $idLang . '
+            WHERE pa.id_product = ' . $productId . '
+            ORDER BY ag.position, a.position, pa.id_product_attribute'
+        ) ?: [];
+
+        // Combinaciones en el orden de la ficha: la del primer grupo manda (envase y luego color).
+        $combinations = [];
+        $groups = [];
+        foreach ($rows as $row) {
+            $id = (int) $row['id_product_attribute'];
+            $combinations[$id][] = (string) $row['name'];
+            $groups[(string) $row['group_name']] = true;
+        }
+        if (count($combinations) < 2 || !isset($combinations[$current])) {
+            return '';
+        }
+
+        $options = [];
+        foreach ($combinations as $id => $names) {
+            $options[] = ['id' => $id, 'label' => implode(' · ', $names)];
+        }
+
+        $this->context->smarty->assign('zementCartSwap', [
+            'productId' => $productId,
+            'current' => $current,
+            'quantity' => (int) $line['quantity'],
+            'label' => implode(' · ', array_keys($groups)),
+            'name' => (string) $line['name'],
+            'options' => $options,
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/cart-swap.tpl');
+    }
+
     /** Cupones de porcentaje: completan la línea hasta su porcentaje, sin sumarse a la tarifa. */
     public function hookActionApplyCartRule(array $params): void
     {
@@ -512,6 +579,13 @@ class ZementCommerce extends Module
         $this->context->controller->registerJavascript(
             'zementcommerce-card-dialog',
             'modules/' . $this->name . '/views/js/card-dialog.js',
+            ['position' => 'bottom', 'priority' => 200]
+        );
+
+        // Carrito (lateral en todas las páginas y página del carrito): cambiar envase o color.
+        $this->context->controller->registerJavascript(
+            'zementcommerce-cart-swap',
+            'modules/' . $this->name . '/views/js/cart-swap.js',
             ['position' => 'bottom', 'priority' => 200]
         );
 

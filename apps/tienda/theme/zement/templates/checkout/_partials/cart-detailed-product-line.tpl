@@ -1,7 +1,7 @@
 {**
  * Línea del carrito (Zement), sobre la de Hummingbird: foto sobre blanco, nombre enlazado, envase y
- * color o acabado, precio por unidad (tachado si hay descuento) y aviso de palé
- * (displayCartExtraProductInfo, módulo zementcommerce), cantidad con −/+, total de la línea a la
+ * color o acabado (con desplegable para cambiarlos: displayZementCartSwap, módulo zementcommerce),
+ * precio por unidad (tachado si hay descuento) y aviso de palé (displayCartExtraProductInfo), cantidad con −/+, total de la línea a la
  * derecha y quitar con icono de papelera. Conserva las clases js-* y los data-* que usa el tema
  * para cambiar la cantidad y quitar la línea sin recargar.
  *}
@@ -30,9 +30,15 @@
       {include file='catalog/_partials/product-customization-modal.tpl' product=$product}
     {/if}
 
-    {foreach from=$product.attributes key="attribute" item="value"}
-      <span class="zm-line__attr">{$attribute}: {$value}</span>
-    {/foreach}
+    {* Envase o color: desplegable para cambiarlo (zementcommerce); si no hay, el texto. *}
+    {capture name='zmSwap'}{hook h='displayZementCartSwap' product=$product}{/capture}
+    {if $smarty.capture.zmSwap|trim}
+      {$smarty.capture.zmSwap nofilter}
+    {else}
+      {foreach from=$product.attributes key="attribute" item="value"}
+        <span class="zm-line__attr">{$attribute}: {$value}</span>
+      {/foreach}
+    {/if}
 
     <p class="zm-line__unit">
       {if $product.has_discount}
