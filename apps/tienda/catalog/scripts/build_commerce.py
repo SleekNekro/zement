@@ -208,7 +208,8 @@ def planner_products(planner: dict) -> set[str]:
                 elif name in ("finishes", "over"):
                     found.update(value)
                 elif name == "products" and isinstance(value, dict):
-                    found.update(value.values())
+                    # Malla: tipo → producto; tiempos: producto (o decorativo) → esperas.
+                    found.update(v if isinstance(v, str) else k for k, v in value.items())
                 else:
                     pending.append(value)
         elif isinstance(node, list):

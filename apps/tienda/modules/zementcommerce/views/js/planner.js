@@ -79,39 +79,106 @@
     folded: false,
   });
 
-  const load = () => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE) ?? 'null');
-      if (saved && Array.isArray(saved.zones) && saved.zones.length > 0) {
-        // Proyectos guardados antes de fijar las manos: se descartan las que eligió el cliente.
-        const zones = saved.zones.map((zone) => {
-          const fresh = { ...newZone(), ...zone, id: nextId++ };
-          delete fresh.coats;
-          delete fresh.repelCoats;
-          delete fresh.h2Layers;
-          fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
-          return fresh;
-        });
-        return {
-          zones,
-          margin: Number.isFinite(saved.margin) ? saved.margin : rules.margin.default,
-          removed: Array.isArray(saved.removed) ? saved.removed.map(String) : [],
-          adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
+  /** Proyecto guardado o compartido → estado (o null si no sirve). */
+  const project = (saved) => {
+    if (saved && Array.isArray(saved.zones) && saved.zones.length > 0) {
+      // Proyectos guardados antes de fijar las manos: se descartan las que eligió el cliente.
+      // Un enlace compartido puede traer cualquier cosa: se acotan zonas, m², margen y textos.
+      const zones = saved.zones.slice(0, 20).map((zone) => {
+        const fresh = {
+          ...newZone(),
+          ...(zone && typeof zone === 'object' ? zone : {}),
+          id: nextId++,
         };
-      }
-    } catch {
-      // Proyecto guardado ilegible: se empieza de cero.
+        delete fresh.coats;
+        delete fresh.repelCoats;
+        delete fresh.h2Layers;
+        const area = Number(fresh.area);
+        fresh.area = area > 0 ? Math.min(area, 100000) : '';
+        fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
+        return fresh;
+      });
+      const margin = Number(saved.margin);
+      return {
+        zones,
+        margin: Number.isFinite(margin)
+          ? Math.min(Math.max(margin, 0), rules.margin.max)
+          : rules.margin.default,
+        removed: Array.isArray(saved.removed) ? saved.removed.map(String) : [],
+        adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
+      };
     }
 
-    return {
-      zones: [newZone()],
-      margin: rules.margin.default,
-      adjust: {},
-      removed: [],
-    };
+    return null;
   };
 
-  const state = load();
+  const emptyProject = () => ({
+    zones: [newZone()],
+    margin: rules.margin.default,
+    adjust: {},
+    removed: [],
+  });
+
+  const load = () => {
+    try {
+      return project(JSON.parse(localStorage.getItem(STORAGE) ?? 'null')) ?? emptyProject();
+    } catch {
+      // Proyecto guardado ilegible: se empieza de cero.
+      return emptyProject();
+    }
+  };
+
+  // Proyecto compartido: va en el fragmento del enlace (#proyecto=…), que no llega al servidor.
+  // Lleva zonas, margen, cantidades a mano y productos quitados; nada del cliente ni del
+  // presupuesto. Se quitan los valores por defecto de cada zona para acortar el enlace.
+  const SHARE_PREFIX = '#proyecto=';
+  const toBase64 = (text) =>
+    btoa(String.fromCharCode(...new TextEncoder().encode(text)))
+      .replace(/\+/gu, '-')
+      .replace(/\//gu, '_')
+      .replace(/=+$/u, '');
+  const fromBase64 = (code) =>
+    new TextDecoder().decode(
+      Uint8Array.from(atob(code.replace(/-/gu, '+').replace(/_/gu, '/')), (c) => c.charCodeAt(0)),
+    );
+  const VIEW_ONLY = new Set(['id', 'seqOpen', 'whyOpen', 'folded']);
+
+  const shareLink = () => {
+    const defaults = newZone();
+    const zones = state.zones.map((zone) =>
+      Object.fromEntries(
+        Object.entries(zone).filter(
+          ([key, value]) =>
+            !VIEW_ONLY.has(key) && JSON.stringify(value) !== JSON.stringify(defaults[key]),
+        ),
+      ),
+    );
+    const data = { zones, margin: state.margin, adjust: state.adjust, removed: state.removed };
+    return `${location.origin}${location.pathname}${SHARE_PREFIX}${toBase64(JSON.stringify(data))}`;
+  };
+
+  const sharedFromUrl = () => {
+    if (!location.hash.startsWith(SHARE_PREFIX)) {
+      return null;
+    }
+    try {
+      return project(JSON.parse(fromBase64(location.hash.slice(SHARE_PREFIX.length))));
+    } catch {
+      return null;
+    }
+  };
+
+  const hasWork = (candidate) => candidate.zones.some((zone) => Number(zone.area) > 0);
+  let shared = sharedFromUrl();
+  const own = load();
+  // Sin proyecto propio, el compartido se abre directamente; si no, se pregunta.
+  const state = shared && !hasWork(own) ? shared : own;
+  if (state === shared) {
+    shared = null;
+  }
+  if (location.hash.startsWith(SHARE_PREFIX)) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
 
   const save = () => {
     try {
@@ -772,11 +839,55 @@
     return fields.join('');
   };
 
+  const CLOCK =
+    '<svg class="zm-pz__time-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>';
+
+  /** Duración aproximada de la zona: días hasta terminar, día de uso y esperas largas. */
+  const timingHtml = (plan) => {
+    const timing = calc.zoneTiming(rules, plan);
+    if (!timing) {
+      return '';
+    }
+    const parts = [timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays)];
+    if (timing.readyDay) {
+      parts.push(t('timeReady', timing.readyDay));
+    }
+    const waits = timing.steps
+      .filter((step) => step.before >= 24)
+      .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
+
+    return `<p class="zm-pz__time">${CLOCK}<span><strong>${esc(parts.join(' · '))}</strong>${waits.map((wait) => `<span class="zm-pz__time-wait">${esc(wait)}</span>`).join('')}</span></p>`;
+  };
+
+  /** El mismo texto, sin marcas, para el presupuesto. */
+  const timingText = (plan) => {
+    const timing = calc.zoneTiming(rules, plan);
+    if (!timing) {
+      return '';
+    }
+    const main = [
+      timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays),
+      timing.readyDay ? t('timeReady', timing.readyDay) : '',
+    ].filter(Boolean);
+    const waits = timing.steps
+      .filter((step) => step.before >= 24)
+      .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
+
+    return [`${main.join('; ')}.`, ...waits].join(' ');
+  };
+
   const stepsHtml = (plan) => {
+    const coatWaits = new Map(
+      (calc.zoneTiming(rules, plan)?.steps ?? []).map((step) => [step.key, step.coat]),
+    );
     const rows = plan.lines.map((item) => {
       const qty =
         item.qty[0] === item.qty[1] ? fmt(item.qty[1]) : `${fmt(item.qty[0])}–${fmt(item.qty[1])}`;
-      const coats = item.unit === 'm2' ? '' : coatsText(item.coats);
+      const wait =
+        item.coats > 1 && coatWaits.has(item.key)
+          ? t('timeCoat', fmt(coatWaits.get(item.key)))
+          : '';
+      const coats = item.unit === 'm2' ? '' : words(coatsText(item.coats), wait ? '·' : '', wait);
       const variant = item.variant ? ' ' + item.variant : '';
 
       return `<li class="zm-pz__step"><span class="zm-pz__step-text"><span class="zm-pz__step-code">${esc(S[`step_${item.step}`])}</span>
@@ -791,7 +902,7 @@
       <span class="zm-pz__step-name">${esc(S[`pending_${item.id}`])}</span></span><span class="zm-pz__step-qty">${esc(S.pendingShort)}</span></li>`,
     );
 
-    return `<ol class="zm-pz__steps">${rows.concat(pending).join('')}</ol>`;
+    return `<ol class="zm-pz__steps">${rows.concat(pending).join('')}</ol>${coatWaits.size ? `<p class="zm-pz__hint zm-pz__time-hint">${esc(S.timeHint)}</p>` : ''}`;
   };
 
   const notesHtml = (plan) =>
@@ -943,7 +1054,7 @@
   const seqHtml = (zone, plan) => {
     const count = plan.lines.length + plan.pending.length;
 
-    return `<details class="zm-pz__details" data-zm-seq${zone.seqOpen ? ' open' : ''}>
+    return `${timingHtml(plan)}<details class="zm-pz__details" data-zm-seq${zone.seqOpen ? ' open' : ''}>
       <summary class="zm-pz__summary"><span class="zm-pz__seq-title">${esc(S.sequence)}</span>
         <span class="zm-pz__seq-count">${esc(t('stepsCount', count))}</span>${CHEVRON}</summary>
       ${stepsHtml(plan)}
@@ -1375,6 +1486,60 @@
 
   // Fichas de la lista: descarga en ZIP o envío por correo (estado que sobrevive al repintado).
   const sheets = { open: false, email: '', message: '', busy: false };
+  const LINK =
+    '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></svg>';
+  // En móvil (pantalla táctil con menú de compartir), el del sistema; si no, se copia el enlace.
+  const NATIVE_SHARE =
+    typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches;
+
+  /** Compartir el proyecto: enlace con zonas y lista, sin datos del cliente. */
+  const shareHtml = () => `<section class="zm-sheets zm-share" aria-labelledby="zm-share-title">
+      <h3 class="zm-planner__subtitle" id="zm-share-title">${esc(S.shareTitle)}</h3>
+      <p class="zm-pz__hint">${esc(S.shareText)}</p>
+      <div class="zm-sheets__actions">
+        <button type="button" class="btn btn-outline-primary zm-sheets__button" data-zm-share>${LINK}<span>${esc(NATIVE_SHARE ? S.shareButton : S.shareCopy)}</span></button>
+      </div>
+      <p class="zm-planner__status" role="status" data-zm-share-status></p>
+    </section>`;
+
+  const shareProject = async (button) => {
+    const status = resultBody.querySelector('[data-zm-share-status]');
+    const url = shareLink();
+    if (NATIVE_SHARE) {
+      try {
+        await navigator.share({ title: S.title, url });
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent = S.shareCopied;
+    } catch {
+      // Sin portapapeles moderno (http o permiso denegado): el enlace en un campo seleccionado;
+      // se intenta la copia clásica y, si tampoco va, se copia a mano.
+      const field = document.createElement('input');
+      field.className = 'form-control zm-share__field';
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute('aria-label', S.shareTitle);
+      status.after(field);
+      field.select();
+      const copied = (() => {
+        try {
+          return document.execCommand('copy');
+        } catch {
+          return false;
+        }
+      })();
+      status.textContent = copied ? S.shareCopied : S.shareManual;
+    }
+    button.focus();
+  };
+
   const DOWNLOAD =
     '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5v9M5 7.5l4 4 4-4M2.75 12v3.25h12.5V12"/></svg>';
   const MAIL =
@@ -1517,7 +1682,8 @@
         <button type="button" class="btn btn-link zm-planner__print" data-zm-print>${esc(S.print)}</button>
       </div>
       <p class="zm-planner__status" role="status" data-zm-status></p>
-      ${sheetsHtml(rows)}`;
+      ${sheetsHtml(rows)}
+      ${shareHtml()}`;
   };
 
   const render = () => {
@@ -1867,7 +2033,12 @@
       ),
       zones: zones
         .filter((zone) => zone.area > 0)
-        .map((zone) => ({ label: zoneLabel(zone), area: zone.area, notes: zone.notes.trim() })),
+        .map((zone) => ({
+          label: zoneLabel(zone),
+          area: zone.area,
+          notes: zone.notes.trim(),
+          time: timingText(calc.zonePlan(rules, zone)),
+        })),
       pending: [
         ...pending.map((id) => S[`pendingText_${id}`]),
         ...(plans.some((plan) => plan.review) ? [S.reviewResult] : []),
@@ -2011,6 +2182,11 @@
     if (event.target.closest('[data-zm-print]')) {
       window.print();
     }
+    const share = event.target.closest('[data-zm-share]');
+    if (share) {
+      resultBody.querySelector('.zm-share__field')?.remove();
+      shareProject(share);
+    }
     const toggle = event.target.closest('[data-zm-sheets-toggle]');
     if (toggle) {
       sheets.open = !sheets.open;
@@ -2035,6 +2211,42 @@
     if (event.key === 'Enter' && event.target.matches('[data-zm-sheets-email]')) {
       event.preventDefault();
       sendSheets();
+    }
+  });
+
+  // Enlace compartido con un proyecto propio ya empezado: se pregunta antes de sustituirlo.
+  if (shared) {
+    const count = shared.zones.filter((zone) => Number(zone.area) > 0).length;
+    const notice = document.createElement('div');
+    notice.className = 'zm-planner__shared';
+    notice.setAttribute('role', 'region');
+    notice.setAttribute('aria-label', S.shareTitle);
+    notice.innerHTML = `<p><strong>${esc(count === 1 ? S.sharedOne : t('sharedOpen', count))}</strong>
+        <span class="zm-pz__hint">${esc(S.sharedHint)}</span></p>
+      <div class="zm-planner__shared-actions">
+        <button type="button" class="btn btn-primary" data-zm-shared="use">${esc(S.sharedUse)}</button>
+        <button type="button" class="btn btn-link" data-zm-shared="keep">${esc(S.sharedKeep)}</button>
+      </div>`;
+    list.before(notice);
+    notice.addEventListener('click', (event) => {
+      const answer = event.target.closest('[data-zm-shared]')?.dataset.zmShared;
+      if (!answer) {
+        return;
+      }
+      if (answer === 'use') {
+        Object.assign(state, shared);
+        render();
+      }
+      notice.remove();
+      shared = null;
+      list.querySelector('input, button')?.focus();
+    });
+  }
+
+  // Un enlace compartido pegado en esta misma página no la recarga: se recarga a mano.
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith(SHARE_PREFIX)) {
+      location.reload();
     }
   });
 

@@ -194,6 +194,92 @@
       "source": "Apdo. 6 (H2): 1,5 kg de polvo por mm y m²; dos capas de unos 6 mm; agua 6 kg por saco de 25 kg (0,24); malla opcional"
     }
   },
+  "timing": {
+    "$comment": "Esperas en horas para estimar cuánto dura cada zona. coat: entre manos del mismo producto; next: antes del producto siguiente (si falta, coat); before: mínimo desde el paso anterior; ready: tras la última mano, hasta poder usar la zona. Lo que no está aquí se aplica con el paso anterior (malla, resina) y no suma tiempo. Las manos empiezan dentro de una jornada de «workday» horas; no se cuenta el tiempo de aplicar ni de preparar el soporte.",
+    "workday": 8,
+    "products": {
+      "zement-prime": {
+        "coat": 4,
+        "source": "Ficha: dejar secar al menos 4 horas antes de aplicar el acabado"
+      },
+      "zement-prime-2k": {
+        "coat": 24,
+        "source": "Ficha: transitable en 24-48 horas"
+      },
+      "zement-repair-10": {
+        "coat": 4,
+        "next": 144,
+        "source": "Ficha: espera entre capas 4 h; sistema: más de 6 días hasta revestir"
+      },
+      "basis-grob-0-6-aqua-mix": {
+        "coat": 2,
+        "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+      },
+      "basis-0-4-aqua-mix": {
+        "coat": 2,
+        "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+      },
+      "mittel-0-2-aqua-mix": {
+        "coat": 2,
+        "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+      },
+      "fein-0-02-0-06-aqua-mix": {
+        "coat": 2,
+        "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+      },
+      "basis-direkt-1k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "mittel-direkt-1k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "fein-direkt-1k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "basis-direkt-2k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "mittel-direkt-2k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "fein-direkt-2k": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+      },
+      "metallic-direkt": {
+        "coat": 24,
+        "source": "Equipo técnico (09/12/2026): 24 h entre capas"
+      },
+      "zement-metallic": {
+        "coat": 24,
+        "source": "Ficha: secado entre capas antes de lijar ± 24 h"
+      },
+      "metallic-lasur": {
+        "coat": 24,
+        "source": "Ficha: la superficie tratada debe quedar sin alteraciones al menos 24 horas"
+      },
+      "zement-seal-pore": {
+        "coat": 24,
+        "source": "Ficha: cada capa seca en unas 24 horas"
+      },
+      "protect-aqua-2k": {
+        "coat": 6,
+        "ready": 24,
+        "source": "Ficha: repintable a partir de las 6 horas; cada capa seca en unas 24 horas y no se abre al uso durante el secado"
+      },
+      "protect-repel": {
+        "coat": 8,
+        "before": 720,
+        "ready": 8,
+        "source": "Ficha: en superficies recién trabajadas, esperar al menos 30 días antes del tratamiento; pulir pasadas 8 horas como mínimo"
+      }
+    }
+  },
   "zones": {
     "floor": {
       "base": [
