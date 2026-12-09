@@ -243,11 +243,11 @@ Qué es: Arena de cuarzo pura y seca, granulometría 0,6 mm.
 Formatos a la venta: Saco de 25 kg.
 
 ### Familia: Imprimaciones poliuretánicas
-Zement Prime PU 2K, imprimación de poliuretano bicomponente. Su ficha técnica está en preparación: pregúntanos si la necesitas.
+Zement Prime PU 2K: imprimación de poliuretano, bicomponente y al agua, para soportes porosos y muy absorbentes. Se diluye con dos partes de agua y no amarillea.
 
 ### Zement Prime PU 2K (clave: zement-prime-pu-2k)
 Qué es: Imprimación bicomponente al agua para soportes porosos.
-Formatos a la venta: Kit de 3+1 kg.
+Formatos a la venta: Kit de 14+1 kg.
 
 ### Familia: En polvo (Aqua Mix)
 Lo mezclas con agua: base (Basis y Basis Grob) y acabados medio (Mittel) y fino (Fein).

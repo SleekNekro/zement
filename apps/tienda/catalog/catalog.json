@@ -213,14 +213,14 @@
       },
       "description": {
         "lead": {
-          "es": "Zement Prime PU 2K, imprimación de poliuretano bicomponente. Su ficha técnica está en preparación: pregúntanos si la necesitas.",
-          "en": "Zement Prime PU 2K, a two-component polyurethane primer. Its technical data sheet is in preparation: ask us if you need it.",
-          "de": "Zement Prime PU 2K, eine zweikomponentige Polyurethan-Grundierung. Das technische Datenblatt ist in Vorbereitung: Fragen Sie uns, wenn Sie es benötigen.",
-          "fr": "Zement Prime PU 2K, primaire polyuréthane bicomposant. Sa fiche technique est en préparation : demandez-nous-la si vous en avez besoin.",
-          "it": "Zement Prime PU 2K, primer poliuretanico bicomponente. La scheda tecnica è in preparazione: chiedicela se ti serve.",
-          "pl": "Zement Prime PU 2K, dwuskładnikowy grunt poliuretanowy. Karta techniczna jest w przygotowaniu: zapytaj nas, jeśli jej potrzebujesz.",
-          "no": "Zement Prime PU 2K, en tokomponent polyuretanprimer. Det tekniske databladet er under arbeid: spør oss om du trenger det.",
-          "fi": "Zement Prime PU 2K, kaksikomponenttinen polyuretaanipohjuste. Tekninen tuotekortti on valmisteilla: kysy meiltä, jos tarvitset sen."
+          "es": "Zement Prime PU 2K: imprimación de poliuretano, bicomponente y al agua, para soportes porosos y muy absorbentes. Se diluye con dos partes de agua y no amarillea.",
+          "en": "Zement Prime PU 2K: a water-based, two-component polyurethane primer for porous, highly absorbent substrates. Diluted with two parts of water, and non-yellowing.",
+          "de": "Zement Prime PU 2K: wasserbasierte Zweikomponenten-Polyurethan-Grundierung für poröse, stark saugende Untergründe. Wird mit zwei Teilen Wasser verdünnt und vergilbt nicht.",
+          "fr": "Zement Prime PU 2K : primaire polyuréthane bicomposant à base d'eau pour supports poreux et très absorbants. Se dilue avec deux parties d'eau et ne jaunit pas.",
+          "it": "Zement Prime PU 2K: primer poliuretanico bicomponente all'acqua per supporti porosi e molto assorbenti. Si diluisce con due parti di acqua e non ingiallisce.",
+          "pl": "Zement Prime PU 2K: dwuskładnikowy grunt poliuretanowy na bazie wodnej do podłoży porowatych i bardzo chłonnych. Rozcieńcza się dwiema częściami wody i nie żółknie.",
+          "no": "Zement Prime PU 2K: vannbasert tokomponents polyuretangrunning for porøse og svært sugende underlag. Fortynnes med to deler vann og gulner ikke.",
+          "fi": "Zement Prime PU 2K: vesipohjainen kaksikomponenttinen polyuretaanipohjuste huokoisille ja erittäin imeville alustoille. Ohennetaan kahdella osalla vettä, eikä se kellastu."
         }
       }
     },
@@ -910,7 +910,7 @@
       "formats": [
         {
           "container": "kit",
-          "size": "3+1 kg",
+          "size": "14+1 kg",
           "price": 139.85,
           "reference": null
         }

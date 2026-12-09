@@ -36,7 +36,7 @@ const PHOTOS = {
   'Prime-5-kg': 'zement-prime--garrafa-5-kg',
   'Prime-2K-5-kg': 'zement-prime-2k--kit-5-kg',
   'Prime-Grip-5-kg': 'zement-prime-grip--cubo-5-kg',
-  'Prime-PU-2K-3+1-kg': 'zement-prime-pu-2k--kit-3-1-kg',
+  // Prime PU 2K: el kit pasó a 14 + 1 kg (ficha del 09/12/2026) y aún no tiene foto.
   'Prime-Tack-5-kg': 'zement-prime-tack--garrafa-5-kg',
   'Quartz-Dune-Arena-silicea-0-6-25-kg': 'zement-quartz-sand--saco-25-kg',
   'Seal-5-L': 'zement-seal--garrafa-5-l',

@@ -4991,12 +4991,12 @@
   "zement-prime-pu-2k": {
    "de": {
     "subtitle": "WASSERBASIERTE 2K-GRUNDIERUNG FÜR PORÖSE UNTERGRÜNDE",
-    "formats": "Set 3+1 kg",
+    "formats": "Set 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Set 3+1 kg",
+    "format": "Set 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Mischung A+B : Wasser"
@@ -5006,12 +5006,12 @@
    },
    "en": {
     "subtitle": "TWO-COMPONENT WATER-BASED PRIMER FOR POROUS SUBSTRATES",
-    "formats": "3+1 kg kit",
+    "formats": "14+1 kg kit",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "3+1 kg kit",
+    "format": "14+1 kg kit",
     "stat": {
      "value": "1 : 2",
      "label": "Mix A+B : water"
@@ -5021,12 +5021,12 @@
    },
    "es": {
     "subtitle": "IMPRIMACIÓN BICOMPONENTE AL AGUA PARA SOPORTES POROSOS",
-    "formats": "Kit de 3+1 kg",
+    "formats": "Kit de 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Kit de 3+1 kg",
+    "format": "Kit de 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Mezcla A+B : agua"
@@ -5036,12 +5036,12 @@
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN POHJUSTE HUOKOISILLE ALUSTOILLE",
-    "formats": "Sarja 3+1 kg",
+    "formats": "Sarja 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sarja 3+1 kg",
+    "format": "Sarja 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Seos A+B : vesi"
@@ -5051,12 +5051,12 @@
    },
    "fr": {
     "subtitle": "PRIMAIRE BICOMPOSANT À L'EAU POUR SUPPORTS POREUX",
-    "formats": "Kit de 3+1 kg",
+    "formats": "Kit de 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Kit de 3+1 kg",
+    "format": "Kit de 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Mélange A+B : eau"
@@ -5066,12 +5066,12 @@
    },
    "it": {
     "subtitle": "PRIMER BICOMPONENTE ALL'ACQUA PER SUPPORTI POROSI",
-    "formats": "Kit da 3+1 kg",
+    "formats": "Kit da 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Kit da 3+1 kg",
+    "format": "Kit da 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Miscela A+B : acqua"
@@ -5081,12 +5081,12 @@
    },
    "no": {
     "subtitle": "VANNBASERT TOKOMPONENTS GRUNNING FOR PORØSE UNDERLAG",
-    "formats": "Sett 3+1 kg",
+    "formats": "Sett 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Sett 3+1 kg",
+    "format": "Sett 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Blanding A+B : vann"
@@ -5096,12 +5096,12 @@
    },
    "pl": {
     "subtitle": "WODNY GRUNT DWUSKŁADNIKOWY DO PODŁOŻY POROWATYCH",
-    "formats": "Zestaw 3+1 kg",
+    "formats": "Zestaw 14+1 kg",
     "layer": null,
     "aggregate": null,
     "aggregateValue": null,
     "thickness": null,
-    "format": "Zestaw 3+1 kg",
+    "format": "Zestaw 14+1 kg",
     "stat": {
      "value": "1 : 2",
      "label": "Mieszanina A+B : woda"
