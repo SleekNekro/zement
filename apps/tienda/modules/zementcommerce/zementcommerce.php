@@ -370,7 +370,8 @@ class ZementCommerce extends Module
     /**
      * Sin páginas de familia, en todas las páginas: las migas de pan (ficha de producto) de una
      * familia o subfamilia llevan a la portada con la familia filtrada, y las plantillas reciben
-     * esa dirección por id de categoría (`homeUrls`, para «Volver a productos»).
+     * esa dirección por id de categoría (`homeUrls`, para «Volver a productos»), y el nombre de
+     * la familia (`familyNames`, sobre el nombre del producto en tarjetas y ficha).
      *
      * @return array<string, mixed> en las plantillas, $modules.zementcommerce
      */
@@ -379,14 +380,25 @@ class ZementCommerce extends Module
         $link = $this->context->link;
         $links = [];
         $urls = [];
+        $families = [];
         $keys = json_decode((string) Configuration::get('ZEMENT_CATEGORIES'), true) ?: [];
         foreach (array_map('intval', $keys) as $id) {
             $home = ZementSubfamilies::homeUrl($link, $id);
             if ($home !== null) {
                 $urls[$id] = $home;
                 $links[$link->getCategoryLink($id)] = $home;
+                $families[$id] = ZementSubfamilies::familyOf($id);
             }
         }
+        // Nombre de la familia por id de categoría (también de sus subfamilias), para las
+        // tarjetas y la ficha («Microcemento» sobre el nombre del producto).
+        $names = $families === [] ? [] : array_column(Db::getInstance()->executeS(
+            'SELECT id_category, name FROM `' . _DB_PREFIX_ . 'category_lang`
+            WHERE id_lang = ' . (int) $this->context->language->id . '
+                AND id_shop = ' . (int) $this->context->shop->id . '
+                AND id_category IN (' . implode(',', array_unique($families)) . ')'
+        ) ?: [], 'name', 'id_category');
+        $familyNames = array_filter(array_map(fn (int $family): ?string => $names[$family] ?? null, $families));
 
         if (isset($params['templateVars']['breadcrumb']['links'])) {
             foreach ($params['templateVars']['breadcrumb']['links'] as &$crumb) {
@@ -403,7 +415,7 @@ class ZementCommerce extends Module
         // Grupo de atributos «Formato» (import-catalog.php): la ficha lo rotula «Envase».
         $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
 
-        return ['homeUrls' => $urls, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
+        return ['homeUrls' => $urls, 'familyNames' => $familyNames, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
     }
 
     /**

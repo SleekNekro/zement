@@ -29,6 +29,13 @@
     </a>
 {/block}
 
+{* Familia del producto sobre su nombre, como en las tarjetas. *}
+{block name='product_header' prepend}
+    {if isset($modules.zementcommerce.familyNames[$product.id_category_default])}
+        <p class="zm-product-family">{$modules.zementcommerce.familyNames[$product.id_category_default]}</p>
+    {/if}
+{/block}
+
 {block name='product_description'}
     {if $product.description}
         {* Plegado: la ficha completa es larga; se abre al pedirla. *}
