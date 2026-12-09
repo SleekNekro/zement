@@ -2,8 +2,29 @@
 
 Web de marca en **Astro** (`apps/web`) y tienda **PrestaShop 9.2** con tema hijo propio (`apps/tienda/theme/zement`), compartiendo tokens de diseño (`packages/design-tokens`).
 
+- Normas para trabajar en el repositorio (personas y agentes): [AGENTS.md](AGENTS.md)
 - Arquitectura y decisiones: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
 - Dirección visual: [docs/DIRECCION-VISUAL.md](docs/DIRECCION-VISUAL.md)
+- Configuración de la tienda (local e IONOS): [apps/tienda/config/README.md](apps/tienda/config/README.md)
+- Catálogo, tarifa y fichas técnicas: [apps/tienda/catalog/README.md](apps/tienda/catalog/README.md)
+- Guía del panel para el equipo de Zement: [docs/GUIA-PANEL-TIENDA.md](docs/GUIA-PANEL-TIENDA.md)
+- Textos legales y pendientes para la asesoría: [docs/LEGAL.md](docs/LEGAL.md)
+- Auditorías de la tienda: [docs/AUDITORIA-TIENDA.md](docs/AUDITORIA-TIENDA.md) y [docs/AUDITORIA-COMERCIAL.md](docs/AUDITORIA-COMERCIAL.md)
+
+## Qué hay en el repositorio
+
+| Carpeta                    | Contenido                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| `apps/web`                 | Web de marca (Astro, estática, 8 idiomas) con su formulario de contacto en PHP                   |
+| `apps/tienda/theme/zement` | Tema hijo de Hummingbird                                                                         |
+| `apps/tienda/modules`      | `zementcommerce` (venta, calculadora, asistente), `zementhome` (portada), `zementpro` (alta pro) |
+| `apps/tienda/catalog`      | Catálogo extraído de las fichas técnicas PDF y scripts de importación                            |
+| `apps/tienda/config`       | Configuración documentada y los scripts que la aplican (`pnpm tienda:*`)                         |
+| `packages/design-tokens`   | Fuente única de colores, tipografías y medidas de la web y la tienda                             |
+| `packages/consent`         | Aviso de cookies compartido por la web y la tienda                                               |
+| `infra/docker`             | Entorno local: PrestaShop, MySQL y Mailpit                                                       |
+| `infra/hosting`            | Configuración privada de ejemplo para IONOS                                                      |
+| `docs`                     | Arquitectura, dirección visual, auditorías, textos legales y guía del panel                      |
 
 ## Requisitos
 
@@ -48,6 +69,9 @@ pnpm dev                                          # web Astro en http://localhos
 | `pnpm tienda:settings`                           | Quita restos de demostración: moneda, tiendas, páginas, avisos y traducciones                                                                       |
 | `pnpm tienda:commerce`                           | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                               |
 | `pnpm tienda:pro`                                | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                         |
+| `pnpm tienda:payments`                           | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del estado de Stripe                                            |
+| `pnpm tienda:assistant`                          | Regenera el manual del asistente (`data/assistant.md`) a partir de las fichas y los datos de la tienda                                              |
+| `pnpm tienda:mail`                               | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                               |
 
 ## Publicar la web
 
@@ -72,22 +96,34 @@ pnpm dev                                          # web Astro en http://localhos
 - `pnpm tienda:up` arranca también Mailpit, un buzón que recibe los correos sin enviarlos a nadie: http://localhost:8025.
 - `pnpm tienda:mail` hace que la tienda local envíe a ese buzón (pedidos, altas, fichas técnicas, presupuestos). Solo funciona con el modo desarrollo de PrestaShop; en producción el correo se configura en el panel con el SMTP de IONOS (`apps/tienda/config/README.md`).
 
-## Foto del soporte en la calculadora
+## Calculadora de proyecto
 
-- En «Calcula tu proyecto» el cliente puede subir una foto del soporte: Claude (API de Anthropic) propone el tipo de soporte y avisa si ve humedad o fisuras; el cliente lo confirma. La foto no se guarda.
+«Calcula tu proyecto» (`/calculadora`, controlador `planner` del módulo `zementcommerce`) arma la lista de la compra de una obra por zonas:
+
+- **Zonas:** el cliente elige el tipo con iconos (suelo y pared interior, suelo y pared de baño, exterior, fachada o piscina), los m² y el soporte. Cada zona propone su sistema (imprimación, malla, capas, acabado, sellado) con las reglas de `data/commerce.json` → `planner`.
+- **Foto del soporte:** el cliente sube una foto y Claude propone el tipo de soporte y de zona, y avisa si ve humedad o fisuras; el cliente lo confirma. La foto no se guarda.
+- **Observaciones por zona:** texto libre (hasta 500 caracteres). «Revisar con Asistente» lo manda a Claude (`ZementZoneReview`), que solo puede cambiar campos permitidos por las reglas de esa zona (soporte, refuerzo, acabado, método, brillo, decoración, protección de fachada, sistema de piscina), avisa de cada cambio y convierte en aviso lo que no puede aplicar. Rechaza las preguntas que no tratan de la obra: no sirve de chat general.
+- **«¿Por qué este sistema?»:** razones personalizadas según la zona, el soporte y el acabado elegidos.
+- **Lista y compra:** cantidades editables, «Añadir al carrito» y «Añadir y seguir comprando».
+- **Presupuesto:** PDF con zonas, observaciones y avisos (`ZementQuote`), descargable o por correo.
+- **Fichas técnicas y de seguridad** de los productos de la lista: un ZIP o un correo con todas (controlador `sheets`). Se eligen por idioma con el sufijo del PDF adjunto (`-es.pdf`, `-en.pdf`…), con inglés y español de reserva; las de seguridad entran solas cuando se suban así.
+
+## Claude en la tienda (foto, observaciones y asistente)
+
 - Necesita el SDK de Claude en el módulo (no se sube a Git): `docker run --rm -v "$PWD/apps/tienda/modules/zementcommerce":/app -w /app composer:2 install --no-dev`. Al publicar la tienda, subir también `vendor/` del módulo.
-- La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto.
-- Límites: 8 fotos por visitante y hora y 300 al día en total (`ZementSupportPhoto.php`).
-- Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir una respuesta simulada.
+- La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto ni la revisión y el asistente no contesta. Local y producción usan claves distintas.
+- Límites por visitante (y en total al día): foto 8/hora (300), revisión de observaciones 10/hora (300), asistente 30 mensajes/hora (1.500).
+- Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir respuestas simuladas para la foto, la revisión y el asistente.
+- Lo que se manda a Anthropic debe figurar en la política de privacidad: ver [docs/LEGAL.md](docs/LEGAL.md).
 
-## Asistente (núcleo del bot de WhatsApp)
+## Asistente y WhatsApp
 
-- `ZementAssistant` (módulo zementcommerce) contesta dudas de clientes con Claude, solo con lo que dicen las fichas técnicas, la web y el manual: `data/assistant.md`, que genera `pnpm tienda:assistant` (rehacerlo cuando cambien las fichas, `catalog.json`, `planner.json` o `systems.json`).
+- `ZementAssistant` contesta dudas de clientes con Claude, solo sobre Zement y solo con lo que dicen las fichas técnicas, la web y el manual `data/assistant.md` (lo genera `pnpm tienda:assistant`; rehacerlo cuando cambien las fichas, `catalog.json`, `planner.json` o `systems.json`). No revela sus instrucciones ni sirve de chat general.
 - Las cantidades no las calcula el modelo: usa los consumos de la calculadora de cada producto (`data/commerce.json` → `calculator`) y los formatos a la venta, con un 10 % de margen.
-- No da precios ni gestiona pedidos: pasa la conversación al equipo y devuelve un resumen (`handoff`) para que el canal avise.
-- Usa la misma clave de API y el mismo `vendor/` que la foto del soporte. Límites: 30 mensajes por cliente y hora y 1.500 al día en total.
-- Chat de prueba (solo con el modo desarrollo de PrestaShop): http://localhost:8090/module/zementcommerce/assistant. Sin clave, activar «Asistente simulado» en Módulos › Zement · Venta › Configurar.
-- Pendiente: el canal de WhatsApp (Cloud API de Meta, con webhook) y añadir Meta y Anthropic a la política de privacidad.
+- No da precios ni gestiona pedidos: pasa la conversación al equipo por correo con un resumen.
+- Chat de prueba (solo con el modo desarrollo de PrestaShop): http://localhost:8090/module/zementcommerce/assistant.
+- **WhatsApp** (`ZementWhatsApp`, webhook en `/module/zementcommerce/whatsapp`): recibe los mensajes de la Cloud API de Meta (firma comprobada con el secreto de la app), contesta con el asistente y guarda la conversación 24 horas. Número, token, secreto y token de verificación se escriben en Módulos › Zement · Venta › Configurar.
+- Pendiente para publicarlo: Meta solo llama a una URL pública con HTTPS, así que se conecta y prueba al subir la tienda a IONOS. Antes hay que añadir Meta a la política de privacidad ([docs/LEGAL.md](docs/LEGAL.md)).
 
 ## Editor
 
