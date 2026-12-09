@@ -586,7 +586,7 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
      "default": 3
     }
    },
-   "source": "Apdo. 8: A+B sin agua por m² y mano: quitaguas 50-70 g (mínimo 3 manos), rodillo 70-90 g (2 o 3), pistola 90-120 g; mezcla 3 A + 1 B + 1 de agua. El pedido toma el extremo alto"
+   "source": "Apdo. 8: A+B sin agua por m² y mano: quitaguas 50-70 g (mínimo 3 manos), rodillo 70-90 g (2 o 3), pistola 90-120 g; mezcla 3 A + 1 B + 1 de agua. El pedido toma el consumo medio (el margen cubre la variación)"
   },
   "repel": {
    "product": "protect-repel",

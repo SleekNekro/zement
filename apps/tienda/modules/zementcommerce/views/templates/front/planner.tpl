@@ -15,6 +15,7 @@
             <div class="zm-planner__zones">
                 <ol class="zm-planner__zone-list" data-zm-zones></ol>
                 <button type="button" class="btn btn-outline-primary zm-planner__add" data-zm-add hidden>{$zementPlannerStrings.addZone}</button>
+                <button type="button" class="btn btn-link zm-planner__clear" data-zm-clear hidden>{$zementPlannerStrings.clearProject}</button>
             </div>
             <section class="zm-planner__result" aria-labelledby="zm-planner-result-title" aria-live="polite" data-zm-result hidden>
                 <h2 class="zm-planner__result-title" id="zm-planner-result-title">{$zementPlannerStrings.shoppingList}</h2>
