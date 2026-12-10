@@ -70,9 +70,9 @@
     gloss: 'Matt',
     facadeProtection: 'repel',
     poolSystem: 'h1',
-    h2Mm: rules.pool.h2.thickness,
+    h2Mm: rules.pool.h2.thickness[0],
     h2Mesh: 'none',
-    poolVarnish: false,
+    poolVarnish: true,
     seqOpen: false,
     whyOpen: false,
     notes: '',
@@ -253,8 +253,17 @@
       finish,
       method,
       reinforce: zone.reinforce ?? type.reinforce,
-      h2Mm: Number(zone.h2Mm) || rules.pool.h2.thickness,
+      h2Mm: h2FirstMm(zone.h2Mm),
     };
+  };
+
+  /** Primera capa del mortero de piscina: dentro del margen del manual; si no, la de referencia. */
+  const h2FirstMm = (value) => {
+    const h2 = rules.pool.h2;
+    const [min, max] = h2.firstMm ?? [h2.thickness[0], h2.thickness[0]];
+    const mm = Number(value);
+
+    return mm >= min && mm <= max ? mm : h2.thickness[0];
   };
 
   const variantsOf = (key) => [
@@ -806,7 +815,12 @@
 
     if (zone.poolSystem === 'h2') {
       fields.push(
-        numberField('h2Mm', S.h2Mm, zone.h2Mm, 'min="1" max="10" step="0.5"'),
+        numberField(
+          'h2Mm',
+          S.h2Mm,
+          zone.h2Mm,
+          `min="${rules.pool.h2.firstMm[0]}" max="${rules.pool.h2.firstMm[1]}" step="0.5"`,
+        ),
         select(
           'h2Mesh',
           S.h2Mesh,
@@ -835,6 +849,17 @@
         ),
       );
     }
+    const glosses = variantsOf(rules.protection.pool.product);
+    if ((zone.poolSystem !== 'h2' || zone.poolVarnish) && glosses.length > 0) {
+      fields.push(
+        select(
+          'gloss',
+          S.gloss,
+          GLOSS.filter((g) => glosses.includes(g)).map((g) => [g, S[`gloss_${g}`] ?? g]),
+          zone.gloss,
+        ),
+      );
+    }
 
     return fields.join('');
   };
@@ -842,16 +867,23 @@
   const CLOCK =
     '<svg class="zm-pz__time-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>';
 
-  /** Duración aproximada de la zona: días hasta terminar, día de uso y esperas largas. */
+  /** Fechas de uso: pisar, mojar y muebles o, en piscina, llenado (las que haya). */
+  const useTexts = (timing) =>
+    [
+      timing.readyDay ? t('timeReady', timing.readyDay) : '',
+      timing.waterDay ? t('timeWater', timing.waterDay) : '',
+      timing.furnitureDay ? t('timeFurniture', timing.furnitureDay) : '',
+      timing.fillDay ? t('timeFill', timing.fillDay, timing.fillBestDay) : '',
+    ].filter(Boolean);
+
+  /** Duración aproximada de la zona: días hasta terminar, días de uso y esperas largas. */
   const timingHtml = (plan) => {
     const timing = calc.zoneTiming(rules, plan);
     if (!timing) {
       return '';
     }
     const parts = [timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays)];
-    if (timing.readyDay) {
-      parts.push(t('timeReady', timing.readyDay));
-    }
+    parts.push(...useTexts(timing));
     const waits = timing.steps
       .filter((step) => step.before >= 24)
       .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
@@ -867,8 +899,8 @@
     }
     const main = [
       timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays),
-      timing.readyDay ? t('timeReady', timing.readyDay) : '',
-    ].filter(Boolean);
+      ...useTexts(timing),
+    ];
     const waits = timing.steps
       .filter((step) => step.before >= 24)
       .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
@@ -922,6 +954,22 @@
    *
    * @return {{label: string, value: string, texts: string[]}[]}
    */
+  /**
+   * Base fina entre la gruesa y el acabado (planner → prep → fineBase): por qué va con Fein y por
+   * qué no con los demás; nada si el sistema no tiene las dos bases.
+   */
+  const fineBaseText = (layers, finish) => {
+    const fine = rules.prep.fineBase;
+    const keys = layers.map(([key]) => key);
+    if (!fine || !keys.includes(fine.after) || !keys.includes(fine.product)) {
+      return '';
+    }
+
+    return fine.finishes.includes(finish)
+      ? t('whyFineBase', nameOf(fine.product))
+      : t('whyNoFineBase', nameOf(fine.product));
+  };
+
   const whyReasons = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     // En soporte y acabado el principio de la frase dice algo propio («no hace falta
@@ -939,10 +987,15 @@
           'whyYour_system',
           zone.poolSystem === 'h2' ? t('pool_h2', nameOf(rules.pool.h2.product)) : S.pool_h1,
           zone.poolSystem === 'h2'
-            ? t('why_pool_h2', rules.pool.h2.layers, fmt(zone.h2Mm))
+            ? t('why_pool_h2', fmt(zone.h2Mm), fmt(rules.pool.h2.thickness.at(-1)))
             : S.why_pool_h1,
         ),
       );
+      if (zone.poolSystem !== 'h2' || zone.poolVarnish) {
+        reasons.push(
+          item('whyYour_protection', nameOf(rules.protection.pool.product), S.whyPoolVarnish),
+        );
+      }
     } else {
       const tile = zone.support === 'tile' && type.baseTile;
       const support = ['board', 'unknown'].includes(zone.support) ? 'review' : zone.support;
@@ -953,6 +1006,7 @@
           'whyYour_finish',
           nameOf(zone.finish),
           S.whyFinish,
+          fineBaseText(tile ? type.baseTile : type.base, zone.finish),
           !type.facade && !isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis === 'powder'
             ? S.whySeal
             : '',
@@ -1131,7 +1185,7 @@
       .join(' + ');
 
   const QTY_MAX = 999;
-  const qtyKey = (row, item) => `${row.product.id}:${item.pack.id}`;
+  const qtyKey = (row, item) => `${row.product.id}:${item.pack.id}${row.mix ? `:${row.mix}` : ''}`;
 
   /**
    * Cantidades cambiadas a mano (state.adjust: envase → { base: lo calculado, qty }). Si el
@@ -1209,13 +1263,13 @@
       return t('waterDilution', range);
     }
     if (row.split) {
-      return t('waterAqua', range);
+      return t(row.mix === 'pool' ? 'waterAquaPool' : 'waterAqua', range);
     }
 
     return t('waterMix', range);
   };
 
-  const rowId = (row) => `${row.key}|${row.variant ?? ''}`;
+  const rowId = (row) => `${row.key}|${row.variant ?? ''}${row.mix ? `|${row.mix}` : ''}`;
 
   // Información del producto en una ventana emergente (Popover API: se cierra al pulsar fuera o
   // con Escape). Sin ella (navegadores antiguos), el texto se abre debajo del producto.
@@ -1283,7 +1337,7 @@
       <ul class="zm-planner__removed-list">${rows
         .map(
           (row) => `<li>
-          <span>${esc(row.product?.name ?? nameOf(row.key))}${row.variant ? ` · ${esc(S[`gloss_${row.variant}`] ?? row.variant)}` : ''}</span>
+          <span>${esc(row.product?.name ?? nameOf(row.key))}${row.variant ? ` · ${esc(S[`gloss_${row.variant}`] ?? row.variant)}` : ''}${row.mix ? ` · ${esc(S[`mix_${row.mix}`])}` : ''}</span>
           <button type="button" class="btn btn-link zm-planner__restore" data-zm-restore="${esc(rowId(row))}">${esc(S.restoreProduct)}</button>
         </li>`,
         )
@@ -1302,7 +1356,9 @@
             words(fmt(row.target), unit),
             words(`${fmt(row.need[0])}–${fmt(row.need[1])}`, unit),
           );
-    const variant = row.variant ? ' · ' + (S[`gloss_${row.variant}`] ?? row.variant) : '';
+    const variant =
+      (row.variant ? ' · ' + (S[`gloss_${row.variant}`] ?? row.variant) : '') +
+      (row.mix ? ' · ' + S[`mix_${row.mix}`] : '');
     const image = product?.image
       ? `<img src="${esc(product.image)}" alt="" width="64" height="64" loading="lazy">`
       : '';

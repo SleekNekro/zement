@@ -535,6 +535,16 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
   "coverMesh": {
    "product": "basis-0-4-aqua-mix",
    "source": "Apdo. 4: la malla de 160 g/m² puede exigir una capa adicional de preparación antes del Medium o Fino"
+  },
+  "fineBase": {
+   "product": "basis-0-4-aqua-mix",
+   "after": "basis-grob-0-6-aqua-mix",
+   "finishes": [
+    "fein-direkt-1k",
+    "fein-direkt-2k",
+    "fein-0-02-0-06-aqua-mix"
+   ],
+   "source": "Manual (10/12/2026), cap. 6 y 15: Medium va directo sobre Xtreme, sin Base normal; la Base normal se recomienda entre Xtreme y Fino para cubrir el árido grueso"
   }
  },
  "protection": {
@@ -542,7 +552,8 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    "product": "zement-seal-pore",
    "rate": 0.05,
    "density": 1.03,
-   "source": "Apdo. 7: tapaporos puro, 50 g de concentrado por m², solo cuando la última capa es de polvo (Aqua Mix); peso específico 1,03 g/cm³ (ficha)"
+   "source": "Manual (10/12/2026), cap. 8 y anexos: tapaporos puro, 50 g de concentrado por m², solo cuando la última capa es de polvo (Aqua Mix); en fachada, dos manos de 50 g con 6 h entre ellas; peso específico 1,03 g/cm³ (ficha)",
+   "facadeCoats": 2
   },
   "aqua": {
    "product": "protect-aqua-2k",
@@ -600,7 +611,14 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
   },
   "pool": {
    "product": "protect-aqua-2k",
-   "source": "Apdos. 6 y 8: piscina, una mano a 3 A + 1 B + 4 de agua; consumo específico sin confirmar"
+   "rateA": 0.05,
+   "split": [
+    3,
+    1
+   ],
+   "water": 1,
+   "coats": 1,
+   "source": "Manual (10/12/2026), cap. 7: una mano ligera, hasta 50 g de componente A por m²; mezcla 3 A + 1 B + 4 de agua (B = A/3; agua = A + B)"
   }
  },
  "decor": {
@@ -648,23 +666,30 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
      2
     ],
     [
-     "basis-0-4-aqua-mix",
-     1
-    ],
-    [
      "mittel-0-2-aqua-mix",
      2
     ]
    ],
-   "source": "Apdo. 6 (H1): Base Xtreme 2 + Base 1 + Medium 2, todo de polvo; sin tapaporos ni imprimación inicial"
+   "source": "Manual (10/12/2026), cap. 7: Tapa Roja, Xtreme → Medium (o Xtreme → Base → Fino), todo de polvo; sin imprimación ni tapaporos"
   },
   "h2": {
    "product": "zement-repair-10",
    "ratePerMm": 1.5,
-   "layers": 2,
-   "thickness": 6,
+   "thickness": [
+    4,
+    4
+   ],
    "water": 0.24,
-   "source": "Apdo. 6 (H2): 1,5 kg de polvo por mm y m²; dos capas de unos 6 mm; agua 6 kg por saco de 25 kg (0,24); malla opcional"
+   "source": "Manual (10/12/2026), cap. 7: 1,5 kg de polvo por mm y m²; primera capa de 4-5 mm y segunda de unos 4 mm (8-9 mm); agua 6 kg por saco de 25 kg (0,24); malla en la primera capa",
+   "firstMm": [
+    4,
+    5
+   ]
+  },
+  "fill": {
+   "min": 21,
+   "best": 28,
+   "source": "Manual (10/12/2026), cap. 10: llenar a los 28 días de la última capa cementicia (21 aceptable); 15 días en verano no se ofrece como plazo"
   }
  },
  "timing": {
@@ -685,43 +710,51 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    },
    "basis-grob-0-6-aqua-mix": {
     "coat": 2,
-    "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+    "next": 24,
+    "group": "aqua-mix",
+    "source": "Manual (10/12/2026), cap. 10: Aqua Mix admite fresco sobre fresco (unas 2 h, en cuanto se puede pisar), salvo Fino sobre Fino fresco; antes de Direkt o del barniz, 24 h"
    },
    "basis-0-4-aqua-mix": {
     "coat": 2,
-    "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+    "next": 24,
+    "group": "aqua-mix",
+    "source": "Manual (10/12/2026), cap. 10: Aqua Mix admite fresco sobre fresco (unas 2 h, en cuanto se puede pisar), salvo Fino sobre Fino fresco; antes de Direkt o del barniz, 24 h"
    },
    "mittel-0-2-aqua-mix": {
     "coat": 2,
-    "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+    "next": 24,
+    "group": "aqua-mix",
+    "source": "Manual (10/12/2026), cap. 10: Aqua Mix admite fresco sobre fresco (unas 2 h, en cuanto se puede pisar), salvo Fino sobre Fino fresco; antes de Direkt o del barniz, 24 h"
    },
    "fein-0-02-0-06-aqua-mix": {
-    "coat": 2,
-    "source": "Equipo técnico (09/12/2026): Aqua Mix admite la capa siguiente en cuanto se puede pisar, unas 2 h (varía con la temperatura y la humedad)"
+    "coat": 24,
+    "next": 24,
+    "group": "aqua-mix",
+    "source": "Manual (10/12/2026), cap. 10: Aqua Mix admite fresco sobre fresco (unas 2 h, en cuanto se puede pisar), salvo Fino sobre Fino fresco; antes de Direkt o del barniz, 24 h"
    },
    "basis-direkt-1k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "mittel-direkt-1k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "fein-direkt-1k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "basis-direkt-2k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "mittel-direkt-2k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "fein-direkt-2k": {
     "coat": 24,
-    "source": "Equipo técnico (09/12/2026): en el resto de microcementos se recomienda esperar 24 h entre capas"
+    "source": "Manual (10/12/2026), cap. 10: microcementos de un día al otro; 24 h antes de barnizar"
    },
    "metallic-direkt": {
     "coat": 24,
@@ -736,13 +769,16 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "source": "Ficha: la superficie tratada debe quedar sin alteraciones al menos 24 horas"
    },
    "zement-seal-pore": {
-    "coat": 24,
-    "source": "Ficha: cada capa seca en unas 24 horas"
+    "coat": 6,
+    "next": 24,
+    "source": "Manual (10/12/2026), cap. 10: tapaporos de fachada, 6 h entre manos; ficha: cada capa seca en unas 24 horas"
    },
    "protect-aqua-2k": {
-    "coat": 6,
+    "coat": 24,
     "ready": 24,
-    "source": "Ficha: repintable a partir de las 6 horas; cada capa seca en unas 24 horas y no se abre al uso durante el secado"
+    "water": 72,
+    "furniture": 168,
+    "source": "Manual (10/12/2026), cap. 10: 24 h entre manos (6 h solo si las condiciones lo permiten); tras la última: pisar a las 24 h, mojar a los 3 días y muebles a los 7"
    },
    "protect-repel": {
     "coat": 8,
