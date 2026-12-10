@@ -1293,8 +1293,9 @@
   const resultRowHtml = (row) => {
     const product = row.product;
     const unit = unitLabel(row.packUnit);
-    const need =
-      Math.abs(row.need[1] - row.need[0]) < 0.005
+    const need = row.pigments
+      ? t(row.pigments.pots === 1 ? 'pigmentOne' : 'pigmentPots', row.pigments.pots)
+      : Math.abs(row.need[1] - row.need[0]) < 0.005
         ? words(fmt(row.target), unit)
         : t(
             'needRange',
@@ -1328,8 +1329,16 @@
         `<span>${esc(t('aquaSplit', fmt(row.target * 0.75), fmt(row.target * 0.25)))}</span>`,
       );
     }
-    if (row.derived) {
+    if (row.derived === 'sand') {
       details.push(`<span>${esc(S.sandRule)}</span>`);
+    }
+    if (row.pigments) {
+      details.push(`<span>${esc(S.pigmentRule)}</span>`);
+      // Un pigmento distinto por gama: de momento, en la tienda hay uno solo (pendiente).
+      const types = Object.entries(row.pigments.types).map(([type, count]) =>
+        t('pigmentFor', count, S[`pigmentType_${type}`]),
+      );
+      details.push(`<span>${esc(types.join(' · '))}</span>`);
     }
     if (row.overlap > 0) {
       details.push(`<span>${esc(t('meshOverlap', fmt(row.overlap * 100)))}</span>`);
@@ -1663,9 +1672,10 @@
       ${changed ? `<p class="zm-pz__note">${esc(S.adjusted)}</p>` : ''}
       ${review ? `<p class="zm-pz__note zm-pz__note--warn">${esc(S.reviewResult)}</p>` : ''}
       ${
-        pending.length > 0 || config.colorUrl
+        pending.length > 0 || config.colorUrl || rows.some((row) => row.pigments)
           ? `<h3 class="zm-planner__subtitle">${esc(S.pendingTitle)}</h3><ul class="zm-pz__notes">
         ${pending.map((item) => `<li class="zm-pz__note">${esc(S[`pendingText_${item.id}`])}</li>`).join('')}
+        ${rows.some((row) => row.pigments) ? `<li class="zm-pz__note">${esc(S.pendingText_pigment)}</li>` : ''}
         ${config.colorUrl ? `<li class="zm-pz__note">${esc(S.colorNote)}&nbsp;<a href="${esc(config.colorUrl)}">${esc(nameOf('zement-color-lab'))}</a></li>` : ''}
       </ul>`
           : ''
@@ -2041,6 +2051,7 @@
         })),
       pending: [
         ...pending.map((id) => S[`pendingText_${id}`]),
+        ...(current.some((row) => row.pigments) ? [S.pendingText_pigment] : []),
         ...(plans.some((plan) => plan.review) ? [S.reviewResult] : []),
         ...zones.flatMap((zone) =>
           (reviews.get(zone.id)?.warnings ?? []).map((warning) => `${zoneLabel(zone)}: ${warning}`),

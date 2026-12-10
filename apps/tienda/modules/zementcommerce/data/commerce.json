@@ -7068,6 +7068,16 @@
     "source": "Ficha: 50 ml/m² de producto, según soporte; densidad (ISO 8962) aprox. 1 g/cm³"
    }
   },
+  "pigment": {
+   "product": "zement-color-lab",
+   "perPack": 1,
+   "types": {
+    "powder": "mix",
+    "paste": "direkt",
+    "ab": "direkt2k"
+   },
+   "source": "Manual, nota del 10/12/2026: un bote de pigmento por cubo; se pigmenta la última mano de base (Extreme o normal) y siempre el acabado. El monocomponente (Aqua Mix), el listo al uso (Direkt 1K) y el listo al uso con catalizador (Direkt 2K) llevan pigmentos distintos. Pendiente: si los envases pequeños (5 kg, 1 kg) llevan también un bote entero, y los nombres de los tres pigmentos (en la tienda hay uno)."
+  },
   "pool": {
    "h1": {
     "layers": [

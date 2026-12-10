@@ -26,6 +26,7 @@ const products = {
   'zement-prime-2k': { packs: [pack(11, 25, 200)] },
   'zement-quartz-sand': { packs: [pack(12, 25, 20)] },
   'malla-160g': { packs: [pack(13, 50, 90, { unit: 'm²' })] },
+  'zement-color-lab': { packs: [pack(30, 250, 9.85, { unit: 'ml' })] },
   'protect-aqua-2k': {
     packs: ['Matt', 'Satin', 'Gloss'].map((variant, i) => pack(20 + i, 4, 178.9, { variant })),
   },
@@ -62,7 +63,13 @@ test('suelo sobre azulejo: capas del manual con el 10 % de margen', () => {
   const rows = list([{}]);
   assert.deepEqual(
     rows.map((r) => r.key),
-    ['basis-grob-0-6-aqua-mix', 'basis-0-4-aqua-mix', 'mittel-direkt-1k', 'protect-aqua-2k'],
+    [
+      'basis-grob-0-6-aqua-mix',
+      'basis-0-4-aqua-mix',
+      'mittel-direkt-1k',
+      'zement-color-lab',
+      'protect-aqua-2k',
+    ],
   );
   close(row(rows, 'basis-grob-0-6-aqua-mix').target, 20 * 2 * 1.2 * 1.1);
   close(row(rows, 'basis-0-4-aqua-mix').target, 20 * 1 * 0.9 * 1.1);
@@ -170,4 +177,27 @@ test('duración: sin superficie no hay estimación; en piscina, sin día de uso'
   const pool = timing({ type: 'pool' });
   assert.equal(pool.readyDay, null);
   assert.equal(pool.workDays, 2);
+});
+
+test('pigmento: un bote por envase de la última base y del acabado, por tipo', () => {
+  // 20 m², suelo sobre azulejo: Basis Grob ×2 (sin color), Basis 0,4 ×1 (última base, Aqua
+  // Mix): 19,8 kg → 1 cubo de 20 kg → 1 bote; Mittel Direkt 1K ×2: 26,4 kg → 20 + 5 + 5 → 3.
+  const rows = list([{ finish: 'mittel-direkt-1k' }]);
+  const pigment = row(rows, 'zement-color-lab');
+  assert.deepEqual(pigment.pigments, { pots: 4, types: { mix: 1, direkt: 3 } });
+  assert.equal(pigment.purchase.items[0].count, 4);
+  close(pigment.purchase.cost, 4 * 9.85);
+  // Va justo después del acabado.
+  const keys = rows.map((r) => r.key);
+  assert.equal(keys.indexOf('zement-color-lab'), keys.indexOf('mittel-direkt-1k') + 1);
+});
+
+test('pigmento: la base que no es la última no se pigmenta', () => {
+  const rows = list([{ finish: 'mittel-direkt-1k' }]);
+  assert.equal(row(rows, 'basis-grob-0-6-aqua-mix').pigmentQty, 0);
+});
+
+test('pigmento: sin microcemento (piscina H2, mortero) no hay botes', () => {
+  const rows = list([{ type: 'pool', poolSystem: 'h2' }]);
+  assert.equal(row(rows, 'zement-color-lab'), undefined);
 });
