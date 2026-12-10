@@ -65,6 +65,11 @@ assets:
         path: assets/js/zement-footer.js
         priority: 310
         position: bottom
+      # «Volver arriba»: botón fijo abajo a la izquierda que aparece al bajar.
+      - id: zement-totop
+        path: assets/js/zement-totop.js
+        priority: 315
+        position: bottom
 
 theme_settings:
   default_layout: layout-full-width

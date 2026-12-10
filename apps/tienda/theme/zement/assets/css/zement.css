@@ -4723,3 +4723,67 @@ a.zm-chip {
   --bs-btn-color: var(--zm-tone-navy);
   --bs-btn-disabled-color: var(--zm-tone-navy);
 }
+
+/*
+ * «Volver arriba» (assets/js/zement-totop.js): cuadrado marino abajo a la izquierda, lejos de la
+ * burbuja del asistente (abajo a la derecha). Sube con la barra fija de compra en móvil.
+ */
+.zm-totop {
+  position: fixed;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  left: 1.25rem;
+  z-index: 1034;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  color: var(--zm-color-white);
+  background: var(--zm-color-navy);
+  cursor: pointer;
+  transition:
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-totop:not(.is-visible) {
+  visibility: hidden;
+}
+
+.zm-totop:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 3px;
+}
+
+.zm-has-buybar .zm-totop {
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+}
+
+.motion .zm-totop {
+  transition:
+    opacity var(--zm-duration-fast) var(--zm-ease),
+    transform var(--zm-duration-fast) var(--zm-ease),
+    visibility var(--zm-duration-fast),
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.motion .zm-totop:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+
+@media (hover: hover) {
+  .zm-totop:hover {
+    color: var(--zm-color-navy);
+    background: var(--zm-color-white);
+  }
+}
+
+@media print {
+  .zm-totop {
+    display: none;
+  }
+}
