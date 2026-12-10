@@ -38,6 +38,25 @@
     return line(step, key, area, layer.rate ?? 0, coats, { water: layer.water ?? null });
   };
 
+  /**
+   * Pigmento (planner → pigment): se colorea la última mano de base y todas las del acabado. Cada
+   * línea guarda la parte de su cantidad que va pigmentada (la última base, solo su última mano).
+   */
+  const markPigment = (rules, lines) => {
+    if (!rules.pigment) {
+      return;
+    }
+    const microcement = (row) => Boolean(rules.layers[row.key]?.basis);
+    const finish = lines.find((row) => row.step === 'finish' && microcement(row));
+    const base = lines.filter((row) => row.step === 'base' && microcement(row)).at(-1);
+    if (finish) {
+      finish.pigment = 1;
+    }
+    if (base) {
+      base.pigment = 1 / base.coats;
+    }
+  };
+
   const meshLines = (rules, zone, area, layers) => {
     if (layers <= 0) {
       return [];
@@ -96,6 +115,7 @@
       layers.forEach(([key, coats], i) => {
         lines.push(layerLine(rules, i === layers.length - 1 ? 'finish' : 'base', key, coats, area));
       });
+      markPigment(rules, lines);
       pending.push({ id: 'poolVarnish', key: rules.protection.pool.product });
     }
 
@@ -169,6 +189,7 @@
       lines.push(layerLine(rules, 'base', key, coats, area));
     }
     lines.push(layerLine(rules, 'finish', finish, 2, area));
+    markPigment(rules, lines);
 
     const decor = config.decor ? rules.decor[zone.decor] : null;
     const isDirekt = decor && zone.decor === 'metallic-direkt';
@@ -214,6 +235,9 @@
 
     return { lines, notes, pending, review: REVIEW_SUPPORTS.has(zone.support) };
   };
+
+  const STEP_ORDER = ['prep', 'reinforce', 'base', 'finish', 'pigment', 'decor', 'seal', 'protect'];
+  const order = (step) => STEP_ORDER.indexOf(step);
 
   /** Pasa una cantidad a la unidad del envase (kg ↔ L con la densidad de la línea). */
   const toPackUnit = (amount, unit, packUnit, density = 1) => {
@@ -316,6 +340,7 @@
         // lleva su propia reserva (la malla, con el solape).
         const f = item.noMargin ? 1 : factor;
         row.qty = [row.qty[0] + item.qty[0] * f, row.qty[1] + item.qty[1] * f];
+        row.pigmentQty = (row.pigmentQty ?? 0) + item.qty[1] * f * (item.pigment ?? 0);
         if (item.water) {
           row.waterQty = [
             row.waterQty[0] + item.qty[0] * f * item.water[0],
@@ -338,14 +363,12 @@
         variant: null,
         qty: [sacks * sackSize, sacks * sackSize],
         waterQty: [0, 0],
-        derived: true,
+        derived: 'sand',
       });
     }
 
-    const order = ['prep', 'reinforce', 'base', 'finish', 'decor', 'seal', 'protect'];
-
-    return [...rows.values()]
-      .sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step))
+    const list = [...rows.values()]
+      .sort((a, b) => order(a.step) - order(b.step))
       .map((row) => {
         const product = products[row.key];
         const { packs, variant } = packsFor(product, row.variant);
@@ -373,6 +396,69 @@
           leftover: Math.max(0, purchase.supplied - target),
         };
       });
+
+    return withPigment(rules, products, list);
+  };
+
+  /**
+   * Botes de pigmento: uno por envase de lo que va pigmentado. Si un producto solo va pigmentado
+   * en parte (una base que también se da sin color), cuenta la parte proporcional de sus
+   * envases, redondeada hacia arriba. Se separan por tipo (Aqua Mix, Direkt 1K, Direkt 2K): cada
+   * uno lleva un pigmento distinto.
+   */
+  const withPigment = (rules, products, list) => {
+    const rule = rules.pigment;
+    if (!rule) {
+      return list;
+    }
+    const types = {};
+    for (const row of list) {
+      if (!(row.pigmentQty > 0) || row.qty[1] <= 0) {
+        continue;
+      }
+      const packs = row.purchase.items.reduce((sum, item) => sum + item.count, 0);
+      const pots = Math.ceil(
+        packs * Math.min(1, row.pigmentQty / row.qty[1]) * rule.perPack - 1e-9,
+      );
+      const type = rule.types[rules.layers[row.key]?.basis] ?? 'mix';
+      types[type] = (types[type] ?? 0) + pots;
+    }
+    const pots = Object.values(types).reduce((sum, count) => sum + count, 0);
+    if (pots === 0) {
+      return list;
+    }
+    const product = products[rule.product];
+    const packs = product?.packs ?? [];
+    const size = packs[0]?.size ?? 1;
+    const purchase = product
+      ? {
+          items: [{ pack: packs[0], count: pots }],
+          supplied: pots * size,
+          cost: pots * (packs[0]?.price ?? 0),
+        }
+      : { items: [], supplied: 0, cost: 0 };
+    const row = {
+      step: 'pigment',
+      key: rule.product,
+      coats: 1,
+      unit: packs[0]?.unit ?? 'u',
+      variant: null,
+      water: null,
+      qty: [pots * size, pots * size],
+      waterQty: [0, 0],
+      derived: 'pigment',
+      pigments: { pots, types },
+      product,
+      packUnit: packs[0]?.unit ?? 'u',
+      need: [pots * size, pots * size],
+      target: pots * size,
+      packs: packs.slice(0, 1),
+      purchase,
+      leftover: 0,
+    };
+    const at = list.findIndex((item) => order(item.step) > order('pigment'));
+
+    return at === -1 ? [...list, row] : [...list.slice(0, at), row, ...list.slice(at)];
   };
 
   /**
