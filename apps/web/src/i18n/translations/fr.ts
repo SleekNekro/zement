@@ -16,6 +16,7 @@ const fr: Translation = {
     'nav.external': '(ouvre la boutique)',
     'nav.language': 'Langue',
     'shop.buy': 'Acheter en boutique',
+    'nav.top': 'Haut de page',
     'footer.legal': 'Mentions légales',
     'footer.privacy': 'Confidentialité',
     'footer.cookies': 'Cookies',

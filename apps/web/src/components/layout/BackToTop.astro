@@ -1,0 +1,110 @@
+---
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const label = t(locale, 'nav.top');
+---
+
+<!--
+  «Volver arriba»: cuadrado marino abajo a la izquierda (la burbuja del asistente está a la derecha),
+  igual que en la tienda. Aparece al bajar más de una pantalla (scripts/backToTop.ts); en móvil y
+  tablet sube por encima de la barra de la tienda. Sin JavaScript no se muestra.
+-->
+<button
+  type="button"
+  class="back-to-top"
+  aria-label={label}
+  title={label}
+  hidden
+  data-back-to-top
+>
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    left: 1.25rem;
+    z-index: 44;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: var(--zm-hairline) solid var(--zm-color-navy);
+    color: var(--zm-color-white);
+    background: var(--zm-color-navy);
+    cursor: pointer;
+    transition:
+      background-color var(--zm-duration-fast) var(--zm-ease),
+      color var(--zm-duration-fast) var(--zm-ease);
+  }
+
+  .back-to-top[hidden] {
+    display: none;
+  }
+
+  .back-to-top:not(.is-visible) {
+    visibility: hidden;
+  }
+
+  .back-to-top svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: square;
+  }
+
+  .back-to-top:focus-visible {
+    outline: 2px solid var(--zm-color-navy);
+    outline-offset: 3px;
+  }
+
+  @media (width < 64rem) {
+    :global(.has-shop-bar) .back-to-top {
+      bottom: calc(4.25rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  :global(.motion) .back-to-top {
+    transition:
+      opacity var(--zm-duration-fast) var(--zm-ease),
+      transform var(--zm-duration-fast) var(--zm-ease),
+      visibility var(--zm-duration-fast),
+      background-color var(--zm-duration-fast) var(--zm-ease),
+      color var(--zm-duration-fast) var(--zm-ease);
+  }
+
+  :global(.motion) .back-to-top:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  @media (hover: hover) {
+    .back-to-top:hover {
+      color: var(--zm-color-navy);
+      background: var(--zm-color-white);
+    }
+  }
+
+  @media print {
+    .back-to-top {
+      display: none;
+    }
+  }
+</style>
+
+<script src="../../scripts/backToTop.ts"></script>

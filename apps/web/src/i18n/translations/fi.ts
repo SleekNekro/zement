@@ -16,6 +16,7 @@ const fi: Translation = {
     'nav.external': '(avaa kaupan)',
     'nav.language': 'Kieli',
     'shop.buy': 'Osta kaupasta',
+    'nav.top': 'Takaisin ylös',
     'footer.legal': 'Oikeudelliset tiedot',
     'footer.privacy': 'Tietosuoja',
     'footer.cookies': 'Evästeet',
