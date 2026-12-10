@@ -16,6 +16,7 @@ const no: Translation = {
     'nav.external': '(åpner butikken)',
     'nav.language': 'Språk',
     'shop.buy': 'Kjøp i butikken',
+    'nav.top': 'Til toppen',
     'footer.legal': 'Juridisk informasjon',
     'footer.privacy': 'Personvern',
     'footer.cookies': 'Informasjonskapsler',

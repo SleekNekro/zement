@@ -16,6 +16,7 @@ const it: Translation = {
     'nav.external': '(apre il negozio)',
     'nav.language': 'Lingua',
     'shop.buy': 'Acquista nel negozio',
+    'nav.top': 'Torna su',
     'footer.legal': 'Note legali',
     'footer.privacy': 'Privacy',
     'footer.cookies': 'Cookie',
