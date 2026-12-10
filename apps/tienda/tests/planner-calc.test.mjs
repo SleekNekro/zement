@@ -188,51 +188,6 @@ test('producto que la tienda no vende: sin envases', () => {
   assert.ok(rows.every((r) => r.purchase.items.length === 0 && r.product === undefined));
 });
 
-const timing = (overrides) => calc.zoneTiming(rules, calc.zonePlan(rules, zone(overrides)));
-
-test('duración: Aqua Mix seguido, 24 h al pasar a pasta, entre manos y antes del barniz', () => {
-  // Día 1: Basis Grob ×2 (2 h). Días 2-3: Mittel Direkt 1K ×2. Días 4-6: barniz ×3.
-  // Pisar el día 7, mojar el 9 (3 días) y muebles el 13 (7 días).
-  const result = timing({ finish: 'mittel-direkt-1k' });
-  assert.equal(result.workDays, 6);
-  assert.equal(result.readyDay, 7);
-  assert.equal(result.waterDay, 9);
-  assert.equal(result.furnitureDay, 13);
-  assert.equal(result.steps.find((step) => step.key === 'basis-grob-0-6-aqua-mix').coat, 2);
-  assert.equal(result.steps.find((step) => step.key === 'mittel-direkt-1k').coat, 24);
-});
-
-test('duración: Aqua Mix fresco sobre fresco, salvo Fein sobre Fein', () => {
-  // Día 1: Basis Grob ×2, Basis y la 1.ª de Fein. Día 2: 2.ª de Fein. Día 3: tapaporos.
-  // Días 4-6: barniz ×3.
-  const result = timing({ finish: 'fein-0-02-0-06-aqua-mix' });
-  assert.equal(result.steps.find((step) => step.key === 'fein-0-02-0-06-aqua-mix').coat, 24);
-  assert.equal(result.workDays, 6);
-});
-
-test('duración: la malla y la resina van con su paso y no suman tiempo', () => {
-  const result = timing({ support: 'weak', reinforce: 'prime2k' });
-  assert.ok(!result.steps.some((step) => step.key === 'malla-160g'));
-  assert.equal(result.steps[0].key, 'zement-prime');
-});
-
-test('duración: el hidrorrepelente de fachada espera 30 días', () => {
-  const result = timing({ type: 'facade' });
-  assert.equal(result.steps.at(-1).before, 720);
-  assert.ok(result.workDays > 30);
-});
-
-test('duración: sin superficie no hay estimación; en piscina, llenado a los 21-28 días', () => {
-  assert.equal(timing({ area: 0 }), null);
-  // Día 1: todo Aqua Mix seguido. Día 2: barniz. Llenar desde el día 22 (mejor el 29).
-  const pool = timing({ type: 'pool' });
-  assert.equal(pool.readyDay, null);
-  assert.equal(pool.waterDay, null);
-  assert.equal(pool.workDays, 2);
-  assert.equal(pool.fillDay, 22);
-  assert.equal(pool.fillBestDay, 29);
-});
-
 test('pigmento: un bote por envase de la última base y del acabado, por tipo', () => {
   // 20 m², suelo sobre azulejo con Mittel: Basis Grob ×2 (última base, Aqua Mix): 52,8 kg en
   // 3 cubos de 20 kg, la última mano es la mitad → 2 botes; Mittel Direkt 1K ×2: 26,4 kg →

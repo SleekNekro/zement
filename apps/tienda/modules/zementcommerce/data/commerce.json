@@ -7170,7 +7170,7 @@
    }
   },
   "timing": {
-   "$comment": "Esperas en horas para estimar cuánto dura cada zona. coat: entre manos del mismo producto; next: antes del producto siguiente (si falta, coat); before: mínimo desde el paso anterior; group: dentro del mismo grupo se pasa al producto siguiente con la espera «coat» (fresco sobre fresco); ready, water y furniture: tras la última mano, hasta pisar, mojar o meter muebles. Lo que no está aquí se aplica con el paso anterior (malla, resina) y no suma tiempo. Las manos empiezan dentro de una jornada de «workday» horas; no se cuenta el tiempo de aplicar ni de preparar el soporte.",
+   "$comment": "Esperas en horas entre manos y antes del producto siguiente (fichas técnicas y manual). La calculadora no las muestra: las usa el asistente para responder sobre tiempos de secado (data/assistant.md). coat: entre manos del mismo producto; next: antes del producto siguiente; before: mínimo desde el paso anterior; group: fresco sobre fresco dentro del grupo; ready, water y furniture: tras la última mano, hasta pisar, mojar o meter muebles.",
    "workday": 8,
    "products": {
     "zement-prime": {

@@ -895,62 +895,11 @@
     return fields.join('');
   };
 
-  const CLOCK =
-    '<svg class="zm-pz__time-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></svg>';
-
-  /** Fechas de uso: pisar, mojar y muebles o, en piscina, llenado (las que haya). */
-  const useTexts = (timing) =>
-    [
-      timing.readyDay ? t('timeReady', timing.readyDay) : '',
-      timing.waterDay ? t('timeWater', timing.waterDay) : '',
-      timing.furnitureDay ? t('timeFurniture', timing.furnitureDay) : '',
-      timing.fillDay ? t('timeFill', timing.fillDay, timing.fillBestDay) : '',
-    ].filter(Boolean);
-
-  /** Duración aproximada de la zona: días hasta terminar, días de uso y esperas largas. */
-  const timingHtml = (plan) => {
-    const timing = calc.zoneTiming(rules, plan);
-    if (!timing) {
-      return '';
-    }
-    const parts = [timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays)];
-    parts.push(...useTexts(timing));
-    const waits = timing.steps
-      .filter((step) => step.before >= 24)
-      .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
-
-    return `<p class="zm-pz__time">${CLOCK}<span><strong>${esc(parts.join(' · '))}</strong>${waits.map((wait) => `<span class="zm-pz__time-wait">${esc(wait)}</span>`).join('')}</span></p>`;
-  };
-
-  /** El mismo texto, sin marcas, para el presupuesto. */
-  const timingText = (plan) => {
-    const timing = calc.zoneTiming(rules, plan);
-    if (!timing) {
-      return '';
-    }
-    const main = [
-      timing.workDays === 1 ? S.timeOne : t('timeDays', timing.workDays),
-      ...useTexts(timing),
-    ];
-    const waits = timing.steps
-      .filter((step) => step.before >= 24)
-      .map((step) => t('timeBefore', fmt(step.before / 24), nameOf(step.key)));
-
-    return [`${main.join('; ')}.`, ...waits].join(' ');
-  };
-
   const stepsHtml = (plan) => {
-    const coatWaits = new Map(
-      (calc.zoneTiming(rules, plan)?.steps ?? []).map((step) => [step.key, step.coat]),
-    );
     const rows = plan.lines.map((item) => {
       const qty =
         item.qty[0] === item.qty[1] ? fmt(item.qty[1]) : `${fmt(item.qty[0])}–${fmt(item.qty[1])}`;
-      const wait =
-        item.coats > 1 && coatWaits.has(item.key)
-          ? t('timeCoat', fmt(coatWaits.get(item.key)))
-          : '';
-      const coats = item.unit === 'm2' ? '' : words(coatsText(item.coats), wait ? '·' : '', wait);
+      const coats = item.unit === 'm2' ? '' : coatsText(item.coats);
       const variant = item.variant ? ' ' + item.variant : '';
 
       return `<li class="zm-pz__step"><span class="zm-pz__step-text"><span class="zm-pz__step-code">${esc(S[`step_${item.step}`])}</span>
@@ -965,7 +914,7 @@
       <span class="zm-pz__step-name">${esc(S[`pending_${item.id}`])}</span></span><span class="zm-pz__step-qty">${esc(S.pendingShort)}</span></li>`,
     );
 
-    return `<ol class="zm-pz__steps">${rows.concat(pending).join('')}</ol>${coatWaits.size ? `<p class="zm-pz__hint zm-pz__time-hint">${esc(S.timeHint)}</p>` : ''}`;
+    return `<ol class="zm-pz__steps">${rows.concat(pending).join('')}</ol>`;
   };
 
   const notesHtml = (plan) =>
@@ -1144,7 +1093,7 @@
   const seqHtml = (zone, plan) => {
     const count = plan.lines.length + plan.pending.length;
 
-    return `${timingHtml(plan)}<details class="zm-pz__details" data-zm-seq${zone.seqOpen ? ' open' : ''}>
+    return `<details class="zm-pz__details" data-zm-seq${zone.seqOpen ? ' open' : ''}>
       <summary class="zm-pz__summary"><span class="zm-pz__seq-title">${esc(S.sequence)}</span>
         <span class="zm-pz__seq-count">${esc(t('stepsCount', count))}</span>${CHEVRON}</summary>
       ${stepsHtml(plan)}
@@ -2273,7 +2222,6 @@
           label: zoneLabel(zone),
           area: zone.area,
           notes: zone.notes.trim(),
-          time: timingText(calc.zonePlan(rules, zone)),
         })),
       pending: [
         ...pending.map((id) => S[`pendingText_${id}`]),

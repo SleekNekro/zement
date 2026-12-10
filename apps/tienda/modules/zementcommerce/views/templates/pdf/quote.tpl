@@ -33,12 +33,6 @@
 {if $rules}
     <p style="font-size:7.5pt;color:#6b7075;">{$rules|escape:'html':'UTF-8'}</p>
 {/if}
-{if $zoneTimes}
-    <p style="font-size:8.5pt;color:#6b7075;">{$s.pdfTime|escape:'html':'UTF-8'}:</p>
-    {foreach $zoneTimes as $item}
-        <p style="font-size:8pt;color:#1b2329;">· {$item|escape:'html':'UTF-8'}</p>
-    {/foreach}
-{/if}
 {if $zoneNotes}
     <p style="font-size:8.5pt;color:#6b7075;">{$s.pdfNotes|escape:'html':'UTF-8'}:</p>
     {foreach $zoneNotes as $item}

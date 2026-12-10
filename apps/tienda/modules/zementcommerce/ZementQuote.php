@@ -185,10 +185,6 @@ final class ZementQuote
             'date' => $date((string) $quote['date_add']),
             'validUntil' => $date((string) $quote['valid_until']),
             'zones' => implode(';  ', array_map(fn (array $zone): string => $zone['label'] . ', ' . $number((float) $zone['area']) . ' m²', $data['zones'])),
-            'zoneTimes' => array_values(array_filter(array_map(
-                fn (array $zone): string => ($zone['time'] ?? '') === '' ? '' : $zone['label'] . ': ' . $zone['time'],
-                $data['zones'],
-            ))),
             'zoneNotes' => array_values(array_filter(array_map(
                 fn (array $zone): string => ($zone['notes'] ?? '') === '' ? '' : $zone['label'] . ': ' . $zone['notes'],
                 $data['zones'],
@@ -531,7 +527,6 @@ final class ZementQuote
                     // Observaciones del cliente sobre la zona (calculadora): van en el PDF.
                     'notes' => $this->text($zone['notes'] ?? '', 500),
                     // Duración aproximada que calcula la calculadora (texto ya traducido).
-                    'time' => $this->text($zone['time'] ?? '', 240),
                 ];
             }
         }
