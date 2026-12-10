@@ -47,9 +47,8 @@
       return;
     }
     const microcement = (row) => Boolean(rules.layers[row.key]?.basis);
-    const finish = lines.find((row) => row.step === 'finish' && microcement(row));
     const base = lines.filter((row) => row.step === 'base' && microcement(row)).at(-1);
-    if (finish) {
+    for (const finish of lines.filter((row) => row.step === 'finish' && microcement(row))) {
       finish.pigment = 1;
     }
     if (base) {
@@ -242,7 +241,16 @@
     for (const [key, coats] of base) {
       lines.push(layerLine(rules, 'base', key, coats, area));
     }
-    lines.push(layerLine(rules, 'finish', finish, 2, area));
+    lines.push(layerLine(rules, 'finish', finish, finishLayer.coats ?? 2, area));
+    // Mano de aguas: una de pasta fina sobre un acabado A+B (planner → prep → waterLayer).
+    const water = rules.prep.waterLayer;
+    if (
+      zone.waterLayer &&
+      water?.over.includes(finish) &&
+      config.finishes.includes(water.product)
+    ) {
+      lines.push(line('finish', water.product, area, water.rate, water.coats));
+    }
     markPigment(rules, lines);
 
     const decor = config.decor ? rules.decor[zone.decor] : null;
@@ -289,6 +297,15 @@
     }
     if (zone.type === 'floor-out') {
       notes.push('noteExterior');
+    }
+    if (config.shower) {
+      notes.push('noteShower');
+    }
+    const typeNote = { stairs: 'noteStairs', worktop: 'noteWorktop', garage: 'noteGarage' }[
+      zone.type
+    ];
+    if (typeNote) {
+      notes.push(typeNote);
     }
 
     return { lines, notes, pending, review: REVIEW_SUPPORTS.has(zone.support) };

@@ -23,7 +23,18 @@
   const config = JSON.parse(source.textContent);
   const { rules, products, strings: S } = config;
   const STORAGE = 'zm-planner-v1';
-  const ZONE_TYPES = ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'pool'];
+  const ZONE_TYPES = [
+    'floor',
+    'wall',
+    'bath-wall',
+    'bath-floor',
+    'floor-out',
+    'facade',
+    'stairs',
+    'worktop',
+    'garage',
+    'pool',
+  ];
   // La foto solo se ofrece en zonas con soporte: no propone pasar a piscina.
   const PHOTO_ZONES = ZONE_TYPES.filter((type) => type !== 'pool');
   const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
@@ -73,6 +84,9 @@
     h2Mm: rules.pool.h2.thickness[0],
     h2Mesh: 'none',
     poolVarnish: true,
+    waterLayer: false,
+    // Paso del formulario en que está la zona (0: dónde; el último: medidas).
+    step: 0,
     seqOpen: false,
     whyOpen: false,
     notes: '',
@@ -95,6 +109,8 @@
         delete fresh.h2Layers;
         const area = Number(fresh.area);
         fresh.area = area > 0 ? Math.min(area, 100000) : '';
+        // Zonas guardadas antes de los pasos: con m², en el último; si no, en el primero.
+        fresh.step = Number.isInteger(zone?.step) && zone.step >= 0 ? zone.step : area > 0 ? 99 : 0;
         fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
         return fresh;
       });
@@ -310,6 +326,11 @@
       '<circle cx="17" cy="5.5" r="2.25"/><path d="M17 1.5v.75M21 5.5h-.75M13.75 5.5H13M5 13h14l3 8H2zM2.8 17h18.4"/>',
     facade:
       '<path d="M3 21V9l9-5.5L21 9v12zM7 11h3v2.5H7zM14 11h3v2.5h-3zM14 16h3v2.5h-3zM7 21v-4.5h3V21"/>',
+    stairs: '<path d="M3 21h18M3 21v-4.5h4.5V12H12V7.5h4.5V3H21v18"/>',
+    worktop:
+      '<path d="M2 9.5h20v3H2zM4 12.5V21M20 12.5V21M4 16.5h16M13.5 9.5V6a2 2 0 0 1 4 0v.5"/>',
+    garage:
+      '<path d="M3 21V9.5L12 4l9 5.5V21"/><path d="M6.5 21v-8.5h11V21M6.5 15.5h11M6.5 18.5h11"/>',
     pool: '<path d="M9 14V4M15 14V4M9 7h6M9 10.5h6M2 17c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 21c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
   };
   const zoneIcon = (type) =>
@@ -719,6 +740,8 @@
       );
     }
 
+    const support = fields.join('');
+    fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
       select(
@@ -728,6 +751,14 @@
         zone.finish,
       ),
     );
+    const water = rules.prep.waterLayer;
+    if (
+      water?.over.includes(zone.finish) &&
+      type.finishes.includes(water.product) &&
+      products[water.product]
+    ) {
+      fields.push(checkbox('waterLayer', t('waterLayer', nameOf(water.product)), zone.waterLayer));
+    }
 
     if (type.decor) {
       const allowed = DECORS.filter(
@@ -796,7 +827,7 @@
       }
     }
 
-    return fields.join('');
+    return { support, finish: fields.join('') };
   };
 
   const poolFields = (zone) => {
@@ -1006,6 +1037,10 @@
           'whyYour_finish',
           nameOf(zone.finish),
           S.whyFinish,
+          zone.finish.includes('-pro-') ? S.whyMax : '',
+          zone.waterLayer && rules.prep.waterLayer?.over.includes(zone.finish)
+            ? t('whyWaterLayer', nameOf(rules.prep.waterLayer.product))
+            : '',
           fineBaseText(tile ? type.baseTile : type.base, zone.finish),
           !type.facade && !isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis === 'powder'
             ? S.whySeal
@@ -1049,6 +1084,7 @@
   // salen de las reglas de la zona (rules.zones[tipo].finishes).
   const FINISHES = [...new Set(Object.values(rules.zones).flatMap((z) => z.finishes ?? []))];
   const listFormat = new Intl.ListFormat(config.locale, { type: 'conjunction' });
+  const dateFormat = new Intl.DateTimeFormat(config.locale, { dateStyle: 'long' });
 
   const whyNotReasons = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
@@ -1140,6 +1176,74 @@
       </button>`;
   };
 
+  /** Pasos del formulario de la zona: dónde → soporte → acabado → medidas (piscina: su sistema). */
+  const zoneSteps = (type) =>
+    type.pool ? ['where', 'pool', 'size'] : ['where', 'support', 'finish', 'size'];
+
+  const stepTabs = (steps, current) => `<ol class="zm-pz__wizard">
+      ${steps
+        .map(
+          (
+            id,
+            i,
+          ) => `<li><button type="button" class="zm-pz__step-tab${i < current ? ' is-done' : ''}" data-zm-step="${i}"${i === current ? ' aria-current="step"' : ''}>
+            <span class="zm-pz__step-num" aria-hidden="true">${i + 1}</span><span>${esc(S[`stepName_${id}`])}</span></button></li>`,
+        )
+        .join('')}
+    </ol>`;
+
+  const stepButtons = (steps, current) => `<div class="zm-pz__nav">
+      ${current > 0 ? `<button type="button" class="btn btn-outline-primary" data-zm-step="${current - 1}">${esc(S.stepBack)}</button>` : ''}
+      ${current < steps.length - 1 ? `<button type="button" class="btn btn-primary" data-zm-step="${current + 1}">${esc(t('stepNext', S[`stepName_${steps[current + 1]}`]))}</button>` : ''}
+    </div>`;
+
+  /**
+   * Firma del sistema de una zona: lo que se aplica por m² (productos, manos, consumos), avisos y
+   * pendientes. Dos zonas del mismo tipo con la misma firma se pueden unir en una.
+   */
+  const systemSignature = (zone) => {
+    const r = resolved(zone);
+    if (!(r.area > 0)) {
+      return null;
+    }
+    const plan = calc.zonePlan(rules, { ...r, area: 1 });
+
+    return JSON.stringify([
+      r.type,
+      plan.lines.map((l) => [l.step, l.key, l.coats, l.variant, l.mix, l.qty, l.pigment]),
+      plan.notes,
+      plan.pending.map((item) => item.id),
+    ]);
+  };
+
+  /** «Mismo sistema que la zona N»: la primera zona anterior con el mismo sistema. */
+  const sameHtml = (zone, index) => {
+    const own = systemSignature(zone);
+    const first = own
+      ? state.zones.slice(0, index).findIndex((other) => systemSignature(other) === own)
+      : -1;
+
+    return `<div class="zm-pz__same" data-zm-same>${
+      first >= 0
+        ? `<p class="zm-pz__same-text">${esc(t('sameSystem', first + 1))}</p>
+        <button type="button" class="btn btn-outline-primary btn-sm" data-zm-merge="${state.zones[first].id}">${esc(t('mergeWith', first + 1))}</button>`
+        : ''
+    }</div>`;
+  };
+
+  /** Enlace al formulario de contacto con la zona y el enlace al proyecto, para revisión técnica. */
+  const reviewUrl = (zones) => {
+    const lines = [
+      S.reviewMessage,
+      ...zones.map((zone) =>
+        words(zoneLabel(zone), '·', S[`support_${zone.support}`] ?? '', zone.notes.trim()),
+      ),
+      shareLink(),
+    ];
+
+    return `${config.contactUrl}${config.contactUrl.includes('?') ? '&' : '?'}message=${encodeURIComponent(lines.join(' | '))}`;
+  };
+
   const zoneHtml = (zone, index) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     const plan = calc.zonePlan(rules, zone);
@@ -1152,6 +1256,18 @@
       foldable ? 'zm-pz--foldable' : '',
       folded ? 'is-folded' : '',
     ].filter(Boolean);
+    const steps = zoneSteps(type);
+    const step = Math.min(Math.max(0, zone.step ?? 0), steps.length - 1);
+    const surface = type.pool ? null : surfaceFields(zone, type);
+    const panels = {
+      where: () => typePicker(zone),
+      support: () => surface.support,
+      finish: () => surface.finish,
+      pool: () => poolFields(zone),
+      size: () =>
+        numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required') +
+        remarksHtml(zone),
+    };
 
     return `<li class="${classes.join(' ')}" data-zone="${zone.id}">
       <fieldset class="zm-pz__box">
@@ -1164,15 +1280,25 @@
         ${foldable ? foldHtml(zone, index, folded) : ''}
         ${removable ? removeHtml(zone, index) : ''}
         ${folded ? foldedHtml(zone) : ''}
+        ${sameHtml(zone, index)}
         <div class="zm-pz__grid"${folded ? ' hidden' : ''}>
-          ${typePicker(zone)}
-          ${numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required')}
-          ${type.pool ? poolFields(zone) : surfaceFields(zone, type)}
-          ${remarksHtml(zone)}
+          ${stepTabs(steps, step)}
+          ${steps
+            .map(
+              (
+                id,
+                i,
+              ) => `<div class="zm-pz__panel" data-zm-panel="${i}"${i === step ? '' : ' hidden'}>
+              ${panels[id]()}
+              ${stepButtons(steps, i)}
+            </div>`,
+            )
+            .join('')}
         </div>
         <div class="zm-pz__seq"${folded ? ' hidden' : ''}>
           ${zone.area > 0 ? seqHtml(zone, plan) + whyHtml(zone) : `<p class="zm-pz__empty">${esc(S.areaFirst)}</p>`}
           ${notesHtml(plan)}
+          ${plan.review && zone.area > 0 ? `<a class="btn btn-outline-primary zm-pz__review-link" href="${esc(reviewUrl([zone]))}">${esc(S.reviewAsk)}</a>` : ''}
         </div>
       </fieldset>
     </li>`;
@@ -1367,6 +1493,7 @@
     if (!product) {
       details.push(`<span class="zm-pr__warn">${esc(S.unavailable)}</span>`);
     } else if (row.purchase.items.length > 0) {
+      details.push(`<span>${esc(t('supply', words(fmt(row.purchase.supplied), unit)))}</span>`);
       if (row.changed && row.shortfall >= 0.01) {
         details.push(
           `<span class="zm-pr__warn">${esc(t('shortfall', words(fmt(row.shortfall), unit)))}</span>`,
@@ -1717,6 +1844,7 @@
         <span class="zm-pz__hint">${esc(S.marginHint)}</span>
       </label>
       <p class="zm-planner__summary">${esc(t('summary', fmt(total), state.zones.length))}</p>
+      ${rules.version ? `<p class="zm-pz__hint zm-planner__rules">${esc(t('rulesVersion', dateFormat.format(new Date(`${rules.version}T12:00:00`))))}</p>` : ''}
       <ul class="zm-planner__rows">${rows.map(resultRowHtml).join('')}</ul>
       ${removedHtml(removedRows)}
       ${
@@ -1726,7 +1854,12 @@
           : ''
       }
       ${changed ? `<p class="zm-pz__note">${esc(S.adjusted)}</p>` : ''}
-      ${review ? `<p class="zm-pz__note zm-pz__note--warn">${esc(S.reviewResult)}</p>` : ''}
+      ${
+        review
+          ? `<p class="zm-pz__note zm-pz__note--warn">${esc(S.reviewResult)}</p>
+        <a class="btn btn-outline-primary zm-pz__review-link" href="${esc(reviewUrl(zones.filter((zone, i) => plans[i].review && zone.area > 0)))}">${esc(S.reviewAsk)}</a>`
+          : ''
+      }
       ${
         pending.length > 0 || config.colorUrl || rows.some((row) => row.pigments)
           ? `<h3 class="zm-planner__subtitle">${esc(S.pendingTitle)}</h3><ul class="zm-pz__notes">
@@ -1772,6 +1905,9 @@
       const fresh = document.createElement('div');
       fresh.innerHTML = zoneHtml(resolved(zone), i);
       box.querySelector(':scope > .zm-pz__seq')?.replaceWith(fresh.querySelector('.zm-pz__seq'));
+      box
+        .querySelector(':scope > [data-zm-same]')
+        ?.replaceWith(fresh.querySelector('[data-zm-same]'));
       box.querySelector('[data-zm-area]').textContent = areaText(resolved(zone));
       // La papelera aparece (o se va) al escribir los m² de la única zona.
       const button = box.querySelector(':scope > [data-zm-remove]');
@@ -1888,6 +2024,40 @@
   );
 
   list.addEventListener('click', (event) => {
+    const stepButton = event.target.closest('[data-zm-step]');
+    if (stepButton) {
+      const zone = zoneOf(stepButton);
+      zone.step = Number(stepButton.dataset.zmStep);
+      render();
+      const panel = list.querySelector(`[data-zone="${zone.id}"] [data-zm-panel="${zone.step}"]`);
+      panel?.querySelector('input:checked, input:not([type="radio"]), select, textarea')?.focus();
+      return;
+    }
+    const merge = event.target.closest('[data-zm-merge]');
+    if (merge) {
+      // Unir: los m² y las observaciones pasan a la primera zona con el mismo sistema.
+      const zone = zoneOf(merge);
+      const target = state.zones.find((other) => String(other.id) === merge.dataset.zmMerge);
+      if (zone && target) {
+        target.area = (Number(target.area) || 0) + (Number(zone.area) || 0);
+        target.notes = [target.notes.trim(), zone.notes.trim()]
+          .filter(Boolean)
+          .join('\n')
+          .slice(0, 500);
+        state.zones = state.zones.filter((other) => other !== zone);
+        photos.delete(zone.id);
+        reviews.delete(zone.id);
+        reviews.delete(target.id);
+        render();
+        list.querySelector(`[data-zone="${target.id}"]`)?.scrollIntoView({ block: 'nearest' });
+        list
+          .querySelector(
+            `[data-zone="${target.id}"] .zm-pz__fold, [data-zone="${target.id}"] [data-zm-step]`,
+          )
+          ?.focus();
+      }
+      return;
+    }
     const fold = event.target.closest('[data-zm-fold]');
     if (fold) {
       const zone = zoneOf(fold);
@@ -1947,7 +2117,7 @@
     if (state.zones.length === 0) {
       state.zones = [newZone()];
       render();
-      list.querySelector('[name="area"]')?.focus();
+      list.querySelector('[data-field="type"]:checked')?.focus();
       return;
     }
     render();
@@ -1962,7 +2132,7 @@
     });
     state.zones.push(zone);
     render();
-    list.querySelector(`[data-zone="${zone.id}"] [name="area"]`)?.focus();
+    list.querySelector(`[data-zone="${zone.id}"] [data-field="type"]:checked`)?.focus();
   });
 
   resultBody.addEventListener('input', (event) => {

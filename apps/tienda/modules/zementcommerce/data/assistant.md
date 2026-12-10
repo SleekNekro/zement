@@ -402,6 +402,7 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
 
 ```json
 {
+ "version": "2026-12-10",
  "margin": {
   "default": 10,
   "max": 30,
@@ -485,6 +486,32 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     1
    ],
    "source": "Apdo. 2: Fino (A+B) 0,500 kg/m²/capa, árido 0,08-0,125 mm; kit 14 kg A + 1 kg B"
+  },
+  "mittel-direkt-pro-2k": {
+   "rate": [
+    0.5,
+    1
+   ],
+   "basis": "ab",
+   "split": [
+    19,
+    1
+   ],
+   "coats": 1,
+   "source": "Manual (10/12/2026), cap. 6: acabado autonivelante (Black Label MAX = Direkt Pro 2K) 0,5-1 kg A+B/m²/mano según espesor y planimetría; una mano suficiente, dos si hace falta; kit 19 kg A + 1 kg B; no se usa el consumo de la ficha (1,5 kg/mm), sino el del manual"
+  },
+  "fein-direkt-pro-2k": {
+   "rate": [
+    0.5,
+    1
+   ],
+   "basis": "ab",
+   "split": [
+    14,
+    1
+   ],
+   "coats": 1,
+   "source": "Manual (10/12/2026), cap. 6: acabado autonivelante (Black Label MAX = Direkt Pro 2K) 0,5-1 kg A+B/m²/mano; una mano suficiente; kit 14 kg A + 1 kg B"
   }
  },
  "prep": {
@@ -545,6 +572,18 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "fein-0-02-0-06-aqua-mix"
    ],
    "source": "Manual (10/12/2026), cap. 6 y 15: Medium va directo sobre Xtreme, sin Base normal; la Base normal se recomienda entre Xtreme y Fino para cubrir el árido grueso"
+  },
+  "waterLayer": {
+   "product": "fein-direkt-1k",
+   "rate": 0.3,
+   "coats": 1,
+   "over": [
+    "mittel-direkt-2k",
+    "fein-direkt-2k",
+    "mittel-direkt-pro-2k",
+    "fein-direkt-pro-2k"
+   ],
+   "source": "Manual (10/12/2026), cap. 6: para dar aguas sobre Negra o MAX, una última mano de Fino Verde compatible (0,300 kg/m²); lijado a mano con grano 220-240"
   }
  },
  "protection": {
@@ -785,6 +824,14 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "before": 720,
     "ready": 8,
     "source": "Ficha: en superficies recién trabajadas, esperar al menos 30 días antes del tratamiento; pulir pasadas 8 horas como mínimo"
+   },
+   "mittel-direkt-pro-2k": {
+    "coat": 24,
+    "source": "Manual (10/12/2026), cap. 6 y 10: acabado MAX seco unas 24 h antes de la mano siguiente o del barniz"
+   },
+   "fein-direkt-pro-2k": {
+    "coat": 24,
+    "source": "Manual (10/12/2026), cap. 6 y 10: acabado MAX seco unas 24 h antes de la mano siguiente o del barniz"
    }
   }
  },
@@ -806,13 +853,15 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "mittel-direkt-2k",
     "fein-direkt-2k",
     "mittel-0-2-aqua-mix",
-    "fein-0-02-0-06-aqua-mix"
+    "fein-0-02-0-06-aqua-mix",
+    "mittel-direkt-pro-2k",
+    "fein-direkt-pro-2k"
    ],
    "finish": "mittel-direkt-1k",
    "method": "squeegee",
    "reinforce": "prime2k",
    "decor": true,
-   "source": "Apdos. 3 y 6 (A, B): preparación de polvo (Xtreme 2 + Base 1); acabado de pasta, A+B o polvo, 2 capas"
+   "source": "Apdos. 3 y 6 (A, B): preparación de polvo (Xtreme 2 + Base 1); acabado de pasta, A+B o polvo, 2 capas; MAX (Direkt Pro 2K) solo en suelo interior (Manual (10/12/2026), cap. 6)"
   },
   "wall": {
    "base": [
@@ -893,7 +942,8 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    "method": "squeegee",
    "reinforce": "prime2k",
    "decor": false,
-   "source": "Apdos. 3 y 6 (D): baño y ducha, acabado de pasta preferente (pasta o A+B en suelos); validar deslizamiento"
+   "source": "Apdos. 3 y 6 (D): baño y ducha, acabado de pasta preferente (pasta o A+B en suelos); validar deslizamiento",
+   "shower": true
   },
   "floor-out": {
    "base": [
@@ -936,6 +986,81 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    "reinforce": "repair",
    "decor": false,
    "source": "Apdo. 6 (G): Xtreme 1 + Base 1 + Medium 2 de polvo; hidrorrepelente o tapaporos según el protocolo de fachada"
+  },
+  "stairs": {
+   "base": [
+    [
+     "basis-grob-0-6-aqua-mix",
+     2
+    ],
+    [
+     "basis-0-4-aqua-mix",
+     1
+    ]
+   ],
+   "finishes": [
+    "mittel-direkt-2k",
+    "fein-direkt-2k",
+    "mittel-direkt-1k",
+    "fein-direkt-1k"
+   ],
+   "finish": "mittel-direkt-2k",
+   "method": "squeegee",
+   "reinforce": "prime2k",
+   "decor": false,
+   "source": "Manual (10/12/2026), cap. 6: escaleras con base Xtreme y acabado Negra (continuidad de color en huellas y tabicas, descuelga menos) o Verde; MAX no en tabicas"
+  },
+  "worktop": {
+   "base": [
+    [
+     "basis-0-4-aqua-mix",
+     2
+    ]
+   ],
+   "baseTile": [
+    [
+     "basis-grob-0-6-aqua-mix",
+     2
+    ],
+    [
+     "basis-0-4-aqua-mix",
+     1
+    ]
+   ],
+   "finishes": [
+    "fein-direkt-1k",
+    "mittel-direkt-1k",
+    "fein-0-02-0-06-aqua-mix",
+    "mittel-0-2-aqua-mix"
+   ],
+   "finish": "fein-direkt-1k",
+   "method": "roller",
+   "reinforce": "repair",
+   "decor": false,
+   "source": "Manual (10/12/2026), cap. 6: encimeras, lavabos y mobiliario en Roja o Verde, con dos o tres manos de Aqua Varnish; base rígida"
+  },
+  "garage": {
+   "base": [
+    [
+     "basis-grob-0-6-aqua-mix",
+     2
+    ],
+    [
+     "basis-0-4-aqua-mix",
+     1
+    ]
+   ],
+   "finishes": [
+    "mittel-direkt-2k",
+    "mittel-direkt-1k",
+    "fein-direkt-2k",
+    "fein-direkt-1k"
+   ],
+   "finish": "mittel-direkt-2k",
+   "method": "squeegee",
+   "reinforce": "prime2k",
+   "decor": false,
+   "source": "Manual (10/12/2026), cap. 6: garajes con la preparación habitual, acabado Verde o Negra y tres manos de barniz"
   },
   "pool": {
    "pool": true,

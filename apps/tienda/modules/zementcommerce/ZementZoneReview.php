@@ -37,7 +37,7 @@ final class ZementZoneReview
 
     /** Campos de la zona que puede cambiar la revisión, con sus valores admitidos. */
     private const CHANGES = [
-        'type' => ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'pool'],
+        'type' => ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'stairs', 'worktop', 'garage', 'pool'],
         'support' => ['tile', 'mineral', 'weak', 'board', 'unknown'],
         'reinforce' => ['prime2k', 'repair'],
         'extraLayer' => ['true'],
@@ -68,6 +68,9 @@ final class ZementZoneReview
         'bath-floor' => 'bathroom or shower floor',
         'floor-out' => 'exterior floor or terrace',
         'facade' => 'façade',
+        'stairs' => 'staircase',
+        'worktop' => 'worktop, washbasin or furniture',
+        'garage' => 'garage floor',
         'pool' => 'swimming pool',
     ];
 
@@ -79,7 +82,7 @@ final class ZementZoneReview
         - "review": true only when the manual says that situation needs Zement's technical team before choosing the system (damp or rising damp, active or structural cracks, movement, underfloor heating that has not been commissioned, unknown or mixed substrates, anything the manual does not cover). Otherwise false.
         - "warnings": up to 3 short, concrete points from the manual that the customer must keep in mind for this zone because of what they wrote (preparation, curing or waiting times, joints, heating start-up, ventilation…). Only things that follow from the notes; do not repeat generic advice; empty when there is nothing to add.
         - "changes": changes to the zone settings that the notes clearly call for, each with a one-sentence "reason". Allowed fields and values:
-          - "type": the kind of zone, when the notes make clear it is not the one selected: "floor" (interior floor, not a bathroom), "wall" (interior wall, not a bathroom), "bath-wall" (bathroom or shower wall), "bath-floor" (bathroom floor or shower), "floor-out" (exterior floor, terrace, balcony), "facade" (exterior wall of a building), "pool" (swimming pool).
+          - "type": the kind of zone, when the notes make clear it is not the one selected: "floor" (interior floor, not a bathroom), "wall" (interior wall, not a bathroom), "bath-wall" (bathroom or shower wall), "bath-floor" (bathroom floor or shower), "floor-out" (exterior floor, terrace, balcony), "facade" (exterior wall of a building), "stairs" (a staircase, treads and risers), "worktop" (kitchen worktop, washbasin or furniture), "garage" (garage floor with vehicles), "pool" (swimming pool).
           - "support": "tile" (tiles, marble, terrazzo), "mineral" (sound mortar, concrete, render or plaster), "weak" (crumbling, dusty, hollow or patched mortar; fine stable cracks), "board" (plasterboard, wood, panels) or "unknown" (needs the technical team).
           - "reinforce" (only when the support is or becomes "weak"): "prime2k" (consolidate with the 2K primer) or "repair" (repair mortar with resin).
           - "extraLayer": "true" (an extra layer of base with mesh, only on a weak support).

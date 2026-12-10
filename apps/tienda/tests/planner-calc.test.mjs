@@ -257,3 +257,53 @@ test('pigmento: sin microcemento (piscina H2, mortero) no hay botes', () => {
   const rows = list([{ type: 'pool', poolSystem: 'h2' }]);
   assert.equal(row(rows, 'zement-color-lab'), undefined);
 });
+
+test('MAX (Direkt Pro 2K): una mano de 0,5-1 kg/m² directo sobre la base gruesa', () => {
+  const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k' }));
+  const max = plan.lines.find((l) => l.key === 'mittel-direkt-pro-2k');
+  assert.equal(max.coats, 1);
+  assert.deepEqual(max.qty, [20 * 0.5, 20 * 1]);
+  assert.equal(max.pigment, 1);
+  assert.ok(!plan.lines.some((l) => l.key === 'basis-0-4-aqua-mix'));
+  // Solo en suelo interior.
+  const bath = calc.zonePlan(rules, zone({ type: 'bath-floor', finish: 'mittel-direkt-pro-2k' }));
+  assert.ok(!bath.lines.some((l) => l.key === 'mittel-direkt-pro-2k'));
+});
+
+test('mano de aguas: Fein Direkt 1K sobre un acabado A+B, si la zona la admite', () => {
+  const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-2k', waterLayer: true }));
+  const water = plan.lines.find((l) => l.key === 'fein-direkt-1k');
+  assert.equal(water.step, 'finish');
+  assert.equal(water.coats, 1);
+  close(water.qty[1], 20 * 0.3);
+  assert.equal(water.pigment, 1);
+  // Sobre pasta no va; en exterior (sin Fein Direkt 1K) tampoco.
+  const paste = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-1k', waterLayer: true }));
+  assert.ok(!paste.lines.some((l) => l.key === 'fein-direkt-1k'));
+  const out = calc.zonePlan(
+    rules,
+    zone({ type: 'floor-out', finish: 'mittel-direkt-2k', waterLayer: true }),
+  );
+  assert.ok(!out.lines.some((l) => l.key === 'fein-direkt-1k'));
+});
+
+test('zonas nuevas: escalera, encimera y garaje con su sistema y sus avisos', () => {
+  const garage = calc.zonePlan(rules, zone({ type: 'garage', finish: null }));
+  assert.ok(garage.lines.some((l) => l.key === 'mittel-direkt-2k'));
+  assert.ok(garage.notes.includes('noteGarage'));
+  assert.equal(garage.lines.at(-1).coats, 3);
+  const worktop = calc.zonePlan(
+    rules,
+    zone({ type: 'worktop', support: 'mineral', finish: null, method: 'roller' }),
+  );
+  assert.ok(worktop.lines.some((l) => l.key === 'basis-0-4-aqua-mix' && l.coats === 2));
+  assert.ok(worktop.notes.includes('noteWorktop'));
+  const stairs = calc.zonePlan(rules, zone({ type: 'stairs', finish: null }));
+  assert.ok(stairs.notes.includes('noteStairs'));
+  const shower = calc.zonePlan(rules, zone({ type: 'bath-floor', finish: 'fein-direkt-1k' }));
+  assert.ok(shower.notes.includes('noteShower'));
+});
+
+test('las reglas llevan su versión (fecha del manual)', () => {
+  assert.match(rules.version, /^\d{4}-\d{2}-\d{2}$/);
+});

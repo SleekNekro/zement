@@ -101,6 +101,8 @@ final class ZementQuote
             'zones' => $this->zones($input['zones'] ?? []),
             'pending' => $this->texts($input['pending'] ?? [], 10, 300),
             'margin' => $this->number($input['margin'] ?? 0, 0, 100),
+            // Versión de las reglas de la calculadora: el presupuesto conserva con cuáles se hizo.
+            'rules' => $this->rulesVersion(),
         ];
         $data['pro'] = $mode === 'pro' ? $this->pro(is_array($input['pro'] ?? null) ? $input['pro'] : []) : null;
         $data['totals'] = $mode === 'pro' ? $this->proTotals($data) : $this->shopTotals($lines);
@@ -210,6 +212,7 @@ final class ZementQuote
             'vat' => $money((float) $totals['vat']),
             'total' => $money((float) $totals['total']),
             'pending' => $data['pending'],
+            'rules' => ($data['rules'] ?? '') === '' ? null : $this->fill($strings['pdfRules'], $date((string) $data['rules'])),
             'note' => $isPro ? $strings['pdfNotePro'] : $this->fill($strings['pdfNoteShop'], $number((float) $data['margin'])),
             'orderUrl' => $isPro ? null : $this->link($quote, 'cart'),
         ]);
@@ -507,6 +510,15 @@ final class ZementQuote
     }
 
     /** @return list<array{label: string, area: float, notes: string, time: string}> */
+    /** Fecha de las reglas de la calculadora (data/commerce.json → planner → version). */
+    private function rulesVersion(): string
+    {
+        $data = json_decode((string) file_get_contents(__DIR__ . '/data/commerce.json'), true);
+        $version = (string) ($data['planner']['version'] ?? '');
+
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/', $version) ? $version : '';
+    }
+
     private function zones(mixed $input): array
     {
         $zones = [];

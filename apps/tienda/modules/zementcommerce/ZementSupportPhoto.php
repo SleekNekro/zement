@@ -54,6 +54,9 @@ final class ZementSupportPhoto
         'bath-floor' => 'a bathroom or shower floor',
         'floor-out' => 'an exterior floor or terrace',
         'facade' => 'a façade',
+        'stairs' => 'a staircase',
+        'worktop' => 'a worktop, washbasin or piece of furniture',
+        'garage' => 'a garage floor',
         'pool' => 'a swimming pool',
     ];
 
@@ -69,7 +72,7 @@ final class ZementSupportPhoto
         - "damp": damp stains, tide marks, mould, efflorescence (white salts), peeling caused by moisture, or standing water.
         - "cracks": visible cracks in the substrate (not tile joints).
         Also say what kind of zone the photo shows, in "zone":
-        - "floor": an interior floor (not a bathroom); "wall": an interior wall (not a bathroom); "bath-wall": a bathroom or shower wall; "bath-floor": a bathroom floor or shower tray area; "floor-out": an exterior floor, terrace or balcony; "facade": an exterior wall of a building; "pool": a swimming pool.
+        - "floor": an interior floor (not a bathroom); "wall": an interior wall (not a bathroom); "bath-wall": a bathroom or shower wall; "bath-floor": a bathroom floor or shower tray area; "floor-out": an exterior floor, terrace or balcony; "facade": an exterior wall of a building; "stairs": a staircase; "worktop": a kitchen worktop, washbasin or piece of furniture; "garage": a garage floor; "pool": a swimming pool.
         - "unclear": you cannot tell the kind of zone from the photo (a close-up of the surface usually is "unclear").
         Choose "confidence": "high" when the type is evident, "medium" when it is likely, "low" when you are guessing.
         Write "note" for the customer: one or two short sentences saying what you see that led to your answer, in the language you are asked for. Do not recommend products or give instructions.

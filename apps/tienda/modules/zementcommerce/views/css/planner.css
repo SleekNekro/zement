@@ -279,6 +279,152 @@
   margin-top: 0.2em;
 }
 
+/* Pasos del formulario de la zona: una decisión por pantalla (dónde, soporte, acabado, medidas). */
+.zm-pz__wizard {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  counter-reset: none;
+}
+
+.zm-pz__wizard > li {
+  flex: 1 1 0;
+  min-width: max-content;
+}
+
+.zm-pz__step-tab {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.25rem 0.625rem;
+  border: 0;
+  border-bottom: 2px solid var(--zm-color-line);
+  background: none;
+  color: var(--zm-color-muted);
+  font-size: 0.8125rem;
+  font-weight: var(--zm-weight-ui);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-pz__step-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: var(--zm-hairline) solid currentcolor;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.zm-pz__step-tab.is-done {
+  border-bottom-color: var(--zm-color-sand);
+  color: var(--zm-color-ink);
+}
+
+.zm-pz__step-tab[aria-current='step'] {
+  border-bottom-color: var(--zm-color-navy);
+  color: var(--zm-color-navy);
+}
+
+.zm-pz__step-tab[aria-current='step'] .zm-pz__step-num {
+  border-color: var(--zm-color-navy);
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+.zm-pz__step-tab:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .zm-pz__step-tab:hover {
+    color: var(--zm-color-navy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zm-pz__step-tab {
+    transition: none;
+  }
+}
+
+/* En móvil, los pasos que no son el actual se quedan en su número (el nombre sigue para lectores). */
+@media (width < 36rem) {
+  .zm-pz__wizard > li:not(:has([aria-current])) {
+    flex: none;
+    min-width: 0;
+  }
+
+  .zm-pz__step-tab:not([aria-current]) > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Cada paso usa la rejilla de la zona; el que no se ve, fuera. */
+.zm-pz__panel {
+  display: contents;
+}
+
+.zm-pz__panel[hidden] {
+  display: none;
+}
+
+.zm-pz__nav {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+/* «Mismo sistema que la zona N»: se ve también con la zona plegada. */
+.zm-pz__same:empty {
+  display: none;
+}
+
+.zm-pz__same {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  clear: left;
+  padding: 0.625rem 1.25rem;
+  border-bottom: var(--zm-hairline) solid var(--zm-color-line);
+  background: color-mix(in srgb, var(--zm-color-sand) 14%, var(--zm-color-white));
+  font-size: 0.875rem;
+}
+
+.zm-pz__same-text {
+  margin: 0;
+  color: var(--zm-color-ink);
+}
+
+.zm-pz__review-link {
+  margin-top: 0.75rem;
+}
+
+.zm-planner__rules {
+  margin: -0.25rem 0 0.75rem;
+}
+
 /* Sistema calculado: piedra, pasos numerados unidos por un filete vertical. */
 .zm-pz__seq {
   padding: 1rem 1.25rem;
@@ -552,6 +698,12 @@
 @media (width >= 36rem) {
   .zm-pz__type-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 48rem) {
+  .zm-pz__type-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
