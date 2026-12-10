@@ -89,6 +89,32 @@
     });
   };
 
+  /** Primera capa del mortero de piscina, en mm: la elegida si está en el margen del manual. */
+  const h2FirstMm = (rules, value) => {
+    const h2 = rules.pool.h2;
+    const [min, max] = h2.firstMm ?? [h2.thickness[0], h2.thickness[0]];
+    const mm = Number(value);
+
+    return mm >= min && mm <= max ? mm : h2.thickness[0];
+  };
+
+  /**
+   * Barniz de piscina: una mano ligera. El manual da el consumo en componente A; la línea va en
+   * A+B (A × (A+B)/A) y el agua es la de la receta por kg de A+B.
+   */
+  const poolVarnishLine = (rules, zone, area) => {
+    const pool = rules.protection.pool;
+    const [a, b] = pool.split;
+
+    return line('protect', pool.product, area, (pool.rateA * (a + b)) / a, pool.coats ?? 1, {
+      variant: zone.gloss,
+      water: [pool.water, pool.water],
+      split: pool.split,
+      // Otra mezcla que la del suelo: va en su propia línea de la lista.
+      mix: 'pool',
+    });
+  };
+
   const poolLines = (rules, zone, area) => {
     const lines = [];
     const notes = ['notePool'];
@@ -96,30 +122,38 @@
 
     if (zone.poolSystem === 'h2') {
       const h2 = rules.pool.h2;
-      const layers = h2.layers;
-      const mm = zone.h2Mm > 0 ? zone.h2Mm : h2.thickness;
+      const thickness = [h2FirstMm(rules, zone.h2Mm), ...h2.thickness.slice(1)];
+      const total = thickness.reduce((sum, mm) => sum + mm, 0);
       lines.push(
-        line('finish', h2.product, area, h2.ratePerMm * mm, layers, {
-          water: [h2.water, h2.water],
-          thickness: mm,
-        }),
+        line(
+          'finish',
+          h2.product,
+          area,
+          (h2.ratePerMm * total) / thickness.length,
+          thickness.length,
+          {
+            water: [h2.water, h2.water],
+            thickness,
+          },
+        ),
       );
       const meshLayers = { first: 1, second: 1, both: 2 }[zone.h2Mesh] ?? 0;
       lines.push(...meshLines(rules, zone, area, meshLayers));
       notes.push('noteH2');
       if (zone.poolVarnish) {
-        pending.push({ id: 'poolVarnish', key: rules.protection.pool.product });
+        lines.push(poolVarnishLine(rules, zone, area));
       }
     } else {
-      const layers = rules.pool.h1.layers;
+      const h1 = rules.pool.h1.layers;
+      const layers = baseLayers(rules, h1.slice(0, -1), h1.at(-1)[0]).concat([h1.at(-1)]);
       layers.forEach(([key, coats], i) => {
         lines.push(layerLine(rules, i === layers.length - 1 ? 'finish' : 'base', key, coats, area));
       });
       markPigment(rules, lines);
-      pending.push({ id: 'poolVarnish', key: rules.protection.pool.product });
+      lines.push(poolVarnishLine(rules, zone, area));
     }
 
-    return { lines, notes, pending, review: false };
+    return { lines, notes, pending, review: false, fill: rules.pool.fill ?? null };
   };
 
   const prepLines = (rules, zone, area, config) => {
@@ -170,6 +204,22 @@
     return { lines, notes };
   };
 
+  /**
+   * Capas de base para el acabado elegido: la base fina que sigue a la gruesa (planner → prep →
+   * fineBase) solo va antes de un acabado fino; con los demás, el acabado va directo sobre la gruesa.
+   */
+  const baseLayers = (rules, layers, finish) => {
+    const fine = rules.prep.fineBase;
+    if (!fine || fine.finishes.includes(finish)) {
+      return layers;
+    }
+
+    return layers.filter(
+      ([key], i) =>
+        key !== fine.product || !layers.slice(0, i).some(([prev]) => prev === fine.after),
+    );
+  };
+
   /** Secuencia y cantidades teóricas de una zona (sin margen). */
   const zonePlan = (rules, zone) => {
     const area = zone.area > 0 ? zone.area : 0;
@@ -181,8 +231,12 @@
 
     const { lines, notes } = prepLines(rules, zone, area, config);
     const pending = [];
-    const base = zone.support === 'tile' && config.baseTile ? config.baseTile : config.base;
     const finish = config.finishes.includes(zone.finish) ? zone.finish : config.finish;
+    const base = baseLayers(
+      rules,
+      zone.support === 'tile' && config.baseTile ? config.baseTile : config.base,
+      finish,
+    );
     const finishLayer = rules.layers[finish] ?? {};
 
     for (const [key, coats] of base) {
@@ -208,7 +262,11 @@
       notes.push('noteFacade');
       if (zone.facadeProtection === 'seal') {
         const seal = rules.protection.sealPore;
-        lines.push(line('seal', seal.product, area, seal.rate, 1, { density: seal.density }));
+        lines.push(
+          line('seal', seal.product, area, seal.rate, seal.facadeCoats ?? 1, {
+            density: seal.density,
+          }),
+        );
       } else {
         const repel = rules.protection.repel;
         lines.push(line('protect', repel.product, area, repel.rate, repel.coats[0]));
@@ -334,7 +392,7 @@
 
     for (const plan of plans) {
       for (const item of plan.lines) {
-        const id = `${item.key}|${item.variant ?? ''}`;
+        const id = `${item.key}|${item.variant ?? ''}|${item.mix ?? ''}`;
         const row = rows.get(id) ?? { ...item, qty: [0, 0], waterQty: [0, 0] };
         // El margen de obra (recortes, pérdidas al mezclar y extender) no se aplica a lo que ya
         // lleva su propia reserva (la malla, con el solape).
@@ -464,9 +522,11 @@
   /**
    * Duración aproximada de una zona con las esperas de planner → timing: cada mano empieza dentro
    * de la jornada (si la espera acaba fuera, al día siguiente) y el paso siguiente espera «next»
-   * (o «coat») y, si lo pide, «before». Lo que no tiene tiempos (malla, resina) va con el paso
-   * anterior. Devuelve los días de obra, el día en que se puede usar (si el último producto lo
-   * dice) y las esperas de cada paso; null sin superficie o sin pasos con tiempos.
+   * (o «coat») y, si lo pide, «before»; dentro del mismo «group» (Aqua Mix, fresco sobre fresco)
+   * espera solo «coat». Lo que no tiene tiempos (malla, resina) va con el paso anterior. Devuelve
+   * los días de obra, los días en que se puede pisar, mojar y meter muebles (si el último producto
+   * lo dice) o, en piscina, el de llenado, y las esperas de cada paso; null sin superficie o sin
+   * pasos con tiempos.
    */
   const zoneTiming = (rules, plan) => {
     const timing = rules.timing;
@@ -486,8 +546,11 @@
       return t - day * 24 < workday ? t : (day + 1) * 24;
     };
 
+    const dayOf = (t) => Math.floor(t / 24) + 1;
     let ready = 0;
     let last = 0;
+    // Última mano de lo que no es protección (en piscina, desde ahí se cuenta el llenado).
+    let cement = 0;
     const waits = steps.map((row, i) => {
       const times = timing.products[row.key];
       let start = open(i === 0 ? 0 : Math.max(ready, last + (times.before ?? 0)));
@@ -495,15 +558,38 @@
         start = open(start + times.coat);
       }
       last = start;
-      ready = start + (times.next ?? times.coat);
+      if (row.step !== 'protect' && row.step !== 'seal') {
+        cement = start;
+      }
+      // Fresco sobre fresco: dentro del mismo grupo, el producto siguiente espera como una mano.
+      const following = timing.products[steps[i + 1]?.key];
+      const fresh = times.group && following?.group === times.group;
+      ready = start + (fresh ? times.coat : (times.next ?? times.coat));
 
       return { key: row.key, coats: row.coats, coat: times.coat, before: times.before ?? 0 };
     });
     const final = timing.products[steps.at(-1).key];
+    const after = (hours) => (hours ? dayOf(last + hours) : null);
+
+    if (plan.fill) {
+      return {
+        workDays: dayOf(last),
+        readyDay: null,
+        waterDay: null,
+        furnitureDay: null,
+        fillDay: dayOf(cement) + plan.fill.min,
+        fillBestDay: dayOf(cement) + plan.fill.best,
+        steps: waits,
+      };
+    }
 
     return {
-      workDays: Math.floor(last / 24) + 1,
-      readyDay: final.ready ? Math.floor((last + final.ready) / 24) + 1 : null,
+      workDays: dayOf(last),
+      readyDay: after(final.ready),
+      waterDay: after(final.water),
+      furnitureDay: after(final.furniture),
+      fillDay: null,
+      fillBestDay: null,
       steps: waits,
     };
   };

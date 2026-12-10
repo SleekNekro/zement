@@ -63,17 +63,28 @@ test('suelo sobre azulejo: capas del manual con el 10 % de margen', () => {
   const rows = list([{}]);
   assert.deepEqual(
     rows.map((r) => r.key),
-    [
-      'basis-grob-0-6-aqua-mix',
-      'basis-0-4-aqua-mix',
-      'mittel-direkt-1k',
-      'zement-color-lab',
-      'protect-aqua-2k',
-    ],
+    ['basis-grob-0-6-aqua-mix', 'mittel-direkt-1k', 'zement-color-lab', 'protect-aqua-2k'],
   );
   close(row(rows, 'basis-grob-0-6-aqua-mix').target, 20 * 2 * 1.2 * 1.1);
-  close(row(rows, 'basis-0-4-aqua-mix').target, 20 * 1 * 0.9 * 1.1);
   close(row(rows, 'mittel-direkt-1k').target, 20 * 2 * 0.6 * 1.1);
+});
+
+test('manual: 60 m², 2 Xtreme + 2 Medium Verde, 10 % → 158,4 + 79,2 kg y sin Base', () => {
+  const rows = list([{ area: 60 }]);
+  close(row(rows, 'basis-grob-0-6-aqua-mix').target, 158.4);
+  close(row(rows, 'mittel-direkt-1k').target, 79.2);
+  assert.equal(row(rows, 'basis-0-4-aqua-mix'), undefined);
+});
+
+test('la base fina solo va antes de un acabado Fein', () => {
+  const rows = list([{ finish: 'fein-direkt-1k' }]);
+  close(row(rows, 'basis-0-4-aqua-mix').target, 20 * 1 * 0.9 * 1.1);
+  // En pared lisa la base es la fina (no sigue a la gruesa) y se queda con cualquier acabado.
+  const wall = calc.zonePlan(
+    rules,
+    zone({ type: 'wall', support: 'mineral', finish: 'mittel-direkt-1k' }),
+  );
+  assert.ok(wall.lines.some((l) => l.key === 'basis-0-4-aqua-mix' && l.coats === 2));
 });
 
 test('barniz con consumo en rango: se compra para el consumo medio', () => {
@@ -116,16 +127,45 @@ test('zonas con el mismo producto se suman en una línea', () => {
   close(row(rows, 'mittel-direkt-1k').target, 30 * 2 * 0.6 * 1.1);
 });
 
-test('piscina H1: capas de polvo y barniz pendiente', () => {
+test('piscina H1: Xtreme y Medium de polvo y una mano ligera de barniz', () => {
   const plan = calc.zonePlan(rules, zone({ type: 'pool' }));
   assert.deepEqual(
     plan.lines.map((l) => l.key),
-    ['basis-grob-0-6-aqua-mix', 'basis-0-4-aqua-mix', 'mittel-0-2-aqua-mix'],
+    ['basis-grob-0-6-aqua-mix', 'mittel-0-2-aqua-mix', 'protect-aqua-2k'],
   );
+  assert.deepEqual(plan.pending, []);
+});
+
+test('manual: barniz de piscina, 40 m², 50 g de A sin margen → 2 kg A, 0,667 B, 2,667 agua', () => {
+  const aqua = row(list([{ type: 'pool', area: 40 }], 0), 'protect-aqua-2k');
+  const [a, b] = aqua.split;
+  close(aqua.target, 8 / 3);
+  close((aqua.target * a) / (a + b), 2);
+  close((aqua.target * b) / (a + b), 2 / 3);
+  close(aqua.waterQty[1], 8 / 3);
+  // Con un suelo, la mezcla de piscina va en su propia línea.
+  const rows = list([{}, { type: 'pool' }]).filter((r) => r.key === 'protect-aqua-2k');
   assert.deepEqual(
-    plan.pending.map((p) => p.id),
-    ['poolVarnish'],
+    rows.map((r) => r.mix ?? null),
+    [null, 'pool'],
   );
+});
+
+test('manual: piscina H2 de 40 m², 4 + 4 mm → 528 kg; con 5 mm la primera → 594 kg', () => {
+  const h2 = (overrides) =>
+    row(list([{ type: 'pool', poolSystem: 'h2', area: 40, ...overrides }]), 'zement-repair-10');
+  close(h2({}).target, 528);
+  close(h2({ h2Mm: 5 }).target, 594);
+  // Fuera del margen del manual (4-5 mm) se usa la de referencia.
+  close(h2({ h2Mm: 6 }).target, 528);
+});
+
+test('manual: fachada de 120 m² con tapaporos, dos manos, 10 % → 13,2 kg', () => {
+  const seal = row(
+    list([{ type: 'facade', area: 120, facadeProtection: 'seal' }]),
+    'zement-seal-pore',
+  );
+  close(seal.target, 13.2);
 });
 
 test('envases: los formatos que mejor se ajustan (a igualdad, los más baratos)', () => {
@@ -150,14 +190,24 @@ test('producto que la tienda no vende: sin envases', () => {
 
 const timing = (overrides) => calc.zoneTiming(rules, calc.zonePlan(rules, zone(overrides)));
 
-test('duración: Aqua Mix seguido, 24 h en pasta y barniz listo a las 24 h', () => {
-  // Día 1: Basis Grob ×2 y Basis (2 h); Mittel Direkt 1K, 1.ª mano. Día 2: 2.ª mano.
-  // Día 3: barniz ×2 (6 h). Día 4: 3.ª mano. Se usa el día 5 (24 h tras la última).
+test('duración: Aqua Mix seguido, 24 h al pasar a pasta, entre manos y antes del barniz', () => {
+  // Día 1: Basis Grob ×2 (2 h). Días 2-3: Mittel Direkt 1K ×2. Días 4-6: barniz ×3.
+  // Pisar el día 7, mojar el 9 (3 días) y muebles el 13 (7 días).
   const result = timing({ finish: 'mittel-direkt-1k' });
-  assert.equal(result.workDays, 4);
-  assert.equal(result.readyDay, 5);
+  assert.equal(result.workDays, 6);
+  assert.equal(result.readyDay, 7);
+  assert.equal(result.waterDay, 9);
+  assert.equal(result.furnitureDay, 13);
   assert.equal(result.steps.find((step) => step.key === 'basis-grob-0-6-aqua-mix').coat, 2);
   assert.equal(result.steps.find((step) => step.key === 'mittel-direkt-1k').coat, 24);
+});
+
+test('duración: Aqua Mix fresco sobre fresco, salvo Fein sobre Fein', () => {
+  // Día 1: Basis Grob ×2, Basis y la 1.ª de Fein. Día 2: 2.ª de Fein. Día 3: tapaporos.
+  // Días 4-6: barniz ×3.
+  const result = timing({ finish: 'fein-0-02-0-06-aqua-mix' });
+  assert.equal(result.steps.find((step) => step.key === 'fein-0-02-0-06-aqua-mix').coat, 24);
+  assert.equal(result.workDays, 6);
 });
 
 test('duración: la malla y la resina van con su paso y no suman tiempo', () => {
@@ -172,29 +222,35 @@ test('duración: el hidrorrepelente de fachada espera 30 días', () => {
   assert.ok(result.workDays > 30);
 });
 
-test('duración: sin superficie no hay estimación; en piscina, sin día de uso', () => {
+test('duración: sin superficie no hay estimación; en piscina, llenado a los 21-28 días', () => {
   assert.equal(timing({ area: 0 }), null);
+  // Día 1: todo Aqua Mix seguido. Día 2: barniz. Llenar desde el día 22 (mejor el 29).
   const pool = timing({ type: 'pool' });
   assert.equal(pool.readyDay, null);
+  assert.equal(pool.waterDay, null);
   assert.equal(pool.workDays, 2);
+  assert.equal(pool.fillDay, 22);
+  assert.equal(pool.fillBestDay, 29);
 });
 
 test('pigmento: un bote por envase de la última base y del acabado, por tipo', () => {
-  // 20 m², suelo sobre azulejo: Basis Grob ×2 (sin color), Basis 0,4 ×1 (última base, Aqua
-  // Mix): 19,8 kg → 1 cubo de 20 kg → 1 bote; Mittel Direkt 1K ×2: 26,4 kg → 20 + 5 + 5 → 3.
+  // 20 m², suelo sobre azulejo con Mittel: Basis Grob ×2 (última base, Aqua Mix): 52,8 kg en
+  // 3 cubos de 20 kg, la última mano es la mitad → 2 botes; Mittel Direkt 1K ×2: 26,4 kg →
+  // 20 + 5 + 5 → 3.
   const rows = list([{ finish: 'mittel-direkt-1k' }]);
   const pigment = row(rows, 'zement-color-lab');
-  assert.deepEqual(pigment.pigments, { pots: 4, types: { mix: 1, direkt: 3 } });
-  assert.equal(pigment.purchase.items[0].count, 4);
-  close(pigment.purchase.cost, 4 * 9.85);
+  assert.deepEqual(pigment.pigments, { pots: 5, types: { mix: 2, direkt: 3 } });
+  assert.equal(pigment.purchase.items[0].count, 5);
+  close(pigment.purchase.cost, 5 * 9.85);
   // Va justo después del acabado.
   const keys = rows.map((r) => r.key);
   assert.equal(keys.indexOf('zement-color-lab'), keys.indexOf('mittel-direkt-1k') + 1);
 });
 
 test('pigmento: la base que no es la última no se pigmenta', () => {
-  const rows = list([{ finish: 'mittel-direkt-1k' }]);
+  const rows = list([{ finish: 'fein-direkt-1k' }]);
   assert.equal(row(rows, 'basis-grob-0-6-aqua-mix').pigmentQty, 0);
+  assert.ok(row(rows, 'basis-0-4-aqua-mix').pigmentQty > 0);
 });
 
 test('pigmento: sin microcemento (piscina H2, mortero) no hay botes', () => {
