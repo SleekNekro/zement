@@ -47,9 +47,8 @@
       return;
     }
     const microcement = (row) => Boolean(rules.layers[row.key]?.basis);
-    const finish = lines.find((row) => row.step === 'finish' && microcement(row));
     const base = lines.filter((row) => row.step === 'base' && microcement(row)).at(-1);
-    if (finish) {
+    for (const finish of lines.filter((row) => row.step === 'finish' && microcement(row))) {
       finish.pigment = 1;
     }
     if (base) {
@@ -242,7 +241,16 @@
     for (const [key, coats] of base) {
       lines.push(layerLine(rules, 'base', key, coats, area));
     }
-    lines.push(layerLine(rules, 'finish', finish, 2, area));
+    lines.push(layerLine(rules, 'finish', finish, finishLayer.coats ?? 2, area));
+    // Mano de aguas: una de pasta fina sobre un acabado A+B (planner → prep → waterLayer).
+    const water = rules.prep.waterLayer;
+    if (
+      zone.waterLayer &&
+      water?.over.includes(finish) &&
+      config.finishes.includes(water.product)
+    ) {
+      lines.push(line('finish', water.product, area, water.rate, water.coats));
+    }
     markPigment(rules, lines);
 
     const decor = config.decor ? rules.decor[zone.decor] : null;
@@ -289,6 +297,15 @@
     }
     if (zone.type === 'floor-out') {
       notes.push('noteExterior');
+    }
+    if (config.shower) {
+      notes.push('noteShower');
+    }
+    const typeNote = { stairs: 'noteStairs', worktop: 'noteWorktop', garage: 'noteGarage' }[
+      zone.type
+    ];
+    if (typeNote) {
+      notes.push(typeNote);
     }
 
     return { lines, notes, pending, review: REVIEW_SUPPORTS.has(zone.support) };
@@ -519,80 +536,5 @@
     return at === -1 ? [...list, row] : [...list.slice(0, at), row, ...list.slice(at)];
   };
 
-  /**
-   * Duración aproximada de una zona con las esperas de planner → timing: cada mano empieza dentro
-   * de la jornada (si la espera acaba fuera, al día siguiente) y el paso siguiente espera «next»
-   * (o «coat») y, si lo pide, «before»; dentro del mismo «group» (Aqua Mix, fresco sobre fresco)
-   * espera solo «coat». Lo que no tiene tiempos (malla, resina) va con el paso anterior. Devuelve
-   * los días de obra, los días en que se puede pisar, mojar y meter muebles (si el último producto
-   * lo dice) o, en piscina, el de llenado, y las esperas de cada paso; null sin superficie o sin
-   * pasos con tiempos.
-   */
-  const zoneTiming = (rules, plan) => {
-    const timing = rules.timing;
-    if (!timing?.products) {
-      return null;
-    }
-    const steps = plan.lines.filter(
-      (row) => timing.products[row.key] && row.coats > 0 && row.qty[1] > 0,
-    );
-    if (steps.length === 0) {
-      return null;
-    }
-    const workday = timing.workday ?? 8;
-    // Primer momento de obra desde «t» (horas desde el inicio del día 1).
-    const open = (t) => {
-      const day = Math.floor(t / 24);
-      return t - day * 24 < workday ? t : (day + 1) * 24;
-    };
-
-    const dayOf = (t) => Math.floor(t / 24) + 1;
-    let ready = 0;
-    let last = 0;
-    // Última mano de lo que no es protección (en piscina, desde ahí se cuenta el llenado).
-    let cement = 0;
-    const waits = steps.map((row, i) => {
-      const times = timing.products[row.key];
-      let start = open(i === 0 ? 0 : Math.max(ready, last + (times.before ?? 0)));
-      for (let coat = 1; coat < row.coats; coat += 1) {
-        start = open(start + times.coat);
-      }
-      last = start;
-      if (row.step !== 'protect' && row.step !== 'seal') {
-        cement = start;
-      }
-      // Fresco sobre fresco: dentro del mismo grupo, el producto siguiente espera como una mano.
-      const following = timing.products[steps[i + 1]?.key];
-      const fresh = times.group && following?.group === times.group;
-      ready = start + (fresh ? times.coat : (times.next ?? times.coat));
-
-      return { key: row.key, coats: row.coats, coat: times.coat, before: times.before ?? 0 };
-    });
-    const final = timing.products[steps.at(-1).key];
-    const after = (hours) => (hours ? dayOf(last + hours) : null);
-
-    if (plan.fill) {
-      return {
-        workDays: dayOf(last),
-        readyDay: null,
-        waterDay: null,
-        furnitureDay: null,
-        fillDay: dayOf(cement) + plan.fill.min,
-        fillBestDay: dayOf(cement) + plan.fill.best,
-        steps: waits,
-      };
-    }
-
-    return {
-      workDays: dayOf(last),
-      readyDay: after(final.ready),
-      waterDay: after(final.water),
-      furnitureDay: after(final.furniture),
-      fillDay: null,
-      fillBestDay: null,
-      steps: waits,
-    };
-  };
-
-  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks, zoneTiming };
+  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks };
 })();

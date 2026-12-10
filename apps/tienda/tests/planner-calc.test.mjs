@@ -188,51 +188,6 @@ test('producto que la tienda no vende: sin envases', () => {
   assert.ok(rows.every((r) => r.purchase.items.length === 0 && r.product === undefined));
 });
 
-const timing = (overrides) => calc.zoneTiming(rules, calc.zonePlan(rules, zone(overrides)));
-
-test('duración: Aqua Mix seguido, 24 h al pasar a pasta, entre manos y antes del barniz', () => {
-  // Día 1: Basis Grob ×2 (2 h). Días 2-3: Mittel Direkt 1K ×2. Días 4-6: barniz ×3.
-  // Pisar el día 7, mojar el 9 (3 días) y muebles el 13 (7 días).
-  const result = timing({ finish: 'mittel-direkt-1k' });
-  assert.equal(result.workDays, 6);
-  assert.equal(result.readyDay, 7);
-  assert.equal(result.waterDay, 9);
-  assert.equal(result.furnitureDay, 13);
-  assert.equal(result.steps.find((step) => step.key === 'basis-grob-0-6-aqua-mix').coat, 2);
-  assert.equal(result.steps.find((step) => step.key === 'mittel-direkt-1k').coat, 24);
-});
-
-test('duración: Aqua Mix fresco sobre fresco, salvo Fein sobre Fein', () => {
-  // Día 1: Basis Grob ×2, Basis y la 1.ª de Fein. Día 2: 2.ª de Fein. Día 3: tapaporos.
-  // Días 4-6: barniz ×3.
-  const result = timing({ finish: 'fein-0-02-0-06-aqua-mix' });
-  assert.equal(result.steps.find((step) => step.key === 'fein-0-02-0-06-aqua-mix').coat, 24);
-  assert.equal(result.workDays, 6);
-});
-
-test('duración: la malla y la resina van con su paso y no suman tiempo', () => {
-  const result = timing({ support: 'weak', reinforce: 'prime2k' });
-  assert.ok(!result.steps.some((step) => step.key === 'malla-160g'));
-  assert.equal(result.steps[0].key, 'zement-prime');
-});
-
-test('duración: el hidrorrepelente de fachada espera 30 días', () => {
-  const result = timing({ type: 'facade' });
-  assert.equal(result.steps.at(-1).before, 720);
-  assert.ok(result.workDays > 30);
-});
-
-test('duración: sin superficie no hay estimación; en piscina, llenado a los 21-28 días', () => {
-  assert.equal(timing({ area: 0 }), null);
-  // Día 1: todo Aqua Mix seguido. Día 2: barniz. Llenar desde el día 22 (mejor el 29).
-  const pool = timing({ type: 'pool' });
-  assert.equal(pool.readyDay, null);
-  assert.equal(pool.waterDay, null);
-  assert.equal(pool.workDays, 2);
-  assert.equal(pool.fillDay, 22);
-  assert.equal(pool.fillBestDay, 29);
-});
-
 test('pigmento: un bote por envase de la última base y del acabado, por tipo', () => {
   // 20 m², suelo sobre azulejo con Mittel: Basis Grob ×2 (última base, Aqua Mix): 52,8 kg en
   // 3 cubos de 20 kg, la última mano es la mitad → 2 botes; Mittel Direkt 1K ×2: 26,4 kg →
@@ -256,4 +211,54 @@ test('pigmento: la base que no es la última no se pigmenta', () => {
 test('pigmento: sin microcemento (piscina H2, mortero) no hay botes', () => {
   const rows = list([{ type: 'pool', poolSystem: 'h2' }]);
   assert.equal(row(rows, 'zement-color-lab'), undefined);
+});
+
+test('MAX (Direkt Pro 2K): una mano de 0,5-1 kg/m² directo sobre la base gruesa', () => {
+  const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k' }));
+  const max = plan.lines.find((l) => l.key === 'mittel-direkt-pro-2k');
+  assert.equal(max.coats, 1);
+  assert.deepEqual(max.qty, [20 * 0.5, 20 * 1]);
+  assert.equal(max.pigment, 1);
+  assert.ok(!plan.lines.some((l) => l.key === 'basis-0-4-aqua-mix'));
+  // Solo en suelo interior.
+  const bath = calc.zonePlan(rules, zone({ type: 'bath-floor', finish: 'mittel-direkt-pro-2k' }));
+  assert.ok(!bath.lines.some((l) => l.key === 'mittel-direkt-pro-2k'));
+});
+
+test('mano de aguas: Fein Direkt 1K sobre un acabado A+B, si la zona la admite', () => {
+  const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-2k', waterLayer: true }));
+  const water = plan.lines.find((l) => l.key === 'fein-direkt-1k');
+  assert.equal(water.step, 'finish');
+  assert.equal(water.coats, 1);
+  close(water.qty[1], 20 * 0.3);
+  assert.equal(water.pigment, 1);
+  // Sobre pasta no va; en exterior (sin Fein Direkt 1K) tampoco.
+  const paste = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-1k', waterLayer: true }));
+  assert.ok(!paste.lines.some((l) => l.key === 'fein-direkt-1k'));
+  const out = calc.zonePlan(
+    rules,
+    zone({ type: 'floor-out', finish: 'mittel-direkt-2k', waterLayer: true }),
+  );
+  assert.ok(!out.lines.some((l) => l.key === 'fein-direkt-1k'));
+});
+
+test('zonas nuevas: escalera, encimera y garaje con su sistema y sus avisos', () => {
+  const garage = calc.zonePlan(rules, zone({ type: 'garage', finish: null }));
+  assert.ok(garage.lines.some((l) => l.key === 'mittel-direkt-2k'));
+  assert.ok(garage.notes.includes('noteGarage'));
+  assert.equal(garage.lines.at(-1).coats, 3);
+  const worktop = calc.zonePlan(
+    rules,
+    zone({ type: 'worktop', support: 'mineral', finish: null, method: 'roller' }),
+  );
+  assert.ok(worktop.lines.some((l) => l.key === 'basis-0-4-aqua-mix' && l.coats === 2));
+  assert.ok(worktop.notes.includes('noteWorktop'));
+  const stairs = calc.zonePlan(rules, zone({ type: 'stairs', finish: null }));
+  assert.ok(stairs.notes.includes('noteStairs'));
+  const shower = calc.zonePlan(rules, zone({ type: 'bath-floor', finish: 'fein-direkt-1k' }));
+  assert.ok(shower.notes.includes('noteShower'));
+});
+
+test('las reglas llevan su versión (fecha del manual)', () => {
+  assert.match(rules.version, /^\d{4}-\d{2}-\d{2}$/);
 });
