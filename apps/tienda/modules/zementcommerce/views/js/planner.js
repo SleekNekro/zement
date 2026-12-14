@@ -751,6 +751,18 @@
         zone.finish,
       ),
     );
+    const coatChoice = rules.layers[zone.finish]?.coatChoice;
+    if (coatChoice) {
+      fields.push(
+        select(
+          'finishCoats',
+          S.finishCoats,
+          coatChoice.map((n) => [String(n), coatsText(n)]),
+          String(zone.finishCoats ?? rules.layers[zone.finish].coats),
+          S.finishCoatsHint,
+        ),
+      );
+    }
     const water = rules.prep.waterLayer;
     if (
       water?.over.includes(zone.finish) &&
@@ -961,6 +973,7 @@
       texts: texts.filter(Boolean).map((text) => (keep.has(label) ? text : capital(body(text)))),
     });
     const reasons = [];
+    const plan = calc.zonePlan(rules, zone);
     if (type.pool) {
       reasons.push(
         item(
@@ -985,12 +998,15 @@
         item(
           'whyYour_finish',
           nameOf(zone.finish),
-          S.whyFinish,
-          zone.finish.includes('-pro-') ? S.whyMax : '',
+          // El Pro va en 1 o 2 manos: su texto propio sustituye al de las dos capas finas.
+          zone.finish.includes('-pro-') ? S.whyMax : S.whyFinish,
           zone.waterLayer && rules.prep.waterLayer?.over.includes(zone.finish)
             ? t('whyWaterLayer', nameOf(rules.prep.waterLayer.product))
             : '',
           fineBaseText(tile ? type.baseTile : type.base, zone.finish),
+          plan.lines.some((l) => l.step === 'seal' && l.key === rules.prep.sealer?.product)
+            ? t('whySealer', nameOf(rules.prep.sealer.product))
+            : '',
           !type.facade && !isMetallicDirekt(zone) && rules.layers[zone.finish]?.basis === 'powder'
             ? S.whySeal
             : '',

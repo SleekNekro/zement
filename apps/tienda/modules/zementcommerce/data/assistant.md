@@ -402,7 +402,7 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
 
 ```json
 {
- "version": "2026-12-10",
+ "version": "2026-12-14",
  "margin": {
   "default": 10,
   "max": 30,
@@ -494,11 +494,15 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "basis": "ab",
    "split": [
-    19,
+    14,
     1
    ],
    "coats": 1,
-   "source": "Manual (10/12/2026), cap. 6: acabado autonivelante (Black Label MAX = Direkt Pro 2K) 0,5-1 kg A+B/m²/mano según espesor y planimetría; una mano suficiente, dos si hace falta; kit 19 kg A + 1 kg B; no se usa el consumo de la ficha (1,5 kg/mm), sino el del manual"
+   "coatChoice": [
+    1,
+    2
+   ],
+   "source": "Manual (14/12/2026), cap. 6 y 11: Mittel o Fein Direkt Pro 2K, 0,5-1 kg A+B/m²/mano según espesor y planimetría; 1 o 2 manos según aspecto y regularización (las elige el cliente; por defecto 1); kit 14+1 = 15 kg; no se usa el consumo de la ficha (1,5 kg/mm), sino el del manual"
   },
   "fein-direkt-pro-2k": {
    "rate": [
@@ -511,7 +515,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     1
    ],
    "coats": 1,
-   "source": "Manual (10/12/2026), cap. 6: acabado autonivelante (Black Label MAX = Direkt Pro 2K) 0,5-1 kg A+B/m²/mano; una mano suficiente; kit 14 kg A + 1 kg B"
+   "coatChoice": [
+    1,
+    2
+   ],
+   "source": "Manual (14/12/2026), cap. 6 y 11: como Mittel Direkt Pro 2K, 0,5-1 kg A+B/m²/mano, 1 o 2 manos según aspecto; kit 14+1 = 15 kg"
   }
  },
  "prep": {
@@ -572,6 +580,14 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "fein-0-02-0-06-aqua-mix"
    ],
    "source": "Manual (10/12/2026), cap. 6 y 15: Medium va directo sobre Xtreme, sin Base normal; la Base normal se recomienda entre Xtreme y Fino para cubrir el árido grueso"
+  },
+  "sealer": {
+   "product": "zement-latex-flex",
+   "rate": 0.05,
+   "water": 1,
+   "density": 1.03,
+   "coats": 1,
+   "source": "Manual (14/12/2026), cap. 4 y 6: sobre cualquier preparación Aqua Mix se aplica siempre una mano de Zement Latex Flex diluido 1:1 como tapaporos antes de Direkt 2K o Direkt Pro 2K (50 g de látex + 50 g de agua por m², 24 h antes del acabado); sin él, el aire sale por el acabado y aparecen burbujas. No va bajo Direkt 1K ni Aqua Mix"
   },
   "waterLayer": {
    "product": "fein-direkt-1k",

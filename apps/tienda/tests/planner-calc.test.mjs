@@ -262,3 +262,34 @@ test('zonas nuevas: escalera, encimera y garaje con su sistema y sus avisos', ()
 test('las reglas llevan su versión (fecha del manual)', () => {
   assert.match(rules.version, /^\d{4}-\d{2}-\d{2}$/);
 });
+
+test('tapaporos de Latex Flex 1:1 entre la base de polvo y un acabado A+B', () => {
+  const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-2k' }));
+  const keys = plan.lines.map((l) => l.key);
+  const seal = plan.lines.find((l) => l.step === 'seal' && l.key === 'zement-latex-flex');
+  assert.ok(seal);
+  close(seal.qty[1], 20 * 0.05);
+  assert.deepEqual(seal.water, [1, 1]);
+  // Justo antes del acabado.
+  assert.equal(keys.indexOf('zement-latex-flex') + 1, keys.indexOf('mittel-direkt-2k'));
+  // También bajo Direkt Pro 2K; no bajo Direkt 1K ni Aqua Mix.
+  const pro = calc.zonePlan(rules, zone({ finish: 'fein-direkt-pro-2k' }));
+  assert.ok(pro.lines.some((l) => l.step === 'seal' && l.key === 'zement-latex-flex'));
+  for (const finish of ['mittel-direkt-1k', 'mittel-0-2-aqua-mix']) {
+    const other = calc.zonePlan(rules, zone({ finish }));
+    assert.ok(!other.lines.some((l) => l.key === 'zement-latex-flex'), finish);
+  }
+});
+
+test('Direkt Pro 2K: kit 14+1 y 1 o 2 manos a elegir', () => {
+  assert.deepEqual(rules.layers['mittel-direkt-pro-2k'].split, [14, 1]);
+  const one = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k' }));
+  assert.equal(one.lines.find((l) => l.key === 'mittel-direkt-pro-2k').coats, 1);
+  const two = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k', finishCoats: '2' }));
+  const line = two.lines.find((l) => l.key === 'mittel-direkt-pro-2k');
+  assert.equal(line.coats, 2);
+  assert.deepEqual(line.qty, [20 * 0.5 * 2, 20 * 1 * 2]);
+  // Un valor fuera de lo permitido vuelve a la mano por defecto.
+  const bad = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k', finishCoats: '5' }));
+  assert.equal(bad.lines.find((l) => l.key === 'mittel-direkt-pro-2k').coats, 1);
+});
