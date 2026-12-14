@@ -256,8 +256,14 @@ h5,
   border-bottom: 1px solid var(--zm-color-line);
 }
 
-/* Logotipo + «Shop»: nombre de la tienda (no dominio), separado por un filete. */
+/*
+ * Logotipo + «Shop»: nombre de la tienda (no dominio), separado por un filete. El filete y «Shop»
+ * se centran con el cuerpo de las minúsculas de «zement» (su centro cae al 61 % de la altura del
+ * SVG, porque la «t» sube la caja), no con la caja del logotipo.
+ */
 .zement-brand {
+  --zm-brand-height: 1.25rem;
+
   display: inline-flex;
   gap: 0.5rem;
   align-items: center;
@@ -269,11 +275,12 @@ h5,
 .zement-brand__logo {
   display: block;
   width: auto;
-  height: 1.25rem;
+  height: var(--zm-brand-height);
 }
 
 .zement-brand__suffix {
   padding: 0.25rem 0 0.25rem 0.5rem;
+  transform: translateY(calc(var(--zm-brand-height) * 0.114));
   border-left: var(--zm-hairline) solid var(--zm-color-line);
   font-size: 0.6875rem;
   font-weight: var(--zm-weight-ui);
@@ -283,11 +290,9 @@ h5,
 
 @media (width >= 768px) {
   .zement-brand {
-    gap: 0.875rem;
-  }
+    --zm-brand-height: 1.75rem;
 
-  .zement-brand__logo {
-    height: 1.75rem;
+    gap: 0.875rem;
   }
 
   .zement-brand__suffix {

@@ -1,8 +1,10 @@
 /**
  * Burbuja del asistente (components/layout/AssistantBubble.astro): abre y cierra el panel y, la
  * primera vez que se abre, carga el chat (assistantChat.ts, en su propio fichero). Esc cierra y
- * devuelve el foco al botón.
+ * devuelve el foco al botón. Sobre fondos oscuros el botón se vuelve papel (.is-on-dark), como
+ * «Volver arriba».
  */
+import { isOnDark } from '../lib/backdrop';
 import type { AssistantConfig, AssistantChat } from './assistantChat';
 
 const root = document.querySelector<HTMLElement>('[data-zm-bubble]');
@@ -40,6 +42,22 @@ if (root && toggle && panel && body && closeButton) {
     document.documentElement.classList.remove('zm-bubble-open');
     toggle.focus();
   };
+
+  // Color según el fondo que tiene detrás, una vez por fotograma al hacer scroll.
+  let frame = 0;
+  const updateTone = (): void => {
+    frame = 0;
+    toggle.classList.toggle(
+      'is-on-dark',
+      isOnDark(toggle, (el) => root.contains(el) || el.closest('[data-back-to-top]') !== null),
+    );
+  };
+  const scheduleTone = (): void => {
+    frame ||= requestAnimationFrame(updateTone);
+  };
+  window.addEventListener('scroll', scheduleTone, { passive: true });
+  window.addEventListener('resize', scheduleTone, { passive: true });
+  updateTone();
 
   toggle.addEventListener('click', () => (panel.hidden ? void open() : close()));
   closeButton.addEventListener('click', close);

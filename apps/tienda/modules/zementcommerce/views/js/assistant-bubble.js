@@ -1,7 +1,8 @@
 /**
  * Burbuja del asistente (ZementAssistantBubble): abre y cierra el panel y, la primera vez que se
  * abre, carga el chat (assistant-chat.js), que se monta con window.zmAssistantChat. Esc cierra y
- * devuelve el foco al botón.
+ * devuelve el foco al botón. Sobre fondos oscuros el botón se vuelve papel (.is-on-dark), como
+ * «Volver arriba» (theme/zement/assets/js/zement-totop.js).
  */
 (() => {
   // El hook displayBeforeBodyClosingTag va detrás de los scripts del final: se espera al documento.
@@ -66,6 +67,49 @@
       document.documentElement.classList.remove('zm-bubble-open');
       toggle.focus();
     };
+
+    // Luminancia (0–1) de un color calculado: rgb()/rgba() u oklch(); null si es transparente.
+    const lightness = (color) => {
+      const n = (color.match(/[\d.]+%?/g) || []).map(
+        (v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1),
+      );
+      if (color.startsWith('oklch')) {
+        return n.length > 3 && n[3] < 0.5 ? null : n[0];
+      }
+      if (n.length < 3 || (n.length > 3 && n[3] < 0.5)) {
+        return null;
+      }
+      return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255;
+    };
+
+    // El fondo es el primer color opaco bajo el centro del botón (sin contar la burbuja ni
+    // «Volver arriba»); se mira una vez por fotograma al hacer scroll.
+    let frame = 0;
+    const updateTone = () => {
+      frame = 0;
+      const box = toggle.getBoundingClientRect();
+      let dark = false;
+      for (const el of document.elementsFromPoint(
+        box.left + box.width / 2,
+        box.top + box.height / 2,
+      )) {
+        if (root.contains(el) || el.closest('.zm-totop')) {
+          continue;
+        }
+        const l = lightness(getComputedStyle(el).backgroundColor);
+        if (l !== null) {
+          dark = l < 0.5;
+          break;
+        }
+      }
+      toggle.classList.toggle('is-on-dark', dark);
+    };
+    const scheduleTone = () => {
+      frame ||= requestAnimationFrame(updateTone);
+    };
+    window.addEventListener('scroll', scheduleTone, { passive: true });
+    window.addEventListener('resize', scheduleTone, { passive: true });
+    updateTone();
 
     toggle.addEventListener('click', () => (panel.hidden ? open() : close()));
     root.querySelector('[data-zm-bubble-close]').addEventListener('click', close);
