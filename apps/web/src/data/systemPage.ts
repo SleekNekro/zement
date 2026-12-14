@@ -11,7 +11,7 @@ const basePage = {
     supportLabel: 'Soporte existente',
     rangeTitle: 'La gama',
     rangeText:
-      'Cada capa tiene su producto. Se aplican en este orden, de la preparación a la protección.',
+      'La combinación de referencia, capa a capa y en orden de aplicación. En la base y el acabado hay más granos y cuatro familias para elegir: las ves justo debajo.',
     formats: 'Envases',
     buy: 'Comprar',
     specsTitle: 'Datos técnicos',
@@ -44,7 +44,7 @@ const basePage = {
     supportLabel: 'Existing substrate',
     rangeTitle: 'The range',
     rangeText:
-      'Each layer has its product. They are applied in this order, from preparation to protection.',
+      'The reference combination, layer by layer and in application order. For the base and the finish there are more grades and four families to choose from: see them just below.',
     formats: 'Pack sizes',
     buy: 'Buy',
     specsTitle: 'Technical data',

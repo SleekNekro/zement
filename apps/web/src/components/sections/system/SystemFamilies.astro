@@ -1,0 +1,68 @@
+---
+import Arrow from '../../ui/Arrow.astro';
+import { rangeFamilies, rangeText } from '../../../data/systemRange';
+import { shopPathUrl } from '../../../lib/shop';
+import { t, type Locale } from '../../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = rangeText[locale];
+---
+
+<!--
+  Las cuatro familias de microcemento (data/systemRange.ts): cómo se trabaja cada una, sus granos y
+  dónde encaja, con enlace a su familia en la tienda. Una columna en móvil, dos en tableta, cuatro en
+  escritorio; las fichas se separan con filetes, sin cajas.
+-->
+<section
+  id="familias"
+  class="bg-stone py-14 md:py-16"
+>
+  <div class="container-site">
+    <div class="grid gap-6 md:grid-cols-12">
+      <h2 class="display-lg text-navy md:col-span-6">{text.familiesTitle}</h2>
+      <p class="text-ink/75 self-end md:col-span-5 md:col-start-8">{text.familiesText}</p>
+    </div>
+
+    <ul class="mt-8 grid gap-x-8 md:grid-cols-2 lg:grid-cols-4">
+      {rangeFamilies.map((family, index) => (
+        <li
+          class="border-navy flex flex-col border-t py-6"
+          data-reveal
+          style={`--reveal-index: ${index}`}
+        >
+          <p class="label text-ink/75">{family.kind[locale]}</p>
+          <h3 class="display-md text-navy mt-2">{family.name}</h3>
+          <p class="text-ink/75 mt-3">{family.how[locale]}</p>
+          <dl class="mt-5 grid gap-4 text-sm">
+            <div class="border-line border-t pt-3">
+              <dt class="label text-ink/75">{text.gradesLabel}</dt>
+              <dd class="text-navy mt-1">{family.grades}</dd>
+            </div>
+            <div class="border-line border-t pt-3">
+              <dt class="label text-ink/75">{text.useLabel}</dt>
+              <dd class="mt-1">{family.use[locale]}</dd>
+            </div>
+          </dl>
+          <a
+            class="link-arrow label text-navy mt-auto w-fit min-h-11 items-center bg-none pt-5 pb-0"
+            href={shopPathUrl(locale, family.shopPath)}
+          >
+            {text.familyCta}
+            <span class="sr-only">
+              {' '}
+              {family.name} {t(locale, 'nav.external')}
+            </span>
+            <Arrow
+              direction="out"
+              class="btn-arrow"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

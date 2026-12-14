@@ -138,12 +138,12 @@ const no: Translation = {
         {
           code: 'Z.02',
           name: 'Base',
-          text: 'Basis: basemikrosement med mikronisert kvarts som gir systemet fylde.',
+          text: 'Basis Grob og Basis, i pulver: de gir systemet fylde. På gulv to strøk Basis Grob og ett Basis.',
         },
         {
           code: 'Z.03',
           name: 'Finish',
-          text: 'Fein: fin finish med skyet effekt, i to strøk over basen.',
+          text: 'Mittel eller Fein, i familien du velger: Aqua Mix, Direkt 1K, Direkt 2K eller Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -261,7 +261,7 @@ const no: Translation = {
     supportLabel: 'Eksisterende underlag',
     rangeTitle: 'Serien',
     rangeText:
-      'Hvert lag har sitt produkt. De påføres i denne rekkefølgen, fra forarbeid til beskyttelse.',
+      'Referansekombinasjonen, lag for lag og i påføringsrekkefølge. Til grunnlaget og overflaten finnes flere kornstørrelser og fire familier å velge mellom: se rett nedenfor.',
     formats: 'Pakningsstørrelser',
     buy: 'Kjøp',
     specsTitle: 'Tekniske data',

@@ -1,0 +1,124 @@
+---
+import Value from '../../ui/Value.astro';
+import { rangeRules, rangeText, rangeZones } from '../../../data/systemRange';
+import type { Locale } from '../../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = rangeText[locale];
+---
+
+<!--
+  Cómo se combinan base, acabado y protección (reglas del manual) y la receta de partida de cada zona
+  (data/systemRange.ts). Las zonas van en fichas en móvil y en tabla desde tableta.
+-->
+<section
+  id="combinaciones"
+  class="py-14 md:py-16"
+>
+  <div class="container-site">
+    <div class="grid gap-6 md:grid-cols-12">
+      <h2 class="display-lg text-navy md:col-span-6">{text.combineTitle}</h2>
+      <p class="text-muted self-end md:col-span-5 md:col-start-8">{text.combineText}</p>
+    </div>
+
+    <ol class="mt-8 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+      {rangeRules.map((rule, index) => (
+        <li
+          class="border-navy border-t py-5"
+          data-reveal
+          style={`--reveal-index: ${index % 3}`}
+        >
+          <p class="label text-muted">{String(index + 1).padStart(2, '0')}</p>
+          <h3 class="display text-navy mt-2 text-xl">{rule.title[locale]}</h3>
+          <p class="text-muted mt-2">{rule.text[locale]}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-12">
+      <h3 class="display-md text-navy md:col-span-6">{text.zonesTitle}</h3>
+      <p class="text-muted self-end md:col-span-5 md:col-start-8">{text.zonesText}</p>
+    </div>
+
+    <!-- Móvil: una ficha por zona; desde tableta, la tabla. Solo una de las dos está visible. -->
+    <ul class="border-navy mt-6 border-t md:hidden">
+      {rangeZones.map((row) => (
+        <li class="border-line border-b py-5">
+          <h4 class="display text-navy text-lg">{row.zone[locale]}</h4>
+          <dl class="mt-3 grid gap-3 text-sm">
+            {[
+              [text.baseLabel, row.base[locale]],
+              [text.finishLabel, row.finish[locale]],
+              [text.protectionLabel, row.protection[locale]],
+            ].map(([label, value]) => (
+              <div>
+                <dt class="label text-ink/75">{label}</dt>
+                <dd class="mt-1">
+                  <Value text={value ?? ''} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-6 hidden md:block">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-navy border-b">
+            <th
+              scope="col"
+              class="label text-ink/75 w-[16%] py-4 pr-6 font-medium"
+            >
+              {text.zoneLabel}
+            </th>
+            <th
+              scope="col"
+              class="label text-ink/75 w-[26%] py-4 pr-6 font-medium"
+            >
+              {text.baseLabel}
+            </th>
+            <th
+              scope="col"
+              class="label text-ink/75 w-[30%] py-4 pr-6 font-medium"
+            >
+              {text.finishLabel}
+            </th>
+            <th
+              scope="col"
+              class="label text-ink/75 py-4 pr-6 font-medium"
+            >
+              {text.protectionLabel}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rangeZones.map((row) => (
+            <tr class="border-line border-b align-top">
+              <th
+                scope="row"
+                class="text-navy py-4 pr-6 font-normal"
+              >
+                {row.zone[locale]}
+              </th>
+              <td class="py-4 pr-6 text-sm">
+                <Value text={row.base[locale]} />
+              </td>
+              <td class="py-4 pr-6 text-sm">
+                <Value text={row.finish[locale]} />
+              </td>
+              <td class="py-4 pr-6 text-sm">
+                <Value text={row.protection[locale]} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

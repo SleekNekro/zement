@@ -139,12 +139,12 @@ const de: Translation = {
         {
           code: 'Z.02',
           name: 'Grundschicht',
-          text: 'Basis: Grund-Mikrozement mit mikronisiertem Quarz, der dem System seinen Körper gibt.',
+          text: 'Basis Grob und Basis, aus Pulver: Sie geben dem System seinen Körper. Auf Böden zwei Schichten Basis Grob und eine Basis.',
         },
         {
           code: 'Z.03',
           name: 'Deckschicht',
-          text: 'Fein: feine Deckschicht mit Wolkeneffekt, in zwei Lagen auf der Grundschicht.',
+          text: 'Mittel oder Fein, in der Familie Ihrer Wahl: Aqua Mix, Direkt 1K, Direkt 2K oder Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -262,7 +262,7 @@ const de: Translation = {
     supportLabel: 'Bestehender Untergrund',
     rangeTitle: 'Das Sortiment',
     rangeText:
-      'Jede Schicht hat ihr Produkt. Sie werden in dieser Reihenfolge aufgetragen, von der Vorbereitung bis zum Schutz.',
+      'Die Referenzkombination, Schicht für Schicht in der Reihenfolge des Auftrags. Für Grund- und Deckschicht gibt es weitere Körnungen und vier Familien zur Wahl: gleich darunter.',
     formats: 'Gebinde',
     buy: 'Kaufen',
     specsTitle: 'Technische Daten',

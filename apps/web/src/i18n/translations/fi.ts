@@ -138,12 +138,12 @@ const fi: Translation = {
         {
           code: 'Z.02',
           name: 'Pohja',
-          text: 'Basis: pohjamikrosementti mikronisoidulla kvartsilla, joka antaa järjestelmälle sen rungon.',
+          text: 'Basis Grob ja Basis, jauheena: ne antavat järjestelmälle rungon. Lattioilla kaksi kerrosta Basis Grobia ja yksi Basista.',
         },
         {
           code: 'Z.03',
           name: 'Viimeistely',
-          text: 'Fein: hieno viimeistely vesileimaefektillä, kahtena kerroksena pohjan päälle.',
+          text: 'Mittel tai Fein, valitsemassasi tuoteperheessä: Aqua Mix, Direkt 1K, Direkt 2K tai Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -261,7 +261,7 @@ const fi: Translation = {
     supportLabel: 'Nykyinen alusta',
     rangeTitle: 'Tuotesarja',
     rangeText:
-      'Jokaisella kerroksella on oma tuotteensa. Ne levitetään tässä järjestyksessä esikäsittelystä suojaukseen.',
+      'Vertailuyhdistelmä kerros kerrokselta levitysjärjestyksessä. Pohjaan ja pintaan on useampia raekokoja ja neljä tuoteperhettä valittavana: ne löytyvät heti alta.',
     formats: 'Pakkauskoot',
     buy: 'Osta',
     specsTitle: 'Tekniset tiedot',
