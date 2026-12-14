@@ -36,6 +36,14 @@
   text-transform: uppercase;
 }
 
+/*
+ * «&» del lema de la marca: el de Archivo, en mayúsculas y pequeño, se lee como un «3». Se usa el de
+ * la fuente de respaldo (la misma pila de los tokens, sin Archivo), que es un «&» clásico.
+ */
+@utility amp {
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+}
+
 /* Titulares: Archivo expandida. Fina en tamaño grande, más peso para destacar. */
 @utility display {
   font-family: var(--zm-font-display);
