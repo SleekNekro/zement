@@ -1126,8 +1126,7 @@
   };
 
   /** Pasos del formulario de la zona: dónde → soporte → acabado → medidas (piscina: su sistema). */
-  const zoneSteps = (type) =>
-    type.pool ? ['where', 'pool', 'size'] : ['where', 'support', 'finish', 'size'];
+  const zoneSteps = (type) => (type.pool ? ['where', 'pool'] : ['where', 'support', 'finish']);
 
   const stepTabs = (steps, current) => `<ol class="zm-pz__wizard">
       ${steps
@@ -1208,14 +1207,14 @@
     const steps = zoneSteps(type);
     const step = Math.min(Math.max(0, zone.step ?? 0), steps.length - 1);
     const surface = type.pool ? null : surfaceFields(zone, type);
+    // Dónde y m² van juntos; las observaciones, al final, cuando ya se ve el sistema.
     const panels = {
-      where: () => typePicker(zone),
+      where: () =>
+        typePicker(zone) +
+        numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required'),
       support: () => surface.support,
-      finish: () => surface.finish,
-      pool: () => poolFields(zone),
-      size: () =>
-        numberField('area', S.area, zone.area || '', 'min="0" step="0.5" required') +
-        remarksHtml(zone),
+      finish: () => surface.finish + remarksHtml(zone),
+      pool: () => poolFields(zone) + remarksHtml(zone),
     };
 
     return `<li class="${classes.join(' ')}" data-zone="${zone.id}">
