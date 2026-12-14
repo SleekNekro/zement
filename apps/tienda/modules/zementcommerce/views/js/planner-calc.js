@@ -241,7 +241,29 @@
     for (const [key, coats] of base) {
       lines.push(layerLine(rules, 'base', key, coats, area));
     }
-    lines.push(layerLine(rules, 'finish', finish, finishLayer.coats ?? 2, area));
+    // Tapaporos de látex 1:1 entre una base de polvo (Aqua Mix) y un acabado A+B (planner → prep →
+    // sealer): sin él, el aire del poro sale por el acabado fluido y deja burbujas.
+    const sealer = rules.prep.sealer;
+    const lastBase = base.at(-1);
+    if (
+      sealer &&
+      finishLayer.basis === 'ab' &&
+      lastBase &&
+      rules.layers[lastBase[0]]?.basis === 'powder'
+    ) {
+      lines.push(
+        line('seal', sealer.product, area, sealer.rate, sealer.coats, {
+          density: sealer.density,
+          water: [sealer.water, sealer.water],
+        }),
+      );
+    }
+    // Manos de acabado: las que elige el cliente si el producto lo permite (Direkt Pro 2K: 1 o 2).
+    const chosenCoats = Number(zone.finishCoats);
+    const finishCoats = finishLayer.coatChoice?.includes(chosenCoats)
+      ? chosenCoats
+      : (finishLayer.coats ?? 2);
+    lines.push(layerLine(rules, 'finish', finish, finishCoats, area));
     // Mano de aguas: una de pasta fina sobre un acabado A+B (planner → prep → waterLayer).
     const water = rules.prep.waterLayer;
     if (
