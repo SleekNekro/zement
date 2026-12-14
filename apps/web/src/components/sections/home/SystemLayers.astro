@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import RevealHeading from '../../ui/RevealHeading.astro';
 import Button from '../../ui/Button.astro';
 import Value from '../../ui/Value.astro';
-import { sampleBackdrops } from '../../../data/systemSample';
+import RepairNote from './RepairNote.astro';
+import { phaseVideos, sampleBackdrops } from '../../../data/systemSample';
+import SampleVideo from './SampleVideo.astro';
 import type { LocalizedSystem } from '../../../lib/systems';
 import type { HomeContent } from '../../../data/home';
 
@@ -21,65 +23,29 @@ const { system, systemHref, specs, level = 2 } = Astro.props;
 const headingTag = `h${level}` as 'h2' | 'h3';
 
 /*
- * Fases de la muestra: el soporte existente (siempre presente) y una losa fina por capa. Grosores en
- * unidades `--u` (1/16 del ancho de la muestra), algo exagerados para que cada capa se vea en el
- * canto; los reales están pendientes. Cada fase lleva su material simulado (`mat-*`,
- * en global.css).
+ * Fases de la muestra: el soporte existente y las cuatro capas del sistema, cada una con su foto (la
+ * preparación, con vídeo) y su ficha. La reparación no es una fase: va como nota en la del soporte.
+ * Numeración de pistas y fichas: el soporte es «Antes del sistema»; las capas, «Capa 1–4», igual que
+ * Z.01–Z.04 en el resto de la portada.
  */
 const support = {
   code: '',
   name: system.supportLabel,
   text: system.supportText,
-  material: 'mat-support',
-  height: 0.55,
   values: [] as string[],
   note: system.supportNote,
 };
-const layerMaterials = [
-  'mat-repair',
-  'mat-preparation',
-  'mat-base',
-  'mat-finish',
-  'mat-protection',
-];
-const thickness = [0.1, 0.12, 0.3, 0.2, 0.09];
-const layers = [system.repair, ...system.steps].map((layer, index) => ({
-  ...layer,
-  material: layerMaterials[index] ?? 'mat-finish',
-  height: thickness[index] ?? 1,
-  // La reparación usa los datos de su mortero; las capas, los del sistema.
-  values: specs.map((row, rowIndex) =>
-    index === 0
-      ? (system.repair.specValues[rowIndex] ?? 'TODO')
-      : (row.values[index - 1] ?? 'TODO'),
-  ),
+const layers = system.steps.map((step, index) => ({
+  ...step,
+  values: specs.map((row) => row.values[index] ?? 'TODO'),
   note: '',
 }));
-/*
- * Numeración única para pistas y fichas: el soporte es «Antes del sistema»; la reparación, que solo
- * se hace si el soporte está dañado, «Solo si hace falta»; las cuatro capas del sistema son
- * «Capa 1–4», igual que Z.01–Z.04 en el resto de la portada.
- */
-const stageLabel = (index: number, before: string, condition: string): string => {
-  if (index === 0) return before;
-  if (index === 1) return condition;
-  return `${system.stepLabel} ${index - 1}`;
-};
-let bottom = 0;
-// La reparación se funde con el soporte (rellena sus grietas): no suma altura a la pila.
-const phases = [support, ...layers].map((phase, index) => {
-  const slab = {
-    ...phase,
-    index,
-    bottom,
-    stage: stageLabel(index, system.beforeLabel, system.repair.condition),
-    stageShort: stageLabel(index, system.beforeShort, system.repair.conditionShort),
-  };
-  if (index !== 1) bottom += phase.height;
-  return slab;
-});
-// Con la vista fija de la muestra solo se ven estas dos caras laterales (más la superior).
-const sides = ['front', 'right'] as const;
+const phases = [support, ...layers].map((phase, index) => ({
+  ...phase,
+  index,
+  stage: index === 0 ? system.beforeLabel : `${system.stepLabel} ${index}`,
+  stageShort: index === 0 ? system.beforeShort : `${system.stepLabel} ${index}`,
+}));
 ---
 
 <section
@@ -105,10 +71,9 @@ const sides = ['front', 'right'] as const;
     </div>
 
     <!--
-      Muestra del sistema: una pieza fina de material sobre el soporte, a la que se aplica cada capa
-      con la llana en su orden, como un vídeo que se puede pausar o recorrer por fases
-      (systemSample.ts). Detrás, la foto real de cada fase. Sin JavaScript: muestra terminada y
-      todas las fichas seguidas; con «reducir movimiento», terminada y sin reproducción automática.
+      Muestra del sistema: la foto real de cada fase (preparación y base, en vídeo) y una pista por fase
+      que la elige con su ficha (systemSample.ts). Sin JavaScript: la foto del soporte y todas las
+      fichas seguidas. Con «reducir movimiento», el vídeo no se reproduce solo.
     -->
     <figure
       class="mt-10 md:mt-12"
@@ -121,188 +86,118 @@ const sides = ['front', 'right'] as const;
         </span>
       </figcaption>
 
-      <div
-        class="sample-scene border-navy/30 bg-stone relative isolate border"
-        role="img"
-        aria-label={`${system.layersLabel}: ${phases.map((phase) => phase.name).join(', ')}`}
-        data-sample-scene
-      >
-        <!-- Fondo: foto real de la fase en pantalla; se funden al cambiar de fase -->
-        {sampleBackdrops.map((photo, index) =>
-          photo ? (
-            <Image
-              src={photo}
-              alt=""
-              widths={[640, 1024, 1600]}
-              sizes="(min-width: 1280px) 80rem, 100vw"
-              class="sample-backdrop absolute inset-0 -z-10 size-full object-cover"
-              data-sample-backdrop={index}
-              data-visible={String(index === sampleBackdrops.length - 1)}
-            />
-          ) : null,
-        )}
+      <!-- En escritorio, dos columnas: la muestra y sus pistas a la izquierda, la ficha a la derecha -->
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-7">
+          <div
+            class="border-navy/30 bg-stone relative isolate aspect-4/3 overflow-hidden border sm:aspect-video"
+            data-sample-scene
+          >
+            {sampleBackdrops.map((photo, index) =>
+              photo ? (
+                <Image
+                  src={photo}
+                  alt=""
+                  widths={[640, 1024, 1600]}
+                  sizes="(min-width: 1280px) 46rem, (min-width: 1024px) 58vw, 100vw"
+                  class="sample-backdrop absolute inset-0 -z-10 size-full object-cover"
+                  data-sample-backdrop={index}
+                  data-visible={String(index === 0)}
+                />
+              ) : null,
+            )}
+            {phaseVideos.map((video) => (
+              <SampleVideo
+                video={video}
+                playLabel={system.player.playVideo}
+                pauseLabel={system.player.pauseVideo}
+              />
+            ))}
+          </div>
+
+          <!-- Pistas: una por fase; la elegida muestra su foto o vídeo y su ficha -->
+          <ol
+            class="border-navy bg-navy/30 mt-4 hidden grid-cols-2 gap-px border sm:grid-cols-5 [[data-sample][data-ready]_&]:grid"
+            aria-label={system.player.phases}
+          >
+            {phases.map((phase) => (
+              <li class="bg-paper first:col-span-2 sm:first:col-span-1">
+                <button
+                  type="button"
+                  class="sample-step text-navy hover:bg-white relative flex h-full min-h-14 w-full flex-col justify-center px-2 py-2.5 text-left transition-colors duration-(--zm-duration) sm:px-4"
+                  aria-controls={`sample-info-${phase.index}`}
+                  aria-pressed={phase.index === 0 ? 'true' : 'false'}
+                  data-sample-step={phase.index}
+                >
+                  <span class="label text-muted hidden sm:block">{phase.stageShort}</span>
+                  <span class="text-sm hyphens-auto">{phase.name}</span>
+                  <span
+                    class="sample-progress bg-gold absolute inset-x-0 bottom-0 h-0.5 origin-left"
+                    aria-hidden="true"
+                  />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <!-- Ficha de la fase en pantalla (debajo o al lado). Todas en la misma celda: sin saltos. -->
         <div
-          class="bg-paper/35 absolute inset-0 -z-10"
-          aria-hidden="true"
-        />
-        <div class="sample">
-          <span
-            class="sample-shadow"
-            aria-hidden="true"
-          />
+          class="info-stack lg:col-span-5"
+          aria-live="off"
+          data-sample-live
+        >
           {phases.map((phase) => (
             <div
-              class:list={[
-                'slab is-built',
-                phase.index === 0 && 'slab-support is-repaired',
-                phase.index === 1 && 'slab-repair',
-                phase.index === phases.length - 1 && 'slab-protection',
-              ]}
-              style={`--h: calc(var(--u) * ${phase.height}); --y: calc(var(--u) * ${phase.bottom})`}
-              data-slab={phase.index}
+              class="grid content-start gap-3 md:max-lg:grid-cols-12 md:max-lg:gap-8 lg:gap-5"
+              id={`sample-info-${phase.index}`}
+              data-sample-panel={phase.index}
             >
-              <div class:list={['face face-top', phase.material]}>
-                {phase.index === 0 && <span class="cracks mat-cracks" />}
-                {phase.index === 2 && <span class="mesh mat-mesh" />}
+              <div class="md:max-lg:col-span-4">
+                <p class="label text-muted">
+                  {phase.stage}
+                  {phase.code && (
+                    <>
+                      {' · '}
+                      <Value text={phase.code} />
+                    </>
+                  )}
+                </p>
+                <p class="display-md text-navy mt-2">{phase.name}</p>
               </div>
-              {sides.map((side) => (
-                <div class:list={['face face-side', `face-${side}`, phase.material]}>
-                  {phase.index === 0 && <span class="cracks mat-cracks" />}
+              {/* Con nota: texto y nota empiezan a la misma altura aunque midan distinto */}
+              {phase.note ? (
+                <div class="grid gap-3 md:max-lg:col-span-8 md:max-lg:grid-cols-2 md:max-lg:items-start md:max-lg:gap-8 md:max-lg:self-end">
+                  <p class="text-muted">{phase.text}</p>
+                  <p class="text-navy">{phase.note}</p>
                 </div>
-              ))}
-              {/* La llana que aplica esta capa (la preparación es una malla: se coloca sin llana) */}
-              {phase.index > 0 && phase.index !== 2 && (
-                <div
-                  class="trowel-plane"
-                  aria-hidden="true"
-                >
-                  <span class="trowel-track">
-                    <span class="trowel" />
-                  </span>
-                </div>
+              ) : (
+                <p class="text-muted md:max-lg:col-span-4 md:max-lg:self-end">{phase.text}</p>
               )}
+              {phase.index === 0 && (
+                <RepairNote
+                  class="md:max-lg:col-span-8 md:max-lg:col-start-5"
+                  repair={system.repair}
+                />
+              )}
+              <dl
+                class:list={[
+                  'grid grid-cols-2 gap-x-6 gap-y-2 md:max-lg:col-span-4 md:max-lg:self-end',
+                  phase.values.length === 0 && 'hidden',
+                ]}
+              >
+                {specs.map((row, rowIndex) => (
+                  <div>
+                    <dt class="label text-muted">{row.label}</dt>
+                    <dd class="text-navy mt-1 text-sm tabular-nums">
+                      <Value text={phase.values[rowIndex] ?? 'TODO'} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
         </div>
-      </div>
-
-      <!-- Controles tipo vídeo: reproducir/pausar y una pista por fase con su progreso -->
-      <div
-        class="border-navy mt-4 hidden border [[data-sample][data-ready]_&]:flex"
-        data-sample-controls
-      >
-        <button
-          type="button"
-          class="border-navy text-navy hover:bg-navy hover:text-paper grid w-14 shrink-0 place-items-center border-r transition-colors duration-(--zm-duration)"
-          aria-label={system.player.play}
-          data-sample-play
-          data-label-play={system.player.play}
-          data-label-pause={system.player.pause}
-          data-label-replay={system.player.replay}
-        >
-          <svg
-            class="sample-icon-play size-4"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 2.5v11l9-5.5z"
-              fill="currentColor"
-            />
-          </svg>
-          <svg
-            class="sample-icon-pause size-4"
-            viewBox="0 0 16 16"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 2.5h3v11H4zM9 2.5h3v11H9z"
-              fill="currentColor"
-            />
-          </svg>
-        </button>
-        <ol
-          class="grid flex-1 grid-cols-3 sm:grid-cols-6"
-          aria-label={system.player.phases}
-        >
-          {phases.map((phase) => (
-            <li class="border-navy/30 border-t border-l sm:border-t-0 [&:nth-child(-n+3)]:border-t-0 [&:nth-child(3n+1)]:border-l-0 sm:[&:nth-child(3n+1)]:border-l sm:first:border-l-0">
-              <button
-                type="button"
-                class="sample-step text-navy hover:bg-white relative flex h-full min-h-14 w-full flex-col justify-center px-2 py-2.5 text-left transition-colors duration-(--zm-duration) sm:px-4"
-                aria-controls={`sample-info-${phase.index}`}
-                aria-pressed="false"
-                data-sample-step={phase.index}
-                data-state="todo"
-              >
-                <span class="label text-muted hidden sm:block">{phase.stageShort}</span>
-                <span class="text-sm hyphens-auto">{phase.name}</span>
-                <span
-                  class="sample-progress bg-gold absolute inset-x-0 bottom-0 h-0.5 origin-left"
-                  aria-hidden="true"
-                />
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <!-- Ficha de la fase en pantalla, debajo de la muestra. Todas en la misma celda: sin saltos. -->
-      <div
-        class="info-stack mt-6"
-        aria-live="off"
-        data-sample-live
-      >
-        <p
-          class="display-md text-navy/70 self-center leading-snug"
-          data-sample-intro
-        >
-          {phases.map((phase) => phase.name).join(' · ')}
-        </p>
-        {phases.map((phase) => (
-          <div
-            class="grid gap-3 md:grid-cols-12 md:gap-8"
-            id={`sample-info-${phase.index}`}
-            data-sample-panel={phase.index}
-          >
-            <div class="md:col-span-4">
-              <p class="label text-muted">
-                {phase.stage}
-                {phase.code && (
-                  <>
-                    {' · '}
-                    <Value text={phase.code} />
-                  </>
-                )}
-              </p>
-              <p class="display-md text-navy mt-2">{phase.name}</p>
-            </div>
-            {/* Con nota: texto y nota empiezan a la misma altura aunque midan distinto */}
-            {phase.note ? (
-              <div class="grid gap-3 md:col-span-8 md:grid-cols-2 md:items-start md:gap-8 md:self-end">
-                <p class="text-muted">{phase.text}</p>
-                <p class="text-navy">{phase.note}</p>
-              </div>
-            ) : (
-              <p class="text-muted md:col-span-4 md:self-end">{phase.text}</p>
-            )}
-            <dl
-              class:list={[
-                'grid grid-cols-2 gap-x-6 gap-y-2 md:col-span-4 md:self-end',
-                phase.values.length === 0 && 'hidden',
-              ]}
-            >
-              {specs.map((row, rowIndex) => (
-                <div>
-                  <dt class="label text-muted">{row.label}</dt>
-                  <dd class="text-navy mt-1 text-sm tabular-nums">
-                    <Value text={phase.values[rowIndex] ?? 'TODO'} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ))}
       </div>
 
       <p class="text-muted mt-6 text-sm">{system.thicknessNote}</p>

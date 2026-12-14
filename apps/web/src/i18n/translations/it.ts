@@ -127,12 +127,9 @@ const it: Translation = {
       title: ['Qualità che', 'si può verificare.'],
       text: 'Ogni superficie è un sistema di strati. Ogni prodotto ha una funzione precisa e una documentazione tecnica che la supporta.',
       repair: {
-        code: '',
         name: 'Riparazione',
         condition: 'Solo se serve',
-        conditionShort: 'Se serve',
         text: 'Se il supporto presenta crepe o dislivelli, Zement Repair li corregge, con rete in fibra di vetro se molto deteriorato. Se è sano, si passa direttamente alla preparazione.',
-        specValues: ['1,4 per mm di spessore', '4 h'],
       },
       steps: [
         {
@@ -157,12 +154,11 @@ const it: Translation = {
         },
       ],
       layersLabel: 'Come si costruisce una superficie Zement',
-      layersHint: 'Riproduci la sequenza o scegli una fase',
+      layersHint: 'Scegli una fase per vedere come si applica',
       player: {
-        play: 'Riproduci la sequenza',
-        pause: 'Metti in pausa la sequenza',
-        replay: 'Rivedi la sequenza',
         phases: 'Fasi della sequenza',
+        playVideo: 'Riproduci il video',
+        pauseVideo: 'Metti in pausa il video',
       },
       stepLabel: 'Strato',
       supportLabel: 'Supporto esistente',

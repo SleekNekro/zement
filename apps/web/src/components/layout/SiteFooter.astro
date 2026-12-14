@@ -107,7 +107,15 @@ const links = [
         ))}
       </ul>
       <p class="py-3 lg:py-2">
-        © {year} Zement · {t(locale, 'brand.tagline')}
+        © {year} Zement ·{' '}
+        {t(locale, 'brand.tagline')
+          .split('&')
+          .map((part, index) => (
+            <>
+              {index > 0 && <span class="amp">&amp;</span>}
+              {part}
+            </>
+          ))}
       </p>
     </div>
   </div>

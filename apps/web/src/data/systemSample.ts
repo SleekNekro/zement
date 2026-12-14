@@ -1,25 +1,46 @@
 import type { ImageMetadata } from 'astro';
 import support from '../assets/provisional/fase-soporte.jpg';
-import repair from '../assets/fotos/fase-reparacion.jpg';
-import preparation from '../assets/fotos/fase-preparacion.jpg';
-import base from '../assets/fotos/pared-microcemento-luz.jpg';
 import finish from '../assets/fotos/arco-microcemento.jpg';
 import protection from '../assets/fotos/encimera-microcemento.jpg';
 
 /**
- * Fondo de la muestra del sistema (portada): una foto real por fase, que cambia con la aplicación.
- * Orden: soporte, reparación, preparación, base, acabado y protección. La muestra es una simulación
- * del material; el fondo enseña el producto de verdad.
+ * Fondo de la muestra del sistema (portada): una foto real por fase. Orden: soporte, preparación,
+ * base, acabado y protección. Preparación y base no llevan foto: llevan vídeo (`phaseVideos`).
  *
- * Reparación y preparación: fotos propias (mortero sobre las grietas; malla marcada en la base).
- * Base, acabado y protección: fotos de banco de imágenes (assets/fotos/README.md). Soporte:
+ * Acabado y protección: fotos de banco de imágenes (assets/fotos/README.md). Soporte:
  * provisional de Unsplash (assets/provisional/README.md), hasta tener una foto de obra propia.
  */
 export const sampleBackdrops: (ImageMetadata | undefined)[] = [
   support,
-  repair,
-  preparation,
-  base,
+  undefined,
+  undefined,
   finish,
   protection,
+];
+
+/** Vídeo propio de una fase, en `public/videos/`; `phase` es su posición en `sampleBackdrops`. */
+export interface PhaseVideo {
+  phase: number;
+  webm: string;
+  mp4: string;
+  poster: string;
+}
+
+/**
+ * Vídeos propios de las fases, sin audio, H.264 (MP4) y VP9 (WebM), con su póster:
+ * preparación (llana sobre la malla, 1280×720) y base (llana dentada sobre la malla, 1280×1006).
+ */
+export const phaseVideos: PhaseVideo[] = [
+  {
+    phase: 1,
+    webm: '/videos/fase-preparacion.webm',
+    mp4: '/videos/fase-preparacion.mp4',
+    poster: '/videos/fase-preparacion.jpg',
+  },
+  {
+    phase: 2,
+    webm: '/videos/fase-base.webm',
+    mp4: '/videos/fase-base.mp4',
+    poster: '/videos/fase-base.jpg',
+  },
 ];

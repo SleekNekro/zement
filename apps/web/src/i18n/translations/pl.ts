@@ -124,12 +124,9 @@ const pl: Translation = {
       title: ['Jakość, którą', 'możesz sprawdzić.'],
       text: 'Każda powierzchnia to system warstw. Każdy produkt ma precyzyjną funkcję i dokumentację techniczną, która to potwierdza.',
       repair: {
-        code: '',
         name: 'Naprawa',
         condition: 'Tylko w razie potrzeby',
-        conditionShort: 'W razie potrzeby',
         text: 'Jeśli podłoże ma pęknięcia lub nierówności, Zement Repair je naprawia, przy mocno zniszczonym podłożu z siatką z włókna szklanego. Jeśli jest w dobrym stanie, przechodzi się od razu do przygotowania.',
-        specValues: ['1,4 na mm grubości', '4 h'],
       },
       steps: [
         {
@@ -154,12 +151,11 @@ const pl: Translation = {
         },
       ],
       layersLabel: 'Jak powstaje powierzchnia Zement',
-      layersHint: 'Odtwórz nakładanie warstw lub wybierz etap',
+      layersHint: 'Wybierz etap, aby zobaczyć, jak się go wykonuje',
       player: {
-        play: 'Odtwórz nakładanie warstw',
-        pause: 'Wstrzymaj nakładanie warstw',
-        replay: 'Obejrzyj ponownie nakładanie warstw',
         phases: 'Etapy nakładania',
+        playVideo: 'Odtwórz wideo',
+        pauseVideo: 'Wstrzymaj wideo',
       },
       stepLabel: 'Warstwa',
       supportLabel: 'Istniejące podłoże',

@@ -125,12 +125,9 @@ const fi: Translation = {
       title: ['Laatua, jonka', 'voi todentaa.'],
       text: 'Jokainen pinta on kerrosten järjestelmä. Jokaisella tuotteella on tarkka tehtävä ja sitä tukeva tekninen dokumentaatio.',
       repair: {
-        code: '',
         name: 'Korjaus',
         condition: 'Vain tarvittaessa',
-        conditionShort: 'Tarvittaessa',
         text: 'Jos alustassa on halkeamia tai epätasaisuuksia, Zement Repair korjaa ne, pahasti vaurioituneella alustalla lasikuituverkon kanssa. Jos alusta on ehjä, siirrytään suoraan esikäsittelyyn.',
-        specValues: ['1,4 / mm kerrospaksuutta', '4 h'],
       },
       steps: [
         {
@@ -155,12 +152,11 @@ const fi: Translation = {
         },
       ],
       layersLabel: 'Näin Zement-pinta rakentuu',
-      layersHint: 'Toista rakenne tai valitse vaihe',
+      layersHint: 'Valitse vaihe nähdäksesi, miten se tehdään',
       player: {
-        play: 'Toista rakenne',
-        pause: 'Keskeytä rakenne',
-        replay: 'Katso rakenne uudelleen',
         phases: 'Rakenteen vaiheet',
+        playVideo: 'Toista video',
+        pauseVideo: 'Keskeytä video',
       },
       stepLabel: 'Kerros',
       supportLabel: 'Nykyinen alusta',

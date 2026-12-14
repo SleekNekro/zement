@@ -130,12 +130,9 @@ const fr: Translation = {
       title: ['Une qualité', 'vérifiable.'],
       text: 'Chaque surface est un système de couches. Chaque produit a un rôle précis et une documentation technique qui le garantit.',
       repair: {
-        code: '',
         name: 'Réparation',
         condition: 'Seulement si nécessaire',
-        conditionShort: 'Si nécessaire',
         text: 'Si le support présente des fissures ou des irrégularités, Zement Repair les corrige, avec un treillis en fibre de verre s’il est très dégradé. S’il est sain, on passe directement à la préparation.',
-        specValues: ['1,4 par mm d’épaisseur', '4 h'],
       },
       steps: [
         {
@@ -160,12 +157,11 @@ const fr: Translation = {
         },
       ],
       layersLabel: 'Comment se construit une surface Zement',
-      layersHint: 'Lancez le montage ou choisissez une phase',
+      layersHint: 'Choisissez une phase pour voir comment elle s’applique',
       player: {
-        play: 'Lancer le montage',
-        pause: 'Mettre le montage en pause',
-        replay: 'Revoir le montage',
         phases: 'Phases du montage',
+        playVideo: 'Lire la vidéo',
+        pauseVideo: 'Mettre la vidéo en pause',
       },
       stepLabel: 'Couche',
       supportLabel: 'Support existant',

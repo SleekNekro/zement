@@ -18,6 +18,8 @@ interface Props {
 
 const { locale, alternates } = Astro.props;
 const systemsPath = mainSystemPath(locale);
+// Lema partido por el «&», que va con otra fuente (utilidad `amp`).
+const taglineParts = t(locale, 'brand.tagline').toLocaleUpperCase(locale).split('&');
 // «Sistema» lleva directo a la página del sistema y se marca como actual en ella.
 const systemsCurrent: 'page' | undefined = Astro.url.pathname === systemsPath ? 'page' : undefined;
 // «Profesionales» y «Contacto» abren su ventana (ProDialog, ContactDialog); sin JavaScript, bajan a
@@ -80,7 +82,12 @@ const links = [
           font-size="60"
           font-weight="500"
         >
-          {t(locale, 'brand.tagline').toLocaleUpperCase(locale)}
+          {taglineParts.map((part, index) => (
+            <>
+              {index > 0 && <tspan class="amp">&amp;</tspan>}
+              {part}
+            </>
+          ))}
         </text>
       </svg>
     </a>

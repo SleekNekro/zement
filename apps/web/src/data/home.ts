@@ -65,27 +65,19 @@ export interface HomeContent {
     title: string[];
     text: string;
     /**
-     * Fase previa sobre el soporte (grietas, desniveles), con los datos de su mortero (mismo orden
-     * que los datos destacados del sistema). Es condicional: si el soporte está sano no hace falta.
-     * `condition` sustituye a «Antes del sistema» en su ficha y `conditionShort`, en su pista.
+     * Reparación del soporte (grietas, desniveles): no es una fase del sistema, sino una nota
+     * informativa en la ficha del soporte. Es condicional: si el soporte está sano no hace falta.
      */
-    repair: {
-      code: string;
-      name: string;
-      condition: string;
-      conditionShort: string;
-      text: string;
-      specValues: string[];
-    };
+    repair: { name: string; condition: string; text: string };
     steps: { code: string; name: string; text: string }[];
     layersLabel: string;
-    /** Indicación de uso de la muestra y textos de sus controles (reproducir, pausar, volver a ver). */
+    /** Indicación de uso de la muestra, nombre de sus pistas y controles del vídeo de preparación. */
     layersHint: string;
-    player: { play: string; pause: string; replay: string; phases: string };
+    player: { phases: string; playVideo: string; pauseVideo: string };
     stepLabel: string;
     /** Capa base del corte (la superficie existente). */
     supportLabel: string;
-    /** Etiqueta de las fases previas al sistema de capas (soporte y reparación). */
+    /** Etiqueta de la fase previa al sistema de capas (el soporte). */
     beforeLabel: string;
     /** Versión corta para las pistas de la muestra. */
     beforeShort: string;
@@ -191,12 +183,9 @@ export const home: Record<Locale, HomeContent> = {
       title: ['Calidad que', 'se puede comprobar.'],
       text: 'Cada superficie es un sistema de capas. Cada producto tiene una función precisa y una documentación técnica que la respalda.',
       repair: {
-        code: '',
         name: 'Reparación',
         condition: 'Solo si hace falta',
-        conditionShort: 'Si hace falta',
         text: 'Si el soporte tiene grietas o desniveles, Zement Repair los corrige, con malla de fibra de vidrio si está muy deteriorado. Si está sano, se pasa directamente a la preparación.',
-        specValues: ['1,4 por mm de espesor', '4 h'],
       },
       steps: [
         {
@@ -221,12 +210,11 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
       layersLabel: 'Cómo se construye una superficie Zement',
-      layersHint: 'Reproduce el montaje o elige una fase',
+      layersHint: 'Elige una fase para ver cómo se aplica',
       player: {
-        play: 'Reproducir el montaje',
-        pause: 'Pausar el montaje',
-        replay: 'Volver a ver el montaje',
         phases: 'Fases del montaje',
+        playVideo: 'Reproducir el vídeo',
+        pauseVideo: 'Pausar el vídeo',
       },
       stepLabel: 'Capa',
       supportLabel: 'Soporte existente',
@@ -378,12 +366,9 @@ export const home: Record<Locale, HomeContent> = {
       title: ['Quality you', 'can verify.'],
       text: 'Every surface is a system of layers. Every product has a precise role and technical documentation to support it.',
       repair: {
-        code: '',
         name: 'Repair',
         condition: 'Only if needed',
-        conditionShort: 'If needed',
         text: 'If the substrate has cracks or uneven areas, Zement Repair corrects them, with glass-fibre mesh if badly deteriorated. If it is sound, go straight to preparation.',
-        specValues: ['1.4 per mm of thickness', '4 h'],
       },
       steps: [
         {
@@ -408,12 +393,11 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
       layersLabel: 'How a Zement surface is built',
-      layersHint: 'Play the build-up or choose a phase',
+      layersHint: 'Choose a phase to see how it is applied',
       player: {
-        play: 'Play the build-up',
-        pause: 'Pause the build-up',
-        replay: 'Watch the build-up again',
         phases: 'Build-up phases',
+        playVideo: 'Play the video',
+        pauseVideo: 'Pause the video',
       },
       stepLabel: 'Layer',
       supportLabel: 'Existing substrate',
