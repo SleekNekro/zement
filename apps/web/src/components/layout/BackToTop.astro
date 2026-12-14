@@ -10,9 +10,10 @@ const label = t(locale, 'nav.top');
 ---
 
 <!--
-  «Volver arriba»: cuadrado marino abajo a la izquierda (la burbuja del asistente está a la derecha),
-  igual que en la tienda. Aparece al bajar más de una pantalla (scripts/backToTop.ts); en móvil y
-  tablet sube por encima de la barra de la tienda. Sin JavaScript no se muestra.
+  «Volver arriba»: cuadrado encima de la burbuja del asistente, a la derecha, igual que en la tienda.
+  Aparece al bajar más de una pantalla (scripts/backToTop.ts), que también le pone .is-on-dark sobre
+  fondos oscuros (papel en vez de marino). En móvil y tablet sube con la barra de la tienda y se
+  aparta con el chat abierto. Sin JavaScript no se muestra.
 -->
 <button
   type="button"
@@ -34,8 +35,8 @@ const label = t(locale, 'nav.top');
 <style>
   .back-to-top {
     position: fixed;
-    bottom: calc(1.25rem + env(safe-area-inset-bottom));
-    left: 1.25rem;
+    right: 1.25rem;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
     z-index: 44;
     display: inline-flex;
     align-items: center;
@@ -48,7 +49,22 @@ const label = t(locale, 'nav.top');
     cursor: pointer;
     transition:
       background-color var(--zm-duration-fast) var(--zm-ease),
+      border-color var(--zm-duration-fast) var(--zm-ease),
       color var(--zm-duration-fast) var(--zm-ease);
+  }
+
+  .back-to-top.is-on-dark {
+    border-color: var(--zm-color-paper);
+    color: var(--zm-color-navy);
+    background: var(--zm-color-paper);
+  }
+
+  .back-to-top.is-on-dark:focus-visible {
+    outline-color: var(--zm-color-paper);
+  }
+
+  :global(html:has(.zm-bubble.is-open)) .back-to-top {
+    display: none;
   }
 
   .back-to-top[hidden] {
@@ -75,7 +91,7 @@ const label = t(locale, 'nav.top');
 
   @media (width < 64rem) {
     :global(.has-shop-bar) .back-to-top {
-      bottom: calc(4.25rem + env(safe-area-inset-bottom));
+      bottom: calc(8.25rem + env(safe-area-inset-bottom));
     }
   }
 
@@ -85,6 +101,7 @@ const label = t(locale, 'nav.top');
       transform var(--zm-duration-fast) var(--zm-ease),
       visibility var(--zm-duration-fast),
       background-color var(--zm-duration-fast) var(--zm-ease),
+      border-color var(--zm-duration-fast) var(--zm-ease),
       color var(--zm-duration-fast) var(--zm-ease);
   }
 
@@ -97,6 +114,11 @@ const label = t(locale, 'nav.top');
     .back-to-top:hover {
       color: var(--zm-color-navy);
       background: var(--zm-color-white);
+    }
+
+    .back-to-top.is-on-dark:hover {
+      color: var(--zm-color-paper);
+      background: var(--zm-color-navy);
     }
   }
 
