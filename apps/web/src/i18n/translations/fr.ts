@@ -143,12 +143,12 @@ const fr: Translation = {
         {
           code: 'Z.02',
           name: 'Base',
-          text: 'Basis : microciment de base aux quartz micronisés qui donne du corps au système.',
+          text: 'Basis Grob et Basis, en poudre : ils donnent du corps au système. Sur sols, deux couches de Basis Grob et une de Basis.',
         },
         {
           code: 'Z.03',
           name: 'Finition',
-          text: 'Fein : finition fine à effet nuagé, en deux couches sur la base.',
+          text: 'Mittel ou Fein, dans la famille de votre choix : Aqua Mix, Direkt 1K, Direkt 2K ou Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -266,7 +266,7 @@ const fr: Translation = {
     supportLabel: 'Support existant',
     rangeTitle: 'La gamme',
     rangeText:
-      'Chaque couche a son produit. Ils s’appliquent dans cet ordre, de la préparation à la protection.',
+      'La combinaison de référence, couche par couche et dans l’ordre d’application. Pour la base et la finition, il existe d’autres granulométries et quatre familles au choix : à voir juste en dessous.',
     formats: 'Conditionnements',
     buy: 'Acheter',
     specsTitle: 'Données techniques',

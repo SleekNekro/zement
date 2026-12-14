@@ -32,14 +32,14 @@
       "fi": "Ammattiasentajille sekä lattia-, seinä-, kylpyhuone- ja keittiöprojekteihin, joissa halutaan saumaton pinta."
     },
     "summary": {
-      "es": "Cuatro productos que se aplican en orden sobre el soporte existente: Zement Prime, Basis, Fein y Protect Aqua 2K. Cada capa cumple una función y cada producto se compra por separado en la tienda.",
-      "en": "Four products applied in order over the existing substrate: Zement Prime, Basis, Fein and Protect Aqua 2K. Each layer has a role and each product can be bought separately in the shop.",
-      "de": "Vier Produkte, die in fester Reihenfolge auf den bestehenden Untergrund aufgetragen werden: Zement Prime, Basis, Fein und Protect Aqua 2K. Jede Schicht hat eine Funktion, und jedes Produkt ist einzeln im Shop erhältlich.",
-      "fr": "Quatre produits appliqués dans l’ordre sur le support existant : Zement Prime, Basis, Fein et Protect Aqua 2K. Chaque couche a un rôle et chaque produit s’achète séparément en boutique.",
-      "it": "Quattro prodotti applicati in sequenza sul supporto esistente: Zement Prime, Basis, Fein e Protect Aqua 2K. Ogni strato ha una funzione e ogni prodotto si acquista separatamente nel negozio.",
-      "pl": "Cztery produkty nakładane kolejno na istniejące podłoże: Zement Prime, Basis, Fein i Protect Aqua 2K. Każda warstwa ma swoją funkcję, a każdy produkt można kupić osobno w sklepie.",
-      "no": "Fire produkter som påføres i rekkefølge på det eksisterende underlaget: Zement Prime, Basis, Fein og Protect Aqua 2K. Hvert lag har en funksjon, og hvert produkt kan kjøpes separat i butikken.",
-      "fi": "Neljä tuotetta, jotka levitetään järjestyksessä olemassa olevalle alustalle: Zement Prime, Basis, Fein ja Protect Aqua 2K. Jokaisella kerroksella on tehtävänsä, ja jokaisen tuotteen voi ostaa kaupasta erikseen."
+      "es": "Cuatro capas sobre el soporte existente: preparación, base, acabado y protección. La base y el acabado se hacen con microcemento Zement, en cuatro familias —Aqua Mix, Direkt 1K, Direkt 2K y Direkt Pro 2K— que eliges según la zona y cómo prefieras trabajar. Cada producto se compra por separado en la tienda.",
+      "en": "Four layers over the existing substrate: preparation, base, finish and protection. The base and the finish are made with Zement microcement, in four families —Aqua Mix, Direkt 1K, Direkt 2K and Direkt Pro 2K— that you choose by area and by how you prefer to work. Each product can be bought separately in the shop.",
+      "de": "Vier Schichten auf dem bestehenden Untergrund: Vorbereitung, Grundschicht, Deckschicht und Schutz. Grund- und Deckschicht entstehen aus Zement-Mikrozement in vier Familien – Aqua Mix, Direkt 1K, Direkt 2K und Direkt Pro 2K –, die Sie je nach Bereich und Arbeitsweise wählen. Jedes Produkt ist einzeln im Shop erhältlich.",
+      "fr": "Quatre couches sur le support existant : préparation, base, finition et protection. La base et la finition se font avec le microciment Zement, en quatre familles — Aqua Mix, Direkt 1K, Direkt 2K et Direkt Pro 2K — que vous choisissez selon la zone et votre façon de travailler. Chaque produit s’achète séparément en boutique.",
+      "it": "Quattro strati sul supporto esistente: preparazione, base, finitura e protezione. La base e la finitura si realizzano con il microcemento Zement, in quattro famiglie — Aqua Mix, Direkt 1K, Direkt 2K e Direkt Pro 2K — che scegli in base alla zona e a come preferisci lavorare. Ogni prodotto si acquista separatamente nel negozio.",
+      "pl": "Cztery warstwy na istniejącym podłożu: przygotowanie, baza, wykończenie i ochrona. Bazę i wykończenie wykonuje się z mikrocementu Zement w czterech rodzinach — Aqua Mix, Direkt 1K, Direkt 2K i Direkt Pro 2K — które wybierasz według strefy i sposobu pracy. Każdy produkt można kupić osobno w sklepie.",
+      "no": "Fire lag på det eksisterende underlaget: forberedelse, grunnlag, overflate og beskyttelse. Grunnlaget og overflaten lages med Zement mikrosement i fire familier – Aqua Mix, Direkt 1K, Direkt 2K og Direkt Pro 2K – som du velger etter område og arbeidsmåte. Hvert produkt kan kjøpes separat i butikken.",
+      "fi": "Neljä kerrosta olemassa olevalle alustalle: esikäsittely, pohja, pinta ja suojaus. Pohja ja pinta tehdään Zement-mikrosementistä, jota on neljää tuoteperhettä – Aqua Mix, Direkt 1K, Direkt 2K ja Direkt Pro 2K – ja valitset niistä tilan ja työtavan mukaan. Jokaisen tuotteen voi ostaa kaupasta erikseen."
     },
     "shopQuery": {
       "es": "microcemento",
@@ -348,14 +348,14 @@
             "fi": "1"
           },
           {
-            "es": "TODO",
-            "en": "TODO",
-            "de": "TODO",
-            "fr": "TODO",
-            "it": "TODO",
-            "pl": "TODO",
-            "no": "TODO",
-            "fi": "TODO"
+            "es": "1–2",
+            "en": "1–2",
+            "de": "1–2",
+            "fr": "1–2",
+            "it": "1–2",
+            "pl": "1–2",
+            "no": "1–2",
+            "fi": "1–2"
           },
           {
             "es": "2",
@@ -368,14 +368,14 @@
             "fi": "2"
           },
           {
-            "es": "1–2",
-            "en": "1–2",
-            "de": "1–2",
-            "fr": "1–2",
-            "it": "1–2",
-            "pl": "1–2",
-            "no": "1–2",
-            "fi": "1–2"
+            "es": "2–5",
+            "en": "2–5",
+            "de": "2–5",
+            "fr": "2–5",
+            "it": "2–5",
+            "pl": "2–5",
+            "no": "2–5",
+            "fi": "2–5"
           }
         ],
         "highlight": false
@@ -403,14 +403,14 @@
             "fi": "väh. 4 h"
           },
           {
-            "es": "TODO",
-            "en": "TODO",
-            "de": "TODO",
-            "fr": "TODO",
-            "it": "TODO",
-            "pl": "TODO",
-            "no": "TODO",
-            "fi": "TODO"
+            "es": "≈ 2 h (fresco sobre fresco)",
+            "en": "≈ 2 h (wet on wet)",
+            "de": "≈ 2 h (frisch in frisch)",
+            "fr": "≈ 2 h (frais sur frais)",
+            "it": "≈ 2 h (fresco su fresco)",
+            "pl": "≈ 2 h („mokre na mokre”)",
+            "no": "≈ 2 t (vått i vått)",
+            "fi": "≈ 2 h (märkää märälle)"
           },
           {
             "es": "TODO",
@@ -592,14 +592,14 @@
           "fi": "Pohjustus"
         },
         "text": {
-          "es": "Remover y aplicar Zement Prime a brocha, rodillo o pulverizador en una capa uniforme, sin encharcar; puro o diluido 1/1 a 1/3 con agua según la porosidad del soporte.",
-          "en": "Stir and apply Zement Prime by brush, roller or sprayer in a uniform coat without puddling; neat or diluted 1/1 to 1/3 with water depending on substrate porosity.",
-          "de": "Zement Prime aufrühren und mit Pinsel, Rolle oder Sprühgerät gleichmäßig auftragen, ohne Pfützen zu bilden; unverdünnt oder je nach Porosität des Untergrunds 1/1 bis 1/3 mit Wasser verdünnt.",
-          "fr": "Mélanger et appliquer Zement Prime à la brosse, au rouleau ou au pulvérisateur en une couche uniforme, sans former de flaques ; pur ou dilué de 1/1 à 1/3 à l’eau selon la porosité du support.",
-          "it": "Mescolare e applicare Zement Prime a pennello, rullo o spruzzo in uno strato uniforme, senza creare ristagni; puro o diluito da 1/1 a 1/3 con acqua in base alla porosità del supporto.",
-          "pl": "Wymieszaj i nałóż Zement Prime pędzlem, wałkiem lub natryskiem równomierną warstwą, bez tworzenia kałuż; nierozcieńczony lub rozcieńczony wodą od 1/1 do 1/3 w zależności od porowatości podłoża.",
-          "no": "Rør om og påfør Zement Prime med pensel, rull eller sprøyte i et jevnt strøk uten å danne dammer; ufortynnet eller fortynnet 1/1 til 1/3 med vann, avhengig av underlagets porøsitet.",
-          "fi": "Sekoita ja levitä Zement Prime siveltimellä, telalla tai ruiskulla tasaiseksi kerrokseksi lammikoitumatta; laimentamattomana tai vedellä laimennettuna 1/1–1/3 alustan huokoisuuden mukaan."
+          "es": "Remover y aplicar Zement Prime a brocha, rodillo o pulverizador en una capa uniforme, sin encharcar: unos 50 g de producto por m², diluido en 3 a 5 partes de agua según la porosidad del soporte.",
+          "en": "Stir and apply Zement Prime by brush, roller or sprayer in a uniform coat without puddling: about 50 g of product per m², diluted in 3 to 5 parts of water depending on substrate porosity.",
+          "de": "Zement Prime aufrühren und mit Pinsel, Rolle oder Sprühgerät gleichmäßig auftragen, ohne Pfützen zu bilden: etwa 50 g Produkt pro m², je nach Porosität des Untergrunds mit 3 bis 5 Teilen Wasser verdünnt.",
+          "fr": "Mélanger et appliquer Zement Prime à la brosse, au rouleau ou au pulvérisateur en une couche uniforme, sans former de flaques : environ 50 g de produit par m², dilué dans 3 à 5 parts d’eau selon la porosité du support.",
+          "it": "Mescolare e applicare Zement Prime a pennello, rullo o spruzzo in uno strato uniforme, senza creare ristagni: circa 50 g di prodotto per m², diluito in 3–5 parti d’acqua in base alla porosità del supporto.",
+          "pl": "Wymieszaj i nałóż Zement Prime pędzlem, wałkiem lub natryskiem równomierną warstwą, bez tworzenia kałuż: około 50 g produktu na m², rozcieńczonego w 3–5 częściach wody w zależności od porowatości podłoża.",
+          "no": "Rør om og påfør Zement Prime med pensel, rull eller sprøyte i et jevnt strøk uten å danne dammer: ca. 50 g produkt per m², fortynnet i 3 til 5 deler vann avhengig av underlagets porøsitet.",
+          "fi": "Sekoita ja levitä Zement Prime siveltimellä, telalla tai ruiskulla tasaiseksi kerrokseksi lammikoitumatta: noin 50 g tuotetta neliölle, laimennettuna 3–5 osaan vettä alustan huokoisuuden mukaan."
         },
         "time": {
           "es": "Mín. 4 h antes de la siguiente capa",
@@ -625,14 +625,14 @@
           "fi": "Pohjakerrokset"
         },
         "text": {
-          "es": "Mezclar Basis con agua hasta formar una pasta y extenderla a llana. Espesor máximo por capa de 0,5 a 1 mm; consumo aproximado de 0,9 kg/m² por capa.",
-          "en": "Mix Basis with water into a paste and spread it with a trowel. Maximum thickness of 0.5 to 1 mm per coat; approximate consumption of 0.9 kg/m² per coat.",
-          "de": "Basis mit Wasser zu einer Paste anmischen und mit der Kelle auftragen. Maximale Schichtdicke 0,5 bis 1 mm; Verbrauch ca. 0,9 kg/m² pro Schicht.",
-          "fr": "Mélanger Basis avec de l’eau jusqu’à obtenir une pâte et l’étaler à la lisseuse. Épaisseur maximale de 0,5 à 1 mm par couche ; consommation approximative de 0,9 kg/m² par couche.",
-          "it": "Mescolare Basis con acqua fino a ottenere una pasta e stenderla con la spatola. Spessore massimo da 0,5 a 1 mm per strato; consumo approssimativo di 0,9 kg/m² per strato.",
-          "pl": "Wymieszaj Basis z wodą na pastę i rozprowadź ją pacą. Maksymalna grubość od 0,5 do 1 mm na warstwę; przybliżone zużycie 0,9 kg/m² na warstwę.",
-          "no": "Bland Basis med vann til en masse og trekk den ut med stålbrett. Maksimal tykkelse 0,5 til 1 mm per strøk; omtrentlig forbruk 0,9 kg/m² per strøk.",
-          "fi": "Sekoita Basis veteen tahnaksi ja levitä se teräslastalla. Enimmäispaksuus 0,5–1 mm kerrosta kohden; menekki noin 0,9 kg/m² kerrosta kohden."
+          "es": "Mezclar Basis con agua hasta formar una pasta y extenderla a llana. Espesor máximo por capa de 0,5 a 1 mm; consumo aproximado de 0,9 kg/m² por capa. En suelos y sobre azulejo, antes dos manos de Basis Grob 0,6 (1,2 kg/m² por capa); entre manos de base, unas 2 h.",
+          "en": "Mix Basis with water into a paste and spread it with a trowel. Maximum thickness of 0.5 to 1 mm per coat; approximate consumption of 0.9 kg/m² per coat. On floors and over tiles, first two coats of Basis Grob 0,6 (1.2 kg/m² per coat); about 2 h between base coats.",
+          "de": "Basis mit Wasser zu einer Paste anmischen und mit der Kelle auftragen. Maximale Schichtdicke 0,5 bis 1 mm; Verbrauch ca. 0,9 kg/m² pro Schicht. Auf Böden und auf Fliesen vorher zwei Schichten Basis Grob 0,6 (1,2 kg/m² pro Schicht); etwa 2 h zwischen den Grundschichten.",
+          "fr": "Mélanger Basis avec de l’eau jusqu’à obtenir une pâte et l’étaler à la lisseuse. Épaisseur maximale de 0,5 à 1 mm par couche ; consommation approximative de 0,9 kg/m² par couche. Sur sols et sur carrelage, d’abord deux couches de Basis Grob 0,6 (1,2 kg/m² par couche) ; environ 2 h entre les couches de base.",
+          "it": "Mescolare Basis con acqua fino a ottenere una pasta e stenderla con la spatola. Spessore massimo da 0,5 a 1 mm per strato; consumo approssimativo di 0,9 kg/m² per strato. Su pavimenti e su piastrelle, prima due mani di Basis Grob 0,6 (1,2 kg/m² per strato); circa 2 h tra le mani di base.",
+          "pl": "Wymieszaj Basis z wodą na pastę i rozprowadź ją pacą. Maksymalna grubość od 0,5 do 1 mm na warstwę; przybliżone zużycie 0,9 kg/m² na warstwę. Na podłogach i na płytkach najpierw dwie warstwy Basis Grob 0,6 (1,2 kg/m² na warstwę); około 2 h między warstwami bazy.",
+          "no": "Bland Basis med vann til en masse og trekk den ut med stålbrett. Maksimal tykkelse 0,5 til 1 mm per strøk; omtrentlig forbruk 0,9 kg/m² per strøk. På gulv og over fliser først to strøk Basis Grob 0,6 (1,2 kg/m² per strøk); ca. 2 t mellom grunnlagsstrøkene.",
+          "fi": "Sekoita Basis veteen tahnaksi ja levitä se teräslastalla. Enimmäispaksuus 0,5–1 mm kerrosta kohden; menekki noin 0,9 kg/m² kerrosta kohden. Lattioilla ja laattojen päällä ensin kaksi kerrosta Basis Grob 0,6:ta (1,2 kg/m² kerrosta kohden); pohjakerrosten välillä noin 2 h."
         },
         "time": {
           "es": "Vida de la mezcla: 2 h",
@@ -691,14 +691,14 @@
           "fi": "Tiivistys ja suojaus"
         },
         "text": {
-          "es": "Mezclar los dos componentes de Protect Aqua 2K a bajas revoluciones, sin espumar, y aplicar en capa uniforme. Si se da una segunda capa, comprobar antes que la anterior esté completamente seca.",
-          "en": "Mix the two components of Protect Aqua 2K at low speed without foaming and apply in a uniform coat. Before a second coat, make sure the previous one is completely dry.",
-          "de": "Die beiden Komponenten von Protect Aqua 2K bei niedriger Drehzahl ohne Schaumbildung mischen und gleichmäßig auftragen. Vor einer zweiten Schicht sicherstellen, dass die vorherige vollständig trocken ist.",
-          "fr": "Mélanger les deux composants de Protect Aqua 2K à faible vitesse, sans faire mousser, et appliquer en une couche uniforme. Avant une deuxième couche, s’assurer que la précédente est entièrement sèche.",
-          "it": "Mescolare i due componenti di Protect Aqua 2K a bassa velocità, senza formare schiuma, e applicare in uno strato uniforme. Prima di un secondo strato, verificare che il precedente sia completamente asciutto.",
-          "pl": "Wymieszaj oba składniki Protect Aqua 2K na niskich obrotach, bez spieniania, i nałóż równomierną warstwą. Przed drugą warstwą upewnij się, że poprzednia jest całkowicie sucha.",
-          "no": "Bland de to komponentene i Protect Aqua 2K på lavt turtall uten å danne skum, og påfør i et jevnt strøk. Før et nytt strøk må du forsikre deg om at det forrige er helt tørt.",
-          "fi": "Sekoita Protect Aqua 2K:n kaksi komponenttia hitaalla nopeudella vaahdottamatta ja levitä tasaiseksi kerrokseksi. Ennen toista kerrosta varmista, että edellinen on täysin kuiva."
+          "es": "Si la última capa es en polvo, antes una mano de Zement Seal Pore. Mezclar los dos componentes de Protect Aqua 2K a bajas revoluciones, sin espumar, y aplicar en capa uniforme. Antes de cada mano, comprobar que la anterior esté completamente seca. Con rasqueta, de 3 a 5 manos; con rodillo o pistola, 2 o 3.",
+          "en": "If the last coat is powder, apply one coat of Zement Seal Pore first. Mix the two components of Protect Aqua 2K at low speed without foaming and apply in a uniform coat. Before a second coat, make sure the previous one is completely dry. 3 to 5 coats by squeegee; 2 or 3 by roller or spray.",
+          "de": "Ist die letzte Schicht aus Pulver, vorher eine Schicht Zement Seal Pore. Die beiden Komponenten von Protect Aqua 2K bei niedriger Drehzahl ohne Schaumbildung mischen und gleichmäßig auftragen. Vor einer zweiten Schicht sicherstellen, dass die vorherige vollständig trocken ist. Mit dem Gummischieber 3 bis 5 Schichten, mit Rolle oder Spritzpistole 2 oder 3.",
+          "fr": "Si la dernière couche est en poudre, appliquer d’abord une couche de Zement Seal Pore. Mélanger les deux composants de Protect Aqua 2K à faible vitesse, sans faire mousser, et appliquer en une couche uniforme. Avant une deuxième couche, s’assurer que la précédente est entièrement sèche. De 3 à 5 couches à la raclette ; 2 ou 3 au rouleau ou au pistolet.",
+          "it": "Se l’ultimo strato è in polvere, prima una mano di Zement Seal Pore. Mescolare i due componenti di Protect Aqua 2K a bassa velocità, senza formare schiuma, e applicare in uno strato uniforme. Prima di un secondo strato, verificare che il precedente sia completamente asciutto. Da 3 a 5 mani a racla; 2 o 3 a rullo o a spruzzo.",
+          "pl": "Jeśli ostatnia warstwa jest z proszku, najpierw jedna warstwa Zement Seal Pore. Wymieszaj oba składniki Protect Aqua 2K na niskich obrotach, bez spieniania, i nałóż równomierną warstwą. Przed drugą warstwą upewnij się, że poprzednia jest całkowicie sucha. Raklą 3–5 warstw; wałkiem lub pistoletem 2 lub 3.",
+          "no": "Er siste strøk pulver, først ett strøk Zement Seal Pore. Bland de to komponentene i Protect Aqua 2K på lavt turtall uten å danne skum, og påfør i et jevnt strøk. Før et nytt strøk må du forsikre deg om at det forrige er helt tørt. 3 til 5 strøk med nal; 2 eller 3 med rull eller sprøyte.",
+          "fi": "Jos viimeinen kerros on jauhetta, ensin yksi kerros Zement Seal Porea. Sekoita Protect Aqua 2K:n kaksi komponenttia hitaalla nopeudella vaahdottamatta ja levitä tasaiseksi kerrokseksi. Ennen toista kerrosta varmista, että edellinen on täysin kuiva. Lastalla 3–5 kerrosta, telalla tai ruiskulla 2 tai 3."
         },
         "time": {
           "es": "Tacto: 1 h · repintado: desde 6 h",
@@ -774,6 +774,28 @@
           "pl": "Na stabilne podłoża o dobrej przyczepności: beton, zaprawy, tynki, gips i płytki ceramiczne, na podłogach i ścianach, wewnątrz i na zewnątrz. Podłoże musi być nośne, suche i czyste; pęknięcia naprawia się wcześniej zaprawą Zement Repair.",
           "no": "På faste underlag med god heft: betong, mørtel, puss, gips og keramiske fliser, på gulv og vegger, innendørs og utendørs. Underlaget må være fast, tørt og rent; sprekker repareres først med Zement Repair.",
           "fi": "Lujille, hyvin tartuntaa antaville alustoille: betoni, laastit, rappaukset, kipsi ja keraamiset laatat, lattioissa ja seinissä, sisällä ja ulkona. Alustan on oltava ehjä, kuiva ja puhdas; halkeamat korjataan ensin Zement Repairilla."
+        }
+      },
+      {
+        "question": {
+          "es": "¿Qué diferencia hay entre Aqua Mix, Direkt 1K, Direkt 2K y Direkt Pro 2K?",
+          "en": "What is the difference between Aqua Mix, Direkt 1K, Direkt 2K and Direkt Pro 2K?",
+          "de": "Was ist der Unterschied zwischen Aqua Mix, Direkt 1K, Direkt 2K und Direkt Pro 2K?",
+          "fr": "Quelle différence entre Aqua Mix, Direkt 1K, Direkt 2K et Direkt Pro 2K ?",
+          "it": "Che differenza c’è tra Aqua Mix, Direkt 1K, Direkt 2K e Direkt Pro 2K?",
+          "pl": "Czym różnią się Aqua Mix, Direkt 1K, Direkt 2K i Direkt Pro 2K?",
+          "no": "Hva er forskjellen på Aqua Mix, Direkt 1K, Direkt 2K og Direkt Pro 2K?",
+          "fi": "Mitä eroa on Aqua Mixillä, Direkt 1K:lla, Direkt 2K:lla ja Direkt Pro 2K:lla?"
+        },
+        "answer": {
+          "es": "Cómo se trabajan. Aqua Mix es en polvo y se mezcla con agua en obra; con él se hace la base. Direkt 1K es listo al uso: abres el cubo y aplicas. Direkt 2K lleva endurecedor y da más dureza, para suelos de mucho uso y escaleras. Direkt Pro 2K es autonivelante, solo para suelos de interior. Sobre una base en polvo, antes de Direkt 2K o Pro 2K va una mano de Zement Latex Flex diluido 1:1.",
+          "en": "How you work with them. Aqua Mix is a powder mixed with water on site; the base is made with it. Direkt 1K is ready to use: open the tub and apply. Direkt 2K has a hardener and is harder, for heavily used floors and stairs. Direkt Pro 2K is self-levelling, for indoor floors only. Over a powder base, a coat of Zement Latex Flex diluted 1:1 goes on before Direkt 2K or Pro 2K.",
+          "de": "Die Verarbeitung. Aqua Mix ist ein Pulver, das auf der Baustelle mit Wasser angemischt wird; daraus entsteht die Grundschicht. Direkt 1K ist gebrauchsfertig: Eimer öffnen und auftragen. Direkt 2K hat einen Härter und ist härter, für stark beanspruchte Böden und Treppen. Direkt Pro 2K ist selbstnivellierend, nur für Innenböden. Auf einer Pulver-Grundschicht kommt vor Direkt 2K oder Pro 2K eine Schicht Zement Latex Flex, 1:1 verdünnt.",
+          "fr": "La façon de les travailler. Aqua Mix est une poudre à mélanger avec de l’eau sur le chantier ; c’est avec lui qu’on fait la base. Direkt 1K est prêt à l’emploi : ouvrez le seau et appliquez. Direkt 2K contient un durcisseur et il est plus dur, pour les sols très sollicités et les escaliers. Direkt Pro 2K est autonivelant, pour sols intérieurs uniquement. Sur une base en poudre, une couche de Zement Latex Flex dilué 1:1 précède Direkt 2K ou Pro 2K.",
+          "it": "Il modo di lavorarli. Aqua Mix è in polvere e si miscela con acqua in cantiere; con esso si fa la base. Direkt 1K è pronto all’uso: apri il secchio e applichi. Direkt 2K ha un indurente ed è più duro, per pavimenti molto sollecitati e scale. Direkt Pro 2K è autolivellante, solo per pavimenti interni. Su una base in polvere, prima di Direkt 2K o Pro 2K va una mano di Zement Latex Flex diluito 1:1.",
+          "pl": "Sposób pracy. Aqua Mix to proszek mieszany z wodą na budowie; z niego wykonuje się bazę. Direkt 1K jest gotowy do użycia: otwierasz wiadro i nakładasz. Direkt 2K ma utwardzacz i jest twardszy, do mocno użytkowanych podłóg i schodów. Direkt Pro 2K jest samopoziomujący, tylko do podłóg wewnętrznych. Na bazie z proszku przed Direkt 2K lub Pro 2K nakłada się warstwę Zement Latex Flex rozcieńczonego 1:1.",
+          "no": "Hvordan de bearbeides. Aqua Mix er pulver som blandes med vann på stedet; grunnlaget lages med det. Direkt 1K er bruksklar: åpne spannet og påfør. Direkt 2K har herder og er hardere, for gulv med mye bruk og trapper. Direkt Pro 2K er selvutjevnende, kun for innendørs gulv. På et pulvergrunnlag legges et strøk Zement Latex Flex fortynnet 1:1 før Direkt 2K eller Pro 2K.",
+          "fi": "Työstötapa. Aqua Mix on jauhetta, joka sekoitetaan veteen työmaalla; pohja tehdään siitä. Direkt 1K on käyttövalmis: avaa ämpäri ja levitä. Direkt 2K:ssa on kovete ja se on kovempi, kovassa käytössä oleville lattioille ja portaille. Direkt Pro 2K on itsestään tasoittuva, vain sisälattioille. Jauhepohjan päälle levitetään ennen Direkt 2K:ta tai Pro 2K:ta kerros 1:1 laimennettua Zement Latex Flexiä."
         }
       },
       {

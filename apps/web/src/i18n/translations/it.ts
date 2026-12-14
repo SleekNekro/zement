@@ -140,12 +140,12 @@ const it: Translation = {
         {
           code: 'Z.02',
           name: 'Base',
-          text: 'Basis: microcemento di base con quarzi micronizzati che dà corpo al sistema.',
+          text: 'Basis Grob e Basis, in polvere: danno corpo al sistema. Su pavimenti, due mani di Basis Grob e una di Basis.',
         },
         {
           code: 'Z.03',
           name: 'Finitura',
-          text: 'Fein: finitura fine con effetto nuvolato, in due mani sulla base.',
+          text: 'Mittel o Fein, nella famiglia che scegli: Aqua Mix, Direkt 1K, Direkt 2K o Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -263,7 +263,7 @@ const it: Translation = {
     supportLabel: 'Supporto esistente',
     rangeTitle: 'La gamma',
     rangeText:
-      'Ogni strato ha il suo prodotto. Si applicano in quest’ordine, dalla preparazione alla protezione.',
+      'La combinazione di riferimento, strato per strato e in ordine di applicazione. Per la base e la finitura ci sono altre granulometrie e quattro famiglie tra cui scegliere: le trovi qui sotto.',
     formats: 'Confezioni',
     buy: 'Acquista',
     specsTitle: 'Dati tecnici',

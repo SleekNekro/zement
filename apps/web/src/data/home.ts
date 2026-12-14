@@ -196,12 +196,12 @@ export const home: Record<Locale, HomeContent> = {
         {
           code: 'Z.02',
           name: 'Base',
-          text: 'Basis: microcemento de base con cuarzos micronizados que da cuerpo al sistema.',
+          text: 'Basis Grob y Basis, en polvo: dan cuerpo al sistema. En suelos, dos manos de Basis Grob y una de Basis.',
         },
         {
           code: 'Z.03',
           name: 'Acabado',
-          text: 'Fein: acabado fino con efecto aguas, en dos manos sobre la base.',
+          text: 'Mittel o Fein, en la familia que elijas: Aqua Mix, Direkt 1K, Direkt 2K o Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -379,12 +379,12 @@ export const home: Record<Locale, HomeContent> = {
         {
           code: 'Z.02',
           name: 'Base',
-          text: 'Basis: base microcement with micronised quartz that gives the system its body.',
+          text: 'Basis Grob and Basis, in powder: they give the system its body. On floors, two coats of Basis Grob and one of Basis.',
         },
         {
           code: 'Z.03',
           name: 'Finish',
-          text: 'Fein: fine finish with a watermark effect, in two coats over the base.',
+          text: 'Mittel or Fein, in the family you choose: Aqua Mix, Direkt 1K, Direkt 2K or Direkt Pro 2K.',
         },
         {
           code: 'Z.04',

@@ -137,12 +137,12 @@ const pl: Translation = {
         {
           code: 'Z.02',
           name: 'Baza',
-          text: 'Basis: mikrocement bazowy z mikronizowanym kwarcem, który nadaje systemowi strukturę.',
+          text: 'Basis Grob i Basis, w proszku: nadają systemowi strukturę. Na podłogach dwie warstwy Basis Grob i jedna Basis.',
         },
         {
           code: 'Z.03',
           name: 'Wykończenie',
-          text: 'Fein: drobne wykończenie z efektem przetarcia, w dwóch warstwach na bazie.',
+          text: 'Mittel lub Fein, w wybranej rodzinie: Aqua Mix, Direkt 1K, Direkt 2K lub Direkt Pro 2K.',
         },
         {
           code: 'Z.04',
@@ -260,7 +260,7 @@ const pl: Translation = {
     supportLabel: 'Istniejące podłoże',
     rangeTitle: 'Gama',
     rangeText:
-      'Każda warstwa ma swój produkt. Nakłada się je w tej kolejności, od przygotowania po ochronę.',
+      'Kombinacja referencyjna, warstwa po warstwie, w kolejności nakładania. Dla bazy i wykończenia jest więcej uziarnień i cztery rodziny do wyboru: znajdziesz je poniżej.',
     formats: 'Opakowania',
     buy: 'Kup',
     specsTitle: 'Dane techniczne',
