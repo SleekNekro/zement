@@ -125,12 +125,9 @@ const no: Translation = {
       title: ['Kvalitet du', 'kan kontrollere.'],
       text: 'Hver overflate er et system av lag. Hvert produkt har en presis funksjon og teknisk dokumentasjon som underbygger den.',
       repair: {
-        code: '',
         name: 'Reparasjon',
         condition: 'Bare ved behov',
-        conditionShort: 'Ved behov',
         text: 'Har underlaget sprekker eller ujevnheter, retter Zement Repair dem opp, med glassfiberduk ved sterkt skadet underlag. Er det fast og helt, går man rett til forarbeidet.',
-        specValues: ['1,4 per mm tykkelse', '4 h'],
       },
       steps: [
         {
@@ -155,12 +152,11 @@ const no: Translation = {
         },
       ],
       layersLabel: 'Slik bygges en Zement-overflate',
-      layersHint: 'Spill av oppbyggingen eller velg en fase',
+      layersHint: 'Velg en fase for å se hvordan den utføres',
       player: {
-        play: 'Spill av oppbyggingen',
-        pause: 'Sett oppbyggingen på pause',
-        replay: 'Se oppbyggingen igjen',
         phases: 'Oppbyggingens faser',
+        playVideo: 'Spill av videoen',
+        pauseVideo: 'Sett videoen på pause',
       },
       stepLabel: 'Lag',
       supportLabel: 'Eksisterende underlag',

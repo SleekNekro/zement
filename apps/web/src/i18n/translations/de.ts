@@ -126,12 +126,9 @@ const de: Translation = {
       title: ['Qualität, die', 'sich prüfen lässt.'],
       text: 'Jede Oberfläche ist ein System aus Schichten. Jedes Produkt hat eine präzise Funktion und eine technische Dokumentation, die sie belegt.',
       repair: {
-        code: '',
         name: 'Reparatur',
         condition: 'Nur bei Bedarf',
-        conditionShort: 'Bei Bedarf',
         text: 'Hat der Untergrund Risse oder Unebenheiten, gleicht Zement Repair sie aus, bei stark beschädigtem Untergrund mit Glasfasergewebe. Ist er intakt, geht es direkt mit der Vorbereitung weiter.',
-        specValues: ['1,4 pro mm Schichtdicke', '4 h'],
       },
       steps: [
         {
@@ -156,12 +153,11 @@ const de: Translation = {
         },
       ],
       layersLabel: 'So entsteht eine Zement-Oberfläche',
-      layersHint: 'Spielen Sie den Aufbau ab oder wählen Sie eine Phase',
+      layersHint: 'Wählen Sie eine Phase, um zu sehen, wie sie aufgetragen wird',
       player: {
-        play: 'Aufbau abspielen',
-        pause: 'Aufbau pausieren',
-        replay: 'Aufbau erneut ansehen',
         phases: 'Phasen des Aufbaus',
+        playVideo: 'Video abspielen',
+        pauseVideo: 'Video pausieren',
       },
       stepLabel: 'Schicht',
       supportLabel: 'Bestehender Untergrund',

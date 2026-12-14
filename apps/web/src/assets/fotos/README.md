@@ -12,10 +12,14 @@ obligatoria), elegidas por mostrar superficies continuas de microcemento. Se gua
 
 `fase-reparacion.jpg` es propia: fotograma del segundo 0,8 (grietas y mortero recién extendido, nítido) de
 `video reparacion.MOV` (Descargas, vertical 2160 × 3840): franja central en 2:1, 2160 × 1080.
-Fondo de la reparación en la muestra del sistema.
+Ya no se usa: la reparación es ahora una nota en la ficha del soporte.
 
 `fase-preparacion.jpg` es propia: `malla.jpg` (Descargas, 1206 × 2128) girada 90° a horizontal y
-recortada a 2:1 (2128 × 1064): la malla marcada bajo la capa. Fondo de la preparación.
+recortada a 2:1 (2128 × 1064): la malla marcada bajo la capa. Ya no se usa: la preparación lleva
+vídeo (`public/videos/fase-preparacion.*`, de `preparacion2.MOV`, 3840 × 2160 HEVC, 4 s, a 1280 × 720
+sin audio: H.264 CRF 28 y VP9 CRF 40, póster del segundo 3,4). La base también lleva vídeo
+(`public/videos/fase-base.*`, de `IMG_1563.mov`, 2366 × 1860 HEVC, 4 s, a 1280 × 1006, mismos ajustes,
+póster del segundo 2,6); `pared-microcemento-luz.jpg` ya no se usa en la muestra.
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 

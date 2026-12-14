@@ -1,0 +1,32 @@
+---
+import type { HomeContent } from '../../../data/home';
+
+interface Props {
+  repair: HomeContent['system']['repair'];
+  class?: string;
+}
+
+const { repair, class: className } = Astro.props;
+---
+
+<!--
+  Reparación del soporte: no es una capa del sistema, sino un aviso para soportes dañados. Destaca
+  sobre la ficha con banda secundaria, filete de acento a la izquierda e «i» en bloque.
+-->
+<div
+  class:list={['bg-stone border-gold flex gap-4 border-l-2 p-4 sm:p-5', className]}
+  role="note"
+>
+  <span
+    class="bg-navy text-paper font-display grid size-8 shrink-0 place-items-center text-base"
+    aria-hidden="true"
+  >
+    i
+  </span>
+  <p class="text-ink">
+    <span class="label text-navy block font-semibold">
+      {repair.name} · {repair.condition}
+    </span>
+    <span class="mt-2 block">{repair.text}</span>
+  </p>
+</div>

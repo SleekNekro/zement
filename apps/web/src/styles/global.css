@@ -346,9 +346,9 @@
   }
 
   /*
-   * Materiales simulados de la muestra del sistema (portada): cómo se ve cada capa, sin fotos.
-   * Soporte con grieta → reparación con parches → imprimación satinada → base con grano →
-   * acabado liso con nubes de color → protección con brillo.
+   * Materiales simulados del corte de capas (página del sistema): cómo se ve cada capa, sin fotos.
+   * Soporte → imprimación satinada → base con grano → acabado liso con nubes de color →
+   * protección con brillo.
    */
   .mat-support {
     background-color: color-mix(in srgb, var(--zm-color-stone), var(--zm-color-navy) 26%);
@@ -356,56 +356,11 @@
     background-size: 200px 200px;
   }
 
-  /* Grietas del soporte: capa aparte para que desaparezcan al aplicar la reparación. */
-  .mat-cracks {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M8 30 L22 34 L30 44 L41 46 L50 58 L62 61 L70 72 L84 76 L95 88' fill='none' stroke='%230f1c26' stroke-opacity='.55' stroke-width='.7'/%3E%3Cpath d='M50 58 L47 70 L52 82' fill='none' stroke='%230f1c26' stroke-opacity='.4' stroke-width='.5'/%3E%3C/svg%3E");
-    background-size: 100% 100%;
-  }
-
-  /* Reparación: mortero en pasta, denso y con relieve de llana (luz rasante sobre la masa). */
-  .mat-repair {
-    background-color: color-mix(in srgb, var(--zm-color-stone), var(--zm-color-navy) 12%);
-    background-image:
-      repeating-radial-gradient(
-        circle at 120% 140%,
-        transparent 0 22px,
-        color-mix(in srgb, var(--zm-color-white) 22%, transparent) 22px 24px,
-        transparent 24px 46px
-      ),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' seed='9'/%3E%3CfeDiffuseLighting lighting-color='%23ebe7df' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='225' elevation='38'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.17 0 0 0 0 0.23 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size:
-      100% 100%,
-      300px 300px,
-      200px 200px;
-    background-blend-mode: normal, soft-light, normal;
-  }
-
-  /* Preparación: imprimación grisácea, mate y uniforme (la malla va por encima, `mat-mesh`). */
+  /* Preparación: imprimación grisácea, mate y uniforme. */
   .mat-preparation {
     background-color: color-mix(in srgb, var(--zm-color-stone), var(--zm-color-navy) 18%);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.17 0 0 0 0 0.23 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px 200px;
-  }
-
-  /* Malla de fibra de vidrio sobre la imprimación: hilos claros, finos y ligeramente irregulares. */
-  .mat-mesh {
-    background-image:
-      repeating-linear-gradient(
-        0deg,
-        transparent 0 9px,
-        color-mix(in srgb, var(--zm-color-white) 75%, transparent) 9px 10.5px
-      ),
-      repeating-linear-gradient(
-        90deg,
-        transparent 0 9px,
-        color-mix(in srgb, var(--zm-color-white) 75%, transparent) 9px 10.5px
-      ),
-      repeating-linear-gradient(
-        0deg,
-        transparent 0 46px,
-        color-mix(in srgb, var(--zm-color-gold) 35%, transparent) 46px 47px
-      );
   }
 
   /* Base: pasta de microcemento gris, con cuerpo y marcas suaves de llana. */

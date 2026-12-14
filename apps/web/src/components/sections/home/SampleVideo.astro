@@ -1,0 +1,68 @@
+---
+import type { PhaseVideo } from '../../../data/systemSample';
+
+interface Props {
+  video: PhaseVideo;
+  playLabel: string;
+  pauseLabel: string;
+}
+
+const { video, playLabel, pauseLabel } = Astro.props;
+---
+
+<!--
+  Vídeo de una fase, como fondo: en bucle, sin sonido y sin `autoplay` en el
+  marcado. Lo reproduce systemSample.ts al elegir la fase, salvo con «reducir movimiento»; el botón
+  lo pausa o lo reproduce siempre. Sin JavaScript no se ve (la fase de inicio es el soporte). El botón solo
+  se ve con su fase en pantalla (`data-shown`).
+-->
+<video
+  class="sample-backdrop absolute inset-0 -z-10 size-full object-cover"
+  muted
+  loop
+  playsinline
+  preload="none"
+  poster={video.poster}
+  aria-hidden="true"
+  data-sample-backdrop={video.phase}
+  data-sample-video
+  data-visible="false"
+>
+  <source
+    src={video.webm}
+    type="video/webm"
+  />
+  <source
+    src={video.mp4}
+    type="video/mp4"
+  />
+</video>
+<button
+  type="button"
+  class="border-navy bg-paper text-navy hover:bg-navy hover:text-paper absolute right-3 bottom-3 hidden size-11 place-items-center border transition-colors duration-(--zm-duration) data-shown:grid"
+  aria-label={playLabel}
+  data-sample-video-toggle={video.phase}
+  data-label-play={playLabel}
+  data-label-pause={pauseLabel}
+>
+  <svg
+    class="sample-icon-play size-4"
+    viewBox="0 0 16 16"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 2.5v11l9-5.5z"
+      fill="currentColor"
+    />
+  </svg>
+  <svg
+    class="sample-icon-pause size-4"
+    viewBox="0 0 16 16"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 2.5h3v11H4zM9 2.5h3v11H9z"
+      fill="currentColor"
+    />
+  </svg>
+</button>
