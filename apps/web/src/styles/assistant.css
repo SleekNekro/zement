@@ -57,7 +57,10 @@
   color: var(--zm-color-white);
   background: var(--zm-color-navy);
   cursor: pointer;
-  transition: background-color var(--zm-duration-fast) var(--zm-ease);
+  transition:
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    border-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
 }
 
 .zm-bubble__toggle .zm-bubble__icon {
@@ -87,6 +90,22 @@
 .zm-chat__shop-link:focus-visible {
   outline: 2px solid var(--zm-color-gold);
   outline-offset: 2px;
+}
+
+/* Sobre fondos oscuros (scripts/assistantBubble.ts → .is-on-dark): papel en vez de marino. */
+.zm-bubble__toggle.is-on-dark {
+  border-color: var(--zm-color-paper);
+  color: var(--zm-color-navy);
+  background: var(--zm-color-paper);
+}
+
+.zm-bubble__toggle.is-on-dark::after {
+  border-color: var(--zm-color-paper);
+}
+
+.zm-bubble__toggle.is-on-dark:hover {
+  color: var(--zm-color-paper);
+  background: var(--zm-color-navy);
 }
 
 .zm-bubble.is-open .zm-bubble__toggle {
