@@ -4725,13 +4725,16 @@ a.zm-chip {
 }
 
 /*
- * «Volver arriba» (assets/js/zement-totop.js): cuadrado marino abajo a la izquierda, lejos de la
- * burbuja del asistente (abajo a la derecha). Sube con la barra fija de compra en móvil.
+ * «Volver arriba» (assets/js/zement-totop.js): cuadrado encima de la burbuja del asistente, a la
+ * derecha. Marino sobre fondos claros y papel sobre oscuros (.is-on-dark, lo pone el script según
+ * el fondo que tiene detrás). Sube con la barra fija de compra en móvil y se aparta con el chat abierto.
  */
 .zm-totop {
+  --zm-totop-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+
   position: fixed;
-  bottom: calc(1.25rem + env(safe-area-inset-bottom));
-  left: 1.25rem;
+  right: 1.25rem;
+  bottom: var(--zm-totop-bottom);
   z-index: 1034;
   display: inline-flex;
   align-items: center;
@@ -4745,7 +4748,18 @@ a.zm-chip {
   cursor: pointer;
   transition:
     background-color var(--zm-duration-fast) var(--zm-ease),
+    border-color var(--zm-duration-fast) var(--zm-ease),
     color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-totop.is-on-dark {
+  border-color: var(--zm-color-paper);
+  color: var(--zm-color-navy);
+  background: var(--zm-color-paper);
+}
+
+.zm-bubble-open .zm-totop {
+  display: none;
 }
 
 .zm-totop:not(.is-visible) {
@@ -4758,7 +4772,11 @@ a.zm-chip {
 }
 
 .zm-has-buybar .zm-totop {
-  bottom: calc(5rem + env(safe-area-inset-bottom));
+  --zm-totop-bottom: calc(9rem + env(safe-area-inset-bottom));
+}
+
+.zm-totop.is-on-dark:focus-visible {
+  outline-color: var(--zm-color-paper);
 }
 
 .motion .zm-totop {
@@ -4767,6 +4785,7 @@ a.zm-chip {
     transform var(--zm-duration-fast) var(--zm-ease),
     visibility var(--zm-duration-fast),
     background-color var(--zm-duration-fast) var(--zm-ease),
+    border-color var(--zm-duration-fast) var(--zm-ease),
     color var(--zm-duration-fast) var(--zm-ease);
 }
 
@@ -4779,6 +4798,12 @@ a.zm-chip {
   .zm-totop:hover {
     color: var(--zm-color-navy);
     background: var(--zm-color-white);
+  }
+
+  .zm-totop.is-on-dark:hover {
+    border-color: var(--zm-color-paper);
+    color: var(--zm-color-paper);
+    background: var(--zm-color-navy);
   }
 }
 

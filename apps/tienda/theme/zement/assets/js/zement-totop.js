@@ -1,5 +1,7 @@
 /**
  * Botón «Volver arriba»: aparece al bajar más de una pantalla y sube al principio de la página.
+ * Va encima de la burbuja del asistente y cambia de color según el fondo que tiene detrás: marino
+ * sobre fondos claros y papel sobre fondos oscuros (clase `is-on-dark`).
  * Con «reducir movimiento» el salto es inmediato; sin JavaScript no aparece. El texto del botón sigue el idioma de la página.
  */
 (() => {
@@ -29,8 +31,41 @@
   document.body.append(button);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Luminancia (0–1) de un color calculado: rgb()/rgba() u oklch(); null si es transparente.
+  const lightness = (color) => {
+    const n = (color.match(/[\d.]+%?/g) || []).map(
+      (v) => parseFloat(v) / (v.endsWith('%') ? 100 : 1),
+    );
+    if (color.startsWith('oklch')) {
+      return n.length > 3 && n[3] < 0.5 ? null : n[0];
+    }
+    if (n.length < 3 || (n.length > 3 && n[3] < 0.5)) {
+      return null;
+    }
+    return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255;
+  };
+
+  // El fondo es el primer color opaco bajo el centro del botón (las fotos no cuentan: se mira el
+  // bloque que las contiene).
+  const onDark = () => {
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el === button || button.contains(el) || el.closest('.zm-bubble')) {
+        continue;
+      }
+      const l = lightness(getComputedStyle(el).backgroundColor);
+      if (l !== null) {
+        return l < 0.5;
+      }
+    }
+    return false;
+  };
+
   const update = () => {
     button.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+    button.classList.toggle('is-on-dark', onDark());
   };
 
   window.addEventListener('scroll', update, { passive: true });
