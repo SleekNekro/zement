@@ -47,31 +47,65 @@ pnpm dev                                          # web Astro en http://localhos
 | Panel de la tienda | http://localhost:8090/admin-dev/ (usuario y contraseña en `infra/docker/.env`)      |
 | MySQL              | `127.0.0.1:3307`                                                                    |
 
+### Verlo desde otros dispositivos (red local)
+
+Para abrir la web y la tienda desde el móvil u otro equipo de la misma wifi, con la IP del equipo (`ipconfig getifaddr en0` en macOS; en el ejemplo, `192.168.0.20`):
+
+1. **Web:** `pnpm dev` ya escucha en toda la red (`server: { host: true }`) en `http://192.168.0.20:4321`. Para que sus enlaces a la tienda usen la IP, pon `PUBLIC_TIENDA_URL=http://192.168.0.20:8090` en `apps/web/.env`. La web se recarga sola.
+2. **Tienda:** arráncala con `pnpm tienda:lan` (publica el puerto 8090 en todas las interfaces).
+3. **Dominio de la tienda:** cámbialo a la IP. PrestaShop redirige a su dominio, así que `localhost:8090` pasará a llevar a la IP.
+
+   ```sh
+   docker exec zement-mysql-1 sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" zement_tienda -e "
+     UPDATE zm_configuration SET value=\"192.168.0.20:8090\" WHERE name IN (\"PS_SHOP_DOMAIN\",\"PS_SHOP_DOMAIN_SSL\");
+     UPDATE zm_shop_url SET domain=\"192.168.0.20:8090\", domain_ssl=\"192.168.0.20:8090\";"'
+   ```
+
+4. **Reglas de las fotos:** regenera el `.htaccess` de la tienda. Sus reglas de imágenes de producto solo valen para el dominio con el que se generaron; si no se regenera, las fotos dan 404.
+
+   ```sh
+   docker exec -u www-data zement-prestashop-1 php -r 'require "config/config.inc.php"; Tools::generateHtaccess();'
+   ```
+
+5. **Enlaces de la tienda a la web** (pie, portada, asistente): repite la configuración con la dirección de la web. `pnpm tienda:commerce` y los demás no pasan la variable al contenedor, así que se lanzan así:
+
+   ```sh
+   for s in commerce footer home; do
+     docker exec zement-prestashop-1 rm -rf /tmp/zement-config
+     docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config
+     docker exec -e ZEMENT_WEB_URL=http://192.168.0.20:4321 zement-prestashop-1 php /tmp/zement-config/scripts/setup-$s.php
+   done
+   ```
+
+Si el router da otra IP al equipo, repite los pasos 1, 3, 4 y 5 con la nueva. Para volver a `localhost`, haz lo mismo con `localhost:8090` y `http://localhost:4321`, y arranca la tienda con `pnpm tienda:up`.
+
+Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`) y el CSS y JS combinados del tema (`themes/zement/assets/cache`). Si se vacía todo `var/cache`, PrestaShop pierde `appParameters.php` y da un error fatal; se arregla con `docker exec -u www-data zement-prestashop-1 php bin/console cache:warmup --env=prod` (y `--env=dev`).
+
 ## Comandos
 
-| Comando                                                                       | Qué hace                                                                                                                                            |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                                                    | Web en modo desarrollo                                                                                                                              |
-| `pnpm verify`                                                                 | **Todo lo obligatorio**: formato, lint, tipos, build y pruebas                                                                                      |
-| `pnpm test`                                                                   | Pruebas de la web compilada (enlaces internos y metadatos) y del cálculo de la calculadora (`pnpm test:tienda`)                                     |
-| `pnpm format` / `pnpm format:check`                                           | Formatear / comprobar formato (Prettier)                                                                                                            |
-| `pnpm lint` / `pnpm lint:fix`                                                 | ESLint + Stylelint / con autocorrección                                                                                                             |
-| `pnpm check`                                                                  | `astro check` + `tsc`                                                                                                                               |
-| `pnpm build`                                                                  | Copia tokens al tema y genera la web estática (`apps/web/dist`)                                                                                     |
-| `pnpm tokens:sync`                                                            | Copia tokens y tipografías al tema de la tienda                                                                                                     |
-| `pnpm tienda:up` / `tienda:down` / `tienda:logs`                              | Contenedores de la tienda                                                                                                                           |
-| `pnpm tienda:lan`                                                             | Como `tienda:up`, pero abre la tienda a la red local (otros dispositivos en `http://<IP del equipo>:8090`; el dominio de la tienda debe ser esa IP) |
-| `pnpm tienda:css`                                                             | Regenera el CSS combinado de la tienda tras cambiar estilos                                                                                         |
-| `pnpm tienda:theme`                                                           | Reactiva el tema y limpia caché tras cambiar `theme.yml`                                                                                            |
-| `pnpm tienda:catalog "<carpeta de fichas PDF>" --safety "<carpeta de hojas>"` | Instala los 8 idiomas e importa el catálogo con fichas técnicas y hojas de seguridad (ver `apps/tienda/catalog/README.md`)                          |
-| `pnpm tienda:home`                                                            | Instala la portada (módulo `zementhome`) y quita los bloques de demostración                                                                        |
-| `pnpm tienda:footer`                                                          | Pone el pie con los datos de Zement: familias, enlaces a la web y textos legales                                                                    |
-| `pnpm tienda:settings`                                                        | Quita restos de demostración: moneda, tiendas, páginas, avisos y traducciones                                                                       |
-| `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                               |
-| `pnpm tienda:pro`                                                             | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                         |
-| `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del estado de Stripe                                            |
-| `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) con las respuestas del equipo técnico y los datos de la tienda                               |
-| `pnpm tienda:mail`                                                            | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                               |
+| Comando                                                                       | Qué hace                                                                                                                                         |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                                                    | Web en modo desarrollo                                                                                                                           |
+| `pnpm verify`                                                                 | **Todo lo obligatorio**: formato, lint, tipos, build y pruebas                                                                                   |
+| `pnpm test`                                                                   | Pruebas de la web compilada (enlaces internos y metadatos) y del cálculo de la calculadora (`pnpm test:tienda`)                                  |
+| `pnpm format` / `pnpm format:check`                                           | Formatear / comprobar formato (Prettier)                                                                                                         |
+| `pnpm lint` / `pnpm lint:fix`                                                 | ESLint + Stylelint / con autocorrección                                                                                                          |
+| `pnpm check`                                                                  | `astro check` + `tsc`                                                                                                                            |
+| `pnpm build`                                                                  | Copia tokens al tema y genera la web estática (`apps/web/dist`)                                                                                  |
+| `pnpm tokens:sync`                                                            | Copia tokens y tipografías al tema de la tienda                                                                                                  |
+| `pnpm tienda:up` / `tienda:down` / `tienda:logs`                              | Contenedores de la tienda                                                                                                                        |
+| `pnpm tienda:lan`                                                             | Como `tienda:up`, pero abre la tienda a la red local (otros dispositivos en `http://<IP del equipo>:8090`; ver «Verlo desde otros dispositivos») |
+| `pnpm tienda:css`                                                             | Regenera el CSS combinado de la tienda tras cambiar estilos                                                                                      |
+| `pnpm tienda:theme`                                                           | Reactiva el tema y limpia caché tras cambiar `theme.yml`                                                                                         |
+| `pnpm tienda:catalog "<carpeta de fichas PDF>" --safety "<carpeta de hojas>"` | Instala los 8 idiomas e importa el catálogo con fichas técnicas y hojas de seguridad (ver `apps/tienda/catalog/README.md`)                       |
+| `pnpm tienda:home`                                                            | Instala la portada (módulo `zementhome`) y quita los bloques de demostración                                                                     |
+| `pnpm tienda:footer`                                                          | Pone el pie con los datos de Zement: familias, enlaces a la web y textos legales                                                                 |
+| `pnpm tienda:settings`                                                        | Quita restos de demostración: moneda, tiendas, páginas, avisos y traducciones                                                                    |
+| `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                            |
+| `pnpm tienda:pro`                                                             | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                      |
+| `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del estado de Stripe                                         |
+| `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) con las respuestas del equipo técnico y los datos de la tienda                            |
+| `pnpm tienda:mail`                                                            | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                            |
 
 ## Publicar la web
 
