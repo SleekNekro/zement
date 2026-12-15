@@ -152,7 +152,7 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
   - Palé (−22 %) con cupón −30 % → paga −30 %.
   - Cupones de **importe fijo, envío gratuito o regalo**, y «el producto más barato»: siguen el cálculo normal de PrestaShop y se suman a la tarifa. Para que no se sumen, marcar en ellos «Excluir productos rebajados».
 - **Cómo se ve:** el campo «Código promocional» aparece en el carrito en cuanto existe al menos un cupón activo; sin cupones, no se muestra.
-- **Envío gratuito:** no se ofrece de momento (`freeShippingFrom` en [`company.php`](company.php) vacío).
+- **Envío gratuito:** no se ofrece (decisión del 15/12/2026; `freeShippingFrom` en [`company.php`](company.php) vacío).
 - Comprobado el 01/12/2026 en la tienda local con cupones de prueba del −15 % y −30 % (borrados después), como cliente sin cuenta: los tres casos de arriba con el palé de Mittel 0,2 Aqua Mix. El caso profesional usa el mismo mecanismo (precio específico) y no se ha probado con una cuenta real.
 
 ## Herramientas de venta (fase 1 de la auditoría comercial)
@@ -188,14 +188,14 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
   - asesoramiento técnico (teléfono y horario);
   - plazo de respuesta;
   - zona de envío.
-  - Envío gratuito, plazo de entrega y devoluciones aparecen solos cuando `company.php` los tenga (hoy son TODO).
+  - Plazo de entrega y devoluciones aparecen solos cuando `company.php` los tenga (hoy son TODO).
 - **Aviso de envío gratuito** en el carrito («le faltan X € para…»), con barra de progreso.
-  - Solo aparece si `freeShippingFrom` tiene importe (`PS_SHIPPING_FREE_PRICE`). TODO: importe de Zement.
+  - Solo aparece si `freeShippingFrom` tiene importe (`PS_SHIPPING_FREE_PRICE`). Hoy no se ve: no hay envío gratis (15/12/2026).
 - **Grupos profesionales** Aplicador y Distribuidor (`pnpm tienda:commerce`):
   - ven el precio sin IVA y todo el catálogo, con los mismos medios de pago y transportistas que los clientes;
   - el descuento de cada grupo es el de la tarifa (−12 % Aplicador, −40 % Distribuidor), sin sumarse al de palé;
   - Zement revisa cada alta profesional (empresa y CIF) y asigna el grupo en Clientes → Clientes.
-- **Formatos, precios y palé** (`catalog.json`, `pnpm tienda:catalog`): los de la tarifa, con −22 % por palé en el formato principal de los 16 productos cuya ficha da las unidades por palé.
+- **Formatos y precios** (`catalog.json`, `pnpm tienda:catalog`): los de la tarifa. Sin precio de palé en la tienda: se pide a los comerciales (15/12/2026).
 - **Traducciones que faltaban:** [`translations/missing.php`](translations/missing.php) recoge las cadenas de Hummingbird que no traen los paquetes de idioma.
   - Hoy cubre el teléfono de la cabecera y el buscador.
   - TODO: faltan unas 170 en DE, NO y FI, 140 en FR y 130 en PL, sobre todo etiquetas para lectores de pantalla.
@@ -238,12 +238,13 @@ Se aplican con `pnpm tienda:shipping` ([`scripts/setup-shipping.php`](scripts/se
   - Precio = bultos × tarifa del destino + 3 € de recogida una vez, IVA incluido: 25,90 € por bulto a la península, 58,20 € a Baleares, 28,90 € a Portugal, 35,50 € a Euro I (FR, DE, MC), 39,90 € a Euro II y 94,50 € a Euro III.
   - La tienda guarda el neto y suma el IVA de cada cliente (sin IVA fuera de la UE).
   - Sin tarifa, y por tanto sin paquetería: Canarias, Ceuta, Melilla, Madeira, Azores y los países que la hoja deja pendientes (Suiza, Noruega, Reino Unido, Balcanes no UE…).
-- **Palé completo:** solo para los códigos postales exactos cotizados (28001, 46001, 15001, Lisboa 1000-001, París 75001, Berlín 10115 y Roma 00118), con el precio neto de la hoja. Se ofrece si el carrito no pasa de 1.000 kg (el peso con el que se cotizó). Con más peso u otro CP, no sale: presupuesto.
+- **Palé:** no se vende en la tienda (decisión del 15/12/2026). Ni transportista de palé ni precio de palé. Desde las unidades de un palé del producto (las de su ficha: 36 cubos en los microcementos, 44 en los kits, 48 en Repair; `commerce.json` → `pallets`), la ficha dice «Desde 36 uds. (un palé), nuestro equipo comercial te envía el precio» y, en el carrito, la línea que llega a un palé muestra «Con 36 uds. ya es un palé». Los dos llevan «Pedir precio de palé», que abre el formulario de contacto con el producto, el envase y la cantidad escritos. Se puede seguir comprando por paquetería. Las cotizaciones de palé de la hoja quedan para los comerciales.
+- **Tras desplegar** plantillas del módulo: vaciar la caché de Smarty (`pnpm tienda:theme`, y en modo desarrollo también `var/cache/dev/smarty`), o la ficha sigue enseñando el texto anterior.
 - **UPS:** no se usa (decisión del 15/12/2026). Su tarifa pública sale de 2 a 10 veces más cara que GLS, no incluye recargos (combustible, recogida, zonas remotas) y cambia de tabla el 20/12/2026. Reino Unido, el único destino que UPS cubre y GLS no, va a presupuesto.
 - **Recogida en fábrica:** sin porte. Lo recoge el cliente o su agencia en La Vall d’Uixó. Disponible en todos los destinos.
 - **Pesos:** el script pone a cada producto y combinación el peso de su envase según el tamaño de la tarifa («20 kg» → 20, «14+1 kg» → 15). Los litros cuentan como kilos y el rollo de malla como 0 kg. TODO: pesos brutos reales de cada envase.
 - **Nombres:** PrestaShop guarda el nombre del transportista en español. La caja lo enseña en el idioma del cliente (hook `actionFilterDeliveryOptionList`), pero los correos y el historial de pedidos lo muestran en español.
-- Retira (borrado lógico) los transportistas de demostración y quita el recargo de manipulación. El envío gratis sigue en `company.php` → `freeShippingFrom` (hoy sin envío gratis).
+- Retira (borrado lógico) los transportistas de demostración y quita el recargo de manipulación. No hay envío gratis (`company.php` → `freeShippingFrom` vacío).
 - **Local:** el módulo se monta desde `infra/docker/docker-compose.yml`. Tras actualizar el repositorio, ejecutar `pnpm tienda:up` y después `pnpm tienda:shipping`.
 - **Pruebas:** `pnpm test:shipping` comprueba el cálculo con las cifras de la hoja (necesita el contenedor, porque usa su PHP).
 - **IONOS:** subir `modules/zementshipping/` y ejecutar el script como los demás.

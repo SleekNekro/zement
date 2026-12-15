@@ -7,11 +7,12 @@
  * - Peso de cada envase, sacado de su tamaño en catalog.json («20 kg», «14+1 kg» → 15; «5 L» se
  *   cuenta como 5 kg; «250 ml» como 0,25 kg; lo que no es peso ni volumen, como el rollo de malla,
  *   0 kg). Se guarda en el producto (formato principal) y en cada combinación.
- * - Transportistas «Paquetería» y «Palé completo» (los calcula el módulo) y «Recogida en fábrica»
- *   (sin porte: lo recoge el cliente o su agencia). Se crean una vez y se actualizan por su
- *   referencia (ZEMENTSHIPPING_CARRIERS), para todos los grupos de clientes, con el IVA de la tienda.
- * - Retira (borrado lógico) los transportistas de demostración de PrestaShop y quita el recargo de
- *   manipulación global. El envío gratis sigue en company.php (setup-settings.php).
+ * - Transportistas «Paquetería» (lo calcula el módulo) y «Recogida en fábrica» (sin porte: lo
+ *   recoge el cliente o su agencia). El palé no se vende en la tienda: su precio lo envían los
+ *   comerciales. Se crean una vez y se actualizan por su referencia (ZEMENTSHIPPING_CARRIERS),
+ *   para todos los grupos de clientes, con el IVA de la tienda.
+ * - Retira (borrado lógico) los demás transportistas: los de demostración de PrestaShop y el de
+ *   palé que hubo antes. Quita el recargo de manipulación global. No hay envío gratis (company.php → freeShippingFrom vacío).
  *
  * Uso: pnpm tienda:shipping   (después de pnpm tienda:catalog, que crea productos y combinaciones)
  */
@@ -47,16 +48,17 @@ $catalog = json_decode((string) file_get_contents(__DIR__ . '/../catalog.json'),
 echo '· pesos: ' . ShippingCarriers::applyWeights($catalog) . " productos al día\n";
 
 // Transportistas.
-$carriers = json_decode((string) Configuration::get('ZEMENTSHIPPING_CARRIERS'), true) ?: [];
+$saved = json_decode((string) Configuration::get('ZEMENTSHIPPING_CARRIERS'), true) ?: [];
+$carriers = [];
 foreach (ZementShippingStrings::CARRIERS as $service => $definition) {
-    $carrier = ShippingCarriers::save($service, $definition, (int) ($carriers[$service] ?? 0));
+    $carrier = ShippingCarriers::save($service, $definition, (int) ($saved[$service] ?? 0));
     $carriers[$service] = (int) $carrier->id_reference;
     echo "· {$definition['name']['es']} (id {$carrier->id})\n";
 }
 Configuration::updateValue('ZEMENTSHIPPING_CARRIERS', json_encode($carriers));
 
 $retired = ShippingCarriers::retireOthers(array_values($carriers));
-echo "· transportistas de demostración retirados: {$retired}\n";
+echo "· otros transportistas retirados (demostración, palé): {$retired}\n";
 
 Configuration::updateValue('PS_SHIPPING_HANDLING', 0);
 $parcel = Carrier::getCarrierByReference($carriers[ZementShipping::PARCEL]);

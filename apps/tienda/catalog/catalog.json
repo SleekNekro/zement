@@ -1470,8 +1470,8 @@
     }
   },
   "discounts": {
-    "$comment": "Descuentos de la tarifa en % sobre el PVP web. No se suman: cada cliente paga el mejor que le corresponda (26/11/2026). Uso interno: solo los ve quien tiene derecho. Distribuidor: el −40 % solo en pedidos desde 1.000 € sin IVA, en el carrito (09/12/2026).",
-    "pallet": 22,
+    "$comment": "Descuentos de la tarifa en % sobre el PVP web. No se suman: cada cliente paga el mejor que le corresponda (26/11/2026). Uso interno: solo los ve quien tiene derecho. Distribuidor: el −40 % solo en pedidos desde 1.000 € sin IVA, en el carrito (09/12/2026). Palé: precio solo bajo petición (15/12/2026): lo envían los comerciales y la tienda no lo publica ni lo aplica («pallet»: null; la tarifa daba −22 %).",
+    "pallet": null,
     "groups": {
       "Aplicador": 12,
       "Distribuidor": { "percent": 40, "minOrder": 1000 }

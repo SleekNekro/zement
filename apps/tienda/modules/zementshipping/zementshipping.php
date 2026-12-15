@@ -1,10 +1,11 @@
 <?php
 
 /**
- * Portes de Zement (transportistas «Paquetería» y «Palé completo»):
+ * Portes de Zement (transportista «Paquetería»; el palé no se vende en la tienda: su precio lo
+ * envían los comerciales):
  *
  * - Las tarifas están en data/shipping.json (sacadas de la hoja de portes de Zement) y las calcula
- *   ZementShippingRates: bultos de paquetería por peso de cada envase y palé por CP exacto.
+ *   ZementShippingRates: bultos de paquetería por peso de cada envase.
  * - Cada transportista tiene un tramo de peso sin precio en sus zonas para que PrestaShop lo
  *   ofrezca; el importe real lo pone este módulo. Si no hay tarifa para el destino, el
  *   transportista no aparece (el cliente puede pedir presupuesto o recoger en fábrica).
@@ -25,7 +26,6 @@ class ZementShipping extends CarrierModule
 {
     /** Clave de cada servicio en ZEMENTSHIPPING_CARRIERS (servicio → id_reference del transportista). */
     public const PARCEL = 'parcel';
-    public const PALLET = 'pallet';
 
     public const HOOKS = ['actionFilterDeliveryOptionList'];
 
@@ -47,7 +47,7 @@ class ZementShipping extends CarrierModule
         parent::__construct();
 
         $this->displayName = 'Zement · Portes';
-        $this->description = 'Portes de paquetería por bultos y de palé completo por código postal, con las tarifas de Zement.';
+        $this->description = 'Portes de paquetería por bultos y destino, con las tarifas de Zement.';
     }
 
     public function install(): bool
@@ -123,11 +123,9 @@ class ZementShipping extends CarrierModule
             return false;
         }
 
-        $net = match ($this->service()) {
-            self::PARCEL => $this->rates()->parcelNet($country, $postcode, $unitWeights),
-            self::PALLET => $this->rates()->palletNet($country, $postcode, array_sum($unitWeights)),
-            default => null,
-        };
+        $net = $this->service() === self::PARCEL
+            ? $this->rates()->parcelNet($country, $postcode, $unitWeights)
+            : null;
 
         return $net ?? false;
     }
@@ -149,7 +147,7 @@ class ZementShipping extends CarrierModule
         return [$country instanceof Country ? (string) $country->iso_code : '', ''];
     }
 
-    /** Servicio (parcel, pallet) del transportista que se está calculando, por su referencia. */
+    /** Servicio (parcel) del transportista que se está calculando, por su referencia. */
     private function service(): ?string
     {
         $reference = (int) (new Carrier((int) $this->id_carrier))->id_reference;

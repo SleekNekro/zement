@@ -315,7 +315,7 @@ Configuration::updateValue('PS_CONTACT_INFO_DISPLAY_EMAIL', 1);
 $db->update('contact', ['email' => pSQL($company['email'])]);
 echo "· contacto de la tienda: {$company['email']} · {$company['phone']}\n";
 
-// Envío gratis desde un importe (TODO mientras company.php no lo tenga: sin envío gratis).
+// Envío gratis desde un importe: no lo hay (decisión del 15/12/2026; freeShippingFrom vacío).
 Configuration::updateValue('PS_SHIPPING_FREE_PRICE', (float) ($company['freeShippingFrom'] ?? 0));
 
 // Formulario de contacto: un solo destinatario (el de «Webmaster» es de la demostración).

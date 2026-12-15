@@ -43,13 +43,5 @@ $check('Ceuta', null, $rates->parcelNet('ES', '51001', [20.0]));
 $check('Madeira', null, $rates->parcelNet('PT', '9000-001', [20.0]));
 $check('Suiza', null, $rates->parcelNet('CH', '8001', [20.0]));
 
-// Palé completo: solo el CP exacto y hasta 1.000 kg (precios netos de la hoja «Palés»).
-$check('palé a 28001', 116.55, $rates->palletNet('ES', '28001', 880.0));
-$check('palé de Repair (48 cubos)', 116.55, $rates->palletNet('ES', '28001', 960.0));
-$check('palé a Lisboa sin guion', 194.53, $rates->palletNet('PT', '1000001', 400.0));
-$check('palé a 28002 (otro CP)', null, $rates->palletNet('ES', '28002', 880.0));
-$check('más de un palé', null, $rates->palletNet('ES', '28001', 1040.0));
-$check('palé sin CP', null, $rates->palletNet('ES', '', 200.0));
-
 echo $failures === 0 ? "\nTodo bien.\n" : "\n{$failures} fallos.\n";
 exit($failures === 0 ? 0 : 1);
