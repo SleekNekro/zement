@@ -208,7 +208,8 @@ if (is_file($logo) && copy($logo, _PS_IMG_DIR_ . 'zement-logo.png')) {
 }
 
 // Módulos de terceros que envían datos o ponen cookies y no se usan (sin aviso de cookies aún).
-// ps_accounts y ps_checkout se quedan hasta decidir la pasarela de pago (TODO: Redsys o Stripe).
+// ps_accounts y ps_checkout no se tocan aquí: ps_checkout lo desactiva setup-payments.php (pago con
+// transferencia y TPV virtual del banco, decisión del 15/12/2026).
 // productcomments: sin reseñas, la ficha mostraba «Comentarios (0)».
 const ZEMENT_UNUSED_MODULES = [
     'klaviyopsautomation', 'ps_facebook', 'psxmarketingwithgoogle', 'ps_googleanalytics',

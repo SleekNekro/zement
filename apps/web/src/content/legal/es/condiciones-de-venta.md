@@ -39,7 +39,7 @@ Recibirás por correo la confirmación del pedido. El contrato se entiende celeb
 
 ## 5. Formas de pago
 
-Pasarela de pago: {{paymentProvider}}. <span class="todo">TODO: formas de pago reales (p. ej. tarjeta y Bizum; transferencia para profesionales)</span>
+Puedes pagar con tarjeta, en la pasarela segura del TPV virtual de nuestro banco ({{paymentProvider}}), o por transferencia bancaria. Si pagas por transferencia, preparamos el pedido cuando recibimos el importe. <span class="todo">TODO: Bizum, si el TPV del banco lo incluye, y días de reserva del pedido pagado por transferencia</span>
 
 Los pagos con tarjeta se procesan en la pasarela segura del proveedor de pago; Zement no conoce ni guarda los datos de la tarjeta.
 

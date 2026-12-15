@@ -39,7 +39,7 @@ Vous recevrez une confirmation de commande par e-mail. Le contrat est conclu à 
 
 ## 5. Moyens de paiement
 
-Passerelle de paiement : {{paymentProvider}}. <span class="todo">TODO: moyens de paiement réels (p. ex. carte et Bizum ; virement bancaire pour les professionnels)</span>
+Vous pouvez payer par carte, via la passerelle sécurisée du terminal de paiement virtuel de notre banque ({{paymentProvider}}), ou par virement bancaire. Si vous payez par virement, nous préparons la commande dès réception du montant. <span class="todo">TODO: Bizum, si le terminal de la banque le propose, et délai de réservation des commandes payées par virement</span>
 
 Les paiements par carte sont traités sur la passerelle sécurisée du prestataire de paiement ; Zement ne voit ni ne conserve les données de carte.
 

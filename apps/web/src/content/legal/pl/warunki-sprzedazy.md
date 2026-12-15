@@ -39,7 +39,7 @@ Otrzymasz e-mail z potwierdzeniem zamówienia. Umowa zostaje zawarta z chwilą w
 
 ## 5. Metody płatności
 
-Bramka płatnicza: {{paymentProvider}}. <span class="todo">TODO: rzeczywiste metody płatności (np. karta i Bizum; przelew bankowy dla profesjonalistów)</span>
+Możesz zapłacić kartą, przez bezpieczną bramkę wirtualnego terminala płatniczego naszego banku ({{paymentProvider}}), lub przelewem bankowym. Jeśli płacisz przelewem, przygotowujemy zamówienie po otrzymaniu kwoty. <span class="todo">TODO: Bizum, jeśli terminal banku go obsługuje, oraz czas rezerwacji zamówienia opłacanego przelewem</span>
 
 Płatności kartą są przetwarzane w bezpiecznej bramce dostawcy płatności; Zement nie widzi ani nie przechowuje danych kart.
 

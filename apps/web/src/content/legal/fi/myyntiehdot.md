@@ -39,7 +39,7 @@ Saat tilausvahvistuksen sähköpostitse. Sopimus syntyy, kun vahvistus on lähet
 
 ## 5. Maksutavat
 
-Maksunvälittäjä: {{paymentProvider}}. <span class="todo">TODO: todelliset maksutavat (esim. kortti ja Bizum; tilisiirto ammattilaisille)</span>
+Voit maksaa kortilla pankkimme virtuaalisen maksupäätteen suojatussa maksupalvelussa ({{paymentProvider}}) tai tilisiirrolla. Jos maksat tilisiirrolla, valmistelemme tilauksen, kun maksu on saapunut. <span class="todo">TODO: Bizum, jos pankin maksupääte tukee sitä, sekä tilisiirrolla maksetun tilauksen varausaika</span>
 
 Korttimaksut käsitellään maksupalveluntarjoajan suojatussa maksupalvelussa; Zement ei näe eikä tallenna korttitietoja.
 

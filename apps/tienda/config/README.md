@@ -202,28 +202,31 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
 
 ## Formas de pago
 
-Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/setup-payments.php)). Decisión del 26/11/2026: **tarjeta con Stripe y transferencia bancaria**.
+Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/setup-payments.php)). Decisión del 15/12/2026: **transferencia bancaria y tarjeta con el TPV virtual de CaixaBank** (sustituye a la del 26/11/2026, que era Stripe).
 
-- **Pendiente (26/11/2026), aparcado hasta que haya precios** (los precios llegaron el 27/11/2026):
-  - **Stripe:** comprobar que el módulo oficial admite PrestaShop 9.2, instalarlo desde el Marketplace, crear la cuenta de Stripe de Zement y poner las claves de pruebas. Pasos abajo.
+- **Pendiente:**
+  - **Plataforma del TPV:** el banco es CaixaBank. Su TPV virtual lo gestiona Comercia Global Payments, que tiene su propia plataforma (Addon Payments) y en algunos contratos usa Redsys. Hay que preguntar al gestor de CaixaBank qué plataforma lleva el contrato de Zement, si incluye Bizum y qué módulo de PrestaShop 9.2 dan o recomiendan. De eso depende el módulo.
   - **Transferencia:** titular e IBAN de la cuenta de Zement en `company.php` → `bank`, y después `pnpm tienda:payments`.
   - **Pedido:** días de reserva del pedido pagado por transferencia.
   - **Transporte:** la tarifa va franco fábrica y el porte se cobra aparte según el destino. Los transportistas activos son los de ejemplo de PrestaShop («Click and collect» y «My carrier»), y el carrito muestra «Envío: Gratis». TODO: transportistas y tarifas de porte reales, por peso y destino (pedidos sueltos y palés).
 
 - **Métodos de ejemplo de PrestaShop:** se desactivan (no se desinstalan) el cheque, el contra reembolso y PrestaShop Checkout.
-- **Transferencia bancaria** (`ps_wirepayment`):
+- **Transferencia bancaria** (`ps_wirepayment`), para todos los clientes:
   - Los datos salen de [`company.php`](company.php) → `bank`: titular, IBAN, BIC y banco.
   - TODO: datos reales de la cuenta. Los rellena la empresa.
   - Mientras falte el titular o el IBAN, la transferencia no se ofrece en la caja.
+  - El pedido queda «En espera de pago por transferencia» hasta que Zement confirma el cobro en el panel.
   - Los días de reserva del pedido se quedan en el valor por defecto del módulo hasta que se decidan.
-- **Tarjeta con Stripe:** módulo oficial «Stripe – Official SCA-ready» (`stripe_official`), gratuito; Stripe solo cobra su comisión. Pasos:
-  1. Comprobar la compatibilidad con PrestaShop 9.2. Lo dice la ficha de [PrestaShop Addons](https://addons.prestashop.com/en/payment-card-wallet/24922-stripe-official-sca-ready.html), en «Compatibilidad». El repositorio antiguo de GitHub está archivado desde 2023: no usarlo.
-  2. Instalar el módulo desde el back office, en Módulos → Marketplace (hay que iniciar sesión con la cuenta de PrestaShop). También se puede descargar el zip de Addons y subirlo en el gestor de módulos.
-  3. Crear la cuenta de Stripe de Zement e instalar la aplicación «PrestaShop» del Stripe App Marketplace, en modo de pruebas (sandbox). Esa aplicación da la clave publicable y la secreta. Ver la [guía de Stripe](https://docs.stripe.com/use-stripe-apps/prestashop/configuration).
-  4. Pegar las claves en Módulos → Stripe → Configurar, con el modo de pruebas activado. Las claves nunca van al repositorio.
-  5. Probar un pago con las tarjetas de prueba de Stripe (por ejemplo, 4242 4242 4242 4242) cuando haya productos con precio.
-  6. En producción, repetir con las claves reales. Los webhooks los da de alta el propio módulo, pero Stripe no llega a `localhost`. En local, los avisos que dependen de webhooks necesitan `stripe listen --forward-to` (Stripe CLI) o un túnel.
-- Si el módulo oficial no admite PrestaShop 9.2, hay módulos de pago que sí lo declaran (PresTeamShop «PTS Stripe», Webkul). Habría que decidir cuál.
+  - Si se quiere solo para profesionales: Pago → Preferencias → Restricciones por grupo.
+- **Tarjeta con el TPV virtual de CaixaBank:**
+  1. Pedir a CaixaBank (Comercia Global Payments) el alta del TPV virtual para comercio electrónico y el módulo para PrestaShop 9.2 de su plataforma (Addon Payments o Redsys, según el contrato). Comprobar que declara compatibilidad con 9.2 antes de instalarlo.
+  2. El banco da un entorno de pruebas y uno real, con el número de comercio, el terminal y la clave de firma. Las claves se ponen en el back office del módulo y **nunca van al repositorio**.
+  3. Instalar el módulo en Módulos → Gestor de módulos → Subir un módulo (zip del banco o del procesador, nunca de otra fuente).
+  4. Probar un pago con las tarjetas de prueba que da el banco, en local y en IONOS.
+  5. La pasarela avisa a la tienda del pago con una notificación a una URL pública con HTTPS: en `localhost` no llega, así que el pedido no cambia de estado solo. Se prueba completo al subir la tienda a IONOS.
+  6. En producción, cambiar al entorno real con las claves reales.
+- `pnpm tienda:payments` informa de los módulos de pago activos además de la transferencia; si no hay ninguno, recuerda instalar el del banco.
+- Los medios que da el TPV son tarjeta y, si el banco lo incluye, Bizum (solo España). Los medios locales de otros países (iDEAL, BLIK, Klarna…) no están: ver [`AUDITORIA-COMERCIAL.md`](../../../docs/AUDITORIA-COMERCIAL.md) → C4.
 
 ## Presupuestos de la calculadora (04/12/2026)
 
