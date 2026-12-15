@@ -29,14 +29,26 @@ final class ZementSheetHtml
      * @param array<string, mixed>|null $reference la misma ficha en español: sus títulos deciden qué
      *        apartados son de consulta (las fichas de los 8 idiomas tienen los mismos apartados y en
      *        el mismo orden)
+     * @param array{title: string, text: string}|null $description descripción comercial del
+     *        producto (descriptions.json) en el mismo idioma: sustituye al resumen de la ficha
      */
-    public function __construct(private readonly array $content, private readonly ?array $reference = null)
-    {
+    public function __construct(
+        private readonly array $content,
+        private readonly ?array $reference = null,
+        private readonly ?array $description = null,
+    ) {
     }
 
-    /** Resumen junto al botón de compra: subtítulo de la ficha y párrafo destacado. */
+    /**
+     * Resumen junto al botón de compra: la descripción comercial si la hay; si no, subtítulo de la
+     * ficha y párrafo destacado.
+     */
     public function summary(): string
     {
+        if ($this->description !== null) {
+            return self::descriptionSummary($this->description);
+        }
+
         $html = '<p class="zm-sheet__subtitle">' . $this->escape($this->content['subtitle']) . '</p>';
         $lead = $this->lead();
 
@@ -47,7 +59,10 @@ final class ZementSheetHtml
         return $html;
     }
 
-    /** Ficha completa: cifras destacadas y todas las secciones, menos el párrafo del resumen. */
+    /**
+     * Ficha completa: cifras destacadas y todas las secciones, menos el párrafo del resumen (si la
+     * descripción comercial ocupa el resumen, ese párrafo se queda en la ficha).
+     */
     public function body(): string
     {
         $html = '<div class="zm-sheet">';
@@ -62,7 +77,7 @@ final class ZementSheetHtml
             $html .= '</div>';
         }
 
-        $skipLead = true;
+        $skipLead = $this->description === null;
         $main = '';
         $details = '';
 
@@ -100,8 +115,43 @@ final class ZementSheetHtml
 
     public function metaDescription(): string
     {
-        $text = $this->lead() ?? $this->content['subtitle'];
+        return self::shorten($this->description['text'] ?? $this->lead() ?? $this->content['subtitle']);
+    }
 
+    /**
+     * Descripción comercial de un producto en un idioma (en español si falta ese idioma).
+     *
+     * @param array<string, mixed> $descriptions contenido de descriptions.json
+     * @return array{title: string, text: string}|null
+     */
+    public static function descriptionFor(array $descriptions, string $key, string $iso): ?array
+    {
+        $description = $descriptions[$key] ?? null;
+
+        if (!is_array($description)) {
+            return null;
+        }
+
+        return [
+            'title' => $description['title'][$iso] ?? $description['title']['es'],
+            'text' => $description['text'][$iso] ?? $description['text']['es'],
+        ];
+    }
+
+    /**
+     * Resumen hecho solo con la descripción comercial (también para productos sin ficha técnica).
+     *
+     * @param array{title: string, text: string} $description
+     */
+    public static function descriptionSummary(array $description): string
+    {
+        return '<p class="zm-sheet__subtitle">' . self::escapeText($description['title']) . '</p>'
+            . '<p>' . self::escapeText($description['text']) . '</p>';
+    }
+
+    /** Texto recortado a la longitud de la meta descripción, sin partir palabras. */
+    public static function shorten(string $text): string
+    {
         if (mb_strlen($text) <= self::META_LENGTH) {
             return $text;
         }
@@ -193,6 +243,11 @@ final class ZementSheetHtml
     }
 
     private function escape(string $text): string
+    {
+        return self::escapeText($text);
+    }
+
+    private static function escapeText(string $text): string
     {
         return htmlspecialchars($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }

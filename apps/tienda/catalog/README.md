@@ -6,12 +6,14 @@ El catálogo de PrestaShop se genera a partir de las **fichas técnicas PDF** de
 catalog/
 ├── catalog.json          Familias y subfamilias (8 idiomas), tarifa por formato, variantes, descuentos e IVA
 ├── products/<clave>.json Contenido de cada ficha en los 8 idiomas (generado, no editar a mano)
+├── descriptions.json     Descripción comercial de cada producto (titular y párrafo, 8 idiomas)
 ├── images/<clave>.jpg    Muestra del «efecto acabado» sacada de la ficha (19 productos)
 └── scripts/
     ├── extract_sheets.py      PDF → products/*.json + images/
     ├── install-languages.php  Instala los 8 idiomas con sus paquetes oficiales
     ├── stage_pdfs.py          Da a cada PDF (ficha y hoja de seguridad) su nombre estable
     ├── import-catalog.php     Crea o actualiza familias, productos, imagen y PDF por idioma
+    ├── import-descriptions.php Actualiza solo los textos de los productos (pnpm tienda:descriptions)
     ├── ZementSheetHtml.php    JSON de la ficha → HTML de la página de producto
     └── import.sh              Prepara los ficheros y lo ejecuta todo en el contenedor
 ```
@@ -43,6 +45,19 @@ catalog/
 
    El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, precios, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor.
 
+3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
+
+   ```sh
+   pnpm tienda:descriptions
+   ```
+
+   Textos del 15/12/2026: versión revisada que mandó Zement (PDF «Descripciones de producto revisadas», solo en español; los otros 7 idiomas se tradujeron desde el español). Se aplicaron tal cual salvo:
+   - Se quitaron las frases sobre piscinas que remitían a otra empresa (Basis 0,4, Mittel 0,2 y Fein 0,02/0,06 Aqua Mix y Protect Aqua 2K).
+   - Mandan las cifras de la ficha técnica donde el PDF no coincidía: Basis Grob 0,6 Aqua Mix (> 70 N/mm², capas de 0,6–1 mm), capas de 0,4–0,8 mm en Basis 0,4 Aqua Mix, Basis Direkt 1K y Basis Direkt 2K, Basis Direkt 2K (> 80 / > 4,5 N/mm²), Mittel Direkt 2K (> 75 N/mm²), Fein Direkt 2K (> 65 / > 5,5 N/mm²), capas de 0,1–0,3 mm en Fein Direkt 1K y 2K, Zement Dune 2K (resina al 5–7 %) y Protect Aqua 2K (acrílico alifático, no poliuretano).
+   - Zement Prime: «pistola» → «pulverizador» (como la ficha). Zement Prime Grip: la ficha no dice que se aplique pura, sino que se puede diluir según el soporte. Zement Seal Pore: se rehízo la última frase, que no se entendía.
+   - Zement Seal 2K conserva la frase prudente del PDF sobre la inmersión, aunque la ficha la declara apta (decisión del 15/12/2026).
+   - «Fein Direkt Level 2K» del PDF es Fein Direkt Pro 2K. Sin texto en el PDF (conservan el resumen de la ficha): Basis Grob Direkt 1K, Protect Sanitary 2K, Protect Diluent, Zement Latex, Mittel Direkt Pro 2K y Zement Dune Fix.
+
 ## Familias
 
 Árbol del 01/12/2026 (lista de productos de Zement). Las claves de familia no cambian: los enlaces estables `z/c/<clave>` de la web siguen valiendo.
@@ -72,7 +87,7 @@ catalog/
 
 - **Menú principal**: las 8 familias en el orden de `catalog.json`, con sus subfamilias activas como desplegable (la importación ajusta `MOD_BLOCKTOPMENU_ITEMS` de `ps_mainmenu` y la posición de cada categoría).
 
-- **Resumen** (junto al botón de compra): subtítulo de la ficha + párrafo «Producto».
+- **Resumen** (junto al botón de compra): titular y párrafo de `descriptions.json`; sin descripción comercial, subtítulo de la ficha + párrafo «Producto».
 - **Descripción**: cifras destacadas, todas las secciones (tablas, listas, envases, carta de colores NCS) y el aviso legal de la ficha.
 - **Ficha técnica**: el PDF del idioma de la página y enlaces a los otros 7 (plantilla `theme/zement/templates/catalog/product.tpl`).
 - La extracción se valida comparando la estructura de los 8 idiomas de cada producto (mismas secciones, filas y envases): 0 diferencias el 25/11/2026.
@@ -86,7 +101,7 @@ catalog/
 - **Zement Dune Fix** (desactivado): la tanda del 09/12/2026 no trae su ficha, así que se queda sin PDF.
 - **Variantes**: los colores y acabados tienen el precio de su formato; sin referencia propia (SKU) ni foto de cada color. La ficha de Metallic Lasur cita también los colores Black y Pearl, que no están en la lista.
 - **Referencias (SKU)**: `null` en todos los formatos.
-- **Metallic Direkt**: está en la tarifa, pero aún no tiene ficha técnica. Se vende con nombre, formatos y colores (Gold, Silver, Copper, Bronze); faltan los textos y el PDF.
+- **Metallic Direkt**: está en la tarifa, pero aún no tiene ficha técnica. Se vende con nombre, formatos y colores (Gold, Silver, Copper, Bronze); tiene descripción comercial (`descriptions.json`), pero falta el PDF.
 - **Formatos de la tarifa que no coinciden con la ficha** (manda la tarifa; revisar las fichas):
   - Mittel Direkt Pro 2K: kit de 14+1 kg en la tarifa; 19 + 1 kg en la ficha.
   - Protect Sanitary 2K: kit de 3+1 kg en la tarifa; 4 + 1 kg en la ficha.

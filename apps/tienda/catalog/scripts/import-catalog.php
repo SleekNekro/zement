@@ -6,6 +6,8 @@
  * Lee la carpeta preparada por import.sh dentro del contenedor:
  *   catalog.json         familias, tarifa (formatos con su PVP web sin IVA), descuentos e IVA
  *   products/<key>.json  contenido de la ficha en los 8 idiomas (extract_sheets.py)
+ *   descriptions.json    descripción comercial de cada producto (titular y párrafo, 8 idiomas):
+ *                        sustituye al resumen de la ficha junto al botón de compra
  *   images/<key>.jpg     muestra del efecto acabado, si la ficha la trae
  *   images/envases/<key>--<envase>-<tamaño>.png  foto del envase de cada formato (PNG
  *                        transparente; si no hay, vale la .jpg)
@@ -121,6 +123,9 @@ final class ZementCatalogImporter
     /** @var array<int, list<int>> id_category => productos en el orden de catalog.json */
     private array $categoryProducts = [];
 
+    /** @var array<string, mixed> descriptions.json: clave => titular y párrafo por idioma */
+    private array $descriptions = [];
+
     /** @var array<string, true> grupos de atributos ya guardados en esta importación */
     private array $savedGroups = [];
 
@@ -190,6 +195,8 @@ final class ZementCatalogImporter
         }
         ZementOrderDiscounts::save($orderDiscounts, $this->languages);
         $this->taxGroup = $this->saveTaxGroup($catalog['tax']);
+
+        $this->descriptions = $this->readJson(self::ROOT . '/descriptions.json');
 
         foreach ($catalog['products'] as $entry) {
             // Sin ficha técnica todavía («sheet»: false): solo nombre y formatos.
@@ -354,19 +361,25 @@ final class ZementCatalogImporter
         $rename = $sheet !== null ? ($entry['name'] ?? null) : null;
 
         foreach ($this->languages as $iso => $idLang) {
+            $description = ZementSheetHtml::descriptionFor($this->descriptions, $key, $iso);
+
             if ($sheet === null) {
-                // TODO: ficha técnica. Sin ella no hay descripción: solo el nombre.
+                // TODO: ficha técnica. Sin ella, solo el nombre y la descripción comercial si la hay.
                 $product->name[$idLang] = $entry['name'];
                 $product->link_rewrite[$idLang] = $iso === 'es' ? $key : Tools::str2url($entry['name']);
-                $product->description_short[$idLang] = '';
+                $product->description_short[$idLang] = $description !== null
+                    ? ZementSheetHtml::descriptionSummary($description)
+                    : '';
                 $product->description[$idLang] = '';
                 $product->meta_title[$idLang] = $entry['name'];
-                $product->meta_description[$idLang] = '';
+                $product->meta_description[$idLang] = $description !== null
+                    ? ZementSheetHtml::shorten($description['text'])
+                    : '';
                 continue;
             }
 
             $content = $sheet['languages'][$iso] ?? $sheet['languages']['es'];
-            $html = new ZementSheetHtml($content, $sheet['languages']['es'] ?? null);
+            $html = new ZementSheetHtml($content, $sheet['languages']['es'] ?? null, $description);
 
             $name = $rename ?? $content['name'];
             $product->name[$idLang] = $name;

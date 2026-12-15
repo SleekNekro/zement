@@ -3,7 +3,7 @@
 #
 # Uso: pnpm tienda:catalog "<carpeta de fichas técnicas PDF>" [--safety "<carpeta de hojas de seguridad PDF>"] [--deactivate-others]
 #
-# 1. Copia catalog.json, products/, images/ y los scripts PHP al contenedor.
+# 1. Copia catalog.json, descriptions.json, products/, images/ y los scripts PHP al contenedor.
 # 2. Copia cada PDF con un nombre estable (stage_pdfs.py): ficha técnica <clave>-<idioma>.pdf;
 #    hoja de seguridad <clave>-sds-<idioma>.pdf, o <clave>-sds--<color>-<idioma>.pdf.
 # 3. Instala los idiomas que falten e importa familias, productos, imágenes y fichas.
@@ -33,7 +33,7 @@ CATALOG_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-cp -R "$CATALOG_DIR/catalog.json" "$CATALOG_DIR/products" "$CATALOG_DIR/images" "$STAGE/"
+cp -R "$CATALOG_DIR/catalog.json" "$CATALOG_DIR/descriptions.json" "$CATALOG_DIR/products" "$CATALOG_DIR/images" "$STAGE/"
 mkdir -p "$STAGE/scripts" "$STAGE/pdfs"
 cp "$CATALOG_DIR"/scripts/*.php "$STAGE/scripts/"
 
