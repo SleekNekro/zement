@@ -165,6 +165,7 @@ Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`)
 
 - Necesita el SDK de Claude en el módulo (no se sube a Git): `docker run --rm -v "$PWD/apps/tienda/modules/zementcommerce":/app -w /app composer:2 install --no-dev`. Al publicar la tienda, subir también `vendor/` del módulo.
 - La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto ni la revisión y el asistente no contesta.
+- **Al desplegar en IONOS hay que cambiar la clave de la API de Claude.** La del entorno local no se usa en producción: crear una clave propia de producción en la consola de Anthropic, ponerla en Módulos › Zement · Venta › Configurar de la tienda publicada (nunca en el repositorio) y quitar las respuestas simuladas si estaban activas. Después, probar la foto del soporte y el asistente.
 - Límites por visitante (y en total al día): foto 8/hora (300), revisión de observaciones 10/hora (300), asistente 30 mensajes/hora (1.500).
 - Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir respuestas simuladas para la foto, la revisión y el asistente.
 - Lo que se manda a Anthropic debe figurar en la política de privacidad: ver [docs/LEGAL.md](docs/LEGAL.md).
