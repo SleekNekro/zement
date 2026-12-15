@@ -291,7 +291,7 @@ const de: Translation = {
     responseTime: '24 Stunden an Werktagen',
     area: 'Spanien und Europa',
     shipping:
-      'Nach Zielort und Anzahl der Pakete, an der Kasse berechnet. Paletten: auf Anfrage. Abholung im Werk: ohne Versandkosten',
+      'Nach Zielort und Anzahl der Pakete, an der Kasse berechnet. Paletten: auf Anfrage. Abholung im Werk: bitte vorher anfragen',
     delivery: 'TODO: echte Lieferzeit',
     payment: 'Karte über das sichere Zahlungsportal unserer Bank oder Banküberweisung',
     returns: 'TODO: Rückgabebedingungen',

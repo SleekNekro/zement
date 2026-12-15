@@ -136,7 +136,7 @@ ZementWeb/
   - En la tienda: caché de Smarty, CCC (agrupar CSS/JS), imágenes WebP y desactivar módulos que no se usen.
   - En la web: `<Image />` de Astro y sin JS innecesario.
   - Objetivo Lighthouse ≥ 90 en la web y ≥ 80 en la tienda.
-- **Envíos.** Módulo `zementshipping` con las tarifas de Zement (15/12/2026): paquetería por bultos de hasta 30 kg y zona y recogida en fábrica sin porte. El palé no se vende en la tienda: su precio lo envían los comerciales. Detalle en `apps/tienda/config/README.md` → Portes.
+- **Envíos.** Módulo `zementshipping` con las tarifas de Zement (15/12/2026): paquetería por bultos de hasta 30 kg y zona. La recogida en fábrica no es una opción de envío: se acuerda por correo desde el carrito o la caja. El palé no se vende en la tienda: su precio lo envían los comerciales. Detalle en `apps/tienda/config/README.md` → Portes.
 - **Facturación y Verifactu.** PrestaShop genera facturas en PDF, pero **no está adaptado a Verifactu de serie**. Hay dos opciones (**decisión pendiente con administración**):
   1. emitir las facturas legales desde el programa de facturación/ERP de Zement, exportando los pedidos;
   2. instalar un módulo Verifactu certificado.

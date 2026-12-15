@@ -292,7 +292,7 @@ const it: Translation = {
     responseTime: '24 ore nei giorni lavorativi',
     area: 'Spagna ed Europa',
     shipping:
-      'In base alla destinazione e al numero di colli, calcolati alla cassa. Pallet: su preventivo. Ritiro in fabbrica: senza spese di spedizione',
+      'In base alla destinazione e al numero di colli, calcolati alla cassa. Pallet: su preventivo. Ritiro in fabbrica: scrivici prima',
     delivery: 'TODO: tempi di consegna reali',
     payment:
       'Carta, tramite il gateway di pagamento sicuro della nostra banca, o bonifico bancario',

@@ -52,8 +52,8 @@ export const company = {
     area: pick('area', 'España y Europa', 'Spain and Europe'),
     shipping: pick(
       'shipping',
-      'Según el destino y los bultos, calculado en la caja. Palés, con presupuesto. Recogida en fábrica, sin porte',
-      'By destination and number of parcels, calculated at checkout. Pallets: on quotation. Factory collection: no shipping charge',
+      'Según el destino y los bultos, calculado en la caja. Palés, con presupuesto. Recogida en fábrica: escríbenos antes',
+      'By destination and number of parcels, calculated at checkout. Pallets: on quotation. Factory collection: contact us first',
     ),
     delivery: pick('delivery', 'TODO: plazo real de entrega', 'TODO: real delivery time'),
     payment: pick(

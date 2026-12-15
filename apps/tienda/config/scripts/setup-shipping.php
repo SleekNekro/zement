@@ -7,12 +7,12 @@
  * - Peso de cada envase, sacado de su tamaño en catalog.json («20 kg», «14+1 kg» → 15; «5 L» se
  *   cuenta como 5 kg; «250 ml» como 0,25 kg; lo que no es peso ni volumen, como el rollo de malla,
  *   0 kg). Se guarda en el producto (formato principal) y en cada combinación.
- * - Transportistas «Paquetería» (lo calcula el módulo) y «Recogida en fábrica» (sin porte: lo
- *   recoge el cliente o su agencia). El palé no se vende en la tienda: su precio lo envían los
- *   comerciales. Se crean una vez y se actualizan por su referencia (ZEMENTSHIPPING_CARRIERS),
+ * - Transportista «Paquetería» (lo calcula el módulo). La recogida en fábrica no es una opción
+ *   de envío (15/12/2026): el carrito y la caja invitan a escribir para acordarla. El palé no se
+ *   vende en la tienda: su precio lo envían los comerciales. Se crean una vez y se actualizan por su referencia (ZEMENTSHIPPING_CARRIERS),
  *   para todos los grupos de clientes, con el IVA de la tienda.
- * - Retira (borrado lógico) los demás transportistas: los de demostración de PrestaShop y el de
- *   palé que hubo antes. Quita el recargo de manipulación global. No hay envío gratis (company.php → freeShippingFrom vacío).
+ * - Retira (borrado lógico) los demás transportistas: los de demostración de PrestaShop y los
+ *   de palé y recogida en fábrica que hubo antes. Quita el recargo de manipulación global. No hay envío gratis (company.php → freeShippingFrom vacío).
  *
  * Uso: pnpm tienda:shipping   (después de pnpm tienda:catalog, que crea productos y combinaciones)
  */
@@ -58,7 +58,7 @@ foreach (ZementShippingStrings::CARRIERS as $service => $definition) {
 Configuration::updateValue('ZEMENTSHIPPING_CARRIERS', json_encode($carriers));
 
 $retired = ShippingCarriers::retireOthers(array_values($carriers));
-echo "· otros transportistas retirados (demostración, palé): {$retired}\n";
+echo "· otros transportistas retirados (demostración, palé, recogida): {$retired}\n";
 
 Configuration::updateValue('PS_SHIPPING_HANDLING', 0);
 $parcel = Carrier::getCarrierByReference($carriers[ZementShipping::PARCEL]);

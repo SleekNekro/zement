@@ -2,13 +2,14 @@
 
 /**
  * Portes de Zement (transportista «Paquetería»; el palé no se vende en la tienda: su precio lo
- * envían los comerciales):
+ * envían los comerciales; la recogida en fábrica no es una opción de envío: el carrito y la caja
+ * invitan a escribir para acordarla):
  *
  * - Las tarifas están en data/shipping.json (sacadas de la hoja de portes de Zement) y las calcula
  *   ZementShippingRates: bultos de paquetería por peso de cada envase.
  * - Cada transportista tiene un tramo de peso sin precio en sus zonas para que PrestaShop lo
  *   ofrezca; el importe real lo pone este módulo. Si no hay tarifa para el destino, el
- *   transportista no aparece (el cliente puede pedir presupuesto o recoger en fábrica).
+ *   transportista no aparece y la caja no deja seguir (el cliente pide presupuesto).
  * - En el carrito, sin dirección todavía, el cliente puede poner país y CP
  *   (controllers/front/estimate.php); se guardan en la cookie y el porte se calcula con ellos.
  * - Transportistas, zonas, impuestos y pesos de los envases: config/scripts/setup-shipping.php
@@ -138,17 +139,16 @@ class ZementShipping extends CarrierModule
     }
 
     /**
-     * Resumen del carrito sin dirección: sin destino todavía, el transporte dice «Se calcula en la
-     * caja» (no se supone ninguno: decisión del 15/12/2026); con el que puso el cliente pero sin
-     * tarifa de paquetería, «A presupuesto». En los dos casos, en vez de «Gratis» (solo quedaría
-     * la recogida en fábrica, que no cobra porte).
+     * Resumen del carrito: sin destino todavía, el transporte dice «Se calcula en la caja» (no se
+     * supone ninguno: decisión del 15/12/2026); con un destino sin tarifa de paquetería, «A
+     * presupuesto». En los dos casos no hay transportista y PrestaShop pondría «Gratis».
      *
      * @param array{presentedCart: ArrayAccess<string, mixed>} $params
      */
     public function hookActionPresentCart(array $params): void
     {
         $cart = $this->context->cart;
-        if (!$cart instanceof Cart || !$cart->nbProducts() || $this->addressOf($cart) !== null) {
+        if (!$cart instanceof Cart || !$cart->nbProducts()) {
             return;
         }
         [$country, $postcode] = $this->destination($cart);
@@ -171,41 +171,67 @@ class ZementShipping extends CarrierModule
     }
 
     /**
-     * Caja, paso de envío (encima de los transportistas): si la dirección no tiene tarifa de paquetería (solo queda la recogida en
-     * fábrica), lo explica y ofrece pedir presupuesto, como el carrito.
+     * Caja, paso de envío (encima de los transportistas): si la dirección no tiene tarifa de
+     * paquetería, lo explica y ofrece pedir presupuesto; siempre, «¿Prefieres recogerlo en
+     * fábrica? Escríbenos» (la recogida no es una opción de envío: se acuerda por correo).
      */
     public function hookDisplayBeforeCarrier(array $params): string
     {
         $cart = $params['cart'] ?? $this->context->cart;
-        $address = $cart instanceof Cart ? $this->addressOf($cart) : null;
-        if ($address === null) {
+        if (!$cart instanceof Cart || !$cart->nbProducts()) {
             return '';
         }
-        $country = (string) Country::getIsoById((int) $address->id_country);
-        if ($this->rates()->parcelGroup($country, (string) $address->postcode) !== null) {
-            return '';
+        $html = '';
+        $address = $this->addressOf($cart);
+        $country = $address === null ? '' : (string) Country::getIsoById((int) $address->id_country);
+        if ($address !== null && $this->rates()->parcelGroup($country, (string) $address->postcode) === null) {
+            $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
+            $place = Country::getNameById((int) $this->context->language->id, (int) $address->id_country);
+            $where = trim((string) $address->postcode) !== '' ? $address->postcode . ', ' . $place : (string) $place;
+            $html .= '<p class="zm-ship-estimate__message zm-ship-estimate__message--quote zm-ship-estimate__message--checkout">'
+                . htmlspecialchars(sprintf($strings['quote'], $where), ENT_QUOTES) . ' '
+                . '<a href="' . htmlspecialchars($this->context->link->getPageLink('contact'), ENT_QUOTES) . '">'
+                . htmlspecialchars($strings['quoteLink'], ENT_QUOTES) . '</a>.</p>';
         }
 
-        $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
-        $place = Country::getNameById((int) $this->context->language->id, (int) $address->id_country);
-        $where = trim((string) $address->postcode) !== '' ? $address->postcode . ', ' . $place : (string) $place;
-
-        return '<p class="zm-ship-estimate__message zm-ship-estimate__message--quote zm-ship-estimate__message--checkout">'
-            . htmlspecialchars(sprintf($strings['quote'], $where), ENT_QUOTES) . ' '
-            . '<a href="' . htmlspecialchars($this->context->link->getPageLink('contact'), ENT_QUOTES) . '">'
-            . htmlspecialchars($strings['quoteLink'], ENT_QUOTES) . '</a>.</p>';
+        return $html . $this->pickupNote($cart, 'checkout');
     }
 
     /**
-     * Carrito: país y código postal para calcular el porte antes de la caja. Solo si el carrito aún
-     * no tiene dirección de entrega (con dirección, el porte ya es el suyo). Va en el resumen, que
-     * PrestaShop vuelve a pintar al cambiar cantidades.
+     * «¿Prefieres recogerlo en nuestra fábrica…? Escríbenos y lo organizamos»: abre el formulario
+     * de contacto con el pedido escrito (unidades, producto y envase) y un hueco para el día. En
+     * una sola línea: la redirección canónica de PrestaShop no admite saltos de línea en la URL.
+     */
+    private function pickupNote(Cart $cart, string $place): string
+    {
+        $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
+        $items = [];
+        foreach ($cart->getProducts() as $product) {
+            $items[] = (int) $product['cart_quantity'] . ' × ' . $product['name']
+                . (!empty($product['attributes_small']) ? ' (' . $product['attributes_small'] . ')' : '');
+        }
+        $lines = [$strings['pickupRequest'], $strings['pickupOrder'] . ': ' . implode('; ', $items), $strings['pickupDate'] . ': '];
+        $url = $this->context->link->getPageLink('contact') . '?message=' . rawurlencode(implode(' | ', $lines));
+
+        return '<p class="zm-ship-pickup zm-ship-pickup--' . $place . '">'
+            . htmlspecialchars($strings['pickupAsk'], ENT_QUOTES) . ' '
+            . '<a href="' . htmlspecialchars($url, ENT_QUOTES) . '">' . htmlspecialchars($strings['pickupLink'], ENT_QUOTES) . '</a></p>';
+    }
+
+    /**
+     * Carrito: país y código postal para calcular el porte antes de la caja, solo si el carrito aún
+     * no tiene dirección de entrega (con dirección, el porte ya es el suyo); y siempre, la
+     * invitación a escribir para recoger en fábrica. Va en el resumen, que PrestaShop vuelve a
+     * pintar al cambiar cantidades.
      */
     public function hookDisplayZementShippingEstimate(): string
     {
         $cart = $this->context->cart;
-        if (!$cart instanceof Cart || !$cart->nbProducts() || $this->addressOf($cart) !== null) {
+        if (!$cart instanceof Cart || !$cart->nbProducts()) {
             return '';
+        }
+        if ($this->addressOf($cart) !== null) {
+            return $this->pickupNote($cart, 'cart');
         }
 
         $languageId = (int) $this->context->language->id;
@@ -256,7 +282,7 @@ class ZementShipping extends CarrierModule
             'strings' => $strings,
         ]);
 
-        return $this->fetch('module:' . $this->name . '/views/templates/hook/estimate.tpl');
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/estimate.tpl') . $this->pickupNote($cart, 'cart');
     }
 
     /**

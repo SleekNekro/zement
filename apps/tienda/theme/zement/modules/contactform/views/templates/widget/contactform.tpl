@@ -26,7 +26,10 @@
         {* Zement: el presupuesto pedido desde una ficha queda asociado a ese producto. *}
         {if isset($smarty.get.id_product) && $smarty.get.id_product|intval > 0}
           <input type="hidden" name="id_product" value="{$smarty.get.id_product|intval}"/>
-          {* El mensaje llega en una línea con « | » (la URL no admite saltos): un dato por línea. *}
+        {/if}
+        {* El mensaje escrito desde la tienda (ficha, carrito, caja) llega en una línea con « | »
+           (la URL no admite saltos): un dato por línea. *}
+        {if isset($smarty.get.message)}
           <script>
             document.addEventListener('DOMContentLoaded', () => {
               const message = document.getElementById('contact-us-message-textarea');

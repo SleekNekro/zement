@@ -295,7 +295,7 @@ const fr: Translation = {
     responseTime: '24 heures, jours ouvrés',
     area: 'Espagne et Europe',
     shipping:
-      'Selon la destination et le nombre de colis, calculés au paiement. Palettes : sur devis. Retrait à l’usine : sans frais de port',
+      'Selon la destination et le nombre de colis, calculés au paiement. Palettes : sur devis. Retrait à l’usine : contactez-nous avant',
     delivery: 'TODO: délai de livraison réel',
     payment: 'Carte, via la passerelle de paiement sécurisée de notre banque, ou virement bancaire',
     returns: 'TODO: conditions de retour',

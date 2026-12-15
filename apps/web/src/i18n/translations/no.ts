@@ -290,7 +290,7 @@ const no: Translation = {
     responseTime: '24 timer på hverdager',
     area: 'Spania og Europa',
     shipping:
-      'Etter leveringssted og antall pakker, beregnes i kassen. Paller: etter tilbud. Henting på fabrikken: uten frakt',
+      'Etter leveringssted og antall pakker, beregnes i kassen. Paller: etter tilbud. Henting på fabrikken: kontakt oss først',
     delivery: 'TODO: faktisk leveringstid',
     payment: 'Kort, via bankens sikre betalingsløsning, eller bankoverføring',
     returns: 'TODO: returvilkår',

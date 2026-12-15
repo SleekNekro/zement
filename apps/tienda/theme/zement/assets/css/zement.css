@@ -4284,6 +4284,23 @@ a.zm-chip {
   border-left-color: var(--zm-color-danger);
 }
 
+.zm-ship-pickup {
+  margin: 0 0 0.75rem;
+  color: var(--zm-color-muted);
+  font-size: 0.8125rem;
+}
+
+.zm-ship-pickup a {
+  color: var(--zm-color-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.zm-ship-pickup--checkout {
+  margin-block: 0 1rem;
+  font-size: 0.9375rem;
+}
+
 .zm-ship-estimate__message--checkout {
   margin-block-end: 1rem;
   font-size: 0.9375rem;

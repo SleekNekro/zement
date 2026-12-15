@@ -289,7 +289,7 @@ const pl: Translation = {
     responseTime: '24 godziny w dni robocze',
     area: 'Hiszpania i Europa',
     shipping:
-      'Zależnie od miejsca dostawy i liczby paczek, obliczane przy kasie. Palety: na zapytanie. Odbiór w fabryce: bez kosztów wysyłki',
+      'Zależnie od miejsca dostawy i liczby paczek, obliczane przy kasie. Palety: na zapytanie. Odbiór w fabryce: napisz do nas wcześniej',
     delivery: 'TODO: rzeczywisty czas dostawy',
     payment: 'Karta, przez bezpieczną bramkę płatniczą naszego banku, lub przelew bankowy',
     returns: 'TODO: warunki zwrotu',

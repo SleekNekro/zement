@@ -291,7 +291,7 @@ const fi: Translation = {
     responseTime: '24 tuntia arkipäivisin',
     area: 'Espanja ja muu Eurooppa',
     shipping:
-      'Määräpaikan ja pakettien määrän mukaan, lasketaan kassalla. Lavat: tarjouksesta. Nouto tehtaalta: ei toimitusmaksua',
+      'Määräpaikan ja pakettien määrän mukaan, lasketaan kassalla. Lavat: tarjouksesta. Nouto tehtaalta: ota ensin yhteyttä',
     delivery: 'TODO: todellinen toimitusaika',
     payment: 'Kortti pankkimme suojatun maksupalvelun kautta tai tilisiirto',
     returns: 'TODO: palautusehdot',
