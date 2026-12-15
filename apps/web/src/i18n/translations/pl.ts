@@ -291,7 +291,7 @@ const pl: Translation = {
     shipping:
       'Zależnie od miejsca dostawy i liczby paczek, obliczane przy kasie. Palety: na zapytanie. Odbiór w fabryce: bez kosztów wysyłki',
     delivery: 'TODO: rzeczywisty czas dostawy',
-    payment: 'TODO: rzeczywiste metody płatności',
+    payment: 'Karta, przez bezpieczną bramkę płatniczą naszego banku, lub przelew bankowy',
     returns: 'TODO: warunki zwrotu',
     proApprovalTime: '24 h',
   },

@@ -292,7 +292,7 @@ const no: Translation = {
     shipping:
       'Etter leveringssted og antall pakker, beregnes i kassen. Paller: etter tilbud. Henting på fabrikken: uten frakt',
     delivery: 'TODO: faktisk leveringstid',
-    payment: 'TODO: faktiske betalingsmåter',
+    payment: 'Kort, via bankens sikre betalingsløsning, eller bankoverføring',
     returns: 'TODO: returvilkår',
     proApprovalTime: '24 h',
   },

@@ -56,7 +56,11 @@ export const company = {
       'By destination and number of parcels, calculated at checkout. Pallets: on quotation. Factory collection: no shipping charge',
     ),
     delivery: pick('delivery', 'TODO: plazo real de entrega', 'TODO: real delivery time'),
-    payment: pick('payment', 'TODO: formas de pago reales', 'TODO: real payment methods'),
+    payment: pick(
+      'payment',
+      'Tarjeta, en la pasarela segura del TPV de nuestro banco, o transferencia bancaria',
+      'Card, through our bank’s secure payment gateway, or bank transfer',
+    ),
     returns: pick('returns', 'TODO: condiciones de devolución', 'TODO: return conditions'),
   },
   /**

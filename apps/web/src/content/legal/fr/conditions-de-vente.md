@@ -72,7 +72,8 @@ Pour toute réclamation, écrivez à {{email}} en indiquant votre numéro de com
 
 - Le compte professionnel se demande sur la boutique avec la raison sociale et le numéro d’identification fiscale. Zement examine la demande et, si elle est validée, attribue les tarifs correspondants.
 - Les tarifs professionnels sont personnels et incessibles et peuvent être révisés moyennant un préavis.
-- <span class="todo">TODO: minimum de commande, conditions de paiement différé ou de virement et envois sur palette, le cas échéant</span>.
+- Les palettes complètes ne sont pas vendues dans la boutique : notre équipe commerciale vous envoie leur prix sur demande, depuis la fiche produit ou le formulaire de contact.
+- <span class="todo">TODO: minimum de commande et conditions de paiement différé ou de virement, le cas échéant</span>.
 - Le droit de rétractation de la section 7 ne s’applique pas aux achats professionnels.
 
 ## 10. Responsabilité

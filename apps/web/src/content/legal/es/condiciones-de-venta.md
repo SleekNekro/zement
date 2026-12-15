@@ -72,7 +72,8 @@ Para cualquier reclamación, escríbenos a {{email}} indicando el número de ped
 
 - El alta profesional se solicita desde la tienda con la razón social y la identificación fiscal. Zement revisa la solicitud y, si la aprueba, asigna la tarifa correspondiente.
 - La tarifa profesional es personal e intransferible y puede revisarse con aviso previo.
-- <span class="todo">TODO: pedido mínimo, condiciones de pago a plazo o transferencia y envíos en palé, si los hay</span>.
+- Los palés completos no se venden en la tienda: nuestro equipo comercial envía su precio a petición, desde la ficha del producto o el formulario de contacto.
+- <span class="todo">TODO: pedido mínimo y condiciones de pago a plazo o transferencia, si los hay</span>.
 - El derecho de desistimiento del apartado 7 no se aplica a las compras profesionales.
 
 ## 10. Responsabilidad

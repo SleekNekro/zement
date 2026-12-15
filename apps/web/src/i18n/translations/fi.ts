@@ -293,7 +293,7 @@ const fi: Translation = {
     shipping:
       'Määräpaikan ja pakettien määrän mukaan, lasketaan kassalla. Lavat: tarjouksesta. Nouto tehtaalta: ei toimitusmaksua',
     delivery: 'TODO: todellinen toimitusaika',
-    payment: 'TODO: todelliset maksutavat',
+    payment: 'Kortti pankkimme suojatun maksupalvelun kautta tai tilisiirto',
     returns: 'TODO: palautusehdot',
     proApprovalTime: '24 h',
   },

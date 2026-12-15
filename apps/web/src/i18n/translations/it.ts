@@ -294,7 +294,8 @@ const it: Translation = {
     shipping:
       'In base alla destinazione e al numero di colli, calcolati alla cassa. Pallet: su preventivo. Ritiro in fabbrica: senza spese di spedizione',
     delivery: 'TODO: tempi di consegna reali',
-    payment: 'TODO: metodi di pagamento reali',
+    payment:
+      'Carta, tramite il gateway di pagamento sicuro della nostra banca, o bonifico bancario',
     returns: 'TODO: condizioni di reso',
     proApprovalTime: '24 h',
   },

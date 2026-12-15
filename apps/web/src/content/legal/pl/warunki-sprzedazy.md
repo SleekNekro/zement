@@ -72,7 +72,8 @@ W przypadku reklamacji napisz na adres {{email}}, podając numer zamówienia.
 
 - O konto profesjonalne wnioskuje się w sklepie, podając nazwę firmy i NIP. Zement weryfikuje wniosek i, jeśli go zatwierdzi, przypisuje odpowiedni cennik.
 - Cennik profesjonalny jest osobisty i nieprzenoszalny i może zostać zmieniony po uprzednim powiadomieniu.
-- <span class="todo">TODO: minimalna wartość zamówienia, warunki płatności odroczonej lub przelewu oraz wysyłek paletowych, jeśli dotyczy</span>.
+- Pełne palety nie są sprzedawane w sklepie: nasz dział handlowy prześle cenę na życzenie, ze strony produktu lub przez formularz kontaktowy.
+- <span class="todo">TODO: minimalna wartość zamówienia oraz warunki płatności odroczonej lub przelewu, jeśli dotyczy</span>.
 - Prawo odstąpienia z punktu 7 nie ma zastosowania do zakupów profesjonalnych.
 
 ## 10. Odpowiedzialność

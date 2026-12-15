@@ -293,7 +293,7 @@ const de: Translation = {
     shipping:
       'Nach Zielort und Anzahl der Pakete, an der Kasse berechnet. Paletten: auf Anfrage. Abholung im Werk: ohne Versandkosten',
     delivery: 'TODO: echte Lieferzeit',
-    payment: 'TODO: echte Zahlungsarten',
+    payment: 'Karte über das sichere Zahlungsportal unserer Bank oder Banküberweisung',
     returns: 'TODO: Rückgabebedingungen',
     proApprovalTime: '24 h',
   },

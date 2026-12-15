@@ -72,7 +72,8 @@ For any claim, write to {{email}} stating your order number.
 
 - Professional accounts are requested in the shop with the company name and tax ID. Zement reviews the request and, if approved, assigns the corresponding price list.
 - The professional price list is personal and non-transferable and may be reviewed with prior notice.
-- <span class="todo">TODO: minimum order, deferred payment or bank transfer terms and pallet shipments, if any</span>.
+- Full pallets are not sold in the shop: our sales team will send you the price on request, from the product page or the contact form.
+- <span class="todo">TODO: minimum order and deferred payment or bank transfer terms, if any</span>.
 - The right of withdrawal in section 7 does not apply to professional purchases.
 
 ## 10. Liability

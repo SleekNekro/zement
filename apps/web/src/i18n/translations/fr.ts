@@ -297,7 +297,7 @@ const fr: Translation = {
     shipping:
       'Selon la destination et le nombre de colis, calculés au paiement. Palettes : sur devis. Retrait à l’usine : sans frais de port',
     delivery: 'TODO: délai de livraison réel',
-    payment: 'TODO: moyens de paiement réels',
+    payment: 'Carte, via la passerelle de paiement sécurisée de notre banque, ou virement bancaire',
     returns: 'TODO: conditions de retour',
     proApprovalTime: '24 h',
   },

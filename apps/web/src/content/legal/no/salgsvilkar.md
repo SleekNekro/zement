@@ -72,7 +72,8 @@ Ved enhver reklamasjon, skriv til {{email}} og oppgi ordrenummeret ditt.
 
 - Profesjonelle kontoer søkes om i butikken med firmanavn og organisasjonsnummer. Zement går gjennom søknaden og tildeler, dersom den godkjennes, den tilhørende prislisten.
 - Den profesjonelle prislisten er personlig og kan ikke overdras, og den kan revideres etter forhåndsvarsel.
-- <span class="todo">TODO: minste ordrestørrelse, vilkår for utsatt betaling eller bankoverføring og palleforsendelser, om aktuelt</span>.
+- Hele paller selges ikke i nettbutikken: salgsteamet vårt sender deg prisen på forespørsel, fra produktsiden eller kontaktskjemaet.
+- <span class="todo">TODO: minste ordrestørrelse og vilkår for utsatt betaling eller bankoverføring, om aktuelt</span>.
 - Angreretten i punkt 7 gjelder ikke for profesjonelle kjøp.
 
 ## 10. Ansvar

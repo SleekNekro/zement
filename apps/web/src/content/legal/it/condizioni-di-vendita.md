@@ -72,7 +72,8 @@ Per qualsiasi reclamo, scrivi a {{email}} indicando il numero d’ordine.
 
 - L’account professionale si richiede nel negozio indicando ragione sociale e partita IVA. Zement esamina la richiesta e, se la approva, assegna il listino corrispondente.
 - Il listino professionale è personale e non cedibile e può essere modificato con preavviso.
-- <span class="todo">TODO: ordine minimo, pagamento differito o bonifico bancario e spedizioni su pallet, se previsti</span>.
+- I pallet completi non si vendono nel negozio: il nostro team commerciale ti invia il prezzo su richiesta, dalla scheda del prodotto o dal modulo di contatto.
+- <span class="todo">TODO: ordine minimo e pagamento differito o bonifico bancario, se previsti</span>.
 - Il diritto di recesso di cui alla sezione 7 non si applica agli acquisti professionali.
 
 ## 10. Responsabilità

@@ -72,7 +72,8 @@ Für jede Reklamation schreiben Sie an {{email}} unter Angabe Ihrer Bestellnumme
 
 - Profi-Konten werden im Shop mit Firmenname und Steuernummer beantragt. Zement prüft den Antrag und weist bei Freischaltung die entsprechende Preisliste zu.
 - Die Profi-Preisliste ist persönlich und nicht übertragbar und kann nach vorheriger Ankündigung angepasst werden.
-- <span class="todo">TODO: Mindestbestellwert, Zahlungsziel oder Überweisung und Palettenversand, falls vorhanden</span>.
+- Ganze Paletten werden nicht im Shop verkauft: Unser Vertrieb schickt Ihnen den Preis auf Anfrage, über die Produktseite oder das Kontaktformular.
+- <span class="todo">TODO: Mindestbestellwert und Zahlungsziel oder Überweisung, falls vorhanden</span>.
 - Das Widerrufsrecht nach Abschnitt 7 gilt nicht für Käufe von Profis.
 
 ## 10. Haftung

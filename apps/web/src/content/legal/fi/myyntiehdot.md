@@ -72,7 +72,8 @@ Lähetä mahdolliset vaatimukset osoitteeseen {{email}} ja mainitse tilausnumero
 
 - Ammattilaistiliä haetaan kaupassa yrityksen nimellä ja Y-tunnuksella. Zement tarkistaa hakemuksen ja hyväksyessään liittää tiliin vastaavan hinnaston.
 - Ammattilaishinnasto on henkilökohtainen eikä sitä voi siirtää, ja sitä voidaan tarkistaa ennakkoilmoituksella.
-- <span class="todo">TODO: mahdollinen vähimmäistilaus, maksuaika- tai tilisiirtoehdot ja lavatoimitukset</span>.
+- Täysiä lavoja ei myydä verkkokaupassa: myyntitiimimme lähettää hinnan pyynnöstä tuotesivulta tai yhteydenottolomakkeella.
+- <span class="todo">TODO: mahdollinen vähimmäistilaus sekä maksuaika- tai tilisiirtoehdot</span>.
 - Kohdan 7 peruuttamisoikeutta ei sovelleta ammattilaisostoihin.
 
 ## 10. Vastuu
