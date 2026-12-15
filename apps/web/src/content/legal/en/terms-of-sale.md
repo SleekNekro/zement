@@ -39,7 +39,7 @@ You will receive an order confirmation by email. The contract is concluded when 
 
 ## 5. Payment methods
 
-Payment gateway: {{paymentProvider}}. <span class="todo">TODO: actual payment methods (e.g. card and Bizum; bank transfer for professionals)</span>
+You can pay by card, through the secure gateway of our bank's virtual POS ({{paymentProvider}}), or by bank transfer. If you pay by bank transfer, we prepare your order once we receive the payment. <span class="todo">TODO: Bizum, if the bank's POS includes it, and how long an order paid by bank transfer is held</span>
 
 Card payments are processed on the payment provider’s secure gateway; Zement neither sees nor stores card details.
 

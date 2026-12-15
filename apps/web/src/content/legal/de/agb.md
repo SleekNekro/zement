@@ -39,7 +39,7 @@ Sie erhalten eine Bestellbestätigung per E-Mail. Der Vertrag kommt mit dem Vers
 
 ## 5. Zahlungsarten
 
-Zahlungsdienstleister: {{paymentProvider}}. <span class="todo">TODO: tatsächliche Zahlungsarten (z. B. Karte und Bizum; Überweisung für Profis)</span>
+Sie können mit Karte über das sichere virtuelle Zahlungsterminal unserer Bank ({{paymentProvider}}) oder per Banküberweisung bezahlen. Bei Zahlung per Überweisung bereiten wir die Bestellung vor, sobald der Betrag eingegangen ist. <span class="todo">TODO: Bizum, falls das Zahlungsterminal der Bank es anbietet, und Reservierungsfrist für per Überweisung bezahlte Bestellungen</span>
 
 Kartenzahlungen werden über die sichere Plattform des Zahlungsdienstleisters abgewickelt; Zement sieht und speichert keine Kartendaten.
 

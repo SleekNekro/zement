@@ -1,14 +1,16 @@
 <?php
 
 /**
- * Formas de pago de la tienda: tarjeta con Stripe y transferencia bancaria.
+ * Formas de pago de la tienda: transferencia bancaria y tarjeta con el TPV virtual del banco
+ * (decisión del 15/12/2026).
  *
  * - Desactiva (no desinstala) los métodos de ejemplo de PrestaShop: cheque, contra reembolso y
  *   PrestaShop Checkout. Se pueden volver a activar desde el back office.
  * - Transferencia (ps_wirepayment): titular, IBAN, BIC y banco de config/company.php → bank.
  *   Mientras falte el titular o el IBAN, se desactiva (TODO: datos reales de la cuenta).
- * - Stripe: ver la sección «Formas de pago» de config/README.md. Las claves se introducen en el
- *   back office del módulo (nunca en el repositorio).
+ * - TPV virtual del banco: el módulo lo da el banco (o su procesador, p. ej. Redsys). Ver la
+ *   sección «Formas de pago» de config/README.md. Las claves se introducen en el back office del
+ *   módulo (nunca en el repositorio).
  *
  * Uso: pnpm tienda:payments
  */
@@ -63,12 +65,16 @@ if (!empty($bank['owner']) && !empty($bank['iban'])) {
     echo "  TODO: titular e IBAN en config/company.php → bank para ofrecer la transferencia\n";
 }
 
-// Stripe (módulo de pago con tarjeta): solo se informa del estado.
-$stripe = Module::getInstanceByName('stripe_official');
-if ($stripe instanceof Module && Module::isInstalled('stripe_official')) {
-    echo '= stripe_official ' . ($stripe->active ? 'activo' : 'desactivado') . " (claves en el back office del módulo)\n";
+// TPV virtual del banco (tarjeta): el módulo depende del banco, así que solo se informa de los
+// módulos de pago activos además de la transferencia.
+$cardModules = array_filter(
+    array_column(PaymentModule::getInstalledPaymentModules(), 'name'),
+    static fn (string $name): bool => $name !== 'ps_wirepayment' && Module::isEnabled($name),
+);
+if ($cardModules === []) {
+    echo "  TODO: instalar el módulo del TPV virtual del banco (ver config/README.md → Formas de pago)\n";
 } else {
-    echo "  TODO: instalar el módulo de Stripe (ver config/README.md → Formas de pago)\n";
+    echo '= pago con tarjeta: ' . implode(', ', $cardModules) . " (claves en el back office del módulo)\n";
 }
 
 echo "Formas de pago listas.\n";

@@ -39,7 +39,7 @@ Du mottar en ordrebekreftelse på e-post. Avtalen er inngått når denne bekreft
 
 ## 5. Betalingsmåter
 
-Betalingsløsning: {{paymentProvider}}. <span class="todo">TODO: faktiske betalingsmåter (f.eks. kort og Bizum; bankoverføring for fagfolk)</span>
+Du kan betale med kort, via den sikre betalingsløsningen til bankens virtuelle betalingsterminal ({{paymentProvider}}), eller med bankoverføring. Betaler du med bankoverføring, klargjør vi bestillingen når vi har mottatt beløpet. <span class="todo">TODO: Bizum, hvis bankens terminal tilbyr det, og hvor lenge en bestilling betalt med bankoverføring holdes av</span>
 
 Kortbetalinger behandles i betalingsleverandørens sikre betalingsløsning; Zement verken ser eller lagrer kortopplysninger.
 

@@ -103,7 +103,7 @@ Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`)
 | `pnpm tienda:settings`                                                        | Quita restos de demostración: moneda, tiendas, páginas, avisos y traducciones                                                                    |
 | `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                            |
 | `pnpm tienda:pro`                                                             | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                      |
-| `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del estado de Stripe                                         |
+| `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del módulo del TPV virtual del banco                         |
 | `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) con las respuestas del equipo técnico y los datos de la tienda                            |
 | `pnpm tienda:mail`                                                            | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                            |
 
@@ -164,7 +164,7 @@ Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`)
 ## Claude en la tienda (foto, observaciones y asistente)
 
 - Necesita el SDK de Claude en el módulo (no se sube a Git): `docker run --rm -v "$PWD/apps/tienda/modules/zementcommerce":/app -w /app composer:2 install --no-dev`. Al publicar la tienda, subir también `vendor/` del módulo.
-- La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto ni la revisión y el asistente no contesta. Local y producción usan claves distintas.
+- La clave de la API se pone en el panel: Módulos › Zement · Venta › Configurar. Sin clave (o sin `vendor/`), la calculadora no ofrece la foto ni la revisión y el asistente no contesta.
 - Límites por visitante (y en total al día): foto 8/hora (300), revisión de observaciones 10/hora (300), asistente 30 mensajes/hora (1.500).
 - Pruebas sin clave: con el modo desarrollo de PrestaShop, el mismo formulario permite elegir respuestas simuladas para la foto, la revisión y el asistente.
 - Lo que se manda a Anthropic debe figurar en la política de privacidad: ver [docs/LEGAL.md](docs/LEGAL.md).

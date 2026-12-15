@@ -39,7 +39,7 @@ Riceverai una conferma d’ordine via email. Il contratto si considera concluso 
 
 ## 5. Metodi di pagamento
 
-Gateway di pagamento: {{paymentProvider}}. <span class="todo">TODO: metodi di pagamento effettivi (ad es. carta e Bizum; bonifico bancario per i professionisti)</span>
+Puoi pagare con carta, tramite il gateway sicuro del POS virtuale della nostra banca ({{paymentProvider}}), oppure con bonifico bancario. Se paghi con bonifico, prepariamo l'ordine quando riceviamo l'importo. <span class="todo">TODO: Bizum, se il POS della banca lo include, e giorni di riserva degli ordini pagati con bonifico</span>
 
 I pagamenti con carta sono elaborati sul gateway sicuro del fornitore di pagamento; Zement non vede né conserva i dati della carta.
 

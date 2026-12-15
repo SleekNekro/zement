@@ -71,7 +71,8 @@ export const company = {
     email: 'info@zement.es',
     website: 'TODO: dominio de la web',
     shopWebsite: 'TODO: dominio de la tienda',
-    paymentProvider: 'TODO: pasarela de pago (Redsys o Stripe)',
+    paymentProvider:
+      'TODO: CaixaBank / Comercia Global Payments (confirmar la entidad que procesa el pago)',
     carrier: 'TODO: empresa de transporte',
     updated: '25/11/2026',
   },
