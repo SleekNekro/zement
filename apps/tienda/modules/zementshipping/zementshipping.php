@@ -29,7 +29,7 @@ class ZementShipping extends CarrierModule
     /** Clave de cada servicio en ZEMENTSHIPPING_CARRIERS (servicio → id_reference del transportista). */
     public const PARCEL = 'parcel';
 
-    public const HOOKS = ['actionFilterDeliveryOptionList', 'actionPresentCart', 'displayZementShippingEstimate'];
+    public const HOOKS = ['actionFilterDeliveryOptionList', 'actionPresentCart', 'displayBeforeCarrier', 'displayZementShippingEstimate'];
 
     /** Campos de la cookie con el destino que el cliente pone en el carrito (sin dirección aún). */
     public const COOKIE_COUNTRY = 'zmShipCountry';
@@ -162,6 +162,32 @@ class ZementShipping extends CarrierModule
         }
         $subtotals['shipping']['value'] = ZementShippingStrings::estimate((string) $this->context->language->iso_code)['onQuote'];
         $presented['subtotals'] = $subtotals;
+    }
+
+    /**
+     * Caja, paso de envío (encima de los transportistas): si la dirección no tiene tarifa de paquetería (solo queda la recogida en
+     * fábrica), lo explica y ofrece pedir presupuesto, como el carrito.
+     */
+    public function hookDisplayBeforeCarrier(array $params): string
+    {
+        $cart = $params['cart'] ?? $this->context->cart;
+        $address = $cart instanceof Cart ? $this->addressOf($cart) : null;
+        if ($address === null) {
+            return '';
+        }
+        $country = (string) Country::getIsoById((int) $address->id_country);
+        if ($this->rates()->parcelGroup($country, (string) $address->postcode) !== null) {
+            return '';
+        }
+
+        $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
+        $place = Country::getNameById((int) $this->context->language->id, (int) $address->id_country);
+        $where = trim((string) $address->postcode) !== '' ? $address->postcode . ', ' . $place : (string) $place;
+
+        return '<p class="zm-ship-estimate__message zm-ship-estimate__message--quote zm-ship-estimate__message--checkout">'
+            . htmlspecialchars(sprintf($strings['quote'], $where), ENT_QUOTES) . ' '
+            . '<a href="' . htmlspecialchars($this->context->link->getPageLink('contact'), ENT_QUOTES) . '">'
+            . htmlspecialchars($strings['quoteLink'], ENT_QUOTES) . '</a>.</p>';
     }
 
     /**

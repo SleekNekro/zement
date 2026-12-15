@@ -4305,6 +4305,11 @@ a.zm-chip {
   border-left-color: var(--zm-color-danger);
 }
 
+.zm-ship-estimate__message--checkout {
+  margin-block-end: 1rem;
+  font-size: 0.9375rem;
+}
+
 .cart-summary__total {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
