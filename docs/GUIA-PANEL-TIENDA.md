@@ -95,7 +95,7 @@ Llega un correo cada vez que alguien pide cuenta profesional.
 ## Precios, para saberlo
 
 - Los precios son **sin IVA** y **en fábrica** (el transporte va aparte).
-- Palé: **no se vende en la tienda**. El cliente pide precio desde la ficha («Pedir precio de palé») y le llega como mensaje de contacto; el comercial le contesta con su precio.
+- Palé y volumen: **el palé no se vende en la tienda** ni se anuncia. La ficha invita a «consultar descuentos por volumen»; la consulta llega como mensaje de contacto (producto, envase, cantidad aproximada y entrega) y el comercial contesta con su precio.
 - Productos sin precio: muestran «Solicitar presupuesto». Es normal.
 
 ## Aún no funciona
