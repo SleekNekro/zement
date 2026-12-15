@@ -289,7 +289,8 @@ const no: Translation = {
     hours: 'Mandag til fredag, kl. 9–17 (spansk tid)',
     responseTime: '24 timer på hverdager',
     area: 'Spania og Europa',
-    shipping: 'TODO: kostnad og gratis frakt fra X €',
+    shipping:
+      'Etter leveringssted og antall pakker, beregnes i kassen. Paller: etter tilbud. Henting på fabrikken: uten frakt',
     delivery: 'TODO: faktisk leveringstid',
     payment: 'TODO: faktiske betalingsmåter',
     returns: 'TODO: returvilkår',

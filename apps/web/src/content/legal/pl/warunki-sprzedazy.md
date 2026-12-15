@@ -25,7 +25,7 @@ Produkty są opisane na swoich stronach możliwie najdokładniej. Karty technicz
 
 - **Konsumenci:** ceny są podawane w euro **z VAT**.
 - **Profesjonaliści:** po zalogowaniu na zatwierdzone konto profesjonalne Twój cennik jest wyświetlany w euro **bez VAT**; VAT jest doliczany do zamówienia, gdy ma zastosowanie.
-- Koszty wysyłki są podawane przed potwierdzeniem zamówienia: <span class="todo">TODO: stawki wysyłki i darmowa wysyłka od X €</span>.
+- Koszty wysyłki są obliczane w sklepie według miejsca dostawy i liczby paczek oraz podawane przed potwierdzeniem zamówienia. Zamówienia na paletach i miejsca dostawy bez stawki wyceniamy osobno: zapytaj o cenę, a ją prześlemy. Jeśli odbierzesz zamówienie w fabryce, osobiście lub przez swojego przewoźnika, nie ma kosztów wysyłki.
 - W przypadku wysyłek poza Hiszpanię mogą mieć zastosowanie przepisy o VAT kraju przeznaczenia (<span class="todo">TODO: potwierdzić z doradcami podatkowymi — procedura OSS i odwrotne obciążenie dla profesjonalistów z UE</span>).
 
 ## 4. Proces składania zamówienia

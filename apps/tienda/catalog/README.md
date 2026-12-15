@@ -134,9 +134,9 @@ Tarifa online de Zement del 27/11/2026: PVP web en euros por envase, **sin IVA**
   - Sin `formats`, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto».
   - También dan el formato que se ve en las tarjetas (`build_commerce.py`).
 - `pallet`: unidades del formato principal en un palé, según la ficha.
-- `discounts`: −22 % por palé, −12 % Aplicador, −40 % Distribuidor. **No se suman**: cada cliente paga el mejor que le corresponda.
+- `discounts`: palé sin descuento en la tienda (`pallet`: null; el precio de palé lo envían los comerciales desde el 15/12/2026, la tarifa daba −22 %), −12 % Aplicador, −40 % Distribuidor. **No se suman**: cada cliente paga el mejor que le corresponda.
   - Se crean como precios específicos de cada producto. PrestaShop aplica uno solo por línea y sumaría el descuento general del grupo, así que este se deja al 0 % (`config/scripts/setup-pro.php`).
-  - Para cada producto con precio: cada grupo profesional desde 1 unidad con su descuento; todos desde el palé del formato principal con −22 %; cada grupo profesional desde el palé con el mayor de los dos.
+  - Para cada producto con precio: cada grupo profesional desde 1 unidad con su descuento. Si `discounts.pallet` tuviera valor, además: todos desde el palé del formato principal con ese descuento, y cada grupo profesional desde el palé con el mayor de los dos.
   - Se comprobaron los 40 formatos para clientes, aplicadores y distribuidores, de 1 unidad y por palé: 306 precios iguales a la tarifa.
 - `tax`: «IVA 21 % (UE)», el 21 % en los 27 países de la UE; fuera de la UE, sin IVA (exportación).
   - Decisión del 27/11/2026: vale mientras las ventas a particulares de otros países de la UE no pasen de 10.000 € al año. TODO: confirmarlo con la gestoría; después, IVA de cada país (OSS). TODO: confirmar también la exportación sin IVA y la inversión del sujeto pasivo para empresas de la UE con NIF-IVA.

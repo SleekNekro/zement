@@ -291,7 +291,8 @@ const it: Translation = {
     hours: 'Dal lunedì al venerdì, dalle 9 alle 17 (ora spagnola)',
     responseTime: '24 ore nei giorni lavorativi',
     area: 'Spagna ed Europa',
-    shipping: 'TODO: costo e spedizione gratuita a partire da X €',
+    shipping:
+      'In base alla destinazione e al numero di colli, calcolati alla cassa. Pallet: su preventivo. Ritiro in fabbrica: senza spese di spedizione',
     delivery: 'TODO: tempi di consegna reali',
     payment: 'TODO: metodi di pagamento reali',
     returns: 'TODO: condizioni di reso',

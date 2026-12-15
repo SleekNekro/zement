@@ -303,22 +303,17 @@ class ZementCommerce extends Module
         ]]);
     }
 
-    /**
-     * Ficha: «+ 1 palé» junto al botón de compra, si el envase elegido tiene tramo de palé (el
-     * último descuento por cantidad). Va dentro del bloque de compra, que PrestaShop vuelve a
-     * pintar al cambiar de envase. Lo maneja views/js/pallet.js.
-     */
-    /** El botón «+ 1 palé» de la ficha va ahora en el aviso de palé (displayZementPallet). */
+    /** Gancho que ya no pinta nada: el palé se pide aparte (displayZementPallet). */
     public function hookDisplayProductActions(array $params): string
     {
         return '';
     }
 
     /**
-     * Ficha: aviso de palé en una línea («Palé de 36 uds.: 86,69 € cada uno · ahorras 880,20 €»)
-     * con el botón «+ 1 palé», solo si el envase elegido tiene tramo. Precios de PrestaShop con
-     * el descuento real y el IVA de la cuenta. Va en el bloque de descuentos, que PrestaShop vuelve
-     * a pintar al cambiar de envase. El botón lo maneja views/js/pallet.js.
+     * Ficha: «Desde 36 uds. (un palé), nuestro equipo comercial te envía el precio» con el enlace
+     * para pedirlo, si el envase elegido tiene unidades por palé (commerce.json → pallets). El
+     * precio de palé no se publica (decisión del 15/12/2026). Va en el bloque de descuentos, que
+     * PrestaShop vuelve a pintar al cambiar de envase.
      */
     public function hookDisplayZementPallet(array $params): string
     {
@@ -327,26 +322,69 @@ class ZementCommerce extends Module
             return '';
         }
         $productId = (int) $product['id_product'];
-        $attributeId = (int) ($product['id_product_attribute'] ?? 0);
-        $taxIncluded = (int) Product::getTaxCalculationMethod((int) $this->context->cookie->id_customer) !== PS_TAX_EXC;
-        $base = (float) Product::getPriceStatic($productId, $taxIncluded, $attributeId ?: null, 6, null, false, true, 1);
-        $tiers = $this->priceTiers($productId, $attributeId, $base, $taxIncluded);
-        if (count($tiers) < 2) {
+        $units = $this->palletUnits($productId, (int) ($product['id_product_attribute'] ?? 0));
+        if ($units === 0) {
             return '';
         }
-        $pallet = end($tiers);
-        $saving = round(($tiers[0]['price'] - $pallet['price']) * $pallet['qty'], 2);
+        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
 
         $this->context->smarty->assign([
             'zementPallet' => [
-                'qty' => $pallet['qty'],
-                'price' => $this->formatPrice($pallet['price']),
-                'saving' => $saving > 0 ? $this->formatPrice($saving) : null,
+                'text' => sprintf($strings['palletAsk'], $units),
+                'url' => $this->palletRequestUrl($productId, (string) $product['name'], array_column($product['attributes'] ?? [], 'name'), null),
             ],
-            'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
+            'zementStrings' => $strings,
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/pallet.tpl');
+    }
+
+    /**
+     * Unidades por palé del envase de una combinación (0 si no tiene): las del formato principal,
+     * y solo si la combinación es de ese formato.
+     */
+    private function palletUnits(int $productId, int $attributeId): int
+    {
+        $key = $this->keyOf($productId);
+        $pallet = $key === null ? null : ($this->data()['pallets'][$key] ?? null);
+        if ($pallet === null) {
+            return 0;
+        }
+        $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
+        if ($attributeId && $formatGroup) {
+            $format = Db::getInstance()->getValue('SELECT al.name FROM `' . _DB_PREFIX_ . 'product_attribute_combination` pac
+                INNER JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute AND a.id_attribute_group = ' . $formatGroup . '
+                INNER JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute AND al.id_lang = ' . (int) Language::getIdByIso('es') . '
+                WHERE pac.id_product_attribute = ' . $attributeId);
+            if ($format !== false && $format !== $pallet['format']) {
+                return 0;
+            }
+        }
+
+        return (int) $pallet['units'];
+    }
+
+    /**
+     * Formulario de contacto con la petición de precio de palé escrita (producto, envase, cantidad
+     * si se sabe y línea de entrega). En una sola línea: la redirección canónica de PrestaShop no
+     * admite saltos de línea en la URL; el formulario los vuelve a poner (contactform.tpl).
+     *
+     * @param list<string> $attributes
+     */
+    private function palletRequestUrl(int $productId, string $name, array $attributes, ?int $quantity): string
+    {
+        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
+        $lines = [$strings['palletRequest'], $strings['quoteProduct'] . ': ' . $name];
+        if ($attributes !== []) {
+            $lines[] = $strings['quoteFormat'] . ': ' . implode(' · ', $attributes);
+        }
+        if ($quantity !== null) {
+            $lines[] = $strings['quoteQuantity'] . ': ' . $quantity;
+        }
+        $lines[] = $strings['quoteDelivery'] . ': ';
+
+        return $this->context->link->getPageLink('contact') . '?id_product=' . $productId
+            . '&message=' . rawurlencode(implode(' | ', $lines));
     }
 
     /**
@@ -420,9 +458,8 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Carrito: en cada línea, «Precio de palé» si la cantidad llega al tramo de palé (el último
-     * descuento por cantidad del envase para el grupo del cliente) o, si no llega, desde cuántas
-     * unidades se aplica.
+     * Carrito: en una línea que llega a un palé (commerce.json → pallets), «Con 36 uds. ya es un
+     * palé» y el enlace para pedir su precio a los comerciales. Se puede seguir comprando así.
      */
     public function hookDisplayCartExtraProductInfo(array $params): string
     {
@@ -431,34 +468,20 @@ class ZementCommerce extends Module
             return '';
         }
         $productId = (int) $line['id_product'];
-        $attributeId = (int) ($line['id_product_attribute'] ?? 0);
-        $context = $this->context;
-        $groupId = (int) ($context->customer->id_default_group ?? Configuration::get('PS_UNIDENTIFIED_GROUP'));
-        $countryId = (int) ($context->country->id ?? Configuration::get('PS_COUNTRY_DEFAULT'));
-        $discounts = SpecificPrice::getQuantityDiscounts(
-            $productId,
-            (int) $context->shop->id,
-            (int) $context->currency->id,
-            $countryId,
-            $groupId,
-            $attributeId ?: null,
-            false,
-            (int) ($context->customer->id ?? 0)
-        ) ?: [];
-        $pallet = 0;
-        foreach ($discounts as $discount) {
-            $pallet = max($pallet, (int) $discount['from_quantity']);
-        }
-        if ($pallet < 2) {
+        $units = $this->palletUnits($productId, (int) ($line['id_product_attribute'] ?? 0));
+        $quantity = (int) ($line['quantity'] ?? $line['cart_quantity'] ?? 0);
+        if ($units < 2 || $quantity < $units) {
             return '';
         }
 
-        $strings = ZementCommerceStrings::forLanguage($context->language->iso_code);
-        $isPallet = (int) $line['quantity'] >= $pallet;
-        $text = $isPallet ? $strings['cartPallet'] : sprintf($strings['cartPalletFrom'], $pallet);
+        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
+        $attributes = array_values(array_filter(array_map('strval', $line['attributes'] ?? [])));
+        $url = $this->palletRequestUrl($productId, (string) $line['name'], $attributes, $quantity);
 
-        return '<p class="zm-line__pallet' . ($isPallet ? ' zm-line__pallet--on' : '') . '">'
-            . htmlspecialchars($text, ENT_QUOTES) . '</p>';
+        return '<p class="zm-line__pallet zm-line__pallet--on">'
+            . htmlspecialchars(sprintf($strings['cartPalletAsk'], $units), ENT_QUOTES) . ' '
+            . '<a class="zm-line__pallet-link" href="' . htmlspecialchars($url, ENT_QUOTES) . '">'
+            . htmlspecialchars($strings['palletAskLink'], ENT_QUOTES) . '</a></p>';
     }
 
     /**
@@ -631,11 +654,6 @@ class ZementCommerce extends Module
             $this->context->controller->registerJavascript(
                 'zementcommerce-quote',
                 'modules/' . $this->name . '/views/js/quote.js',
-                ['position' => 'bottom', 'priority' => 200]
-            );
-            $this->context->controller->registerJavascript(
-                'zementcommerce-pallet',
-                'modules/' . $this->name . '/views/js/pallet.js',
                 ['position' => 'bottom', 'priority' => 200]
             );
             $this->context->controller->registerJavascript(

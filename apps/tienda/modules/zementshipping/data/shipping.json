@@ -1,5 +1,5 @@
 {
-  "$comment": "Portes de la tienda (decisión de Zement, 15/12/2026), sacados de «Zement_Portes_Espana_Europa.xlsx» (consulta del 14/12/2026, salida desde el CP 12600). Los aplica el módulo zementshipping (pnpm tienda:shipping). Cambiar aquí las cifras y volver a ejecutar ese comando; nunca en el panel.",
+  "$comment": "Portes de la tienda (decisión de Zement, 15/12/2026), sacados de «Zement_Portes_Espana_Europa.xlsx» (consulta del 14/12/2026, salida desde el CP 12600). Los aplica el módulo zementshipping (pnpm tienda:shipping). Cambiar aquí las cifras y volver a ejecutar ese comando; nunca en el panel. El palé no se vende en la tienda: su precio lo envían los comerciales (15/12/2026).",
   "origin": "12600",
   "parcel": {
     "$comment": "Paquetería GLS por tamaño. Precios por bulto con IVA incluido, como los publica GLS; la tienda guarda el neto (÷ 1,21) y suma el IVA de cada cliente. Un bulto pesa como mucho 30 kg; los envases se reparten en bultos sin pasar de ese peso. La recogida se cobra una sola vez por pedido. Clase de cada bulto: «class» (L = lado mayor + menor hasta 80 cm, la del cubo de 20 kg).",
@@ -88,67 +88,5 @@
       "PT": "^9",
       "ES": "^(35|38|51|52)"
     }
-  },
-  "pallet": {
-    "$comment": "Un palé completo (80 × 120 cm, 140 cm de alto), cotizado con 1.000 kg brutos. Precio neto (sin IVA) solo para estos códigos postales exactos: no vale para el resto de la provincia ni del país. Se ofrece si el pedido no pasa de «maxKg» (peso de producto del carrito: el bruto real aún no se ha pesado); con más, presupuesto.",
-    "maxKg": 1000,
-    "rates": [
-      {
-        "country": "ES",
-        "postcode": "28001",
-        "city": "Madrid",
-        "provider": "Palletways Online",
-        "service": "Economy",
-        "price": 116.55
-      },
-      {
-        "country": "ES",
-        "postcode": "46001",
-        "city": "Valencia",
-        "provider": "Palletways Online",
-        "service": "Economy",
-        "price": 130.35
-      },
-      {
-        "country": "ES",
-        "postcode": "15001",
-        "city": "A Coruña",
-        "provider": "Palletways Online",
-        "service": "Economy",
-        "price": 158.49
-      },
-      {
-        "country": "PT",
-        "postcode": "1000-001",
-        "city": "Lisboa",
-        "provider": "Palletways Online",
-        "service": "Economy",
-        "price": 194.53
-      },
-      {
-        "country": "FR",
-        "postcode": "75001",
-        "city": "París",
-        "provider": "CabiTrans / DSV",
-        "service": "System Europa",
-        "price": 583.44
-      },
-      {
-        "country": "DE",
-        "postcode": "10115",
-        "city": "Berlín",
-        "provider": "CabiTrans / DSV",
-        "service": "System Europa",
-        "price": 636.82
-      },
-      {
-        "country": "IT",
-        "postcode": "00118",
-        "city": "Roma",
-        "provider": "CabiTrans / DSV",
-        "service": "System Europa",
-        "price": 612.56
-      }
-    ]
   }
 }

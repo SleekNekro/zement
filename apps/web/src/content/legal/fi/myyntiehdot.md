@@ -25,7 +25,7 @@ Tuotteet kuvataan tuotesivuillaan mahdollisimman tarkasti. Tekniset tietolehdet 
 
 - **Kuluttajat:** hinnat näytetään euroina **arvonlisäveroineen**.
 - **Ammattilaiset:** kun olet kirjautunut hyväksytyllä ammattilaistilillä, hinnastosi näytetään euroina **ilman arvonlisäveroa**; arvonlisävero lisätään tilaukseen tarvittaessa.
-- Toimituskulut näytetään ennen tilauksen vahvistamista: <span class="todo">TODO: toimitushinnat ja ilmainen toimitus yli X €</span>.
+- Toimituskulut lasketaan kaupassa määräpaikan ja pakettien määrän mukaan, ja ne näytetään ennen tilauksen vahvistamista. Lavatilauksista ja määräpaikoista, joille ei ole hintaa, annamme erillisen tarjouksen: kysy hintaa, niin lähetämme sen. Jos noudat tilauksen tehtaalta itse tai kuljetusliikkeesi kautta, toimituskuluja ei ole.
 - Espanjan ulkopuolelle toimitettaessa voidaan soveltaa kohdemaan arvonlisäverosääntöjä (<span class="todo">TODO: vahvista veroneuvojilta – OSS-erityisjärjestelmä ja käännetty verovelvollisuus EU-ammattilaisille</span>).
 
 ## 4. Tilausprosessi

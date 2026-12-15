@@ -7,7 +7,6 @@
  * - Paquetería: los envases se reparten en bultos de hasta «maxKg» (primero los más pesados, cada
  *   uno en el primer bulto donde quepa). Precio = bultos × tarifa del grupo de destino + recogida
  *   una sola vez, todo con IVA en la tarifa; se devuelve el neto.
- * - Palé completo: precio neto del código postal exacto, si el pedido no pasa de «maxKg».
  *
  * null = ese servicio no está disponible para el destino o el pedido (se pide presupuesto).
  */
@@ -99,24 +98,6 @@ final class ZementShippingRates
         }
 
         return max(1, count($parcels));
-    }
-
-    /** Neto (sin IVA) del palé completo al código postal exacto, o null si no hay precio. */
-    public function palletNet(string $country, string $postcode, float $netKg): ?float
-    {
-        $pallet = $this->data['pallet'];
-        $postcode = self::normalizePostcode($postcode);
-        if ($postcode === '' || $netKg > (float) $pallet['maxKg']) {
-            return null;
-        }
-
-        foreach ($pallet['rates'] as $rate) {
-            if ($rate['country'] === strtoupper($country) && self::normalizePostcode($rate['postcode']) === $postcode) {
-                return (float) $rate['price'];
-            }
-        }
-
-        return null;
     }
 
     /** CP sin espacios ni guiones y en mayúsculas, para comparar («1000-001» y «1000 001» → «1000001»). */

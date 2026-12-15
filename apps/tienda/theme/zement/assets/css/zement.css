@@ -4140,6 +4140,12 @@ a.zm-chip {
   font-weight: var(--zm-weight-ui);
 }
 
+.zm-line__pallet-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .zm-line__qty {
   grid-area: qty;
 }
@@ -4519,29 +4525,18 @@ a.zm-chip {
 }
 
 .zm-pallet-note {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  align-items: center;
+  margin: 0;
   padding-left: 0.875rem;
   border-left: 2px solid var(--zm-color-gold);
-}
-
-.zm-pallet-note__text {
-  flex: 1 1 14rem;
-  margin: 0;
   color: var(--zm-color-ink);
   font-size: 0.9375rem;
 }
 
-.zm-pallet-note__saving {
-  display: block;
-  color: var(--zm-color-muted);
-  font-size: 0.8125rem;
-}
-
-.zm-pallet-note .zm-qty__pallet {
-  width: auto;
+.zm-pallet-note__link {
+  color: var(--zm-color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .product__actions-qty-add {
@@ -4616,8 +4611,7 @@ a.zm-chip {
     flex-basis: auto;
   }
 
-  .product__actions-qty-add .quantity-button,
-  .zm-pallet-note .zm-qty__pallet {
+  .product__actions-qty-add .quantity-button {
     width: 100%;
   }
 

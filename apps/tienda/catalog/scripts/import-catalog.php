@@ -38,8 +38,9 @@
  * el del grupo) y el descuento del grupo se sumaría encima; por eso los grupos profesionales
  * quedan al 0 % (setup-pro.php) y aquí se crean, para cada producto con precio:
  *   - cada grupo profesional sin importe mínimo, desde 1 unidad: su descuento;
- *   - todos, desde el palé del formato principal («pallet»): el de palé;
- *   - cada grupo profesional, desde el palé: el mayor entre el suyo y el de palé.
+ *   - si hay descuento de palé (discounts.pallet; hoy null: el precio de palé se pide a los
+ *     comerciales), todos desde el palé del formato principal: el de palé, y cada grupo
+ *     profesional desde el palé: el mayor entre el suyo y el de palé.
  * Un grupo con importe mínimo (`{"percent": 40, "minOrder": 1000}`, euros sin IVA) no lleva
  * precios propios: paga el público (con el de palé) y recibe su descuento en el carrito al llegar
  * al mínimo (ZementOrderDiscounts). La regla completa cada línea hasta su porcentaje sin sumarse
@@ -632,7 +633,8 @@ final class ZementCatalogImporter
             }
         }
 
-        if ($pallet === null) {
+        // Sin descuento de palé (precio de palé solo bajo petición): no hay tramo por cantidad.
+        if ($pallet === null || $palletDiscount <= 0) {
             return;
         }
 
@@ -663,7 +665,7 @@ final class ZementCatalogImporter
                 : ['percent' => (float) $discount, 'minOrder' => 0.0];
         }
 
-        return ['pallet' => (float) $discounts['pallet'], 'groups' => $groups];
+        return ['pallet' => (float) ($discounts['pallet'] ?? 0), 'groups' => $groups];
     }
 
     private function addDiscount(int $productId, int $combination, int $group, int $fromQuantity, float $percent): void

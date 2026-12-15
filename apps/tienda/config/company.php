@@ -65,8 +65,9 @@ return [
         'bic' => null,
         'bankName' => null,
     ],
-    // TODO: contenido real (company.ts → shopTerms): mientras sean null no se muestran.
+    /** Sin envío gratis (decisión del 15/12/2026): el porte se cobra siempre según el destino. */
     'freeShippingFrom' => null,
+    // TODO: contenido real (company.ts → shopTerms): mientras sean null no se muestran.
     'delivery' => null,
     'returns' => null,
 ];

@@ -25,7 +25,7 @@ Les produits sont décrits sur leur fiche produit avec la plus grande exactitude
 
 - **Consommateurs :** les prix sont affichés en euros **TVA comprise**.
 - **Professionnels :** une fois connecté avec un compte professionnel validé, vos tarifs s’affichent en euros **hors TVA** ; la TVA est ajoutée à la commande le cas échéant.
-- Les frais de port sont indiqués avant la confirmation de la commande : <span class="todo">TODO: tarifs d’expédition et livraison gratuite à partir de X €</span>.
+- Les frais de port sont calculés dans la boutique selon la destination et le nombre de colis, et sont indiqués avant la confirmation de la commande. Les commandes par palettes et les destinations sans tarif font l’objet d’un devis : demandez-nous le prix et nous vous l’envoyons. Si vous ou votre transporteur retirez la commande à l’usine, il n’y a pas de frais de port.
 - Pour les envois hors d’Espagne, les règles de TVA du pays de destination peuvent s’appliquer (<span class="todo">TODO: à confirmer avec le conseil fiscal — guichet unique OSS et autoliquidation pour les professionnels de l’UE</span>).
 
 ## 4. Processus de commande

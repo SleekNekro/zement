@@ -69,7 +69,7 @@ Llega un correo cada vez que alguien pide cuenta profesional.
    - Sobre el pedido o sobre productos concretos.
 4. **Guardar**.
 
-**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Con un cupón del −15 %, un aplicador (−12 %) paga −15 %, y quien compra un palé (−22 %) sigue pagando −22 %.
+**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Con un cupón del −15 %, un aplicador (−12 %) paga −15 %, y un distribuidor (−40 %) sigue pagando −40 %.
 
 **Cuidado:** usa siempre **porcentaje**. Si haces un cupón de **euros fijos** o de **envío gratis**, marca **«Excluir productos rebajados»**, o se sumará a los otros descuentos.
 
@@ -95,7 +95,7 @@ Llega un correo cada vez que alguien pide cuenta profesional.
 ## Precios, para saberlo
 
 - Los precios son **sin IVA** y **en fábrica** (el transporte va aparte).
-- Palé completo: **−22 %** para cualquiera.
+- Palé: **no se vende en la tienda**. El cliente pide precio desde la ficha («Pedir precio de palé») y le llega como mensaje de contacto; el comercial le contesta con su precio.
 - Productos sin precio: muestran «Solicitar presupuesto». Es normal.
 
 ## Aún no funciona

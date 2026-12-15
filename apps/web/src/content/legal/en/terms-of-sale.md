@@ -25,7 +25,7 @@ Products are described in their product pages as accurately as possible. Technic
 
 - **Consumers:** prices are shown in euros **including VAT**.
 - **Professionals:** when signed in with an approved professional account, your price list is shown in euros **excluding VAT**; VAT is added to the order where applicable.
-- Shipping costs are shown before you confirm the order: <span class="todo">TODO: shipping rates and free shipping from X €</span>.
+- Shipping costs are calculated in the shop according to the destination and the number of parcels, and are shown before you confirm the order. Pallet orders and destinations without a rate are quoted separately: ask us for a price and we will send it to you. If you or your carrier collect the order from our factory, there are no shipping costs.
 - For shipments outside Spain, the VAT rules of the destination country may apply (<span class="todo">TODO: confirm with tax advisers — OSS one-stop shop and reverse charge for EU professionals</span>).
 
 ## 4. Ordering process

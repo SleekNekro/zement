@@ -288,7 +288,8 @@ const pl: Translation = {
     hours: 'Od poniedziałku do piątku, 9:00–17:00 (czasu hiszpańskiego)',
     responseTime: '24 godziny w dni robocze',
     area: 'Hiszpania i Europa',
-    shipping: 'TODO: koszt i darmowa wysyłka od X €',
+    shipping:
+      'Zależnie od miejsca dostawy i liczby paczek, obliczane przy kasie. Palety: na zapytanie. Odbiór w fabryce: bez kosztów wysyłki',
     delivery: 'TODO: rzeczywisty czas dostawy',
     payment: 'TODO: rzeczywiste metody płatności',
     returns: 'TODO: warunki zwrotu',

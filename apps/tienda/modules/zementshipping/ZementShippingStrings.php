@@ -31,24 +31,6 @@ final class ZementShippingStrings
                 'fi' => 'Ovelle asti, enintään 30 kg:n paketeissa',
             ],
         ],
-        'pallet' => [
-            'module' => true,
-            'name' => [
-                'es' => 'Palé completo', 'en' => 'Full pallet', 'de' => 'Ganze Palette',
-                'fr' => 'Palette complète', 'it' => 'Bancale completo', 'pl' => 'Pełna paleta',
-                'no' => 'Hel pall', 'fi' => 'Täysi lava',
-            ],
-            'delay' => [
-                'es' => 'Un palé con hasta 1.000 kg',
-                'en' => 'One pallet with up to 1,000 kg',
-                'de' => 'Eine Palette mit bis zu 1.000 kg',
-                'fr' => 'Une palette jusqu’à 1 000 kg',
-                'it' => 'Un bancale fino a 1.000 kg',
-                'pl' => 'Jedna paleta do 1000 kg',
-                'no' => 'Én pall med opptil 1 000 kg',
-                'fi' => 'Yksi lava, enintään 1 000 kg',
-            ],
-        ],
         'pickup' => [
             'module' => false,
             'name' => [
