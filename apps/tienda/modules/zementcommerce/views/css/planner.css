@@ -910,6 +910,101 @@
   }
 }
 
+/* Acabado: tarjetas con la textura y la familia en palabras; la recomendada lleva una marca. */
+.zm-pz__finishes {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.zm-pz__finishes > .zm-pz__label {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.zm-pz__finish-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.5rem;
+  clear: left;
+}
+
+.zm-pz__finish-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: var(--zm-hairline) solid var(--zm-color-line);
+  background: var(--zm-color-paper);
+  color: var(--zm-color-navy);
+  line-height: 1.35;
+  cursor: pointer;
+  transition:
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    border-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-pz__finish-badge {
+  align-self: flex-start;
+  margin-bottom: 0.125rem;
+  padding: 0.125rem 0.375rem;
+  border: var(--zm-hairline) solid color-mix(in srgb, var(--zm-color-gold) 55%, transparent);
+  background: color-mix(in srgb, var(--zm-color-gold) 14%, var(--zm-color-white));
+  color: var(--zm-color-ink);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: var(--zm-tracking-label);
+}
+
+.zm-pz__finish-title {
+  font-size: 0.9375rem;
+  font-weight: var(--zm-weight-ui);
+}
+
+.zm-pz__finish-title::first-letter {
+  text-transform: uppercase;
+}
+
+.zm-pz__finish-text {
+  color: var(--zm-color-ink);
+  font-size: 0.8125rem;
+}
+
+.zm-pz__finish-name {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--zm-color-muted);
+  font-size: 0.6875rem;
+}
+
+.zm-pz__finish-option:has(:checked) {
+  border-color: var(--zm-color-navy);
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+.zm-pz__finish-option:has(:checked) .zm-pz__finish-text,
+.zm-pz__finish-option:has(:checked) .zm-pz__finish-name {
+  color: color-mix(in srgb, var(--zm-color-paper) 82%, transparent);
+}
+
+.zm-pz__finish-option:has(:focus-visible) {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .zm-pz__finish-option:not(:has(:checked)):hover {
+    border-color: var(--zm-color-navy);
+  }
+}
+
 .zm-pz__photo-status:empty {
   display: none;
 }

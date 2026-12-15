@@ -314,6 +314,54 @@
     return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
   };
 
+  /**
+   * Cómo se explica un acabado al cliente: su textura (lo que se ve: Fino o Medio) y su familia
+   * (cómo se mezcla y para qué sirve), sacadas de la clave del producto. Sin textos para alguna
+   * de las dos, null: se enseña solo el nombre del producto.
+   */
+  const finishParts = (key) => {
+    const texture = key.startsWith('fein-') ? 'fein' : key.startsWith('mittel-') ? 'mittel' : null;
+    const family = key.includes('-pro-2k')
+      ? 'pro'
+      : key.includes('-direkt-2k')
+        ? '2k'
+        : key.includes('-direkt-1k')
+          ? '1k'
+          : key.includes('-aqua-mix')
+            ? 'aqua'
+            : null;
+    return texture && family && S[`finishTexture_${texture}`] && S[`finishFamily_${family}`]
+      ? { texture, family }
+      : null;
+  };
+
+  /** El acabado en tarjetas: textura y familia en palabras, y la que se recomienda para la zona. */
+  const finishPicker = (zone, type, options) => `<fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(S.finish)}</legend>
+      <div class="zm-pz__finish-list">
+        ${options
+          .map((key) => {
+            const parts = finishParts(key);
+            const title = parts
+              ? words(S[`finishTexture_${parts.texture}`], '·', S[`finishFamily_${parts.family}`])
+              : nameOf(key);
+            return `<label class="zm-pz__finish-option">
+            <input type="radio" class="visually-hidden" name="zone-finish-${zone.id}" value="${esc(key)}" data-field="finish"${key === zone.finish ? ' checked' : ''}>
+            ${key === type.finish ? `<span class="zm-pz__finish-badge">${esc(S.finishRecommended)}</span>` : ''}
+            <span class="zm-pz__finish-title">${esc(title)}</span>
+            ${
+              parts
+                ? `<span class="zm-pz__finish-text">${esc(S[`finishTextureHint_${parts.texture}`])}</span>
+            <span class="zm-pz__finish-text">${esc(S[`finishFamilyHint_${parts.family}`])}</span>
+            <span class="zm-pz__finish-name">${esc(nameOf(key))}</span>`
+                : ''
+            }
+          </label>`;
+          })
+          .join('')}
+      </div>
+    </fieldset>`;
+
   // Iconos de cada tipo de zona (24 px, trazo de 1,5 como el resto de iconos de la calculadora).
   const ZONE_ICONS = {
     floor: '<path d="M5 9h14l3 10H2z"/><path d="M9.7 9 8.5 19M14.3 9l1.2 10M3.2 14h17.6"/>',
@@ -744,11 +792,10 @@
     fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
-      select(
-        'finish',
-        S.finish,
-        type.finishes.filter((key) => products[key]).map((key) => [key, finishLabel(key)]),
-        zone.finish,
+      finishPicker(
+        zone,
+        type,
+        type.finishes.filter((key) => products[key]),
       ),
     );
     const coatChoice = rules.layers[zone.finish]?.coatChoice;
@@ -1967,7 +2014,7 @@
     render();
     list
       .querySelector(
-        name === 'type' || name === 'support'
+        name === 'type' || name === 'support' || name === 'finish'
           ? `[data-zone="${zone.id}"] [data-field="${name}"]:checked`
           : `[data-zone="${zone.id}"] [name="${name}"]`,
       )
