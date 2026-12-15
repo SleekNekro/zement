@@ -25,7 +25,7 @@ Die Produkte werden auf ihren Produktseiten so genau wie möglich beschrieben. T
 
 - **Verbraucher:** Die Preise werden in Euro **inklusive MwSt.** angezeigt.
 - **Profis:** Wenn Sie mit einem freigeschalteten Profi-Konto angemeldet sind, wird Ihre Preisliste in Euro **ohne MwSt.** angezeigt; die MwSt. wird der Bestellung gegebenenfalls hinzugerechnet.
-- Die Versandkosten werden vor der Bestätigung der Bestellung angezeigt: <span class="todo">TODO: Versandtarife und kostenloser Versand ab X €</span>.
+- Die Versandkosten werden im Shop nach Zielort und Anzahl der Pakete berechnet und vor der Bestätigung der Bestellung angezeigt. Bestellungen auf Paletten und Zielorte ohne Tarif erhalten ein eigenes Angebot: Fragen Sie uns nach dem Preis, wir senden ihn Ihnen zu. Wenn Sie oder Ihre Spedition die Bestellung im Werk abholen, fallen keine Versandkosten an.
 - Bei Lieferungen außerhalb Spaniens können die Mehrwertsteuervorschriften des Bestimmungslandes gelten (<span class="todo">TODO: mit der Steuerberatung bestätigen — einzige Anlaufstelle OSS und Umkehrung der Steuerschuldnerschaft für Profis in der EU</span>).
 
 ## 4. Bestellvorgang

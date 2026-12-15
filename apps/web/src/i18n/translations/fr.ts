@@ -294,7 +294,8 @@ const fr: Translation = {
     hours: 'Du lundi au vendredi, de 9 h à 17 h (heure espagnole)',
     responseTime: '24 heures, jours ouvrés',
     area: 'Espagne et Europe',
-    shipping: 'TODO: coût et livraison gratuite à partir de X €',
+    shipping:
+      'Selon la destination et le nombre de colis, calculés au paiement. Palettes : sur devis. Retrait à l’usine : sans frais de port',
     delivery: 'TODO: délai de livraison réel',
     payment: 'TODO: moyens de paiement réels',
     returns: 'TODO: conditions de retour',

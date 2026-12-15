@@ -290,7 +290,8 @@ const fi: Translation = {
     hours: 'Maanantaista perjantaihin klo 9–17 (Espanjan aikaa)',
     responseTime: '24 tuntia arkipäivisin',
     area: 'Espanja ja muu Eurooppa',
-    shipping: 'TODO: toimituskulut ja ilmainen toimitus yli X €',
+    shipping:
+      'Määräpaikan ja pakettien määrän mukaan, lasketaan kassalla. Lavat: tarjouksesta. Nouto tehtaalta: ei toimitusmaksua',
     delivery: 'TODO: todellinen toimitusaika',
     payment: 'TODO: todelliset maksutavat',
     returns: 'TODO: palautusehdot',
