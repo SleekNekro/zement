@@ -22,8 +22,8 @@ sin audio: H.264 CRF 28 y VP9 CRF 40, póster del segundo 3,4). La base también
 por la zona de la llana y reducido a 1024 × 768 a 30 fps, sin audio: H.264 CRF 30 y VP9 CRF 45, póster
 del primer fotograma); `pared-microcemento-luz.jpg` ya no se usa en la muestra. El acabado también
 lleva vídeo (`public/videos/fase-acabado.*`, de `Agent Video - Make the surface where the plasterer is
-working smooth…mp4`, 1280 × 720 H.264, 7,7 s, sin audio: H.264 CRF 26 y VP9 CRF 38, póster del primer
-fotograma).
+working smooth…mp4`, 1280 × 720 H.264, 7,7 s, sin audio, con un enfoque suave (`unsharp` 0,4): H.264
+CRF 20 (`veryslow`, `tune film`) y VP9 CRF 26 a dos pasadas, póster del primer fotograma).
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
