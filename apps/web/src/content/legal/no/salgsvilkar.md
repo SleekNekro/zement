@@ -25,7 +25,7 @@ Produktene beskrives så nøyaktig som mulig på produktsidene. Tekniske databla
 
 - **Forbrukere:** prisene vises i euro **inkludert mva.**
 - **Fagfolk:** når du er logget inn med en godkjent profesjonell konto, vises prislisten din i euro **eksklusive mva.**; mva. legges til bestillingen der det er aktuelt.
-- Fraktkostnadene beregnes i butikken etter leveringssted og antall pakker, og vises før du bekrefter bestillingen. Bestillinger på pall og leveringssteder uten pris får et eget tilbud: be oss om pris, så sender vi den. Henter du eller transportøren din bestillingen på fabrikken, er det ingen fraktkostnader.
+- Fraktkostnadene beregnes i butikken etter leveringssted og antall pakker, og vises før du bekrefter bestillingen. Bestillinger på pall og leveringssteder uten pris får et eget tilbud: be oss om pris, så sender vi den. Vil du heller hente bestillingen på fabrikken, selv eller med transportøren din, skriv til oss først så vi avtaler det; da er det ingen fraktkostnader.
 - For forsendelser utenfor Spania kan mva.-reglene i mottakerlandet gjelde (<span class="todo">TODO: bekreft med skatterådgivere — OSS-ordningen (one-stop shop) og omvendt avgiftsplikt for fagfolk i EU</span>).
 
 ## 4. Bestillingsprosess
@@ -72,7 +72,8 @@ Ved enhver reklamasjon, skriv til {{email}} og oppgi ordrenummeret ditt.
 
 - Profesjonelle kontoer søkes om i butikken med firmanavn og organisasjonsnummer. Zement går gjennom søknaden og tildeler, dersom den godkjennes, den tilhørende prislisten.
 - Den profesjonelle prislisten er personlig og kan ikke overdras, og den kan revideres etter forhåndsvarsel.
-- <span class="todo">TODO: minste ordrestørrelse, vilkår for utsatt betaling eller bankoverføring og palleforsendelser, om aktuelt</span>.
+- Hele paller selges ikke i nettbutikken: salgsteamet vårt sender deg prisen på forespørsel, fra produktsiden eller kontaktskjemaet.
+- <span class="todo">TODO: minste ordrestørrelse og vilkår for utsatt betaling eller bankoverføring, om aktuelt</span>.
 - Angreretten i punkt 7 gjelder ikke for profesjonelle kjøp.
 
 ## 10. Ansvar

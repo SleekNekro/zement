@@ -25,7 +25,7 @@ Los productos se describen en sus fichas con la mayor exactitud posible. Las fic
 
 - **Particulares:** los precios se muestran en euros con **IVA incluido**.
 - **Profesionales:** al iniciar sesión con una cuenta profesional aprobada se muestra su tarifa, en euros y **sin IVA**; el IVA se añade en el pedido cuando corresponda.
-- Los gastos de envío se calculan en la tienda según el destino y el número de bultos, y se muestran antes de confirmar el pedido. Los pedidos por palés y los destinos sin tarifa se presupuestan: pídenos precio y te lo enviamos. Si recoges el pedido en fábrica, tú o tu agencia, no hay gastos de envío.
+- Los gastos de envío se calculan en la tienda según el destino y el número de bultos, y se muestran antes de confirmar el pedido. Los pedidos por palés y los destinos sin tarifa se presupuestan: pídenos precio y te lo enviamos. Si prefieres recoger el pedido en fábrica, tú o tu agencia, escríbenos antes para acordarlo; en ese caso no hay gastos de envío.
 - En envíos fuera de España pueden aplicarse las normas de IVA del país de destino (<span class="todo">TODO: confirmar con la asesoría fiscal — ventanilla única OSS e inversión del sujeto pasivo para profesionales de la UE</span>).
 
 ## 4. Proceso de compra
@@ -72,7 +72,8 @@ Para cualquier reclamación, escríbenos a {{email}} indicando el número de ped
 
 - El alta profesional se solicita desde la tienda con la razón social y la identificación fiscal. Zement revisa la solicitud y, si la aprueba, asigna la tarifa correspondiente.
 - La tarifa profesional es personal e intransferible y puede revisarse con aviso previo.
-- <span class="todo">TODO: pedido mínimo, condiciones de pago a plazo o transferencia y envíos en palé, si los hay</span>.
+- Los palés completos no se venden en la tienda: nuestro equipo comercial envía su precio a petición, desde la ficha del producto o el formulario de contacto.
+- <span class="todo">TODO: pedido mínimo y condiciones de pago a plazo o transferencia, si los hay</span>.
 - El derecho de desistimiento del apartado 7 no se aplica a las compras profesionales.
 
 ## 10. Responsabilidad

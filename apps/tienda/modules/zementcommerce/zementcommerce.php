@@ -60,7 +60,7 @@ class ZementCommerce extends Module
         'displayZementListingTools',
         'displayZementCardBuy',
         'displayProductActions',
-        'displayZementPallet',
+        'displayZementVolume',
         'displayCartExtraProductInfo',
         'displayZementCartSwap',
         'displayZementSheetShare',
@@ -303,88 +303,44 @@ class ZementCommerce extends Module
         ]]);
     }
 
-    /** Gancho que ya no pinta nada: el palé se pide aparte (displayZementPallet). */
+    /** Gancho que ya no pinta nada: los descuentos por volumen se piden aparte (displayZementVolume). */
     public function hookDisplayProductActions(array $params): string
     {
         return '';
     }
 
     /**
-     * Ficha: «Desde 36 uds. (un palé), nuestro equipo comercial te envía el precio» con el enlace
-     * para pedirlo, si el envase elegido tiene unidades por palé (commerce.json → pallets). El
-     * precio de palé no se publica (decisión del 15/12/2026). Va en el bloque de descuentos, que
-     * PrestaShop vuelve a pintar al cambiar de envase.
+     * Ficha: «Para pedidos de volumen, consulta nuestros descuentos» con el enlace al formulario de
+     * contacto (producto y envase escritos). Genérico a propósito: ni unidades ni precio de palé,
+     * para no ofrecer el descuento a quien compra mucho sin pedirlo (decisión del 15/12/2026). Va en
+     * el bloque de descuentos de la ficha, que PrestaShop vuelve a pintar al cambiar de envase.
      */
-    public function hookDisplayZementPallet(array $params): string
+    public function hookDisplayZementVolume(array $params): string
     {
         $product = $params['product'] ?? null;
         if (!$product || empty($product['show_price'])) {
             return '';
         }
-        $productId = (int) $product['id_product'];
-        $units = $this->palletUnits($productId, (int) ($product['id_product_attribute'] ?? 0));
-        if ($units === 0) {
-            return '';
-        }
         $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
+        $lines = [$strings['volumeRequest'], $strings['quoteProduct'] . ': ' . $product['name']];
+        $attributes = array_column($product['attributes'] ?? [], 'name');
+        if ($attributes !== []) {
+            $lines[] = $strings['quoteFormat'] . ': ' . implode(' · ', $attributes);
+        }
+        $lines[] = $strings['quoteQuantity'] . ': ';
+        $lines[] = $strings['quoteDelivery'] . ': ';
 
+        // En una sola línea: la redirección canónica de PrestaShop no admite saltos de línea en la
+        // URL; el formulario de contacto los vuelve a poner (contactform.tpl).
         $this->context->smarty->assign([
-            'zementPallet' => [
-                'text' => sprintf($strings['palletAsk'], $units),
-                'url' => $this->palletRequestUrl($productId, (string) $product['name'], array_column($product['attributes'] ?? [], 'name'), null),
+            'zementVolume' => [
+                'url' => $this->context->link->getPageLink('contact') . '?id_product=' . (int) $product['id_product']
+                    . '&message=' . rawurlencode(implode(' | ', $lines)),
             ],
             'zementStrings' => $strings,
         ]);
 
-        return $this->fetch('module:' . $this->name . '/views/templates/hook/pallet.tpl');
-    }
-
-    /**
-     * Unidades por palé del envase de una combinación (0 si no tiene): las del formato principal,
-     * y solo si la combinación es de ese formato.
-     */
-    private function palletUnits(int $productId, int $attributeId): int
-    {
-        $key = $this->keyOf($productId);
-        $pallet = $key === null ? null : ($this->data()['pallets'][$key] ?? null);
-        if ($pallet === null) {
-            return 0;
-        }
-        $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
-        if ($attributeId && $formatGroup) {
-            $format = Db::getInstance()->getValue('SELECT al.name FROM `' . _DB_PREFIX_ . 'product_attribute_combination` pac
-                INNER JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute AND a.id_attribute_group = ' . $formatGroup . '
-                INNER JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute AND al.id_lang = ' . (int) Language::getIdByIso('es') . '
-                WHERE pac.id_product_attribute = ' . $attributeId);
-            if ($format !== false && $format !== $pallet['format']) {
-                return 0;
-            }
-        }
-
-        return (int) $pallet['units'];
-    }
-
-    /**
-     * Formulario de contacto con la petición de precio de palé escrita (producto, envase, cantidad
-     * si se sabe y línea de entrega). En una sola línea: la redirección canónica de PrestaShop no
-     * admite saltos de línea en la URL; el formulario los vuelve a poner (contactform.tpl).
-     *
-     * @param list<string> $attributes
-     */
-    private function palletRequestUrl(int $productId, string $name, array $attributes, ?int $quantity): string
-    {
-        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
-        $lines = [$strings['palletRequest'], $strings['quoteProduct'] . ': ' . $name];
-        if ($attributes !== []) {
-            $lines[] = $strings['quoteFormat'] . ': ' . implode(' · ', $attributes);
-        }
-        if ($quantity !== null) {
-            $lines[] = $strings['quoteQuantity'] . ': ' . $quantity;
-        }
-        $lines[] = $strings['quoteDelivery'] . ': ';
-
-        return $this->context->link->getPageLink('contact') . '?id_product=' . $productId
-            . '&message=' . rawurlencode(implode(' | ', $lines));
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/volume.tpl');
     }
 
     /**
@@ -458,30 +414,12 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Carrito: en una línea que llega a un palé (commerce.json → pallets), «Con 36 uds. ya es un
-     * palé» y el enlace para pedir su precio a los comerciales. Se puede seguir comprando así.
+     * Gancho que ya no pinta nada: el carrito no avisa al llegar a un palé, para no ofrecer el
+     * descuento a quien compra mucho sin pedirlo (15/12/2026).
      */
     public function hookDisplayCartExtraProductInfo(array $params): string
     {
-        $line = $params['product'] ?? null;
-        if (!$line) {
-            return '';
-        }
-        $productId = (int) $line['id_product'];
-        $units = $this->palletUnits($productId, (int) ($line['id_product_attribute'] ?? 0));
-        $quantity = (int) ($line['quantity'] ?? $line['cart_quantity'] ?? 0);
-        if ($units < 2 || $quantity < $units) {
-            return '';
-        }
-
-        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
-        $attributes = array_values(array_filter(array_map('strval', $line['attributes'] ?? [])));
-        $url = $this->palletRequestUrl($productId, (string) $line['name'], $attributes, $quantity);
-
-        return '<p class="zm-line__pallet zm-line__pallet--on">'
-            . htmlspecialchars(sprintf($strings['cartPalletAsk'], $units), ENT_QUOTES) . ' '
-            . '<a class="zm-line__pallet-link" href="' . htmlspecialchars($url, ENT_QUOTES) . '">'
-            . htmlspecialchars($strings['palletAskLink'], ENT_QUOTES) . '</a></p>';
+        return '';
     }
 
     /**
@@ -840,14 +778,6 @@ class ZementCommerce extends Module
         if ($area = $local($company['area'] ?? null)) {
             $items[] = ['label' => $strings['trustArea'], 'value' => $area, 'href' => null, 'detail' => null];
         }
-        if ($threshold = $this->freeShippingThreshold()) {
-            $items[] = [
-                'label' => sprintf($strings['freeShippingFrom'], $this->formatPrice($threshold)),
-                'value' => null,
-                'href' => null,
-                'detail' => null,
-            ];
-        }
         if ($delivery = $local($company['delivery'] ?? null)) {
             $items[] = ['label' => $strings['trustDelivery'], 'value' => $delivery, 'href' => null, 'detail' => null];
         }
@@ -865,9 +795,9 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Carrito: cuánto falta para el envío gratuito (si hay importe configurado) y, al cliente de un
-     * grupo con descuento desde un importe del pedido (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor),
-     * cuánto le falta sin IVA para que se aplique.
+     * Carrito: al cliente de un grupo con descuento desde un importe del pedido
+     * (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor), cuánto le falta sin IVA para que se aplique.
+     * No hay envío gratis (decisión del 15/12/2026).
      */
     public function hookDisplayShoppingCart(): string
     {
@@ -888,16 +818,6 @@ class ZementCommerce extends Module
             $goals[] = [
                 'text' => $missing > 0 ? sprintf($strings['proDiscountLeft'], $this->formatPrice($missing), $percent) : sprintf($strings['proDiscountDone'], $percent),
                 'progress' => (int) round(min(1, $total / $minimum) * 100),
-            ];
-        }
-
-        $threshold = $this->freeShippingThreshold();
-        if ($threshold) {
-            $total = (float) $cart->getOrderTotal(true, Cart::BOTH_WITHOUT_SHIPPING);
-            $missing = max(0.0, $threshold - $total);
-            $goals[] = [
-                'text' => $missing > 0 ? sprintf($strings['freeShippingLeft'], $this->formatPrice($missing)) : $strings['freeShippingDone'],
-                'progress' => (int) round(min(1, $total / $threshold) * 100),
             ];
         }
 
@@ -1132,7 +1052,6 @@ class ZementCommerce extends Module
                         'close' => $strings['dialogClose'],
                         'tiers' => $strings['dialogTiers'],
                         'tier' => $strings['dialogTier'],
-                        'pallet' => $strings['dialogPallet'],
                     ],
                     'formats' => array_map(fn (array $format): array => [
                         'id' => $format['id'],
@@ -1506,14 +1425,6 @@ class ZementCommerce extends Module
         $json = (string) Configuration::get('ZEMENT_COMPANY');
 
         return $json === '' ? [] : (json_decode($json, true) ?: []);
-    }
-
-    /** Importe para el envío gratuito en la moneda del cliente (0 = no hay envío gratuito). */
-    private function freeShippingThreshold(): float
-    {
-        $threshold = (float) Configuration::get('PS_SHIPPING_FREE_PRICE');
-
-        return $threshold > 0 ? (float) Tools::convertPrice($threshold, $this->context->currency) : 0.0;
     }
 
     private function formatPrice(float $amount): string

@@ -1,6 +1,6 @@
 {**
- * Carrito: cuánto falta para cada objetivo del pedido (el descuento profesional desde un importe,
- * el envío gratuito), con una barra de progreso.
+ * Carrito: cuánto falta para cada objetivo del pedido (hoy, el descuento profesional desde un
+ * importe), con una barra de progreso. Ya no hay envío gratis (15/12/2026).
  *}
 {foreach from=$zementCartGoals item=goal}
     <div class="zm-free-shipping">

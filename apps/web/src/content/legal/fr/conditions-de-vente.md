@@ -25,7 +25,7 @@ Les produits sont décrits sur leur fiche produit avec la plus grande exactitude
 
 - **Consommateurs :** les prix sont affichés en euros **TVA comprise**.
 - **Professionnels :** une fois connecté avec un compte professionnel validé, vos tarifs s’affichent en euros **hors TVA** ; la TVA est ajoutée à la commande le cas échéant.
-- Les frais de port sont calculés dans la boutique selon la destination et le nombre de colis, et sont indiqués avant la confirmation de la commande. Les commandes par palettes et les destinations sans tarif font l’objet d’un devis : demandez-nous le prix et nous vous l’envoyons. Si vous ou votre transporteur retirez la commande à l’usine, il n’y a pas de frais de port.
+- Les frais de port sont calculés dans la boutique selon la destination et le nombre de colis, et sont indiqués avant la confirmation de la commande. Les commandes par palettes et les destinations sans tarif font l’objet d’un devis : demandez-nous le prix et nous vous l’envoyons. Si vous préférez retirer la commande à l’usine, vous-même ou par votre transporteur, écrivez-nous avant pour l’organiser ; dans ce cas, il n’y a pas de frais de port.
 - Pour les envois hors d’Espagne, les règles de TVA du pays de destination peuvent s’appliquer (<span class="todo">TODO: à confirmer avec le conseil fiscal — guichet unique OSS et autoliquidation pour les professionnels de l’UE</span>).
 
 ## 4. Processus de commande
@@ -72,7 +72,8 @@ Pour toute réclamation, écrivez à {{email}} en indiquant votre numéro de com
 
 - Le compte professionnel se demande sur la boutique avec la raison sociale et le numéro d’identification fiscale. Zement examine la demande et, si elle est validée, attribue les tarifs correspondants.
 - Les tarifs professionnels sont personnels et incessibles et peuvent être révisés moyennant un préavis.
-- <span class="todo">TODO: minimum de commande, conditions de paiement différé ou de virement et envois sur palette, le cas échéant</span>.
+- Les palettes complètes ne sont pas vendues dans la boutique : notre équipe commerciale vous envoie leur prix sur demande, depuis la fiche produit ou le formulaire de contact.
+- <span class="todo">TODO: minimum de commande et conditions de paiement différé ou de virement, le cas échéant</span>.
 - Le droit de rétractation de la section 7 ne s’applique pas aux achats professionnels.
 
 ## 10. Responsabilité

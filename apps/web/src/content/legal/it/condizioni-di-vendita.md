@@ -25,7 +25,7 @@ I prodotti sono descritti nelle rispettive schede prodotto nel modo più accurat
 
 - **Consumatori:** i prezzi sono indicati in euro **IVA inclusa**.
 - **Professionisti:** accedendo con un account professionale approvato, il tuo listino è indicato in euro **IVA esclusa**; l’IVA viene aggiunta all’ordine quando applicabile.
-- I costi di spedizione sono calcolati nel negozio in base alla destinazione e al numero di colli, e sono indicati prima della conferma dell’ordine. Gli ordini su pallet e le destinazioni senza tariffa sono soggetti a preventivo: chiedici il prezzo e te lo inviamo. Se ritiri l’ordine in fabbrica, tu o il tuo corriere, non ci sono costi di spedizione.
+- I costi di spedizione sono calcolati nel negozio in base alla destinazione e al numero di colli, e sono indicati prima della conferma dell’ordine. Gli ordini su pallet e le destinazioni senza tariffa sono soggetti a preventivo: chiedici il prezzo e te lo inviamo. Se preferisci ritirare l’ordine in fabbrica, tu o il tuo corriere, scrivici prima per organizzarlo; in tal caso non ci sono costi di spedizione.
 - Per le spedizioni al di fuori della Spagna possono applicarsi le norme IVA del paese di destinazione (<span class="todo">TODO: confermare con i consulenti fiscali — sportello unico OSS e inversione contabile per i professionisti dell’UE</span>).
 
 ## 4. Procedura d’ordine
@@ -72,7 +72,8 @@ Per qualsiasi reclamo, scrivi a {{email}} indicando il numero d’ordine.
 
 - L’account professionale si richiede nel negozio indicando ragione sociale e partita IVA. Zement esamina la richiesta e, se la approva, assegna il listino corrispondente.
 - Il listino professionale è personale e non cedibile e può essere modificato con preavviso.
-- <span class="todo">TODO: ordine minimo, pagamento differito o bonifico bancario e spedizioni su pallet, se previsti</span>.
+- I pallet completi non si vendono nel negozio: il nostro team commerciale ti invia il prezzo su richiesta, dalla scheda del prodotto o dal modulo di contatto.
+- <span class="todo">TODO: ordine minimo e pagamento differito o bonifico bancario, se previsti</span>.
 - Il diritto di recesso di cui alla sezione 7 non si applica agli acquisti professionali.
 
 ## 10. Responsabilità

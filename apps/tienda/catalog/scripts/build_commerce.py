@@ -291,21 +291,9 @@ def main() -> None:
     if unknown_planner:
         raise SystemExit(f"planner.json cita productos que no existen: {', '.join(unknown_planner)}")
 
-    # Unidades por palé del formato principal (ficha técnica): desde ahí la tienda ofrece pedir
-    # precio de palé a los comerciales (el precio de palé no se publica).
-    pallets = {
-        entry["key"]: {
-            "units": entry["pallet"],
-            "format": format_name(entry["formats"][0], format_names, "es"),
-        }
-        for entry in catalog["products"]
-        if entry.get("pallet") and entry.get("formats")
-    }
-
     data = {
         "categories": categories,
         "products": products,
-        "pallets": pallets,
         "calculator": {
             key: calculator_with_packs(value, formats_by_product.get(key, []))
             for key, value in commerce["calculator"].items()

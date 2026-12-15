@@ -25,7 +25,7 @@ Die Produkte werden auf ihren Produktseiten so genau wie möglich beschrieben. T
 
 - **Verbraucher:** Die Preise werden in Euro **inklusive MwSt.** angezeigt.
 - **Profis:** Wenn Sie mit einem freigeschalteten Profi-Konto angemeldet sind, wird Ihre Preisliste in Euro **ohne MwSt.** angezeigt; die MwSt. wird der Bestellung gegebenenfalls hinzugerechnet.
-- Die Versandkosten werden im Shop nach Zielort und Anzahl der Pakete berechnet und vor der Bestätigung der Bestellung angezeigt. Bestellungen auf Paletten und Zielorte ohne Tarif erhalten ein eigenes Angebot: Fragen Sie uns nach dem Preis, wir senden ihn Ihnen zu. Wenn Sie oder Ihre Spedition die Bestellung im Werk abholen, fallen keine Versandkosten an.
+- Die Versandkosten werden im Shop nach Zielort und Anzahl der Pakete berechnet und vor der Bestätigung der Bestellung angezeigt. Bestellungen auf Paletten und Zielorte ohne Tarif erhalten ein eigenes Angebot: Fragen Sie uns nach dem Preis, wir senden ihn Ihnen zu. Wenn Sie die Bestellung lieber selbst oder durch Ihre Spedition im Werk abholen möchten, schreiben Sie uns vorher, um es abzustimmen; in diesem Fall fallen keine Versandkosten an.
 - Bei Lieferungen außerhalb Spaniens können die Mehrwertsteuervorschriften des Bestimmungslandes gelten (<span class="todo">TODO: mit der Steuerberatung bestätigen — einzige Anlaufstelle OSS und Umkehrung der Steuerschuldnerschaft für Profis in der EU</span>).
 
 ## 4. Bestellvorgang
@@ -72,7 +72,8 @@ Für jede Reklamation schreiben Sie an {{email}} unter Angabe Ihrer Bestellnumme
 
 - Profi-Konten werden im Shop mit Firmenname und Steuernummer beantragt. Zement prüft den Antrag und weist bei Freischaltung die entsprechende Preisliste zu.
 - Die Profi-Preisliste ist persönlich und nicht übertragbar und kann nach vorheriger Ankündigung angepasst werden.
-- <span class="todo">TODO: Mindestbestellwert, Zahlungsziel oder Überweisung und Palettenversand, falls vorhanden</span>.
+- Ganze Paletten werden nicht im Shop verkauft: Unser Vertrieb schickt Ihnen den Preis auf Anfrage, über die Produktseite oder das Kontaktformular.
+- <span class="todo">TODO: Mindestbestellwert und Zahlungsziel oder Überweisung, falls vorhanden</span>.
 - Das Widerrufsrecht nach Abschnitt 7 gilt nicht für Käufe von Profis.
 
 ## 10. Haftung
