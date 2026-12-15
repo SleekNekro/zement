@@ -31,7 +31,7 @@ final class ZementShippingRates
      * Neto (sin IVA) de la paquetería, o null si no hay tarifa para ese destino.
      *
      * @param list<float> $unitWeights peso en kg de cada envase del pedido (uno por unidad)
-     * @param string $postcode vacío si aún no hay dirección (precio orientativo del país)
+     * @param string $postcode vacío: precio general del país (el módulo no calcula sin destino)
      */
     public function parcelNet(string $country, string $postcode, array $unitWeights): ?float
     {

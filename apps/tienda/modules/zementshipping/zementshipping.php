@@ -138,9 +138,10 @@ class ZementShipping extends CarrierModule
     }
 
     /**
-     * Resumen del carrito sin dirección: si el destino (el que puso el cliente o su país) no tiene
-     * tarifa de paquetería, el transporte dice «A presupuesto» en vez de «Gratis» (solo quedaría la
-     * recogida en fábrica, que no cobra porte).
+     * Resumen del carrito sin dirección: sin destino todavía, el transporte dice «Se calcula en la
+     * caja» (no se supone ninguno: decisión del 15/12/2026); con el que puso el cliente pero sin
+     * tarifa de paquetería, «A presupuesto». En los dos casos, en vez de «Gratis» (solo quedaría
+     * la recogida en fábrica, que no cobra porte).
      *
      * @param array{presentedCart: ArrayAccess<string, mixed>} $params
      */
@@ -151,7 +152,12 @@ class ZementShipping extends CarrierModule
             return;
         }
         [$country, $postcode] = $this->destination($cart);
-        if ($country === '' || $this->rates()->parcelGroup($country, $postcode) !== null) {
+        $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
+        if ($country === '') {
+            $value = $strings['atCheckout'];
+        } elseif ($this->rates()->parcelGroup($country, $postcode) === null) {
+            $value = $strings['onQuote'];
+        } else {
             return;
         }
 
@@ -160,7 +166,7 @@ class ZementShipping extends CarrierModule
         if (!is_array($subtotals) || !isset($subtotals['shipping'])) {
             return;
         }
-        $subtotals['shipping']['value'] = ZementShippingStrings::estimate((string) $this->context->language->iso_code)['onQuote'];
+        $subtotals['shipping']['value'] = $value;
         $presented['subtotals'] = $subtotals;
     }
 
@@ -205,6 +211,8 @@ class ZementShipping extends CarrierModule
         $languageId = (int) $this->context->language->id;
         $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
         [$country, $postcode] = $this->destination($cart);
+        $visitor = $this->context->country ?? null;
+        $selected = $country !== '' ? $country : ($visitor instanceof Country ? (string) $visitor->iso_code : '');
         $countries = [];
         foreach (Country::getCountries($languageId, true) as $row) {
             $countries[(string) $row['iso_code']] = (string) $row['name'];
@@ -226,9 +234,9 @@ class ZementShipping extends CarrierModule
         if ($invalid !== '') {
             $status = 'invalid';
             $message = sprintf($strings['invalid'], $countries[$invalid] ?? $invalid);
-        } elseif ($postcode === '') {
+        } elseif ($country === '') {
             $status = 'hint';
-            $message = sprintf($strings['hint'], $place);
+            $message = $strings['hint'];
         } elseif ($this->rates()->parcelGroup($country, $postcode) === null) {
             $status = 'quote';
             $message = sprintf($strings['quote'], $where);
@@ -241,7 +249,7 @@ class ZementShipping extends CarrierModule
             'action' => $this->context->link->getModuleLink($this->name, 'estimate'),
             'contact' => $this->context->link->getPageLink('contact'),
             'countries' => $countries,
-            'country' => $country,
+            'country' => $selected,
             'postcode' => $postcode,
             'status' => $status,
             'message' => $message,
@@ -253,7 +261,8 @@ class ZementShipping extends CarrierModule
 
     /**
      * País y CP de la dirección de entrega; sin dirección todavía, los que el cliente puso en el
-     * carrito o, si no, el país del visitante y CP vacío.
+     * carrito o, si no, ninguno: el porte no se calcula hasta saber el destino (no se supone la
+     * península).
      *
      * @return array{0: string, 1: string}
      */
@@ -270,9 +279,7 @@ class ZementShipping extends CarrierModule
             return [$estimated, (string) ($cookie->{self::COOKIE_POSTCODE} ?? '')];
         }
 
-        $country = $this->context->country ?? null;
-
-        return [$country instanceof Country ? (string) $country->iso_code : '', ''];
+        return ['', ''];
     }
 
     private function addressOf(Cart $cart): ?Address
