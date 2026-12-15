@@ -208,7 +208,7 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   - **Plataforma del TPV:** el banco es CaixaBank. Su TPV virtual lo gestiona Comercia Global Payments, que tiene su propia plataforma (Addon Payments) y en algunos contratos usa Redsys. Hay que preguntar al gestor de CaixaBank qué plataforma lleva el contrato de Zement, si incluye Bizum y qué módulo de PrestaShop 9.2 dan o recomiendan. De eso depende el módulo.
   - **Transferencia:** titular e IBAN de la cuenta de Zement en `company.php` → `bank`, y después `pnpm tienda:payments`.
   - **Pedido:** días de reserva del pedido pagado por transferencia.
-  - **Transporte:** la tarifa va franco fábrica y el porte se cobra aparte según el destino. Los transportistas activos son los de ejemplo de PrestaShop («Click and collect» y «My carrier»), y el carrito muestra «Envío: Gratis». TODO: transportistas y tarifas de porte reales, por peso y destino (pedidos sueltos y palés).
+  - **Transporte:** ver [Portes](#portes-15122026).
 
 - **Métodos de ejemplo de PrestaShop:** se desactivan (no se desinstalan) el cheque, el contra reembolso y PrestaShop Checkout.
 - **Transferencia bancaria** (`ps_wirepayment`), para todos los clientes:
@@ -227,6 +227,26 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   6. En producción, cambiar al entorno real con las claves reales.
 - `pnpm tienda:payments` informa de los módulos de pago activos además de la transferencia; si no hay ninguno, recuerda instalar el del banco.
 - Los medios que da el TPV son tarjeta y, si el banco lo incluye, Bizum (solo España). Los medios locales de otros países (iDEAL, BLIK, Klarna…) no están: ver [`AUDITORIA-COMERCIAL.md`](../../../docs/AUDITORIA-COMERCIAL.md) → C4.
+
+## Portes (15/12/2026)
+
+Se aplican con `pnpm tienda:shipping` ([`scripts/setup-shipping.php`](scripts/setup-shipping.php)), después de `pnpm tienda:catalog`. Las tarifas salen de la hoja de portes que dio Zement (`Zement_Portes_Espana_Europa.xlsx`, consulta del 14/12/2026, salida desde 12600) y están en [`modules/zementshipping/data/shipping.json`](../modules/zementshipping/data/shipping.json). Para cambiar una cifra: editar ese fichero y volver a ejecutar el comando, nunca en el panel.
+
+- **Módulo propio [`zementshipping`](../modules/zementshipping/)** (`ZementShippingRates` hace las cuentas). Los precios de producto no cambian: la tarifa sigue franco fábrica y el porte va aparte.
+- **Paquetería** (GLS, tarifa pública por tamaño, clase L):
+  - Los envases se reparten en bultos de hasta 30 kg, cada uno entero (dos cubos de 20 kg = dos bultos; un cubo y un bote de 5 kg = uno).
+  - Precio = bultos × tarifa del destino + 3 € de recogida una vez, IVA incluido: 25,90 € por bulto a la península, 58,20 € a Baleares, 28,90 € a Portugal, 35,50 € a Euro I (FR, DE, MC), 39,90 € a Euro II y 94,50 € a Euro III.
+  - La tienda guarda el neto y suma el IVA de cada cliente (sin IVA fuera de la UE).
+  - Sin tarifa, y por tanto sin paquetería: Canarias, Ceuta, Melilla, Madeira, Azores y los países que la hoja deja pendientes (Suiza, Noruega, Reino Unido, Balcanes no UE…).
+- **Palé completo:** solo para los códigos postales exactos cotizados (28001, 46001, 15001, Lisboa 1000-001, París 75001, Berlín 10115 y Roma 00118), con el precio neto de la hoja. Se ofrece si el carrito no pasa de 1.000 kg (el peso con el que se cotizó). Con más peso u otro CP, no sale: presupuesto.
+- **UPS:** no se usa (decisión del 15/12/2026). Su tarifa pública sale de 2 a 10 veces más cara que GLS, no incluye recargos (combustible, recogida, zonas remotas) y cambia de tabla el 20/12/2026. Reino Unido, el único destino que UPS cubre y GLS no, va a presupuesto.
+- **Recogida en fábrica:** sin porte. Lo recoge el cliente o su agencia en La Vall d’Uixó. Disponible en todos los destinos.
+- **Pesos:** el script pone a cada producto y combinación el peso de su envase según el tamaño de la tarifa («20 kg» → 20, «14+1 kg» → 15). Los litros cuentan como kilos y el rollo de malla como 0 kg. TODO: pesos brutos reales de cada envase.
+- **Nombres:** PrestaShop guarda el nombre del transportista en español. La caja lo enseña en el idioma del cliente (hook `actionFilterDeliveryOptionList`), pero los correos y el historial de pedidos lo muestran en español.
+- Retira (borrado lógico) los transportistas de demostración y quita el recargo de manipulación. El envío gratis sigue en `company.php` → `freeShippingFrom` (hoy sin envío gratis).
+- **Local:** el módulo se monta desde `infra/docker/docker-compose.yml`. Tras actualizar el repositorio, ejecutar `pnpm tienda:up` y después `pnpm tienda:shipping`.
+- **Pruebas:** `pnpm test:shipping` comprueba el cálculo con las cifras de la hoja (necesita el contenedor, porque usa su PHP).
+- **IONOS:** subir `modules/zementshipping/` y ejecutar el script como los demás.
 
 ## Presupuestos de la calculadora (04/12/2026)
 

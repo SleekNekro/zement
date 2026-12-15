@@ -1,0 +1,154 @@
+{
+  "$comment": "Portes de la tienda (decisión de Zement, 15/12/2026), sacados de «Zement_Portes_Espana_Europa.xlsx» (consulta del 14/12/2026, salida desde el CP 12600). Los aplica el módulo zementshipping (pnpm tienda:shipping). Cambiar aquí las cifras y volver a ejecutar ese comando; nunca en el panel.",
+  "origin": "12600",
+  "parcel": {
+    "$comment": "Paquetería GLS por tamaño. Precios por bulto con IVA incluido, como los publica GLS; la tienda guarda el neto (÷ 1,21) y suma el IVA de cada cliente. Un bulto pesa como mucho 30 kg; los envases se reparten en bultos sin pasar de ese peso. La recogida se cobra una sola vez por pedido. Clase de cada bulto: «class» (L = lado mayor + menor hasta 80 cm, la del cubo de 20 kg).",
+    "provider": "GLS",
+    "class": "L",
+    "maxKg": 30,
+    "pickupWithVat": 3,
+    "vatRate": 21,
+    "pricesWithVat": {
+      "ES_PEN": {
+        "XS": 11.0,
+        "S": 12.5,
+        "M": 21.5,
+        "L": 25.9,
+        "XL": 37.8
+      },
+      "ES_BAL": {
+        "XS": 16.0,
+        "S": 21.5,
+        "M": 45.5,
+        "L": 58.2,
+        "XL": 75.0
+      },
+      "PT": {
+        "XS": 12.0,
+        "S": 13.5,
+        "M": 23.5,
+        "L": 28.9,
+        "XL": 42.3
+      },
+      "EURO_I": {
+        "XS": 19.5,
+        "S": 24.3,
+        "M": 29.9,
+        "L": 35.5,
+        "XL": 39.4
+      },
+      "EURO_II": {
+        "XS": 25.9,
+        "S": 29.3,
+        "M": 34.5,
+        "L": 39.9,
+        "XL": 49.9
+      },
+      "EURO_III": {
+        "XS": 49.5,
+        "S": 52.3,
+        "M": 65.9,
+        "L": 94.5,
+        "XL": 104.5
+      }
+    },
+    "countries": {
+      "DE": "EURO_I",
+      "AT": "EURO_II",
+      "BG": "EURO_III",
+      "BE": "EURO_II",
+      "CZ": "EURO_II",
+      "HR": "EURO_III",
+      "DK": "EURO_II",
+      "SK": "EURO_III",
+      "SI": "EURO_III",
+      "ES": "ES_PEN",
+      "EE": "EURO_III",
+      "FI": "EURO_III",
+      "FR": "EURO_I",
+      "GR": "EURO_III",
+      "HU": "EURO_III",
+      "IE": "EURO_III",
+      "IT": "EURO_II",
+      "LV": "EURO_III",
+      "LT": "EURO_III",
+      "LU": "EURO_II",
+      "MC": "EURO_I",
+      "NL": "EURO_II",
+      "PL": "EURO_II",
+      "PT": "PT",
+      "RO": "EURO_III",
+      "SE": "EURO_III"
+    },
+    "spainPrefixes": {
+      "07": "ES_BAL"
+    },
+    "excludedPostcodes": {
+      "$comment": "Destinos de un país con grupo que GLS no cubre con su tarifa (expresión regular sobre el CP sin espacios).",
+      "PT": "^9",
+      "ES": "^(35|38|51|52)"
+    }
+  },
+  "pallet": {
+    "$comment": "Un palé completo (80 × 120 cm, 140 cm de alto), cotizado con 1.000 kg brutos. Precio neto (sin IVA) solo para estos códigos postales exactos: no vale para el resto de la provincia ni del país. Se ofrece si el pedido no pasa de «maxKg» (peso de producto del carrito: el bruto real aún no se ha pesado); con más, presupuesto.",
+    "maxKg": 1000,
+    "rates": [
+      {
+        "country": "ES",
+        "postcode": "28001",
+        "city": "Madrid",
+        "provider": "Palletways Online",
+        "service": "Economy",
+        "price": 116.55
+      },
+      {
+        "country": "ES",
+        "postcode": "46001",
+        "city": "Valencia",
+        "provider": "Palletways Online",
+        "service": "Economy",
+        "price": 130.35
+      },
+      {
+        "country": "ES",
+        "postcode": "15001",
+        "city": "A Coruña",
+        "provider": "Palletways Online",
+        "service": "Economy",
+        "price": 158.49
+      },
+      {
+        "country": "PT",
+        "postcode": "1000-001",
+        "city": "Lisboa",
+        "provider": "Palletways Online",
+        "service": "Economy",
+        "price": 194.53
+      },
+      {
+        "country": "FR",
+        "postcode": "75001",
+        "city": "París",
+        "provider": "CabiTrans / DSV",
+        "service": "System Europa",
+        "price": 583.44
+      },
+      {
+        "country": "DE",
+        "postcode": "10115",
+        "city": "Berlín",
+        "provider": "CabiTrans / DSV",
+        "service": "System Europa",
+        "price": 636.82
+      },
+      {
+        "country": "IT",
+        "postcode": "00118",
+        "city": "Roma",
+        "provider": "CabiTrans / DSV",
+        "service": "System Europa",
+        "price": 612.56
+      }
+    ]
+  }
+}

@@ -136,7 +136,7 @@ ZementWeb/
   - En la tienda: caché de Smarty, CCC (agrupar CSS/JS), imágenes WebP y desactivar módulos que no se usen.
   - En la web: `<Image />` de Astro y sin JS innecesario.
   - Objetivo Lighthouse ≥ 90 en la web y ≥ 80 en la tienda.
-- **Envíos.** Transportistas con tarifas por peso y zona. Para mayoristas, el envío en palé por grupo se hace con un transportista solo visible para ese grupo. Transportista y tablas reales **TODO**.
+- **Envíos.** Módulo `zementshipping` con las tarifas de Zement (15/12/2026): paquetería por bultos de hasta 30 kg y zona, palé completo solo en los códigos postales cotizados y recogida en fábrica sin porte. Detalle en `apps/tienda/config/README.md` → Portes.
 - **Facturación y Verifactu.** PrestaShop genera facturas en PDF, pero **no está adaptado a Verifactu de serie**. Hay dos opciones (**decisión pendiente con administración**):
   1. emitir las facturas legales desde el programa de facturación/ERP de Zement, exportando los pedidos;
   2. instalar un módulo Verifactu certificado.
@@ -182,7 +182,7 @@ ZementWeb/
 - **Pasarela de pago:** decidido el 15/12/2026: transferencia y TPV virtual de CaixaBank (Comercia Global Payments). Falta saber la plataforma del contrato (Addon Payments o Redsys) y si incluye Bizum.
 - **Facturación:** ERP/programa actual o módulo Verifactu.
 - **Catálogo real:** referencias, envases, pesos, precios públicos, tarifas mayoristas y control de stock (sí/no).
-- **Envíos:** transportista(s) y tarifas.
+- **Envíos:** tarifas decididas el 15/12/2026 (módulo `zementshipping`). Faltan los pesos brutos reales de cada envase y precio de palé para más códigos postales.
 - **Precio en la web de marca:** ¿se muestra el precio público o solo el botón «Comprar»?
 - **Diseño:** ¿hay manual de marca o partimos de los colores de Zement del CRM?
 

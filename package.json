@@ -35,6 +35,8 @@
     "tienda:pro": "docker exec zement-prestashop-1 rm -rf /tmp/zement-config && docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config && docker exec zement-prestashop-1 php /tmp/zement-config/scripts/setup-pro.php",
     "tienda:payments": "docker exec zement-prestashop-1 rm -rf /tmp/zement-config && docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config && docker exec zement-prestashop-1 php /tmp/zement-config/scripts/setup-payments.php",
     "tienda:assistant": "python3 apps/tienda/catalog/scripts/build_assistant.py",
+    "tienda:shipping": "docker exec zement-prestashop-1 rm -rf /tmp/zement-config && docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config && docker cp apps/tienda/catalog/catalog.json zement-prestashop-1:/tmp/zement-config/catalog.json && docker exec zement-prestashop-1 php /tmp/zement-config/scripts/setup-shipping.php",
+    "test:shipping": "docker exec zement-prestashop-1 rm -rf /tmp/zement-test && docker exec zement-prestashop-1 mkdir -p /tmp/zement-test/modules && docker cp apps/tienda/tests zement-prestashop-1:/tmp/zement-test/tests && docker cp apps/tienda/modules/zementshipping zement-prestashop-1:/tmp/zement-test/modules/ && docker exec zement-prestashop-1 php /tmp/zement-test/tests/shipping-rates.php",
     "tienda:mail": "docker exec zement-prestashop-1 rm -rf /tmp/zement-config && docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config && docker exec zement-prestashop-1 php /tmp/zement-config/scripts/setup-mail-dev.php"
   },
   "devDependencies": {
