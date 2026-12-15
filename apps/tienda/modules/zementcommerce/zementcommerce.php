@@ -840,14 +840,6 @@ class ZementCommerce extends Module
         if ($area = $local($company['area'] ?? null)) {
             $items[] = ['label' => $strings['trustArea'], 'value' => $area, 'href' => null, 'detail' => null];
         }
-        if ($threshold = $this->freeShippingThreshold()) {
-            $items[] = [
-                'label' => sprintf($strings['freeShippingFrom'], $this->formatPrice($threshold)),
-                'value' => null,
-                'href' => null,
-                'detail' => null,
-            ];
-        }
         if ($delivery = $local($company['delivery'] ?? null)) {
             $items[] = ['label' => $strings['trustDelivery'], 'value' => $delivery, 'href' => null, 'detail' => null];
         }
@@ -865,9 +857,9 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Carrito: cuánto falta para el envío gratuito (si hay importe configurado) y, al cliente de un
-     * grupo con descuento desde un importe del pedido (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor),
-     * cuánto le falta sin IVA para que se aplique.
+     * Carrito: al cliente de un grupo con descuento desde un importe del pedido
+     * (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor), cuánto le falta sin IVA para que se aplique.
+     * No hay envío gratis (decisión del 15/12/2026).
      */
     public function hookDisplayShoppingCart(): string
     {
@@ -888,16 +880,6 @@ class ZementCommerce extends Module
             $goals[] = [
                 'text' => $missing > 0 ? sprintf($strings['proDiscountLeft'], $this->formatPrice($missing), $percent) : sprintf($strings['proDiscountDone'], $percent),
                 'progress' => (int) round(min(1, $total / $minimum) * 100),
-            ];
-        }
-
-        $threshold = $this->freeShippingThreshold();
-        if ($threshold) {
-            $total = (float) $cart->getOrderTotal(true, Cart::BOTH_WITHOUT_SHIPPING);
-            $missing = max(0.0, $threshold - $total);
-            $goals[] = [
-                'text' => $missing > 0 ? sprintf($strings['freeShippingLeft'], $this->formatPrice($missing)) : $strings['freeShippingDone'],
-                'progress' => (int) round(min(1, $total / $threshold) * 100),
             ];
         }
 
@@ -1132,7 +1114,6 @@ class ZementCommerce extends Module
                         'close' => $strings['dialogClose'],
                         'tiers' => $strings['dialogTiers'],
                         'tier' => $strings['dialogTier'],
-                        'pallet' => $strings['dialogPallet'],
                     ],
                     'formats' => array_map(fn (array $format): array => [
                         'id' => $format['id'],
@@ -1506,14 +1487,6 @@ class ZementCommerce extends Module
         $json = (string) Configuration::get('ZEMENT_COMPANY');
 
         return $json === '' ? [] : (json_decode($json, true) ?: []);
-    }
-
-    /** Importe para el envío gratuito en la moneda del cliente (0 = no hay envío gratuito). */
-    private function freeShippingThreshold(): float
-    {
-        $threshold = (float) Configuration::get('PS_SHIPPING_FREE_PRICE');
-
-        return $threshold > 0 ? (float) Tools::convertPrice($threshold, $this->context->currency) : 0.0;
     }
 
     private function formatPrice(float $amount): string
