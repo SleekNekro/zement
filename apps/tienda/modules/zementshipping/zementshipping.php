@@ -9,6 +9,8 @@
  * - Cada transportista tiene un tramo de peso sin precio en sus zonas para que PrestaShop lo
  *   ofrezca; el importe real lo pone este módulo. Si no hay tarifa para el destino, el
  *   transportista no aparece (el cliente puede pedir presupuesto o recoger en fábrica).
+ * - En el carrito, sin dirección todavía, el cliente puede poner país y CP
+ *   (controllers/front/estimate.php); se guardan en la cookie y el porte se calcula con ellos.
  * - Transportistas, zonas, impuestos y pesos de los envases: config/scripts/setup-shipping.php
  *   (pnpm tienda:shipping), que guarda la referencia de cada uno en ZEMENTSHIPPING_CARRIERS.
  */
@@ -27,7 +29,12 @@ class ZementShipping extends CarrierModule
     /** Clave de cada servicio en ZEMENTSHIPPING_CARRIERS (servicio → id_reference del transportista). */
     public const PARCEL = 'parcel';
 
-    public const HOOKS = ['actionFilterDeliveryOptionList'];
+    public const HOOKS = ['actionFilterDeliveryOptionList', 'actionPresentCart', 'displayZementShippingEstimate'];
+
+    /** Campos de la cookie con el destino que el cliente pone en el carrito (sin dirección aún). */
+    public const COOKIE_COUNTRY = 'zmShipCountry';
+    public const COOKIE_POSTCODE = 'zmShipPostcode';
+    public const COOKIE_INVALID = 'zmShipInvalid';
 
     /** @var int lo rellena PrestaShop con el transportista que está calculando */
     public $id_carrier;
@@ -131,20 +138,122 @@ class ZementShipping extends CarrierModule
     }
 
     /**
-     * País y CP de la dirección de entrega; sin dirección todavía, el país del visitante y CP vacío.
+     * Resumen del carrito sin dirección: si el destino (el que puso el cliente o su país) no tiene
+     * tarifa de paquetería, el transporte dice «A presupuesto» en vez de «Gratis» (solo quedaría la
+     * recogida en fábrica, que no cobra porte).
+     *
+     * @param array{presentedCart: ArrayAccess<string, mixed>} $params
+     */
+    public function hookActionPresentCart(array $params): void
+    {
+        $cart = $this->context->cart;
+        if (!$cart instanceof Cart || !$cart->nbProducts() || $this->addressOf($cart) !== null) {
+            return;
+        }
+        [$country, $postcode] = $this->destination($cart);
+        if ($country === '' || $this->rates()->parcelGroup($country, $postcode) !== null) {
+            return;
+        }
+
+        $presented = $params['presentedCart'];
+        $subtotals = $presented['subtotals'];
+        if (!is_array($subtotals) || !isset($subtotals['shipping'])) {
+            return;
+        }
+        $subtotals['shipping']['value'] = ZementShippingStrings::estimate((string) $this->context->language->iso_code)['onQuote'];
+        $presented['subtotals'] = $subtotals;
+    }
+
+    /**
+     * Carrito: país y código postal para calcular el porte antes de la caja. Solo si el carrito aún
+     * no tiene dirección de entrega (con dirección, el porte ya es el suyo). Va en el resumen, que
+     * PrestaShop vuelve a pintar al cambiar cantidades.
+     */
+    public function hookDisplayZementShippingEstimate(): string
+    {
+        $cart = $this->context->cart;
+        if (!$cart instanceof Cart || !$cart->nbProducts() || $this->addressOf($cart) !== null) {
+            return '';
+        }
+
+        $languageId = (int) $this->context->language->id;
+        $strings = ZementShippingStrings::estimate((string) $this->context->language->iso_code);
+        [$country, $postcode] = $this->destination($cart);
+        $countries = [];
+        foreach (Country::getCountries($languageId, true) as $row) {
+            $countries[(string) $row['iso_code']] = (string) $row['name'];
+        }
+        // Orden alfabético del idioma («Bélgica» antes que «Bulgaria»).
+        $collator = class_exists(Collator::class) ? new Collator((string) $this->context->language->locale) : null;
+        uasort($countries, static fn (string $a, string $b): int => $collator !== null
+            ? (int) $collator->compare($a, $b)
+            : strcasecmp(Tools::replaceAccentedChars($a), Tools::replaceAccentedChars($b)));
+
+        $cookie = $this->context->cookie;
+        $invalid = (string) ($cookie->{self::COOKIE_INVALID} ?? '');
+        if ($invalid !== '') {
+            unset($cookie->{self::COOKIE_INVALID});
+            $cookie->write();
+        }
+        $place = $countries[$country] ?? $country;
+        $where = $postcode !== '' ? $postcode . ', ' . $place : $place;
+        if ($invalid !== '') {
+            $status = 'invalid';
+            $message = sprintf($strings['invalid'], $countries[$invalid] ?? $invalid);
+        } elseif ($postcode === '') {
+            $status = 'hint';
+            $message = sprintf($strings['hint'], $place);
+        } elseif ($this->rates()->parcelGroup($country, $postcode) === null) {
+            $status = 'quote';
+            $message = sprintf($strings['quote'], $where);
+        } else {
+            $status = 'done';
+            $message = sprintf($strings['done'], $where);
+        }
+
+        $this->context->smarty->assign('zementEstimate', [
+            'action' => $this->context->link->getModuleLink($this->name, 'estimate'),
+            'contact' => $this->context->link->getPageLink('contact'),
+            'countries' => $countries,
+            'country' => $country,
+            'postcode' => $postcode,
+            'status' => $status,
+            'message' => $message,
+            'strings' => $strings,
+        ]);
+
+        return $this->fetch('module:' . $this->name . '/views/templates/hook/estimate.tpl');
+    }
+
+    /**
+     * País y CP de la dirección de entrega; sin dirección todavía, los que el cliente puso en el
+     * carrito o, si no, el país del visitante y CP vacío.
      *
      * @return array{0: string, 1: string}
      */
     private function destination(Cart $cart): array
     {
-        $address = new Address((int) $cart->id_address_delivery);
-        if (Validate::isLoadedObject($address)) {
+        $address = $this->addressOf($cart);
+        if ($address !== null) {
             return [(string) Country::getIsoById((int) $address->id_country), (string) $address->postcode];
+        }
+
+        $cookie = $this->context->cookie ?? null;
+        $estimated = $cookie ? (string) ($cookie->{self::COOKIE_COUNTRY} ?? '') : '';
+        if ($estimated !== '') {
+            return [$estimated, (string) ($cookie->{self::COOKIE_POSTCODE} ?? '')];
         }
 
         $country = $this->context->country ?? null;
 
         return [$country instanceof Country ? (string) $country->iso_code : '', ''];
+    }
+
+    private function addressOf(Cart $cart): ?Address
+    {
+        $address = new Address((int) $cart->id_address_delivery);
+
+        return Validate::isLoadedObject($address) ? $address : null;
     }
 
     /** Servicio (parcel) del transportista que se está calculando, por su referencia. */
