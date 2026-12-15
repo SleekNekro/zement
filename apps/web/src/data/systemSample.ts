@@ -1,20 +1,19 @@
 import type { ImageMetadata } from 'astro';
 import support from '../assets/provisional/fase-soporte.jpg';
-import finish from '../assets/fotos/arco-microcemento.jpg';
 import protection from '../assets/fotos/encimera-microcemento.jpg';
 
 /**
  * Fondo de la muestra del sistema (portada): una foto real por fase. Orden: soporte, preparación,
- * base, acabado y protección. Preparación y base no llevan foto: llevan vídeo (`phaseVideos`).
+ * base, acabado y protección. Preparación, base y acabado no llevan foto: llevan vídeo (`phaseVideos`).
  *
- * Acabado y protección: fotos de banco de imágenes (assets/fotos/README.md). Soporte:
+ * Protección: foto de banco de imágenes (assets/fotos/README.md). Soporte:
  * provisional de Unsplash (assets/provisional/README.md), hasta tener una foto de obra propia.
  */
 export const sampleBackdrops: (ImageMetadata | undefined)[] = [
   support,
   undefined,
   undefined,
-  finish,
+  undefined,
   protection,
 ];
 
@@ -28,7 +27,8 @@ export interface PhaseVideo {
 
 /**
  * Vídeos propios de las fases, sin audio, H.264 (MP4) y VP9 (WebM), con su póster:
- * preparación (llana sobre la malla, 1280×720) y base (llana dentada sobre la malla, 1280×1006).
+ * preparación (llana sobre la malla, 1280×720), base (llana sobre la malla, 1024×768) y acabado
+ * (llana alisando la capa final, 1280×720).
  */
 export const phaseVideos: PhaseVideo[] = [
   {
@@ -42,5 +42,11 @@ export const phaseVideos: PhaseVideo[] = [
     webm: '/videos/fase-base.webm',
     mp4: '/videos/fase-base.mp4',
     poster: '/videos/fase-base.jpg',
+  },
+  {
+    phase: 3,
+    webm: '/videos/fase-acabado.webm',
+    mp4: '/videos/fase-acabado.mp4',
+    poster: '/videos/fase-acabado.jpg',
   },
 ];

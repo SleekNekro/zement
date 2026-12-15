@@ -24,7 +24,7 @@ const headingTag = `h${level}` as 'h2' | 'h3';
 
 /*
  * Fases de la muestra: el soporte existente y las cuatro capas del sistema, cada una con su foto (la
- * preparación, con vídeo) y su ficha. La reparación no es una fase: va como nota en la del soporte.
+ * preparación, la base y el acabado, con vídeo) y su ficha. La reparación no es una fase: va como nota en la del soporte.
  * Numeración de pistas y fichas: el soporte es «Antes del sistema»; las capas, «Capa 1–4», igual que
  * Z.01–Z.04 en el resto de la portada.
  */
@@ -71,7 +71,7 @@ const phases = [support, ...layers].map((phase, index) => ({
     </div>
 
     <!--
-      Muestra del sistema: la foto real de cada fase (preparación y base, en vídeo) y una pista por fase
+      Muestra del sistema: la foto real de cada fase (preparación, base y acabado, en vídeo) y una pista por fase
       que la elige con su ficha (systemSample.ts). Sin JavaScript: la foto del soporte y todas las
       fichas seguidas. Con «reducir movimiento», el vídeo no se reproduce solo.
     -->
