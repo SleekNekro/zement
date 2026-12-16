@@ -244,6 +244,7 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   5. La pasarela avisa a la tienda del pago con una notificación a una URL pública con HTTPS: en `localhost` no llega, así que el pedido no cambia de estado solo. Se prueba completo al subir la tienda a IONOS.
   6. En producción, cambiar al entorno real con las claves reales.
 - `pnpm tienda:payments` informa de los módulos de pago activos además de la transferencia; si no hay ninguno, recuerda instalar el del banco.
+- **Pagos y transportistas:** PrestaShop guarda qué formas de pago se ofrecen con cada transportista. Un transportista creado por script no recibe ninguna, y entonces la caja dice «no hay métodos de pago disponibles». `pnpm tienda:payments` y `pnpm tienda:shipping` permiten cada módulo de pago instalado, activo o no, con todos los transportistas en uso ([`scripts/PaymentCarriers.php`](scripts/PaymentCarriers.php)). Si se instala el módulo del TPV, hay que volver a pasar `pnpm tienda:payments`.
 - Los medios que da el TPV son tarjeta y, si el banco lo incluye, Bizum (solo España). Los medios locales de otros países (iDEAL, BLIK, Klarna…) no están: ver [`AUDITORIA-COMERCIAL.md`](../../../docs/AUDITORIA-COMERCIAL.md) → C4.
 
 ## Portes (15/12/2026)

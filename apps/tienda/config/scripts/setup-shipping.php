@@ -21,6 +21,7 @@ declare(strict_types=1);
 
 require '/var/www/html/config/config.inc.php';
 require_once _PS_ROOT_DIR_ . '/app/AdminKernel.php';
+require_once __DIR__ . '/PaymentCarriers.php';
 require_once __DIR__ . '/ShippingCarriers.php';
 
 // Instalar módulos usa el traductor de Symfony: en CLI hay que arrancar el núcleo.
@@ -59,6 +60,7 @@ Configuration::updateValue('ZEMENTSHIPPING_CARRIERS', json_encode($carriers));
 
 $retired = ShippingCarriers::retireOthers(array_values($carriers));
 echo "· otros transportistas retirados (demostración, palé, recogida): {$retired}\n";
+echo '· formas de pago permitidas con los transportistas: ' . PaymentCarriers::allowAll() . " permisos nuevos\n";
 
 Configuration::updateValue('PS_SHIPPING_HANDLING', 0);
 $parcel = Carrier::getCarrierByReference($carriers[ZementShipping::PARCEL]);
