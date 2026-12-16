@@ -87,7 +87,7 @@ Para quitar uno sin borrarlo, pulsa la marca verde de **Publicado**.
 
 ## Circuito de pedidos (cobrar y autorizar)
 
-**Pedidos → Circuito de pedidos.** Arriba, los contadores (nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados, bloqueados): pulsa uno para ver solo esos pedidos.
+**Pedidos → Circuito de pedidos.** Arriba, los contadores de todo el circuito (nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados, en fabricación, cargas, expedidos, facturas, contabilidad, facturas de proveedor, bloqueados): pulsa uno para ver solo esos pedidos. Los de fabricación en adelante se llenarán cuando estén esos pasos.
 
 Un pedido **no pasa a fabricación** hasta que administración comprueba el cobro y lo autoriza:
 
@@ -104,6 +104,17 @@ Las **facturas se hacen en Gespymes**, no en la tienda: PrestaShop no crea factu
 - **Historial:** abajo, todo lo que ha pasado, quién y cuándo. Puedes añadir notas.
 
 Solo el perfil **Administración** (y el administrador) cobra, autoriza, bloquea y cancela. Operaciones y Dirección lo ven y anotan; Comercial lo ve.
+
+## Control y estadísticas
+
+**Pedidos → Control y estadísticas** (Administración y Dirección). Elige el periodo y pulsa **Ver**:
+
+- **Cifras del periodo:** ventas netas de producto (sin IVA ni portes), pedidos, pedido medio, portes cobrados, abonado y lo que espera cobro.
+- **Ventas por país, mejores clientes y artículos más vendidos.**
+- **Cobros pendientes de hoy**, con los días que lleva cada uno.
+- **Incidencias:** pedidos bloqueados y avisos (p. ej., un pedido cancelado después de autorizarlo).
+
+Cada tabla tiene **Exportar CSV**, que se abre en Excel. Solo cuentan como venta los pedidos ya autorizados.
 
 ## Pedidos
 
