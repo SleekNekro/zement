@@ -72,7 +72,7 @@ const fi: Translation = {
   },
   home: {
     description:
-      'Zement: kerroksellinen mikrosementtijärjestelmä ja materiaalit saumattomiin pintoihin. Verkkokauppa toimittaa Espanjaan ja muualle Eurooppaan, ja asiakasalueella näet tilauksesi ja laskusi.',
+      'Zement: kerroksellinen mikrosementtijärjestelmä ja materiaalit saumattomiin pintoihin. Verkkokauppa toimittaa Espanjaan ja muualle Eurooppaan, ja asiakasalueella näet tilauksesi ja tallennetut laskelmasi.',
     hero: {
       title: ['Materiaali', 'muuttaa kaiken.'],
       text: 'Mikrosementtiä ainutlaatuisiin tiloihin. Toteutamme saumattomia pintoja ja tuomme sinun ulottuvillesi materiaalit, joilla ne syntyvät.',
@@ -81,7 +81,7 @@ const fi: Translation = {
         {
           id: 'pro',
           title: 'Olen ammattilainen',
-          text: 'Jälleenmyyjät ja asentajat: kaikki järjestelmän materiaalit, tekninen dokumentaatio sekä tilauksesi ja laskusi asiakasalueella.',
+          text: 'Jälleenmyyjät ja asentajat: kaikki järjestelmän materiaalit, tekninen dokumentaatio sekä tilauksesi asiakasalueella.',
           primary: {
             label: 'Siirry kauppaan',
             target: { kind: 'shop' },
@@ -217,7 +217,8 @@ const fi: Translation = {
       ],
       cta: 'Katso kaupassa',
       accountTitle: 'Asiakasalueesi',
-      accountText: 'Kauppatililläsi näet tilauksesi ja voit ladata laskusi aina tarvittaessa.',
+      accountText:
+        'Kauppatililläsi seuraat tilauksiasi, tallennat laskelmasi ja ensimmäisen ostoksen jälkeen näet levitysvideot.',
       accountCta: 'Luo tili',
       accountSignInText: 'Onko sinulla jo tili?',
       accountSignInCta: 'Kirjaudu',

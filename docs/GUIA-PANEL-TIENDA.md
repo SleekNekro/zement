@@ -38,7 +38,7 @@ No hay cuentas profesionales ni descuentos por tipo de cliente (desde el 16/12/2
 
 En **Mi cuenta**, el cliente:
 
-- ve sus pedidos y descarga sus facturas, y guarda sus direcciones;
+- ve sus pedidos y guarda sus direcciones (las facturas salen de Gespymes);
 - abre los **cálculos** que guardó en «Calcula tu proyecto» y los **presupuestos** que creó con su cuenta (**Mis cálculos y presupuestos**);
 - ve los **vídeos de aplicación**, si tiene acceso.
 
@@ -85,9 +85,29 @@ Para quitar uno sin borrarlo, pulsa la marca verde de **Publicado**.
 
 **Quitarlo**: pulsa la marca verde de estado. Mejor desactivar que borrar.
 
+## Circuito de pedidos (cobrar y autorizar)
+
+**Pedidos → Circuito de pedidos.** Arriba, los contadores (nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados, bloqueados): pulsa uno para ver solo esos pedidos.
+
+Un pedido **no pasa a fabricación** hasta que administración comprueba el cobro y lo autoriza:
+
+1. Pulsa **Ver** en el pedido.
+2. **Apuntar un cobro**: importe, fecha, referencia del banco y, si lo tienes, el justificante. Si llega en varias veces, apunta cada pago.
+3. Con todo cobrado, **1. Validar el cobro**.
+4. **2. Autorizar el pedido**. El pedido pasa a «Pago aceptado» y el cliente recibe su correo.
+
+Las **facturas se hacen en Gespymes**, no en la tienda: PrestaShop no crea facturas al aceptar el pago.
+
+- **Algo mal apuntado:** «Anular» con el motivo (no se borra, queda tachado).
+- **Bloquear:** retiene el pedido (no se puede autorizar) hasta desbloquearlo. Escribe el motivo.
+- **Cancelar:** cancela también el pedido en PrestaShop y avisa al cliente.
+- **Historial:** abajo, todo lo que ha pasado, quién y cuándo. Puedes añadir notas.
+
+Solo el perfil **Administración** (y el administrador) cobra, autoriza, bloquea y cancela. Operaciones y Dirección lo ven y anotan; Comercial lo ve.
+
 ## Pedidos
 
-**Pedidos → Pedidos** → pulsa el pedido → cambia el estado → **Actualizar estado**.
+**Pedidos → Pedidos** → pulsa el pedido → cambia el estado → **Actualizar estado**. Para cobrar y autorizar, usa el **Circuito de pedidos** (arriba).
 
 ⚠️ Casi todos los estados mandan un correo al cliente.
 
@@ -113,10 +133,13 @@ El precio del panel se conserva aunque se vuelva a cargar el catálogo. Los prod
 
 **Parámetros avanzados → Equipo → Añadir nuevo empleado** (solo el administrador).
 
-| Perfil        | Para…                                                                                                                           |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| SuperAdmin    | Todo: precios, configuración y módulos                                                                                          |
-| **Comercial** | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos. Ve el catálogo, pero no cambia precios ni configuración |
+| Perfil         | Para…                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Administración | Cobros y autorización (Circuito de pedidos), clientes, pedidos, cupones y vídeos                                                |
+| Operaciones    | Ve el circuito y los pedidos (fabricación y carga, más adelante)                                                                |
+| Dirección      | Ve el circuito, pedidos, clientes y estadísticas                                                                                |
+| SuperAdmin     | Todo: precios, configuración y módulos                                                                                          |
+| **Comercial**  | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos. Ve el catálogo, pero no cambia precios ni configuración |
 
 ## Precios, para saberlo
 

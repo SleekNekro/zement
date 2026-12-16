@@ -33,6 +33,7 @@ const COMMERCIAL_ACCESS = [
     'AdminSlip' => 'all',
     'AdminCarts' => 'all',
     'AdminZementQuotes' => 'all',
+    'AdminZementOps' => 'view',
     'AdminParentCustomer' => 'view',
     'AdminCustomers' => 'all',
     'AdminAddresses' => 'all',

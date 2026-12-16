@@ -6,7 +6,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 
 - **Sin área de profesionales ni descuentos por tipo de cliente:** verificar a cada cliente era demasiado complicado. Todos los clientes pagan el precio público (IVA incluido) y tienen la misma cuenta.
 - **Dos tipos de cuenta:** cliente (en la tienda) y administrador o comercial (empleados del panel).
-- **Lo que ve el cliente en «Mi cuenta»** (PrestaShop nativo): pedidos, facturas (PDF, `PS_INVOICE = 1`) y direcciones. Los datos fiscales (razón social, CIF / NIF-IVA) van en la dirección de facturación, no en el registro: **modo B2B desactivado** (`PS_B2B_ENABLE = 0`).
+- **Lo que ve el cliente en «Mi cuenta»** (PrestaShop nativo): pedidos y direcciones. Las facturas se hacen en Gespymes, no en PrestaShop (`PS_INVOICE = 0`, ver Circuito operativo del pedido). Los datos fiscales (razón social, CIF / NIF-IVA) van en la dirección de facturación, no en el registro: **modo B2B desactivado** (`PS_B2B_ENABLE = 0`).
 - **Área de cliente propia** (módulo [`zementaccount`](../modules/zementaccount/zementaccount.php)), instalada con `pnpm tienda:account` ([`scripts/setup-account.php`](scripts/setup-account.php), idempotente):
   - **Vídeos de aplicación** (`/mi-cuenta/videos`). Se suben en Clientes → Vídeos de aplicación y se guardan fuera de la parte pública, en `var/modules/zementaccount/videos/` (responde 403 si se pide directo). Los entrega el controlador `video` por rangos, solo a clientes con acceso. Si el vídeo pesa más que el límite de subida de PHP, se copia por SFTP a `var/modules/zementaccount/inbox/` y se elige en el formulario.
   - **Acceso a los vídeos:** llega solo cuando un pedido pasa a un estado pagado (`actionOrderStatusPostUpdate`, estados con «pagado»: no un pedido por transferencia sin cobrar). También se concede o se retira a mano en la ficha del cliente (`displayAdminCustomers`); la retirada manual manda sobre las compras. Tabla `zm_zementaccount_access`; sin fila, el acceso se calcula con los pedidos (también los anteriores al módulo).
@@ -17,6 +17,54 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - **Tiendas que ya tenían el área de profesionales:** `pnpm tienda:remove-pro` ([`scripts/remove-pro.php`](scripts/remove-pro.php)) pasa a sus clientes al grupo Cliente, borra los grupos Aplicador y Distribuidor con sus precios específicos, desactiva la regla del −40 %, desinstala `zementpro` (o borra su registro si ya no están sus archivos), desactiva el modo B2B y desengancha el aviso del carrito. Conserva las solicitudes profesionales y sus documentos; con `--purge` los borra (sin vuelta atrás). Después, `pnpm tienda:footer`.
   - **Local:** ejecutarlo antes de `pnpm tienda:up` (el contenedor deja de montar `zementpro`).
   - **IONOS:** ejecutarlo antes de borrar la carpeta `modules/zementpro`.
+
+## Circuito operativo del pedido (fase 3a, 16/12/2026)
+
+Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zementops`](../modules/zementops/zementops.php), instalado con `pnpm tienda:ops` ([`scripts/setup-ops.php`](scripts/setup-ops.php), idempotente). Las reglas se prueban con `pnpm test:ops` ([`tests/ops-rules.php`](../tests/ops-rules.php)).
+
+- **Estados independientes** por pedido ([`ZementOpsStatus`](../modules/zementops/classes/ZementOpsStatus.php)):
+  - pedido;
+  - cobro;
+  - albarán;
+  - factura;
+  - contabilidad;
+  - compra.
+  - «Bloqueado» es una marca aparte, con motivo.
+- **Alta:** cada pedido de la web abre su operación en «Pendiente de pago» (`actionValidateOrder`).
+  - Un pago que llega ya cobrado (tarjeta) apunta su cobro solo, que queda «Recibido sin conciliar».
+  - Los pedidos anteriores al módulo se dan de alta al instalarlo: los que PrestaShop daba por pagados entran con el cobro apuntado, pendiente de validar.
+- **Cobros** (Pedidos → Circuito de pedidos → Ver), solo **Administración**:
+  - apuntar cobros: importe, fecha, forma, referencia bancaria, vencimiento, justificante PDF/JPG/PNG en `var/modules/zementops/receipts/`, usuario y fecha;
+  - anularlos con motivo (no se borran);
+  - validar el cobro, solo con todo cobrado;
+  - **autorizar** el pedido, solo con el cobro validado y sin bloqueo.
+- **Sin duplicados:**
+  - cada paso es un UPDATE condicionado al estado de partida;
+  - cada cobro lleva un identificador de formulario único;
+  - un doble clic no repite el paso ni el cobro.
+- **Al autorizar:**
+  - el pedido de PrestaShop pasa a «Pago aceptado» si aún esperaba el pago;
+  - se lanza el gancho `actionZementOpsAuthorized`, donde se engancharán el albarán y el envío a fabricación (fase 3b).
+- **Desde PrestaShop:**
+  - cancelar o reembolsar el pedido se lleva a la operación;
+  - el resto de cambios de estado se apuntan en el historial;
+  - la página del pedido muestra los estados y el enlace a la ficha (`displayAdminOrderSide`).
+- **Historial** (`zm_zementops_log`): solo se añade. Recoge cambios de estado, cobros, anulaciones, bloqueos, notas y cambios de PrestaShop, con usuario y fecha.
+- **Roles** ([`ZementOpsRoles`](../modules/zementops/classes/ZementOpsRoles.php), perfil del empleado → `ZEMENTOPS_PROFILE_ROLES`):
+
+  | Perfil         | Puede                                                  |
+  | -------------- | ------------------------------------------------------ |
+  | Administración | Cobros, autorización, bloqueos, cancelaciones          |
+  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b) |
+  | Dirección      | Consultar y anotar (estadísticas en la fase 3d)        |
+  | Comercial      | Consultar                                              |
+  | SuperAdmin     | Todo                                                   |
+
+- **Facturas:** se hacen en **Gespymes**, el programa de gestión de Zement. PrestaShop no emite facturas (`PS_INVOICE = 0`, lo pone `pnpm tienda:ops`), así que «Pago aceptado» no crea ninguna. El estado «Factura» de la operación seguirá al de Gespymes.
+- **Pendiente:**
+  - **Factura en el área de cliente:** el cliente solo la verá si se sube al pedido el PDF de Gespymes (no hecho aún).
+  - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
+  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04); 3d panel general completo y estadísticas.
 
 ## Idiomas
 

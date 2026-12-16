@@ -73,7 +73,7 @@ const de: Translation = {
   },
   home: {
     description:
-      'Zement: ein mehrschichtiges Mikrozement-System und Materialien für fugenlose Oberflächen. Onlineshop mit Versand nach Spanien und Europa und Kundenbereich für Ihre Bestellungen und Rechnungen.',
+      'Zement: ein mehrschichtiges Mikrozement-System und Materialien für fugenlose Oberflächen. Onlineshop mit Versand nach Spanien und Europa und Kundenbereich für Ihre Bestellungen und gespeicherten Berechnungen.',
     hero: {
       title: ['Die Materie', 'verwandelt alles.'],
       text: 'Mikrozement für einzigartige Räume. Wir verarbeiten fugenlose Lösungen und liefern Ihnen die Materialien, um sie zu verwirklichen.',
@@ -82,7 +82,7 @@ const de: Translation = {
         {
           id: 'pro',
           title: 'Ich bin Profi',
-          text: 'Händler und Verarbeiter: alle Systemmaterialien, technische Dokumentation sowie Ihre Bestellungen und Rechnungen im Kundenbereich.',
+          text: 'Händler und Verarbeiter: alle Systemmaterialien, technische Dokumentation sowie Ihre Bestellungen im Kundenbereich.',
           primary: {
             label: 'Zum Shop',
             target: { kind: 'shop' },
@@ -219,7 +219,7 @@ const de: Translation = {
       cta: 'Im Shop ansehen',
       accountTitle: 'Ihr Kundenbereich',
       accountText:
-        'Mit Ihrem Shop-Konto sehen Sie Ihre Bestellungen und laden Ihre Rechnungen herunter, wann immer Sie sie brauchen.',
+        'Mit Ihrem Shop-Konto verfolgen Sie Ihre Bestellungen, speichern Ihre Berechnungen und sehen nach Ihrem ersten Kauf die Verarbeitungsvideos.',
       accountCta: 'Konto erstellen',
       accountSignInText: 'Sie haben bereits ein Konto?',
       accountSignInCta: 'Anmelden',

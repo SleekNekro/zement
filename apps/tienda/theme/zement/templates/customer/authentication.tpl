@@ -1,6 +1,6 @@
 {**
  * Inicio de sesión (Zement): en escritorio, dos columnas: el formulario y, al lado, «¿Aún no
- * tienes cuenta?» con lo que permite el área de cliente (pedidos, direcciones y facturas). En
+ * tienes cuenta?» con lo que permite el área de cliente (pedidos, direcciones y cálculos guardados). En
  * móvil, apilado.
  * El título va dentro de la primera columna para que el recuadro de crear cuenta empiece a su altura.
  *}
@@ -28,7 +28,7 @@
             <ul class="zm-auth__benefits">
                 <li>{l s='Follow your orders' d='Shop.Theme.Customeraccount'}</li>
                 <li>{l s='Save your delivery and billing addresses' d='Shop.Theme.Customeraccount'}</li>
-                <li>{l s='Download your invoices' d='Shop.Theme.Customeraccount'}</li>
+                <li>{l s='Save your project calculations' d='Shop.Theme.Customeraccount'}</li>
             </ul>
             <a href="{$urls.pages.register}" class="btn btn-outline-primary zm-auth__cta" data-link-action="display-register-form">
                 {l s='Create your account' d='Shop.Theme.Actions'}

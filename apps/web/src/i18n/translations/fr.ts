@@ -74,7 +74,7 @@ const fr: Translation = {
   },
   home: {
     description:
-      'Zement : système de microciment multicouche et matériaux pour surfaces continues. Boutique en ligne avec livraison en Espagne et en Europe, et espace client pour vos commandes et factures.',
+      'Zement : système de microciment multicouche et matériaux pour surfaces continues. Boutique en ligne avec livraison en Espagne et en Europe, et espace client pour vos commandes et calculs enregistrés.',
     hero: {
       title: ['La matière', 'transforme tout.'],
       text: 'Le microciment pour créer des espaces uniques. Nous appliquons des solutions continues et mettons à votre portée les matériaux pour les réaliser.',
@@ -83,7 +83,7 @@ const fr: Translation = {
         {
           id: 'pro',
           title: 'Je suis professionnel',
-          text: 'Distributeurs et applicateurs : tous les matériaux du système, la documentation technique, et vos commandes et factures dans votre espace client.',
+          text: 'Distributeurs et applicateurs : tous les matériaux du système, la documentation technique, et vos commandes dans votre espace client.',
           primary: {
             label: 'Aller à la boutique',
             target: { kind: 'shop' },
@@ -223,7 +223,7 @@ const fr: Translation = {
       cta: 'Voir en boutique',
       accountTitle: 'Votre espace client',
       accountText:
-        'Avec votre compte boutique, consultez vos commandes et téléchargez vos factures quand vous en avez besoin.',
+        'Avec votre compte boutique, suivez vos commandes, enregistrez vos calculs et, après votre premier achat, regardez les vidéos d’application.',
       accountCta: 'Créer un compte',
       accountSignInText: 'Vous avez déjà un compte ?',
       accountSignInCta: 'Se connecter',

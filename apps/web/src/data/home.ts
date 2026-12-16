@@ -103,7 +103,7 @@ export interface HomeContent {
     text: string;
     categories: ShopCategory[];
     cta: string;
-    /** Área de cliente de la tienda (pedidos y facturas): crear cuenta y, debajo, entrar. */
+    /** Área de cliente de la tienda (pedidos, cálculos y vídeos): crear cuenta y, debajo, entrar. */
     accountTitle: string;
     accountText: string;
     accountCta: string;
@@ -129,7 +129,7 @@ export interface HomeContent {
 export const home: Record<Locale, HomeContent> = {
   es: {
     description:
-      'Zement: sistema de microcemento por capas y materiales para superficies continuas. Tienda online con envíos a España y Europa y área de cliente con tus pedidos y facturas.',
+      'Zement: sistema de microcemento por capas y materiales para superficies continuas. Tienda online con envíos a España y Europa y área de cliente con tus pedidos y cálculos guardados.',
     hero: {
       title: ['La materia', 'lo transforma todo.'],
       text: 'Microcemento para crear espacios únicos. Aplicamos soluciones continuas y ponemos a tu alcance los materiales para hacerlas realidad.',
@@ -138,7 +138,7 @@ export const home: Record<Locale, HomeContent> = {
         {
           id: 'pro',
           title: 'Soy profesional',
-          text: 'Distribuidores y aplicadores: todos los materiales del sistema, documentación técnica y tus pedidos y facturas en tu área de cliente.',
+          text: 'Distribuidores y aplicadores: todos los materiales del sistema, documentación técnica y tus pedidos en tu área de cliente.',
           primary: {
             label: 'Comprar en la tienda',
             target: { kind: 'shop' },
@@ -275,7 +275,7 @@ export const home: Record<Locale, HomeContent> = {
       cta: 'Ver en la tienda',
       accountTitle: 'Tu área de cliente',
       accountText:
-        'Con tu cuenta en la tienda consultas tus pedidos y descargas tus facturas cuando lo necesites.',
+        'Con tu cuenta en la tienda sigues tus pedidos, guardas tus cálculos y, tras tu primera compra, ves los vídeos de aplicación.',
       accountCta: 'Crear cuenta',
       accountSignInText: '¿Ya tienes cuenta?',
       accountSignInCta: 'Entrar',
@@ -310,7 +310,7 @@ export const home: Record<Locale, HomeContent> = {
   },
   en: {
     description:
-      'Zement: a layered microcement system and materials for seamless surfaces. Online shop shipping to Spain and Europe, with a customer area for your orders and invoices.',
+      'Zement: a layered microcement system and materials for seamless surfaces. Online shop shipping to Spain and Europe, with a customer area for your orders and saved calculations.',
     hero: {
       title: ['Material', 'transforms everything.'],
       text: 'Microcement to create unique spaces. We apply seamless solutions and bring you the materials to make them real.',
@@ -319,7 +319,7 @@ export const home: Record<Locale, HomeContent> = {
         {
           id: 'pro',
           title: 'I am a professional',
-          text: 'Distributors and applicators: every system material, technical documentation, and your orders and invoices in your customer area.',
+          text: 'Distributors and applicators: every system material, technical documentation, and your orders in your customer area.',
           primary: {
             label: 'Go to the shop',
             target: { kind: 'shop' },
@@ -456,7 +456,7 @@ export const home: Record<Locale, HomeContent> = {
       cta: 'View in the shop',
       accountTitle: 'Your customer area',
       accountText:
-        'With your shop account you can check your orders and download your invoices whenever you need them.',
+        'With your shop account you can follow your orders, save your calculations and, after your first purchase, watch the application videos.',
       accountCta: 'Create an account',
       accountSignInText: 'Already have an account?',
       accountSignInCta: 'Sign in',
