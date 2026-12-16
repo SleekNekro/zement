@@ -6,7 +6,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 
 - **Sin área de profesionales ni descuentos por tipo de cliente:** verificar a cada cliente era demasiado complicado. Todos los clientes pagan el precio público (IVA incluido) y tienen la misma cuenta.
 - **Dos tipos de cuenta:** cliente (en la tienda) y administrador o comercial (empleados del panel).
-- **Lo que ve el cliente en «Mi cuenta»** (PrestaShop nativo): pedidos, facturas (PDF, `PS_INVOICE = 1`) y direcciones. Los datos fiscales (razón social, CIF / NIF-IVA) van en la dirección de facturación, no en el registro: **modo B2B desactivado** (`PS_B2B_ENABLE = 0`).
+- **Lo que ve el cliente en «Mi cuenta»** (PrestaShop nativo): pedidos y direcciones. Las facturas se hacen en Gespymes, no en PrestaShop (`PS_INVOICE = 0`, ver Circuito operativo del pedido). Los datos fiscales (razón social, CIF / NIF-IVA) van en la dirección de facturación, no en el registro: **modo B2B desactivado** (`PS_B2B_ENABLE = 0`).
 - **Área de cliente propia** (módulo [`zementaccount`](../modules/zementaccount/zementaccount.php)), instalada con `pnpm tienda:account` ([`scripts/setup-account.php`](scripts/setup-account.php), idempotente):
   - **Vídeos de aplicación** (`/mi-cuenta/videos`). Se suben en Clientes → Vídeos de aplicación y se guardan fuera de la parte pública, en `var/modules/zementaccount/videos/` (responde 403 si se pide directo). Los entrega el controlador `video` por rangos, solo a clientes con acceso. Si el vídeo pesa más que el límite de subida de PHP, se copia por SFTP a `var/modules/zementaccount/inbox/` y se elige en el formulario.
   - **Acceso a los vídeos:** llega solo cuando un pedido pasa a un estado pagado (`actionOrderStatusPostUpdate`, estados con «pagado»: no un pedido por transferencia sin cobrar). También se concede o se retira a mano en la ficha del cliente (`displayAdminCustomers`); la retirada manual manda sobre las compras. Tabla `zm_zementaccount_access`; sin fila, el acceso se calcula con los pedidos (también los anteriores al módulo).
@@ -60,8 +60,9 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
   | Comercial      | Consultar                                              |
   | SuperAdmin     | Todo                                                   |
 
+- **Facturas:** se hacen en **Gespymes**, el programa de gestión de Zement. PrestaShop no emite facturas (`PS_INVOICE = 0`, lo pone `pnpm tienda:ops`), así que «Pago aceptado» no crea ninguna. El estado «Factura» de la operación seguirá al de Gespymes.
 - **Pendiente:**
-  - **Factura de PrestaShop:** el estado «Pago aceptado» crea la factura (`PS_INVOICE`), pero la especificación quiere facturar solo tras el albarán firmado. Decidirlo con la facturación (Verifactu, asesoría).
+  - **Factura en el área de cliente:** el cliente solo la verá si se sube al pedido el PDF de Gespymes (no hecho aún).
   - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
   - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04); 3d panel general completo y estadísticas.
 

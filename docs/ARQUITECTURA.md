@@ -98,11 +98,11 @@ ZementWeb/
 
 Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo de cliente** (verificar a cada cliente era demasiado complicado). Sustituye al alta profesional con grupos Distribuidor y Aplicador (módulo `zementpro`, retirado; `pnpm tienda:remove-pro` limpia una tienda que ya lo tenía).
 
-| Cuenta                  | Quién                 | Qué puede hacer                                                                                                                                                                        |
-| ----------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cliente (grupo Cliente) | Cualquiera que compra | Precio público **IVA incluido**; en «Mi cuenta», pedidos, facturas, direcciones, cálculos y presupuestos guardados y, tras su primera compra pagada, vídeos de aplicación; calculadora |
-| Comercial (perfil)      | Empleados del panel   | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos; sin precios, configuración ni módulos                                                                          |
-| Administrador           | Empleados del panel   | Todo, también precios y configuración                                                                                                                                                  |
+| Cuenta                  | Quién                 | Qué puede hacer                                                                                                                                                              |
+| ----------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cliente (grupo Cliente) | Cualquiera que compra | Precio público **IVA incluido**; en «Mi cuenta», pedidos, direcciones, cálculos y presupuestos guardados y, tras su primera compra pagada, vídeos de aplicación; calculadora |
+| Comercial (perfil)      | Empleados del panel   | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos; sin precios, configuración ni módulos                                                                |
+| Administrador           | Empleados del panel   | Todo, también precios y configuración                                                                                                                                        |
 
 - **Datos fiscales.** Van en la dirección de facturación (razón social y CIF / NIF-IVA), no en el registro: modo B2B desactivado.
 - **Descuentos.** Solo el de palé (hoy bajo petición a los comerciales) y los cupones que crea el panel; nunca se suman (`ZementBestDiscount`).
@@ -141,9 +141,7 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
   - En la web: `<Image />` de Astro y sin JS innecesario.
   - Objetivo Lighthouse ≥ 90 en la web y ≥ 80 en la tienda.
 - **Envíos.** Módulo `zementshipping` con las tarifas de Zement (15/12/2026): paquetería por bultos de hasta 30 kg y zona. La recogida en fábrica no es una opción de envío: se acuerda por correo desde el carrito o la caja. El palé no se vende en la tienda: su precio lo envían los comerciales. Detalle en `apps/tienda/config/README.md` → Portes.
-- **Facturación y Verifactu.** PrestaShop genera facturas en PDF, pero **no está adaptado a Verifactu de serie**. Hay dos opciones (**decisión pendiente con administración**):
-  1. emitir las facturas legales desde el programa de facturación/ERP de Zement, exportando los pedidos;
-  2. instalar un módulo Verifactu certificado.
+- **Facturación y Verifactu.** Las facturas legales se emiten en **Gespymes**, el programa de gestión de Zement (16/12/2026). PrestaShop no emite facturas (`PS_INVOICE = 0`), así que el cumplimiento de Verifactu queda del lado de Gespymes.
 - **Cookies.** Los módulos de PrestaShop (pagos, mapas, etc.) pueden poner cookies, así que la tienda necesita un banner de consentimiento. Opción por defecto: rechazar todo lo que no sea esencial.
 - **Legal.** Aviso legal, privacidad (RGPD), cookies y condiciones de venta (con los puntos propios de particulares y profesionales). Hacen falta los textos reales (**TODO: contenido real**, no inventar).
 - **Copias de seguridad**
@@ -168,7 +166,7 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
    - Catálogo, impuestos, transportistas y pago con tarjeta.
    - Correos, textos legales y banner de cookies.
 4. **Área de cliente**
-   - Pedidos y facturas en «Mi cuenta», vídeos de aplicación y cálculos guardados.
+   - Pedidos en «Mi cuenta» (las facturas, en Gespymes), vídeos de aplicación y cálculos guardados.
    - Perfiles del panel: administrador y comercial.
 5. **Lanzamiento**
    - Botones «Comprar» conectados por referencia (SKU).
@@ -197,7 +195,7 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
   - Script que comprueba que cada botón «Comprar» apunta a un producto existente en la tienda.
 - **Tienda (local con Docker y en el servidor, en modo pruebas):**
   - Compra al por menor completa con la tarjeta de pruebas de la pasarela.
-  - Un cliente con cuenta ve sus pedidos y descarga sus facturas en «Mi cuenta».
+  - Un cliente con cuenta ve sus pedidos en «Mi cuenta».
   - Correos de pedido recibidos en un buzón de pruebas.
 - **Pruebas automáticas (E2E):** Playwright sobre la navegación en los 8 idiomas, el paso de la web a la tienda, el carrito, el checkout y el área de cliente.
 - **Calidad:** Lighthouse y axe en la portada, la ficha de producto y el checkout.

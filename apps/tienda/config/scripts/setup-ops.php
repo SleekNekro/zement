@@ -12,6 +12,8 @@
  * - Pedidos anteriores: entran en el circuito en «Pendiente de pago». Si PrestaShop ya los daba por
  *   pagados, se apunta el cobro, que queda «Recibido sin conciliar» hasta que administración lo
  *   valide. Los cancelados entran cancelados y los reembolsados, con el cobro reembolsado.
+ * - Facturas: se hacen en Gespymes, así que PrestaShop no las emite (PS_INVOICE = 0). Sin esto,
+ *   «Pago aceptado» crearía una factura propia con otra numeración.
  *
  * Uso: pnpm tienda:ops
  */
@@ -153,6 +155,10 @@ if ($commercial > 0) {
     echo "= perfil «Comercial»: consulta (sus pestañas, en setup-account.php)\n";
 }
 Configuration::updateValue(ZementOpsRoles::CONFIG, json_encode($roles));
+
+// Facturas: las emite Gespymes, no PrestaShop.
+Configuration::updateValue('PS_INVOICE', 0);
+echo "= facturas de PrestaShop desactivadas (se hacen en Gespymes)\n";
 
 // Pedidos anteriores.
 $paidState = 'SELECT 1 FROM `' . _DB_PREFIX_ . 'order_history` oh JOIN `' . _DB_PREFIX_ . 'order_state` os ON os.id_order_state = oh.id_order_state WHERE oh.id_order = o.id_order AND os.paid = 1';

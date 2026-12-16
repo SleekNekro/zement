@@ -196,7 +196,7 @@
         {if $zementOp.authorizationBlocker && $zementOp.can.authorize}
             <p class="zm-ops-hint" id="zm-authorize-why">Autorizar: {$zementOp.authorizationBlocker}</p>
         {/if}
-        <p class="zm-ops-hint">Al autorizar, el pedido de PrestaShop pasa a «Pago aceptado» (con su correo al cliente) y queda listo para el albarán de carga y la fabricación.</p>
+        <p class="zm-ops-hint">Al autorizar, el pedido de PrestaShop pasa a «Pago aceptado» (con su correo al cliente) y queda listo para el albarán de carga y la fabricación. La factura no la hace la tienda: se emite en Gespymes.</p>
 
         {if !$zementOp.isCancelled && ($zementOp.can.block || $zementOp.can.cancel)}
             <hr>

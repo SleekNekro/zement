@@ -38,7 +38,7 @@ No hay cuentas profesionales ni descuentos por tipo de cliente (desde el 16/12/2
 
 En **Mi cuenta**, el cliente:
 
-- ve sus pedidos y descarga sus facturas, y guarda sus direcciones;
+- ve sus pedidos y guarda sus direcciones (las facturas salen de Gespymes);
 - abre los **cálculos** que guardó en «Calcula tu proyecto» y los **presupuestos** que creó con su cuenta (**Mis cálculos y presupuestos**);
 - ve los **vídeos de aplicación**, si tiene acceso.
 
@@ -95,6 +95,8 @@ Un pedido **no pasa a fabricación** hasta que administración comprueba el cobr
 2. **Apuntar un cobro**: importe, fecha, referencia del banco y, si lo tienes, el justificante. Si llega en varias veces, apunta cada pago.
 3. Con todo cobrado, **1. Validar el cobro**.
 4. **2. Autorizar el pedido**. El pedido pasa a «Pago aceptado» y el cliente recibe su correo.
+
+Las **facturas se hacen en Gespymes**, no en la tienda: PrestaShop no crea facturas al aceptar el pago.
 
 - **Algo mal apuntado:** «Anular» con el motivo (no se borra, queda tachado).
 - **Bloquear:** retiene el pedido (no se puede autorizar) hasta desbloquearlo. Escribe el motivo.
