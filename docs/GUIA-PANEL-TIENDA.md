@@ -11,9 +11,9 @@ Entra con tu correo y tu contraseña. Todo lo de esta guía está en el menú de
 
 ## Antes de nada: lo que NO se toca
 
-Los **productos, familias y precios** se cargan desde un archivo y cada carga **borra los cambios hechos a mano**. Así que:
+Los **productos y familias** se cargan desde un archivo y cada carga **borra los cambios hechos a mano** en ellos, **salvo los precios**, que mandan los del panel (ver «Cambiar un precio»). Así que:
 
-- ❌ No cambies nombres, textos, fotos, precios ni formatos de productos.
+- ❌ No cambies nombres, textos, fotos ni formatos de productos.
 - ❌ No actives, desactives ni borres productos o familias.
 - ❌ No pongas descuentos en **Clientes → Grupos** ni en la ficha de un producto.
 - ❌ No uses **Catálogo → Descuentos → Reglas de precio del catálogo**.
@@ -36,7 +36,29 @@ Para cualquiera de estas cosas, **pídeselo al equipo técnico**.
 
 No hay cuentas profesionales ni descuentos por tipo de cliente (desde el 16/12/2026): todos los clientes pagan el mismo precio. Para hacer un precio especial a alguien, usa un **cupón** para ese cliente (abajo).
 
-En **Mi cuenta**, el cliente ve sus pedidos, descarga sus facturas y guarda sus direcciones.
+En **Mi cuenta**, el cliente:
+
+- ve sus pedidos y descarga sus facturas, y guarda sus direcciones;
+- abre los **cálculos** que guardó en «Calcula tu proyecto» y los **presupuestos** que creó con su cuenta (**Mis cálculos y presupuestos**);
+- ve los **vídeos de aplicación**, si tiene acceso.
+
+### Vídeos de aplicación
+
+**Clientes → Vídeos de aplicación → Añadir vídeo**
+
+1. **Título** (y descripción, si quieres) en español. Si no lo traduces, sale en español en los demás idiomas.
+2. **Vídeo**: MP4 (el que se ve en todos los navegadores). Desde el panel se suben hasta el tamaño que dice la página (hoy 20 MB en local).
+   - **Más grande:** cópialo por SFTP a la carpeta `var/modules/zementaccount/inbox/` de la tienda; después, en **Añadir vídeo**, elígelo en «O de la carpeta de subida».
+3. **Portada** (opcional): una foto que se ve antes de darle a reproducir.
+4. **Orden**: los números bajos salen primero. **Publicado**: sí.
+5. **Guardar**.
+
+Para quitar uno sin borrarlo, pulsa la marca verde de **Publicado**.
+
+### Quién ve los vídeos
+
+- **Solo**: el cliente que tiene un pedido en **Pago aceptado** (o un estado posterior). Un pedido por transferencia que aún no ha llegado no cuenta.
+- **A mano**: **Clientes → Clientes** → pulsa el cliente → recuadro **Vídeos de aplicación** → **Dar acceso** o **Retirar acceso**. Si retiras el acceso, no vuelve solo con otra compra; **Volver al automático** lo devuelve a la regla de las compras.
 
 ## Cupones y promociones
 
@@ -77,6 +99,24 @@ En **Mi cuenta**, el cliente ve sus pedidos, descarga sus facturas y guarda sus 
 | Enviado                             | Sale de fábrica        |
 | Entregado                           | El cliente lo tiene    |
 | Cancelado                           | Se anula               |
+
+## Cambiar un precio
+
+**Solo el administrador.** **Catálogo → Productos** → pulsa el producto.
+
+- **Un solo formato:** pestaña **Precio** → «Precio de venta (sin IVA)» → **Guardar**.
+- **Varios formatos (cubo, kit…):** pestaña **Combinaciones** → el formato → **Impacto en el precio**. El precio final del formato es el del producto **más** ese impacto.
+
+El precio del panel se conserva aunque se vuelva a cargar el catálogo. Los productos y formatos nuevos llegan con el precio del archivo.
+
+## Equipo (empleados del panel)
+
+**Parámetros avanzados → Equipo → Añadir nuevo empleado** (solo el administrador).
+
+| Perfil        | Para…                                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| SuperAdmin    | Todo: precios, configuración y módulos                                                                                          |
+| **Comercial** | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos. Ve el catálogo, pero no cambia precios ni configuración |
 
 ## Precios, para saberlo
 
