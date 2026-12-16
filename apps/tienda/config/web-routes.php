@@ -2,13 +2,13 @@
 
 /**
  * Rutas de la web de marca (apps/web) en los 8 idiomas, para los enlaces de la tienda hacia la
- * web (pie, consentimiento de privacidad, condiciones, «Profesionales» y «Volver a la web»).
+ * web (pie, consentimiento de privacidad, condiciones, «Área de cliente» y «Volver a la web»).
  *
  * Copia de las rutas de la web: si cambian allí, cambiarlas aquí.
  *   - Prefijo de idioma: apps/web/src/i18n/locales.ts (es sin prefijo; el resto /<iso>/)
  *   - Sistemas y textos legales: apps/web/src/lib/systems.ts, apps/web/src/lib/legal.ts y
  *     apps/web/src/i18n/translations/<iso>.ts → routes
- *   - Secciones de la portada: #profesionales, #proyecto y #contacto (mismo id en todos los idiomas)
+ *   - Secciones de la portada: #proyecto y #contacto (mismo id en todos los idiomas)
  */
 
 declare(strict_types=1);
@@ -30,7 +30,6 @@ foreach ($segments as $iso => $segment) {
     $routes[$iso] = [
         'home' => "{$prefix}/",
         'system' => "{$prefix}/{$segment['systems']}/",
-        'professionals' => "{$prefix}/#profesionales",
         'project' => "{$prefix}/#proyecto",
         'contact' => "{$prefix}/#contacto",
         'notice' => "{$prefix}/{$segment['notice']}/",

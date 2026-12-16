@@ -54,7 +54,6 @@ services:
       # Módulos propios versionados en Git (apps/tienda/modules).
       - ../../apps/tienda/modules/zementhome:/var/www/html/modules/zementhome
       - ../../apps/tienda/modules/zementcommerce:/var/www/html/modules/zementcommerce
-      - ../../apps/tienda/modules/zementpro:/var/www/html/modules/zementpro
       - ../../apps/tienda/modules/zementshipping:/var/www/html/modules/zementshipping
 
   # Buzón de pruebas: recibe los correos de la tienda local sin enviarlos a nadie.

@@ -7,7 +7,7 @@
  *   que se eligen en la propia tarjeta y botón de compra (el dato técnico, en la vista Tabla).
  * - Sellos de norma (EN 13813, EN 13501-1) junto al resumen del producto (P8).
  * - «Completa tu sistema»: los productos del sistema en orden de aplicación (P1).
- * - Asesor «¿Qué va a hacer?» en la portada (P10) y enlace «Profesionales» en la barra (P14).
+ * - Asesor «¿Qué va a hacer?» en la portada (P10).
  * - Enlaces estables /z/p/<clave> y /z/c/<familia> para la web de marca (P19).
  * - Fase 2: barra de confianza con datos reales en ficha, carrito y pedido, y aviso de envío
  *   gratuito en el carrito. Datos: ZEMENT_COMPANY (apps/tienda/config/company.php).
@@ -17,8 +17,8 @@
  * - Listados de familia: filtros rápidos por capa y tipo, y vista en tabla para comparar.
  * - Subfamilias como filtro de su familia (?sub=<clave>, ZementSubfamilies): las URL antiguas de
  *   subfamilia redirigen (301), y migas de pan, «Volver a…» y enlaces estables llevan al filtro.
- * - Descuentos: un solo descuento por línea, el mayor entre la tarifa y el cupón
- *   (ZementBestDiscount).
+ * - Descuentos: un solo descuento por línea, el mayor entre el de palé y el cupón
+ *   (ZementBestDiscount). No hay descuentos por tipo de cliente (16/12/2026).
  * - Fase 3: aviso de cookies (packages/consent, copiado en views/consent con pnpm consent:sync).
  *   Google Analytics 4 (ZEMENT_GA4_ID) solo se carga si el visitante acepta la analítica.
  *
@@ -52,7 +52,6 @@ class ZementCommerce extends Module
         'actionFrontControllerSetMedia',
         'moduleRoutes',
         'displayReassurance',
-        'displayShoppingCart',
         'displayAfterBodyOpeningTag',
         'displayBeforeBodyClosingTag',
         'displayZementQuote',
@@ -365,8 +364,7 @@ class ZementCommerce extends Module
      * Sin páginas de familia, en todas las páginas: las migas de pan (ficha de producto) de una
      * familia o subfamilia llevan a la portada con la familia filtrada, y las plantillas reciben
      * esa dirección por id de categoría (`homeUrls`, para «Volver a productos»), y el nombre de
-     * la familia (`familyNames`, sobre el nombre del producto en la ficha). También si el cliente
-     * es profesional (`isPro`): sin «Ofertas especiales» ni sellos de descuento, que serían su tarifa.
+     * la familia (`familyNames`, sobre el nombre del producto en la ficha).
      *
      * @return array<string, mixed> en las plantillas, $modules.zementcommerce
      */
@@ -410,7 +408,7 @@ class ZementCommerce extends Module
         // Grupo de atributos «Formato» (import-catalog.php): la ficha lo rotula «Envase».
         $formatGroup = (int) ((json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [])['format'] ?? 0);
 
-        return ['homeUrls' => $urls, 'familyNames' => $familyNames, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup, 'isPro' => $this->isProCustomer()];
+        return ['homeUrls' => $urls, 'familyNames' => $familyNames, 'subfamilyFilter' => $filter, 'formatGroup' => $formatGroup];
     }
 
     /**
@@ -697,24 +695,17 @@ class ZementCommerce extends Module
     }
 
     /**
-     * Barra superior: «Volver a la web» (portada de la web) y «Profesionales» (sección de
-     * profesionales de la web), en el idioma de la tienda. En móvil pasan al menú lateral.
+     * Barra superior: «Volver a la web» (portada de la web) y «Calcula tu proyecto», en el idioma
+     * de la tienda. En móvil pasan al menú lateral.
      */
     public function hookDisplayNav1(): string
     {
         $idLang = (int) $this->context->language->id;
         $webUrl = (string) Configuration::get('ZEMENT_WEB_HOME_URL', $idLang);
-        $professionalsUrl = (string) Configuration::get('ZEMENT_PROFESSIONALS_URL', $idLang);
-
-        if ($webUrl === '' && $professionalsUrl === '') {
-            return '';
-        }
 
         require_once __DIR__ . '/ZementPlannerStrings.php';
         $this->context->smarty->assign([
             'zementWebUrl' => $webUrl,
-            // A quien ya es profesional no se le ofrece la tarifa ni el alta.
-            'zementProfessionalsUrl' => $this->isProCustomer() ? null : $professionalsUrl,
             'zementPlannerUrl' => $this->context->link->getModuleLink($this->name, 'planner'),
             'zementPlannerLabel' => ZementPlannerStrings::forLanguage($this->context->language->iso_code)['title'],
             'zementStrings' => ZementCommerceStrings::forLanguage($this->context->language->iso_code),
@@ -792,72 +783,6 @@ class ZementCommerce extends Module
         $this->context->smarty->assign(['zementTrust' => $items, 'zementStrings' => $strings]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/trust.tpl');
-    }
-
-    /**
-     * Carrito: al cliente de un grupo con descuento desde un importe del pedido
-     * (ZEMENT_ORDER_DISCOUNTS, p. ej. Distribuidor), cuánto le falta sin IVA para que se aplique.
-     * No hay envío gratis (decisión del 15/12/2026).
-     */
-    public function hookDisplayShoppingCart(): string
-    {
-        $cart = $this->context->cart;
-        if (!Validate::isLoadedObject($cart) || !$cart->nbProducts()) {
-            return '';
-        }
-
-        $strings = ZementCommerceStrings::forLanguage($this->context->language->iso_code);
-        $goals = [];
-
-        $order = $this->orderDiscount();
-        if ($order !== null) {
-            $total = (float) $cart->getOrderTotal(false, Cart::ONLY_PRODUCTS);
-            $minimum = (float) Tools::convertPrice($order['minOrder'], $this->context->currency);
-            $percent = rtrim(rtrim(number_format($order['percent'], 2, ',', ''), '0'), ',');
-            $missing = max(0.0, $minimum - $total);
-            $goals[] = [
-                'text' => $missing > 0 ? sprintf($strings['proDiscountLeft'], $this->formatPrice($missing), $percent) : sprintf($strings['proDiscountDone'], $percent),
-                'progress' => (int) round(min(1, $total / $minimum) * 100),
-            ];
-        }
-
-        if ($goals === []) {
-            return '';
-        }
-
-        $this->context->smarty->assign('zementCartGoals', $goals);
-
-        return $this->fetch('module:' . $this->name . '/views/templates/hook/free-shipping.tpl');
-    }
-
-    /** Cliente con sesión en un grupo profesional (ZEMENT_PRO_GROUPS, módulo zementpro). */
-    private function isProCustomer(): bool
-    {
-        $customer = $this->context->customer;
-        if (!$customer || !$customer->isLogged()) {
-            return false;
-        }
-        $groups = array_map('intval', json_decode((string) Configuration::get('ZEMENT_PRO_GROUPS'), true) ?: []);
-
-        return in_array((int) $customer->id_default_group, $groups, true);
-    }
-
-    /**
-     * Descuento del grupo del cliente que solo se aplica desde un importe del pedido (regla de
-     * carrito de la importación del catálogo), o null.
-     *
-     * @return array{percent: float, minOrder: float}|null
-     */
-    private function orderDiscount(): ?array
-    {
-        $customer = $this->context->customer;
-        if (!$customer || !$customer->isLogged()) {
-            return null;
-        }
-        $rules = json_decode((string) Configuration::get('ZEMENT_ORDER_DISCOUNTS'), true) ?: [];
-        $rule = $rules[(int) $customer->id_default_group] ?? null;
-
-        return $rule === null ? null : ['percent' => (float) $rule['percent'], 'minOrder' => (float) $rule['minOrder']];
     }
 
     /**

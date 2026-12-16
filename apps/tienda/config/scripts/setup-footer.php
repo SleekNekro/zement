@@ -7,7 +7,7 @@
  * - El correo y el teléfono de la tienda los pone setup-settings.php (config/company.php).
  * - Sustituye los bloques de enlaces de demostración (ps_linklist) por:
  *     displayFooter       «Productos»: las familias del catálogo, en su orden
- *                         «Zement»: sistema, profesionales y contacto de la web de marca
+ *                         «Zement»: sistema, proyecto y contacto de la web de marca
  *     displayFooterAfter  textos legales de la web y «Configurar cookies» (barra inferior)
  * - Quita blockreassurance de displayFooterAfter (esa zona pasa a ser la barra legal).
  *
@@ -42,11 +42,6 @@ const ZEMENT_FOOTER_LABELS = [
     'system' => [
         'es' => 'Sistema', 'en' => 'System', 'de' => 'System', 'fr' => 'Système',
         'it' => 'Sistema', 'pl' => 'System', 'no' => 'System', 'fi' => 'Järjestelmä',
-    ],
-    'professionals' => [
-        'es' => 'Profesionales', 'en' => 'Professionals', 'de' => 'Für Profis', 'fr' => 'Professionnels',
-        'it' => 'Professionisti', 'pl' => 'Dla profesjonalistów', 'no' => 'Profesjonelle',
-        'fi' => 'Ammattilaisille',
     ],
     'project' => [
         'es' => 'Tu proyecto', 'en' => 'Your project', 'de' => 'Ihr Projekt', 'fr' => 'Votre projet',
@@ -129,7 +124,7 @@ $webLinks = static function (array $keys, string $iso) use ($webUrl, $webRoutes,
 };
 
 $blocks = [
-    ['hook' => 'displayFooter', 'name' => 'zement', 'category' => [], 'custom' => ['system', 'professionals', 'project', 'contact', 'web']],
+    ['hook' => 'displayFooter', 'name' => 'zement', 'category' => [], 'custom' => ['system', 'project', 'contact', 'web']],
     ['hook' => 'displayFooterAfter', 'name' => 'legal', 'category' => [], 'custom' => array_merge(['notice', 'privacy', 'cookies', 'terms'], $consentStrings ? ['cookieSettings'] : [])],
 ];
 
