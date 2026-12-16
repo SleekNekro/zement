@@ -20,7 +20,8 @@ export const sampleBackdrops: (ImageMetadata | undefined)[] = [
 /** Vídeo propio de una fase, en `public/videos/`; `phase` es su posición en `sampleBackdrops`. */
 export interface PhaseVideo {
   phase: number;
-  webm: string;
+  /** Opcional: si falta, solo se sirve el MP4. */
+  webm?: string;
   mp4: string;
   poster: string;
 }
@@ -28,7 +29,7 @@ export interface PhaseVideo {
 /**
  * Vídeos propios de las fases, sin audio, H.264 (MP4) y VP9 (WebM), con su póster:
  * preparación (llana sobre la malla, 1280×720), base (llana sobre la malla, 1024×768) y acabado
- * (llana alisando la capa final, 1280×720).
+ * (llana extendiendo la capa final, 1024×768, solo MP4).
  */
 export const phaseVideos: PhaseVideo[] = [
   {
@@ -45,7 +46,6 @@ export const phaseVideos: PhaseVideo[] = [
   },
   {
     phase: 3,
-    webm: '/videos/fase-acabado.webm',
     mp4: '/videos/fase-acabado.mp4',
     poster: '/videos/fase-acabado.jpg',
   },
