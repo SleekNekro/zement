@@ -96,8 +96,15 @@ final class ZementCatalogImporter
         'pl' => 'Karta charakterystyki', 'no' => 'Sikkerhetsdatablad', 'fi' => 'Käyttöturvallisuustiedote',
     ];
 
-    /** Colores de Color Lab (las hojas de seguridad los nombran en español). */
+    /** Colores de las hojas de seguridad por color, en cada idioma. */
     private const SAFETY_COLORS = [
+        // Zement Metallic: la traducción que da la propia ficha técnica («Brass (latón)…»).
+        'aluminium' => ['es' => 'Aluminio', 'en' => 'Aluminium', 'de' => 'Aluminium', 'fr' => 'Aluminium', 'it' => 'Alluminio', 'pl' => 'Aluminium', 'no' => 'Aluminium', 'fi' => 'Alumiini'],
+        'brass' => ['es' => 'Latón', 'en' => 'Brass', 'de' => 'Messing', 'fr' => 'Laiton', 'it' => 'Ottone', 'pl' => 'Mosiądz', 'no' => 'Messing', 'fi' => 'Messinki'],
+        'bronze' => ['es' => 'Bronce', 'en' => 'Bronze', 'de' => 'Bronze', 'fr' => 'Bronze', 'it' => 'Bronzo', 'pl' => 'Brąz', 'no' => 'Bronse', 'fi' => 'Pronssi'],
+        'copper' => ['es' => 'Cobre', 'en' => 'Copper', 'de' => 'Kupfer', 'fr' => 'Cuivre', 'it' => 'Rame', 'pl' => 'Miedź', 'no' => 'Kobber', 'fi' => 'Kupari'],
+        'oxide' => ['es' => 'Óxido', 'en' => 'Oxide', 'de' => 'Oxid', 'fr' => 'Oxyde', 'it' => 'Ossido', 'pl' => 'Rdza', 'no' => 'Rust', 'fi' => 'Oksidi'],
+        // Color Lab: los PDF traen los nombres en español.
         'amarillo' => ['es' => 'Amarillo', 'en' => 'Yellow', 'de' => 'Gelb', 'fr' => 'Jaune', 'it' => 'Giallo', 'pl' => 'Żółty', 'no' => 'Gul', 'fi' => 'Keltainen'],
         'amarillo-oxido' => ['es' => 'Amarillo óxido', 'en' => 'Yellow oxide', 'de' => 'Oxidgelb', 'fr' => 'Jaune oxyde', 'it' => 'Giallo ossido', 'pl' => 'Żółty tlenkowy', 'no' => 'Oksydgul', 'fi' => 'Oksidikeltainen'],
         'azul-marino' => ['es' => 'Azul marino', 'en' => 'Navy blue', 'de' => 'Marineblau', 'fr' => 'Bleu marine', 'it' => 'Blu marino', 'pl' => 'Granatowy', 'no' => 'Marineblå', 'fi' => 'Laivastonsininen'],
@@ -919,7 +926,7 @@ final class ZementCatalogImporter
         return $ids;
     }
 
-    /** Color de la hoja de seguridad en el idioma de la página: Color Lab trae los nombres en español. */
+    /** Color de la hoja de seguridad en el idioma de la página (SAFETY_COLORS; si falta, el del PDF). */
     private function safetyVariantName(string $variant, string $original, string $iso): string
     {
         return self::SAFETY_COLORS[$variant][$iso]
