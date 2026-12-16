@@ -1474,7 +1474,7 @@
     }
   },
   "variantNames": {
-    "$comment": "Nombre de cada color o acabado de «variants» en los 8 idiomas; lo que no está aquí sale con el nombre comercial, igual en todos. El orden de esta lista es el del selector de la ficha. El valor sigue dando el nombre de la foto y el color de la hoja de seguridad. Metales: la traducción de la ficha de Zement Metallic («Brass (latón)»); Gold y Silver, la traducción corriente (la ficha de Metallic Lasur no los traduce).",
+    "$comment": "Nombre de cada color o acabado de «variants» en los 8 idiomas; lo que no está aquí sale con el nombre comercial, igual en todos. El orden de esta lista es el del selector de la ficha. El valor sigue dando el nombre de la foto y el color de la hoja de seguridad. Metales: la traducción de la ficha de Zement Metallic («Brass (latón)»); Gold y Silver, la traducción corriente (la ficha de Metallic Lasur no los traduce). Acabados de Protect Aqua 2K: los de su ficha («Mate, satinado y brillo»).",
     "Gold": {
       "es": "Oro",
       "en": "Gold",
@@ -1544,6 +1544,36 @@
       "pl": "Rdza",
       "no": "Rust",
       "fi": "Oksidi"
+    },
+    "Matt": {
+      "es": "Mate",
+      "en": "Matt",
+      "de": "Matt",
+      "fr": "Mat",
+      "it": "Opaca",
+      "pl": "Mat",
+      "no": "Matt",
+      "fi": "Matta"
+    },
+    "Satin": {
+      "es": "Satinado",
+      "en": "Satin",
+      "de": "Seidenmatt",
+      "fr": "Satiné",
+      "it": "Satinata",
+      "pl": "Satyna",
+      "no": "Silkeblank",
+      "fi": "Puolikiiltävä"
+    },
+    "Gloss": {
+      "es": "Brillo",
+      "en": "Gloss",
+      "de": "Glänzend",
+      "fr": "Brillant",
+      "it": "Lucida",
+      "pl": "Połysk",
+      "no": "Blank",
+      "fi": "Kiiltävä"
     }
   },
   "discounts": {
