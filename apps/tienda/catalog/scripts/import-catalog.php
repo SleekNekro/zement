@@ -43,11 +43,18 @@
  * IVA (tax): un grupo de reglas con el mismo tipo para los países de la lista; el resto, sin IVA.
  *
  * Es idempotente: el producto se reconoce por su URL amigable en español (= clave del JSON).
- * Al repetirlo se actualizan textos, familias, imagen y fichas PDF; no toca precio ni
- * referencia si ya se han puesto en el panel y catalog.json no trae otros.
+ * Al repetirlo se actualizan textos, familias, imagen y fichas PDF; no toca la referencia si ya
+ * se ha puesto en el panel y catalog.json no trae otra.
+ *
+ * Precios (decisión del 16/12/2026): manda el panel. catalog.json solo da el precio inicial: un
+ * producto que ya tiene precio lo conserva, y cada envase o variante que ya existía conserva su
+ * precio final (se reconoce por sus atributos), aunque las combinaciones se rehagan. Solo los
+ * productos, envases y variantes nuevos toman el precio de catalog.json. Con
+ * --prices-from-catalog se vuelven a poner todos los de catalog.json (pisa los del panel).
  *
  * Uso: docker exec zement-prestashop-1 php /tmp/zement-catalog/scripts/import-catalog.php
- *      [--deactivate-others]  desactiva los productos y categorías de demostración
+ *      [--deactivate-others]    desactiva los productos y categorías de demostración
+ *      [--prices-from-catalog]  pone los precios de catalog.json aunque se hayan cambiado en el panel
  */
 
 declare(strict_types=1);
@@ -126,6 +133,9 @@ final class ZementCatalogImporter
 
     private float $palletDiscount = 0.0;
 
+    /** Precio del producto antes de esta importación: base de los impactos de sus combinaciones. */
+    private float $previousPrice = 0.0;
+
     private int $taxGroup = 0;
 
     /** @var array<string, int> iso => id_lang */
@@ -139,7 +149,7 @@ final class ZementCatalogImporter
 
     private int $homeCategory;
 
-    public function __construct(private readonly bool $deactivateOthers)
+    public function __construct(private readonly bool $deactivateOthers, private readonly bool $pricesFromCatalog = false)
     {
         $this->homeCategory = (int) Configuration::get('PS_HOME_CATEGORY');
     }
@@ -380,7 +390,10 @@ final class ZementCatalogImporter
         $product->minimal_quantity = 1;
 
         // Precio del producto = PVP web (sin IVA) del formato principal; sin tarifa, 0 y sin compra.
-        $product->price = $hasPrice ? (float) $formats[0]['price'] : 0;
+        // Si ya tenía precio, manda el del panel (ver la cabecera).
+        $this->previousPrice = (float) $product->price;
+        $panelPrice = $existingId && !$this->pricesFromCatalog && (float) $product->price > 0 ? (float) $product->price : null;
+        $product->price = $panelPrice ?? ($hasPrice ? (float) $formats[0]['price'] : 0);
         if (($entry['reference'] ?? null) !== null) {
             $product->reference = (string) $entry['reference'];
         }
@@ -466,6 +479,8 @@ final class ZementCatalogImporter
         ?array $variants = null,
         array $variantPackaging = []
     ): int {
+        // Precio final de cada combinación que ya existía, por sus atributos (manda el panel).
+        $kept = $this->pricesFromCatalog ? [] : $this->combinationPrices($product);
         $product->deleteProductAttributes();
 
         if ($variants !== null && $formats === []) {
@@ -508,7 +523,8 @@ final class ZementCatalogImporter
                 $combination = new Combination();
                 $combination->id_product = (int) $product->id;
                 $combination->reference = (string) ($format['reference'] ?? '');
-                $combination->price = (float) $format['price'] - $base;
+                $finalPrice = $kept[$this->attributeKey($attributes)] ?? (float) $format['price'];
+                $combination->price = $finalPrice - $base;
                 $combination->minimal_quantity = 1;
                 $combination->default_on = $position === 0 && $index === 0;
                 $combination->add();
@@ -526,6 +542,42 @@ final class ZementCatalogImporter
             . ($variants === null ? '' : ' × ' . count($values) . " variantes ({$variants['group']})") . "\n";
 
         return $main;
+    }
+
+    /**
+     * Precio final (sin IVA) de cada combinación del producto, por la clave de sus atributos.
+     *
+     * @return array<string, float>
+     */
+    private function combinationPrices(Product $product): array
+    {
+        $base = $this->previousPrice;
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.id_product_attribute, pa.price, pac.id_attribute FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+            JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
+            WHERE pa.id_product = ' . (int) $product->id
+        ) ?: [];
+        $attributes = [];
+        $prices = [];
+        foreach ($rows as $row) {
+            $id = (int) $row['id_product_attribute'];
+            $attributes[$id][] = (int) $row['id_attribute'];
+            $prices[$id] = $base + (float) $row['price'];
+        }
+        $kept = [];
+        foreach ($attributes as $id => $ids) {
+            $kept[$this->attributeKey($ids)] = $prices[$id];
+        }
+
+        return $kept;
+    }
+
+    /** @param list<int> $attributes */
+    private function attributeKey(array $attributes): string
+    {
+        sort($attributes);
+
+        return implode('-', $attributes);
     }
 
     /** @param array<string, mixed> $format «Cubo de 20 kg», «20 kg bucket»… */
@@ -904,4 +956,7 @@ final class ZementCatalogImporter
     }
 }
 
-(new ZementCatalogImporter(in_array('--deactivate-others', $argv, true)))->run();
+(new ZementCatalogImporter(
+    in_array('--deactivate-others', $argv, true),
+    in_array('--prices-from-catalog', $argv, true),
+))->run();

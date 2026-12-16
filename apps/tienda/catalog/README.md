@@ -43,7 +43,7 @@ catalog/
 
    Con la tanda del 09/12/2026 tienen hoja 38 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
 
-   El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, precios, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor.
+   El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor. Los **precios** no se pisan (ver «Tarifa, formatos, descuentos e IVA»).
 
 3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
 
@@ -132,6 +132,7 @@ Tarifa online de Zement del 27/11/2026: PVP web en euros por envase, **sin IVA**
   - `price` es el PVP web sin IVA y `reference`, el SKU (TODO).
   - El primero es el formato principal: da el precio del producto. Con varios, se crean como combinaciones del atributo «Formato».
   - Sin `formats`, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto».
+  - **Manda el panel (16/12/2026):** `price` es solo el precio inicial. Un producto que ya tiene precio lo conserva, y cada formato o variante que ya existía conserva su precio final (se reconoce por sus atributos), aunque las combinaciones se rehagan. Solo los productos, formatos y variantes nuevos toman el precio de `catalog.json`. Para volver a poner todos los de la tarifa (pisa los del panel): `pnpm tienda:catalog "<fichas>" --prices-from-catalog`.
   - También dan el formato que se ve en las tarjetas (`build_commerce.py`).
 - `pallet`: unidades del formato principal en un palé, según la ficha.
 - `discounts`: sin descuentos por tipo de cliente (16/12/2026): todos pagan el PVP web. Palé sin descuento en la tienda (`pallet`: null; el precio de palé lo envían los comerciales desde el 15/12/2026, la tarifa daba −22 %).
