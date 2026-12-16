@@ -108,7 +108,10 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
 - **Descuentos.** Solo el de palé (hoy bajo petición a los comerciales) y los cupones que crea el panel; nunca se suman (`ZementBestDiscount`).
 - **Área de cliente.** Módulo `zementaccount`: vídeos de aplicación servidos desde `var/` solo a clientes con acceso (primera compra pagada o concedido en el panel) y cálculos de la calculadora guardados en la cuenta. Ver [`apps/tienda/config/README.md`](../apps/tienda/config/README.md).
 - **Precios.** Los cambia el administrador en el panel; la importación del catálogo solo pone el de los productos y formatos nuevos.
-- **Siguiente fase.** El circuito operativo del pedido (cobro, albarán, fabricación, factura y contabilidad).
+- **Circuito operativo del pedido** (módulo `zementops`). Estados independientes de pedido, cobro, albarán, factura, contabilidad y compra, con historial que no se borra.
+  - Fase 3a: cobros, validación y autorización por Administración. Sin autorización no sigue nada.
+  - Siguen: 3b albarán y Satine, 3c compras y márgenes, 3d estadísticas.
+  - Ver [`apps/tienda/config/README.md`](../apps/tienda/config/README.md).
 - **Impuestos.** IVA 21 % en España y reglas por país de la UE.
   - Ventas intracomunitarias a empresas con NIF-IVA válido (inversión del sujeto pasivo): requiere comprobar el número en **VIES** (módulo) → fase 2 si no hay clientes UE en la v1.
   - Ventas al público en la UE: valorar la ventanilla única de IVA (**OSS**) con la asesoría.
