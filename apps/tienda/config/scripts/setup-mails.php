@@ -1,9 +1,12 @@
 <?php
 
 /**
- * Plantillas de correo de la tienda con el color de Zement (16/12/2026), idempotente.
+ * Plantillas de correo de la tienda con la marca y el tono de Zement (16/12/2026), idempotente.
  *
- * - Engancha zementcommerce a actionGetMailLayoutTransformations (ZementMailColors).
+ * - Textos de los correos (config/translations/emails.php): español de tú y sin «descargue su
+ *   factura» en los 8 idiomas (las facturas se hacen en Gespymes).
+ * - Engancha zementcommerce a actionGetMailLayoutTransformations (ZementMailBrand): azul marino
+ *   de Zement y sin «Powered by PrestaShop» en el pie.
  * - Regenera las plantillas del tema «modern» en todos los idiomas, como el botón «Generar» de
  *   Diseño → Tema de email: van a mails/<idioma>/ y a los correos de los módulos de PrestaShop.
  *   Hay que repetirlo tras actualizar PrestaShop o cambiar de tema de correo.
@@ -23,6 +26,20 @@ if (!$module instanceof ZementCommerce || !Module::isInstalled('zementcommerce')
 $module->registerHook('actionGetMailLayoutTransformations');
 echo "= zementcommerce enganchado a la generación de correos\n";
 
+require_once __DIR__ . '/ShopTranslations.php';
+$count = ShopTranslations::saveAll(require __DIR__ . '/../translations/emails.php');
+echo "· {$count} textos de correo adaptados\n";
+
+// La consola lee las traducciones de su caché: sin borrarla, saldrían los textos de antes.
+// Cada entorno y cada aplicación (admin, front…) tiene la suya: var/cache/<entorno>[/<app>]/translations.
+$caches = array_merge(
+    glob(_PS_ROOT_DIR_ . '/var/cache/*/translations', GLOB_ONLYDIR) ?: [],
+    glob(_PS_ROOT_DIR_ . '/var/cache/*/*/translations', GLOB_ONLYDIR) ?: []
+);
+foreach ($caches as $cache) {
+    Tools::deleteDirectory($cache);
+}
+
 $theme = (string) (Configuration::get('PS_MAIL_THEME') ?: 'modern');
 foreach (Language::getLanguages(false) as $language) {
     $locale = (string) $language['locale'];
@@ -35,4 +52,4 @@ foreach (Language::getLanguages(false) as $language) {
     echo "· correos ({$theme}) generados en {$locale}\n";
     $output = [];
 }
-echo "Hecho. Los correos salen con el azul marino de Zement.\n";
+echo "Hecho. Los correos salen con los textos, el color y el pie de Zement.\n";

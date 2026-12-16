@@ -228,57 +228,22 @@ foreach (ZEMENT_UNUSED_MODULES as $name) {
 // - es-tu.php: cadenas del escaparate que en el paquete de idioma tratan de usted, pasadas a tú.
 // - missing.php: cadenas del tema que faltan en los paquetes de idioma (salían en inglés).
 // - zement.php: textos propios del tema Zement y la redacción del IVA en los precios.
-$translate = static function (string $iso, string $domain, string $source, string $target) use ($db): void {
-    $idLang = (int) Language::getIdByIso($iso);
-    if ($idLang === 0) {
-        return;
-    }
-    foreach ([null, 'zement'] as $theme) {
-        // BINARY: la tabla no distingue mayúsculas y «Show password» borraría «Show Password».
-        $where = 'id_lang = ' . $idLang . " AND domain = '" . pSQL($domain) . "' AND BINARY `key` = '" . pSQL($source) . "'"
-            . ($theme === null ? ' AND theme IS NULL' : " AND theme = '" . pSQL($theme) . "'");
-        $db->delete('translation', $where);
-        $db->insert('translation', [
-            'id_lang' => $idLang,
-            'key' => pSQL($source),
-            'translation' => pSQL($target),
-            'domain' => pSQL($domain),
-            'theme' => $theme === null ? null : pSQL($theme),
-        ], true);
-    }
-};
+require_once __DIR__ . '/ShopTranslations.php';
 
-$idEs = (int) Language::getIdByIso('es');
 $count = 0;
 foreach (require __DIR__ . '/../translations/es-tu.php' as $domain => $strings) {
     foreach ($strings as $source => $target) {
-        $translate('es', $domain, $source, $target);
+        ShopTranslations::save('es', $domain, $source, $target);
         ++$count;
     }
 }
 echo "· {$count} cadenas en español pasadas a tú\n";
 
-$count = 0;
-foreach (require __DIR__ . '/../translations/missing.php' as $iso => $domains) {
-    foreach ($domains as $domain => $strings) {
-        foreach ($strings as $source => $target) {
-            $translate($iso, $domain, (string) $source, $target); // PHP convierte la clave «404» en entero
-            ++$count;
-        }
-    }
-}
+$count = ShopTranslations::saveAll(require __DIR__ . '/../translations/missing.php');
 echo "· {$count} cadenas del tema que faltaban en los paquetes de idioma\n";
 
 // zement.php: textos propios del tema y redacción del IVA en los precios (van después: mandan).
-$count = 0;
-foreach (require __DIR__ . '/../translations/zement.php' as $iso => $domains) {
-    foreach ($domains as $domain => $strings) {
-        foreach ($strings as $source => $target) {
-            $translate($iso, $domain, (string) $source, $target);
-            ++$count;
-        }
-    }
-}
+$count = ShopTranslations::saveAll(require __DIR__ . '/../translations/zement.php');
 echo "· {$count} cadenas propias del tema Zement\n";
 
 // Países: de momento, Europa (zonas «Europe» y «Europe (non-EU)» de PrestaShop). Fuera Rusia y
