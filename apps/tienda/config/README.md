@@ -18,7 +18,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   - **Local:** ejecutarlo antes de `pnpm tienda:up` (el contenedor deja de montar `zementpro`).
   - **IONOS:** ejecutarlo antes de borrar la carpeta `modules/zementpro`.
 
-## Circuito operativo del pedido (fase 3a, 16/12/2026)
+## Circuito operativo del pedido (fases 3a, 3b y 3d, 16/12/2026)
 
 Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zementops`](../modules/zementops/zementops.php), instalado con `pnpm tienda:ops` ([`scripts/setup-ops.php`](scripts/setup-ops.php), idempotente). Las reglas se prueban con `pnpm test:ops` ([`tests/ops-rules.php`](../tests/ops-rules.php)).
 
@@ -31,7 +31,8 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
   - compra.
   - «Bloqueado» es una marca aparte, con motivo.
 - **Alta:** cada pedido de la web abre su operación en «Pendiente de pago» (`actionValidateOrder`).
-  - Un pago que llega ya cobrado (tarjeta) apunta su cobro solo, que queda «Recibido sin conciliar».
+  - Un pago que llega ya cobrado (tarjeta) apunta su cobro solo con lo que ha cobrado la pasarela.
+  - **Tarjeta que cuadra, autorizada sola** (decisión del 16/12/2026): si la pasarela confirma el pago (estado pagado sin empleado de por medio, al crear el pedido o en su aviso posterior) y el importe coincide al céntimo, el cobro se valida y el pedido se autoriza sin Administración ([`ZementOpsDeliveryRules::canAutoAuthorize`](../modules/zementops/classes/ZementOpsDeliveryRules.php)). Se hace al final de la petición, cuando PrestaShop ya ha apuntado su estado. Si no cuadra, espera a Administración como una transferencia. Interruptor: Módulos → Zement · Circuito de pedidos → Configurar (`ZEMENTOPS_AUTO_AUTHORIZE`, encendido por defecto).
   - Los pedidos anteriores al módulo se dan de alta al instalarlo: los que PrestaShop daba por pagados entran con el cobro apuntado, pendiente de validar.
 - **Cobros** (Pedidos → Circuito de pedidos → Ver), solo **Administración**:
   - apuntar cobros: importe, fecha, forma, referencia bancaria, vencimiento, justificante PDF/JPG/PNG en `var/modules/zementops/receipts/`, usuario y fecha;
@@ -44,7 +45,7 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
   - un doble clic no repite el paso ni el cobro.
 - **Al autorizar:**
   - el pedido de PrestaShop pasa a «Pago aceptado» si aún esperaba el pago;
-  - se lanza el gancho `actionZementOpsAuthorized`, donde se engancharán el albarán y el envío a fabricación (fase 3b).
+  - se lanza el gancho `actionZementOpsAuthorized`: el módulo crea el albarán de carga y lo envía a fabricación (fase 3b, abajo).
 - **Desde PrestaShop:**
   - cancelar o reembolsar el pedido se lleva a la operación;
   - el resto de cambios de estado se apuntan en el historial;
@@ -52,17 +53,18 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
 - **Historial** (`zm_zementops_log`): solo se añade. Recoge cambios de estado, cobros, anulaciones, bloqueos, notas y cambios de PrestaShop, con usuario y fecha.
 - **Roles** ([`ZementOpsRoles`](../modules/zementops/classes/ZementOpsRoles.php), perfil del empleado → `ZEMENTOPS_PROFILE_ROLES`):
 
-  | Perfil         | Puede                                                        |
-  | -------------- | ------------------------------------------------------------ |
-  | Administración | Cobros, autorización, bloqueos, cancelaciones y estadísticas |
-  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b)       |
-  | Dirección      | Consultar, anotar y estadísticas                             |
-  | Comercial      | Consultar                                                    |
-  | SuperAdmin     | Todo                                                         |
+  | Perfil         | Puede                                                                 |
+  | -------------- | --------------------------------------------------------------------- |
+  | Administración | Cobros, autorización, bloqueos, cancelaciones, albarán y estadísticas |
+  | Operaciones    | Consultar, anotar, reenviar a Satine y validar la salida              |
+  | Dirección      | Consultar, anotar y estadísticas                                      |
+  | Comercial      | Consultar                                                             |
+  | SuperAdmin     | Todo                                                                  |
 
 - **Panel general** (fase 3d, [`ZementOpsCounters`](../modules/zementops/classes/ZementOpsCounters.php)): los contadores de la especificación filtran la lista. Una sola definición sirve para contar y para filtrar.
   - Ya cuentan: nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados y bloqueados.
-  - Marcarán 0 hasta las fases 3b y 3c: en fabricación, cargas pendientes, expedidos, facturas pendientes, pendientes de contabilizar y facturas de proveedor.
+  - Con la fase 3b cuentan también: en fabricación, cargas pendientes y expedidos.
+  - Marcarán 0 hasta las fases siguientes: facturas pendientes, pendientes de contabilizar y facturas de proveedor.
   - Las alertas de margen salen apagadas hasta la 3c.
 - **Control y estadísticas** (Pedidos → Control y estadísticas, solo Administración, Dirección y SuperAdmin; [`ZementOpsStats`](../modules/zementops/classes/ZementOpsStats.php)):
   - periodo: este mes, mes anterior, este año, últimos 12 meses o fechas a mano ([`ZementOpsPeriod`](../modules/zementops/classes/ZementOpsPeriod.php), con pruebas);
@@ -75,7 +77,37 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
 - **Pendiente:**
   - **Factura en el área de cliente:** el cliente solo la verá si se sube al pedido el PDF de Gespymes (no hecho aún).
   - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
-  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04).
+  - **Fases siguientes:** factura (Gespymes no tiene API: cola «pendiente de facturar» y subir su PDF al pedido), contabilidad; 3c proveedores, compras y márgenes (WEB01–04).
+  - **Fabricación:** «fecha solicitada» y equivalencia de referencias del fabricante, que pide la especificación, aún no existen en el pedido (TODO).
+  - **Correo «Enviado» al cliente:** el número de seguimiento se guarda en el pedido y sale en el albarán adjunto, pero el texto del correo de PrestaShop no lo muestra. El albarán rectificado va a Satine, pero el cliente no lo recibe hasta el correo «Enviado».
+
+### Albarán de carga y Satine (fase 3b, 16/12/2026)
+
+- **Al autorizar** (a mano o sola, con tarjeta), [`ZementOpsDelivery`](../modules/zementops/classes/ZementOpsDelivery.php) crea **un único albarán** por pedido: número propio `AC<año>-<n.º>` (serie anual sin huecos, tabla `zm_zementops_sequence`), foto de las líneas del pedido (`zm_zementops_delivery_line`) y peso estimado. Albarán → «Generado».
+- **Envío a Satine** ([`ZementOpsFactory`](../modules/zementops/classes/ZementOpsFactory.php)): correo interno en español (`mails/es/zementops_factory`) con el pedido de fabricación, el albarán en PDF **sin precios** ([`ZementOpsDeliveryPdf`](../modules/zementops/classes/ZementOpsDeliveryPdf.php)) y un **enlace secreto** para ese pedido. Si sale bien: albarán «Enviado», pedido «Enviado a fabricación» y el pedido de PrestaShop pasa a **«Preparación en curso»**, cuyo correo al cliente lleva el albarán adjunto.
+  - Correo de Satine: `config/company.php` → `factory` (lo aplica `pnpm tienda:ops`) o Módulos → Zement · Circuito de pedidos → Configurar. TODO: el correo real. Sin correo, el albarán se genera, no se envía y llega un aviso a la tienda.
+  - Si el correo falla, queda en el historial y la ficha avisa; **Reenviar a Satine** lo repite con un enlace nuevo (el anterior deja de servir). Un pedido autorizado sin albarán (por un fallo) tiene el botón **Generar el albarán y enviarlo a Satine**.
+- **Enlace de Satine** (`/module/zementops/satine?t=…`, [`controllers/front/satine.php`](../modules/zementops/controllers/front/satine.php)): sin usuario ni contraseña; el código tiene 64 caracteres al azar y solo se guarda su huella (HMAC con `_COOKIE_KEY_`). Página propia fuera del tema, `noindex`, `Referrer-Policy: no-referrer`, sin JavaScript y pensada para el móvil. Muestra destino, transporte y productos (sin precios ni correo del cliente) y el paso que toca:
+  1. **Recibido** → pedido «En preparación».
+  2. **Carga preparada**: cantidades reales por línea (vienen escritas), bultos y peso → pedido «Carga confirmada». Si alguna cantidad no coincide, aviso por correo a la tienda.
+  3. **Salida**: foto o PDF del albarán firmado (`var/modules/zementops/signed/`), fecha de salida y seguimiento. Si la carga coincidía, **la salida se valida sola**: albarán «Firmado y salida validada», pedido «Expedido», seguimiento en el pedido y PrestaShop pasa a **«Enviado»**, cuyo correo lleva el albarán actualizado y el firmado. Con diferencias, la valida Administración u Operaciones en la ficha (**Validar la salida**, con nota).
+- **Rectificar** (ficha → **Rectificar el albarán**, con motivo; Administración u Operaciones): se puede mientras la salida no esté validada y el pedido no esté cancelado. El albarán vigente queda **anulado** (no se borra: sigue en la ficha, con su PDF, motivo, quién y cuándo) y se emite otro con número nuevo y las líneas del pedido tal y como estén, que dice en el PDF a cuál rectifica. Va a Satine con el asunto «Albarán RECTIFICADO …» y un enlace nuevo; el antiguo solo muestra «Este albarán está anulado» y no deja confirmar nada. El pedido vuelve a «Enviado a fabricación» y empieza los pasos de nuevo. Si cambian productos, cantidades o dirección, se corrigen antes en el pedido de PrestaShop.
+- **Recordatorio de pedidos en marcha** ([`ZementOpsReminders`](../modules/zementops/classes/ZementOpsReminders.php)): cada día laborable, desde las 8:00, un correo a la tienda con los pedidos que tiene Satine. Arriba, los que llevan parados en un paso más días laborables de la cuenta, con qué preguntar en el almacén; abajo, los que van en plazo. Sin pedidos en marcha no se envía. La ficha muestra el mismo aviso («Satine no ha confirmado que lo tiene · 2 días laborables»).
+
+  | Paso parado                        | Avisa a partir de | Qué hacer                                            |
+  | ---------------------------------- | ----------------- | ---------------------------------------------------- |
+  | No ha llegado a Satine             | el mismo día      | Revisar el correo de fabricación y reenviar          |
+  | Sin confirmar que lo tienen        | 1 día laborable   | Preguntar en el almacén si les ha llegado            |
+  | Carga sin preparar                 | 3 días laborables | Preguntar cuándo estará lista                        |
+  | Carga lista sin salir              | 2 días laborables | Preguntar cuándo sale y que suban el albarán firmado |
+  | Salida con diferencias sin validar | 1 día laborable   | Ajustar el pedido y validar la salida                |
+  - Los plazos son de partida (TODO: confirmarlos con Satine) y se cambian en Módulos → Zement · Circuito de pedidos → Configurar, donde también se apaga.
+  - Lo lanza la primera visita al panel del día. Para que llegue aunque nadie entre, programar en el hosting una visita diaria (p. ej. a las 8:30) al enlace que muestra esa pantalla y `pnpm tienda:ops` (`/module/zementops/remind?k=…`; la clave sale de `_COOKIE_KEY_`). Aunque coincidan los dos, sale un solo correo al día.
+  - Correo de pruebas: en local todo va a Mailpit (`pnpm tienda:mail`, http://localhost:8025) y el correo de Satine es `fabrica@zement.test`; los reales se ponen al subir a producción.
+
+- **Cancelar** un pedido que Satine ya tiene le envía un aviso (`zementops_factory_cancel`) y su enlace muestra «Pedido cancelado».
+- **Adjuntos:** gancho `actionEmailSendBefore` en los correos `preparation` y `shipped` de PrestaShop; el PDF va en el idioma del pedido ([`ZementOpsDeliveryStrings`](../modules/zementops/classes/ZementOpsDeliveryStrings.php), 8 idiomas).
+- **Pruebas:** `pnpm test:ops` cubre la autorización automática, las diferencias de carga, el orden de los pasos, el número, cuándo se puede rectificar y los plazos del recordatorio (días laborables). Probado el 16/12/2026 en la tienda local (con el correo desviado a Mailpit): tarjeta que cuadra, tarjeta que no cuadra (no se autoriza), transferencia con diferencia y validación a mano, cancelación con aviso a Satine, rectificación (enlace antiguo anulado, PDF con «Rectifica al…», bloqueo con la salida validada) y recordatorio (un solo correo al día, desde el panel o la tarea programada).
 
 ## Idiomas
 

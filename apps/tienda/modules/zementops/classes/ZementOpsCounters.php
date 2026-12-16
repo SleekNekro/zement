@@ -5,8 +5,9 @@
  * lista. Una sola definición para contar y para filtrar; las condiciones usan el alias `a` de la
  * tabla de operaciones.
  *
- * Los contadores de fabricación, carga, factura, contabilidad y compra se llenan cuando las fases
- * 3b y 3c muevan esos estados; las alertas de margen llegan con las compras (3c).
+ * Fabricación, cargas y expedidos se llenan con el albarán de carga (fase 3b); factura,
+ * contabilidad y compra, cuando las fases siguientes muevan esos estados; las alertas de margen
+ * llegan con las compras (3c).
  */
 
 declare(strict_types=1);

@@ -111,7 +111,8 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
 - **Circuito operativo del pedido** (módulo `zementops`). Estados independientes de pedido, cobro, albarán, factura, contabilidad y compra, con historial que no se borra.
   - Fase 3a: cobros, validación y autorización por Administración. Sin autorización no sigue nada.
   - Fase 3d: panel general con todos los contadores y la pestaña Control y estadísticas (ventas por país, cliente y artículo, cobros pendientes, incidencias, CSV).
-  - Siguen: 3b albarán y Satine, 3c compras y márgenes.
+  - Fase 3b: albarán de carga automático al autorizar, envío a Satine con un enlace para confirmar recibido, carga y salida con el albarán firmado, y albarán adjunto a los correos «Preparación en curso» y «Enviado». El pago con tarjeta que cuadra se autoriza solo. Rectificación del albarán (anula y reemite) y recordatorio diario de pedidos parados en el almacén.
+  - Siguen: factura (Gespymes, sin API), contabilidad y 3c compras y márgenes.
   - Ver [`apps/tienda/config/README.md`](../apps/tienda/config/README.md).
 - **Impuestos.** IVA 21 % en España y reglas por país de la UE.
   - Ventas intracomunitarias a empresas con NIF-IVA válido (inversión del sujeto pasivo): requiere comprobar el número en **VIES** (módulo) → fase 2 si no hay clientes UE en la v1.

@@ -89,21 +89,39 @@ Para quitar uno sin borrarlo, pulsa la marca verde de **Publicado**.
 
 **Pedidos → Circuito de pedidos.** Arriba, los contadores de todo el circuito (nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados, en fabricación, cargas, expedidos, facturas, contabilidad, facturas de proveedor, bloqueados): pulsa uno para ver solo esos pedidos. Los de fabricación en adelante se llenarán cuando estén esos pasos.
 
-Un pedido **no pasa a fabricación** hasta que administración comprueba el cobro y lo autoriza:
+Un pedido **no pasa a fabricación** hasta que se autoriza. **Con tarjeta**, si el pago cuadra con el pedido, se autoriza solo. **Por transferencia**, administración comprueba el cobro y lo autoriza:
 
 1. Pulsa **Ver** en el pedido.
 2. **Apuntar un cobro**: importe, fecha, referencia del banco y, si lo tienes, el justificante. Si llega en varias veces, apunta cada pago.
 3. Con todo cobrado, **1. Validar el cobro**.
 4. **2. Autorizar el pedido**. El pedido pasa a «Pago aceptado» y el cliente recibe su correo.
 
+Al autorizar, **todo lo demás va solo**:
+
+1. Se crea el **albarán de carga** (número `AC2026-…`) y se envía a Satine por correo con un enlace.
+2. El cliente recibe «Preparación en curso» con el albarán.
+3. Satine, desde su enlace, confirma que lo tiene, apunta la carga y sube la foto del albarán firmado.
+4. Si la carga coincide con el pedido, el pedido pasa a **Enviado** y el cliente recibe el correo con el albarán firmado.
+
+Lo verás en el recuadro **Albarán de carga y fabricación** de la ficha. Solo tienes que intervenir si:
+
+- **La carga no coincide** con el pedido: llega un aviso por correo. Ajusta el pedido (abono, otro envío…) y pulsa **Validar la salida** escribiendo cómo se ha resuelto.
+- **No llegó a Satine**: la ficha lo avisa. Pulsa **Reenviar a Satine** (el enlace anterior deja de funcionar).
+- **Cancelas** un pedido que Satine ya tenía: se le avisa solo, pero si ya habían empezado, llámales.
+- **Hay que cambiar el albarán** (otra dirección, un producto de más o de menos…): corrige primero el pedido en PrestaShop y pulsa **Rectificar el albarán** escribiendo el motivo. El anterior queda anulado (lo verás abajo, en «Albaranes anulados») y Satine recibe el nuevo marcado como RECTIFICADO. Una vez validada la salida ya no se puede rectificar.
+
+**Recordatorio diario.** Cada día laborable, a primera hora, llega al correo de la tienda la lista de pedidos que tiene Satine. Los que llevan demasiado tiempo parados salen arriba con qué preguntar en el almacén (por ejemplo, «Satine no ha confirmado que lo tiene · 2 días laborables»). La ficha del pedido muestra el mismo aviso.
+
 Las **facturas se hacen en Gespymes**, no en la tienda: PrestaShop no crea facturas al aceptar el pago.
 
 - **Algo mal apuntado:** «Anular» con el motivo (no se borra, queda tachado).
 - **Bloquear:** retiene el pedido (no se puede autorizar) hasta desbloquearlo. Escribe el motivo.
-- **Cancelar:** cancela también el pedido en PrestaShop y avisa al cliente.
+- **Cancelar:** cancela también el pedido en PrestaShop y avisa al cliente (y a Satine, si ya lo tenía).
 - **Historial:** abajo, todo lo que ha pasado, quién y cuándo. Puedes añadir notas.
 
-Solo el perfil **Administración** (y el administrador) cobra, autoriza, bloquea y cancela. Operaciones y Dirección lo ven y anotan; Comercial lo ve.
+Solo el perfil **Administración** (y el administrador) cobra, autoriza, bloquea y cancela. **Operaciones** también reenvía a Satine, rectifica el albarán y valida la salida. Dirección lo ve y anota; Comercial lo ve.
+
+El **correo de Satine** se pone en **Módulos → Zement · Circuito de pedidos → Configurar** (ahí también se puede apagar la autorización automática de la tarjeta y ajustar o apagar el recordatorio diario).
 
 ## Control y estadísticas
 

@@ -196,7 +196,7 @@
         {if $zementOp.authorizationBlocker && $zementOp.can.authorize}
             <p class="zm-ops-hint" id="zm-authorize-why">Autorizar: {$zementOp.authorizationBlocker}</p>
         {/if}
-        <p class="zm-ops-hint">Al autorizar, el pedido de PrestaShop pasa a «Pago aceptado» (con su correo al cliente) y queda listo para el albarán de carga y la fabricación. La factura no la hace la tienda: se emite en Gespymes.</p>
+        <p class="zm-ops-hint">Al autorizar, el pedido de PrestaShop pasa a «Pago aceptado» (con su correo al cliente), se genera el albarán de carga y se envía a Satine. Los pagos con tarjeta que cuadran se autorizan solos. La factura no la hace la tienda: se emite en Gespymes.</p>
 
         {if !$zementOp.isCancelled && ($zementOp.can.block || $zementOp.can.cancel)}
             <hr>
@@ -227,6 +227,8 @@
             </div>
         {/if}
     </div>
+
+    {include file='module:zementops/views/templates/admin/_delivery.tpl'}
 
     <div class="panel">
         <h3 class="panel-heading">Historial</h3>

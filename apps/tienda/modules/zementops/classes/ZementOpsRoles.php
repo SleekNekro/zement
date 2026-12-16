@@ -5,7 +5,7 @@
  *
  * - administración: cobros, autorización, bloqueos y cancelaciones (más adelante, facturas y
  *   contabilización);
- * - operaciones: fabricación y carga (fase 3b);
+ * - operaciones: fabricación y carga (reenviar a Satine y validar la salida con diferencias);
  * - dirección: control y estadísticas (consulta y la pestaña Control y estadísticas);
  * - comercial: consulta.
  *
@@ -32,6 +32,7 @@ final class ZementOpsRoles
         'authorize' => [self::ADMINISTRATION],
         'block' => [self::ADMINISTRATION],
         'cancel' => [self::ADMINISTRATION],
+        'delivery' => [self::ADMINISTRATION, self::OPERATIONS],
         'stats' => [self::ADMINISTRATION, self::MANAGEMENT],
     ];
 

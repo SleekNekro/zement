@@ -1,0 +1,5 @@
+Hola, {factory_name}:
+
+El pedido {order_reference} (albarán {delivery_number}) se ha cancelado. No lo preparéis ni lo carguéis. El enlace de ese pedido ya solo muestra que está cancelado.
+
+Si ya habíais empezado a prepararlo, responded a este correo y lo vemos.

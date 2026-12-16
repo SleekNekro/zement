@@ -37,6 +37,10 @@ final class ZementOpsStatus
     public const PAYMENT_REFUNDED = 'refunded';
 
     public const DELIVERY_NONE = 'none';
+    public const DELIVERY_GENERATED = 'generated';
+    public const DELIVERY_SENT = 'sent';
+    public const DELIVERY_SIGNED = 'signed';
+    public const DELIVERY_VOIDED = 'voided';
     public const INVOICE_PENDING = 'pending';
     public const ACCOUNTING_NONE = 'none';
     public const PURCHASE_PENDING = 'pending_invoice';
@@ -63,10 +67,10 @@ final class ZementOpsStatus
         ],
         self::DELIVERY => [
             self::DELIVERY_NONE => 'No generado',
-            'generated' => 'Generado',
-            'sent' => 'Enviado',
-            'signed' => 'Firmado y salida validada',
-            'voided' => 'Rectificado / anulado',
+            self::DELIVERY_GENERATED => 'Generado',
+            self::DELIVERY_SENT => 'Enviado',
+            self::DELIVERY_SIGNED => 'Firmado y salida validada',
+            self::DELIVERY_VOIDED => 'Rectificado / anulado',
         ],
         self::INVOICE => [
             self::INVOICE_PENDING => 'Pendiente',
@@ -109,6 +113,11 @@ final class ZementOpsStatus
         self::PAYMENT_RECEIVED => 'info',
         self::PAYMENT_REFUNDED => 'secondary',
         self::ORDER_PAYMENT_PENDING => 'warning',
+        self::ORDER_SENT_TO_FACTORY => 'info',
+        self::ORDER_IN_PREPARATION => 'info',
+        self::ORDER_LOAD_CONFIRMED => 'info',
+        self::ORDER_SHIPPED => 'success',
+        self::ORDER_DELIVERED => 'success',
     ];
 
     public static function label(string $type, string $status): string
@@ -120,6 +129,14 @@ final class ZementOpsStatus
     {
         if ($type === self::PAYMENT && $status === self::PAYMENT_PENDING) {
             return 'warning';
+        }
+        if ($type === self::DELIVERY) {
+            return match ($status) {
+                self::DELIVERY_GENERATED => 'warning',
+                self::DELIVERY_SENT => 'info',
+                self::DELIVERY_SIGNED => 'success',
+                default => 'secondary',
+            };
         }
 
         return self::TONES[$status] ?? 'secondary';

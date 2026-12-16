@@ -1,9 +1,12 @@
 <?php
 
 /**
- * Circuito operativo del pedido, fase 3a (16/12/2026), idempotente:
+ * Circuito operativo del pedido, fases 3a, 3b y 3d (16/12/2026), idempotente:
  *
  * - Instala el módulo zementops (o crea lo que falte: tablas, carpetas, ganchos).
+ * - Fabricación (fase 3b): correo y nombre de Satine desde config/company.php → factory (si
+ *   están; si no, se quedan los del panel, Módulos → Zement · Circuito de pedidos → Configurar) y
+ *   autorización automática del pago con tarjeta activada la primera vez.
  * - Pestañas Pedidos → Circuito de pedidos y Pedidos → Control y estadísticas (fase 3d).
  * - Perfiles de empleado de la especificación: Administración (cobros, autorización; más
  *   adelante facturas y contabilidad), Operaciones (fabricación y carga) y Dirección (consulta y
@@ -105,6 +108,7 @@ if (!Module::isInstalled('zementops')) {
     echo "+ zementops instalado\n";
 } else {
     ZementOpsOperations::createTables();
+    ZementOpsDelivery::createTables();
     ZementOpsLog::createTable();
     ZementOpsFiles::ensureDirs();
     $module->registerOwnHook();
@@ -158,6 +162,28 @@ if ($commercial > 0) {
     echo "= perfil «Comercial»: consulta (sus pestañas, en setup-account.php)\n";
 }
 Configuration::updateValue(ZementOpsRoles::CONFIG, json_encode($roles));
+
+// Fabricación y autorización automática de la tarjeta (fase 3b).
+$company = require __DIR__ . '/../company.php';
+$factory = $company['factory'] ?? [];
+if (($factory['email'] ?? null) !== null) {
+    Configuration::updateValue(ZementOpsFactory::CONFIG_EMAIL, (string) $factory['email']);
+}
+if (($factory['name'] ?? null) !== null) {
+    Configuration::updateValue(ZementOpsFactory::CONFIG_NAME, (string) $factory['name']);
+}
+echo Validate::isEmail((string) Configuration::get(ZementOpsFactory::CONFIG_EMAIL))
+    ? '= correo de fabricación: ' . Configuration::get(ZementOpsFactory::CONFIG_EMAIL) . "\n"
+    : "  ! falta el correo de fabricación (company.php → factory.email o el panel): los albaranes se generan pero no se envían\n";
+if (Configuration::get(ZementOps::CONFIG_AUTO_AUTHORIZE) === false) {
+    Configuration::updateValue(ZementOps::CONFIG_AUTO_AUTHORIZE, 1);
+}
+echo '= pago con tarjeta que cuadra: ' . (Configuration::get(ZementOps::CONFIG_AUTO_AUTHORIZE) ? 'se autoriza solo' : 'lo autoriza Administración') . "\n";
+
+if (Configuration::get(ZementOpsReminders::CONFIG_ENABLED) === false) {
+    Configuration::updateValue(ZementOpsReminders::CONFIG_ENABLED, 1);
+}
+echo '= recordatorio de pedidos en marcha: ' . (Configuration::get(ZementOpsReminders::CONFIG_ENABLED) ? 'cada día laborable desde las 8:00 (tarea programada: ' . ZementOpsReminders::cronUrl() . ')' : 'apagado') . "\n";
 
 // Facturas: las emite Gespymes, no PrestaShop.
 Configuration::updateValue('PS_INVOICE', 0);

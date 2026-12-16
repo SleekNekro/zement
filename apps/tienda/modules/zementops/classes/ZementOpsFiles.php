@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Documentos de la operación (por ahora, justificantes de cobro), fuera de la parte pública:
- * var/modules/zementops/<carpeta>/, con nombre aleatorio. Solo los descarga el panel.
+ * Documentos de la operación (justificantes de cobro y albaranes firmados), fuera de la parte
+ * pública: var/modules/zementops/<carpeta>/, con nombre aleatorio. Los descarga el panel; el
+ * albarán firmado lo sube Satine desde su enlace.
  */
 
 declare(strict_types=1);
@@ -17,6 +18,7 @@ final class ZementOpsFiles
     ];
 
     public const RECEIPTS = 'receipts';
+    public const SIGNED = 'signed';
 
     public static function dir(string $folder): string
     {
@@ -25,7 +27,7 @@ final class ZementOpsFiles
 
     public static function ensureDirs(): void
     {
-        foreach ([dirname(self::dir(self::RECEIPTS)), self::dir(self::RECEIPTS)] as $dir) {
+        foreach ([dirname(self::dir(self::RECEIPTS)), self::dir(self::RECEIPTS), self::dir(self::SIGNED)] as $dir) {
             if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
                 throw new RuntimeException("No se pudo crear {$dir}");
             }
@@ -39,26 +41,30 @@ final class ZementOpsFiles
      * Guarda un fichero subido (PDF, JPG o PNG).
      *
      * @param array{tmp_name?: string, error?: int, name?: string} $upload entrada de $_FILES
+     * @param string $label cómo se llama el documento en los mensajes de error
      *
      * @return array{file: string, name: string}|null null si no se ha subido nada
      */
-    public static function store(array $upload, string $folder): ?array
+    public static function store(array $upload, string $folder, string $label = 'el justificante'): ?array
     {
         $error = (int) ($upload['error'] ?? UPLOAD_ERR_NO_FILE);
         if ($error === UPLOAD_ERR_NO_FILE) {
             return null;
         }
+        if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+            throw new RuntimeException('No se pudo subir ' . $label . ': pesa demasiado. Prueba con una foto más pequeña o un PDF.');
+        }
         if ($error !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'] ?? '')) {
-            throw new RuntimeException('No se pudo subir el justificante (error ' . $error . ').');
+            throw new RuntimeException('No se pudo subir ' . $label . ' (error ' . $error . ').');
         }
         $mime = (string) (new finfo(FILEINFO_MIME_TYPE))->file($upload['tmp_name']);
         if (!isset(self::TYPES[$mime])) {
-            throw new RuntimeException('El justificante tiene que ser PDF, JPG o PNG.');
+            throw new RuntimeException(ucfirst($label) . ' tiene que ser PDF, JPG o PNG.');
         }
         self::ensureDirs();
         $file = bin2hex(random_bytes(16)) . '.' . self::TYPES[$mime];
         if (!move_uploaded_file($upload['tmp_name'], self::dir($folder) . '/' . $file)) {
-            throw new RuntimeException('No se pudo guardar el justificante.');
+            throw new RuntimeException('No se pudo guardar ' . $label . '.');
         }
 
         return ['file' => $file, 'name' => mb_substr(basename((string) ($upload['name'] ?? $file)), 0, 255)];
