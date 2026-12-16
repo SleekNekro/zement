@@ -6,7 +6,7 @@
  * - administración: cobros, autorización, bloqueos y cancelaciones (más adelante, facturas y
  *   contabilización);
  * - operaciones: fabricación y carga (fase 3b);
- * - dirección: control y estadísticas (consulta);
+ * - dirección: control y estadísticas (consulta y la pestaña Control y estadísticas);
  * - comercial: consulta.
  *
  * El rol sale del perfil del empleado (ZEMENTOPS_PROFILE_ROLES: id_profile => rol, lo guarda
@@ -32,6 +32,7 @@ final class ZementOpsRoles
         'authorize' => [self::ADMINISTRATION],
         'block' => [self::ADMINISTRATION],
         'cancel' => [self::ADMINISTRATION],
+        'stats' => [self::ADMINISTRATION, self::MANAGEMENT],
     ];
 
     public const NAMES = [

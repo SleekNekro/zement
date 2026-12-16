@@ -23,11 +23,14 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+require_once __DIR__ . '/classes/ZementOpsCounters.php';
 require_once __DIR__ . '/classes/ZementOpsFiles.php';
 require_once __DIR__ . '/classes/ZementOpsLog.php';
 require_once __DIR__ . '/classes/ZementOpsOperations.php';
+require_once __DIR__ . '/classes/ZementOpsPeriod.php';
 require_once __DIR__ . '/classes/ZementOpsRoles.php';
 require_once __DIR__ . '/classes/ZementOpsRules.php';
+require_once __DIR__ . '/classes/ZementOpsStats.php';
 require_once __DIR__ . '/classes/ZementOpsStatus.php';
 
 class ZementOps extends Module
@@ -39,6 +42,7 @@ class ZementOps extends Module
     ];
 
     public const ADMIN_TAB = 'AdminZementOps';
+    public const STATS_TAB = 'AdminZementOpsStats';
 
     /** Gancho propio que lanza la autorización. */
     public const HOOK_AUTHORIZED = 'actionZementOpsAuthorized';

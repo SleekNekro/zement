@@ -4,7 +4,7 @@
  * Circuito operativo del pedido, fase 3a (16/12/2026), idempotente:
  *
  * - Instala el módulo zementops (o crea lo que falte: tablas, carpetas, ganchos).
- * - Pestaña Pedidos → Circuito de pedidos.
+ * - Pestañas Pedidos → Circuito de pedidos y Pedidos → Control y estadísticas (fase 3d).
  * - Perfiles de empleado de la especificación: Administración (cobros, autorización; más
  *   adelante facturas y contabilidad), Operaciones (fabricación y carga) y Dirección (consulta y
  *   estadísticas). El Comercial (setup-account.php) consulta. Los permisos de estos tres perfiles
@@ -27,15 +27,16 @@ global $kernel;
 $kernel = new AdminKernel('prod', false);
 $kernel->boot();
 
-const TAB_NAMES = [
-    'es' => 'Circuito de pedidos',
-    'en' => 'Order workflow',
-    'de' => 'Bestellablauf',
-    'fr' => 'Circuit des commandes',
-    'it' => 'Flusso degli ordini',
-    'pl' => 'Obieg zamówień',
-    'no' => 'Ordreflyt',
-    'fi' => 'Tilausten kulku',
+/** Pestaña => nombres por idioma (las dos, bajo Pedidos). */
+const TABS = [
+    'AdminZementOps' => [
+        'es' => 'Circuito de pedidos', 'en' => 'Order workflow', 'de' => 'Bestellablauf', 'fr' => 'Circuit des commandes',
+        'it' => 'Flusso degli ordini', 'pl' => 'Obieg zamówień', 'no' => 'Ordreflyt', 'fi' => 'Tilausten kulku',
+    ],
+    'AdminZementOpsStats' => [
+        'es' => 'Control y estadísticas', 'en' => 'Control and statistics', 'de' => 'Kontrolle und Statistik', 'fr' => 'Contrôle et statistiques',
+        'it' => 'Controllo e statistiche', 'pl' => 'Kontrola i statystyki', 'no' => 'Kontroll og statistikk', 'fi' => 'Seuranta ja tilastot',
+    ],
 ];
 
 /** Perfil => [rol, nombres por idioma, pestaña => view|all]. */
@@ -46,7 +47,7 @@ const PROFILES = [
         'access' => [
             'AdminDashboard' => 'view', 'SELL' => 'view',
             'AdminParentOrders' => 'view', 'AdminOrders' => 'all', 'AdminSlip' => 'all', 'AdminCarts' => 'view',
-            'AdminZementQuotes' => 'all', 'AdminZementOps' => 'all',
+            'AdminZementQuotes' => 'all', 'AdminZementOps' => 'all', 'AdminZementOpsStats' => 'view',
             'AdminParentCustomer' => 'view', 'AdminCustomers' => 'all', 'AdminAddresses' => 'all', 'AdminZementVideos' => 'all',
             'AdminParentCustomerThreads' => 'view', 'AdminCustomerThreads' => 'all', 'AdminOrderMessage' => 'all', 'AdminReturn' => 'all',
             'AdminCatalog' => 'view', 'AdminProducts' => 'view',
@@ -68,7 +69,7 @@ const PROFILES = [
         'names' => ['es' => 'Dirección', 'en' => 'Management', 'de' => 'Geschäftsleitung', 'fr' => 'Direction', 'it' => 'Direzione', 'pl' => 'Zarząd', 'no' => 'Ledelse', 'fi' => 'Johto'],
         'access' => [
             'AdminDashboard' => 'view', 'SELL' => 'view',
-            'AdminParentOrders' => 'view', 'AdminOrders' => 'view', 'AdminZementOps' => 'view', 'AdminZementQuotes' => 'view',
+            'AdminParentOrders' => 'view', 'AdminOrders' => 'view', 'AdminZementOps' => 'view', 'AdminZementOpsStats' => 'view', 'AdminZementQuotes' => 'view',
             'AdminParentCustomer' => 'view', 'AdminCustomers' => 'view',
             'AdminCatalog' => 'view', 'AdminProducts' => 'view',
             'AdminStats' => 'view',
@@ -114,16 +115,18 @@ if (!Module::isInstalled('zementops')) {
     echo "= zementops al día (tablas, carpetas y ganchos)\n";
 }
 
-// Pestaña Pedidos → Circuito de pedidos (la primera del bloque, tras Pedidos).
-$tabId = (int) Tab::getIdFromClassName(ZementOps::ADMIN_TAB);
-$tab = new Tab($tabId ?: null);
-$tab->class_name = ZementOps::ADMIN_TAB;
-$tab->module = 'zementops';
-$tab->id_parent = (int) Tab::getIdFromClassName('AdminParentOrders');
-$tab->active = true;
-$tab->name = zementOpsNames(TAB_NAMES);
-$tab->save();
-echo ($tabId ? '= ' : '+ ') . "pestaña Pedidos → Circuito de pedidos\n";
+// Pestañas bajo Pedidos.
+foreach (TABS as $className => $names) {
+    $tabId = (int) Tab::getIdFromClassName($className);
+    $tab = new Tab($tabId ?: null);
+    $tab->class_name = $className;
+    $tab->module = 'zementops';
+    $tab->id_parent = (int) Tab::getIdFromClassName('AdminParentOrders');
+    $tab->active = true;
+    $tab->name = zementOpsNames($names);
+    $tab->save();
+    echo ($tabId ? '= ' : '+ ') . "pestaña Pedidos → {$names['es']}\n";
+}
 
 // Perfiles y sus permisos (desde cero cada vez).
 $roles = [];

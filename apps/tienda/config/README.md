@@ -52,19 +52,30 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
 - **Historial** (`zm_zementops_log`): solo se añade. Recoge cambios de estado, cobros, anulaciones, bloqueos, notas y cambios de PrestaShop, con usuario y fecha.
 - **Roles** ([`ZementOpsRoles`](../modules/zementops/classes/ZementOpsRoles.php), perfil del empleado → `ZEMENTOPS_PROFILE_ROLES`):
 
-  | Perfil         | Puede                                                  |
-  | -------------- | ------------------------------------------------------ |
-  | Administración | Cobros, autorización, bloqueos, cancelaciones          |
-  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b) |
-  | Dirección      | Consultar y anotar (estadísticas en la fase 3d)        |
-  | Comercial      | Consultar                                              |
-  | SuperAdmin     | Todo                                                   |
+  | Perfil         | Puede                                                        |
+  | -------------- | ------------------------------------------------------------ |
+  | Administración | Cobros, autorización, bloqueos, cancelaciones y estadísticas |
+  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b)       |
+  | Dirección      | Consultar, anotar y estadísticas                             |
+  | Comercial      | Consultar                                                    |
+  | SuperAdmin     | Todo                                                         |
 
+- **Panel general** (fase 3d, [`ZementOpsCounters`](../modules/zementops/classes/ZementOpsCounters.php)): los contadores de la especificación filtran la lista. Una sola definición sirve para contar y para filtrar.
+  - Ya cuentan: nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados y bloqueados.
+  - Marcarán 0 hasta las fases 3b y 3c: en fabricación, cargas pendientes, expedidos, facturas pendientes, pendientes de contabilizar y facturas de proveedor.
+  - Las alertas de margen salen apagadas hasta la 3c.
+- **Control y estadísticas** (Pedidos → Control y estadísticas, solo Administración, Dirección y SuperAdmin; [`ZementOpsStats`](../modules/zementops/classes/ZementOpsStats.php)):
+  - periodo: este mes, mes anterior, este año, últimos 12 meses o fechas a mano ([`ZementOpsPeriod`](../modules/zementops/classes/ZementOpsPeriod.php), con pruebas);
+  - cifras: venta neta de producto, pedidos, pedido medio, portes cobrados, abonado, esperando cobro y pendiente de cobrar;
+  - ventas por país, cliente y artículo, cobros pendientes e incidencias (bloqueos y avisos a administración);
+  - cada tabla se exporta a CSV (punto y coma, para Excel en español).
+  - **Venta:** pedido autorizado o más adelante, por fecha del pedido. **Venta neta de producto:** sin IVA, menos descuentos del pedido y abonos, sin portes (como el margen bruto de la especificación). Por artículo, antes de los descuentos del pedido.
+  - Pendientes: ventas por tarifa (tabla de tramos) y costes y márgenes (fase 3c).
 - **Facturas:** se hacen en **Gespymes**, el programa de gestión de Zement. PrestaShop no emite facturas (`PS_INVOICE = 0`, lo pone `pnpm tienda:ops`), así que «Pago aceptado» no crea ninguna. El estado «Factura» de la operación seguirá al de Gespymes.
 - **Pendiente:**
   - **Factura en el área de cliente:** el cliente solo la verá si se sube al pedido el PDF de Gespymes (no hecho aún).
   - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
-  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04); 3d panel general completo y estadísticas.
+  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04).
 
 ## Idiomas
 

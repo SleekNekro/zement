@@ -316,27 +316,6 @@ final class ZementOpsOperations
     }
 
     /**
-     * Cuenta las operaciones por grupo del panel general (las claves son las de ZementOps::COUNTERS).
-     *
-     * @return array<string, int>
-     */
-    public static function counters(): array
-    {
-        $row = Db::getInstance()->getRow(
-            'SELECT
-                SUM(order_status IN (\'received\', \'payment_pending\') AND payment_status = \'pending\' AND is_blocked = 0) AS new_orders,
-                SUM(order_status IN (\'received\', \'payment_pending\') AND payment_status IN (\'pending\', \'partial\')) AS payment_pending,
-                SUM(order_status IN (\'received\', \'payment_pending\') AND payment_status = \'received\') AS to_validate,
-                SUM(order_status IN (\'received\', \'payment_pending\') AND payment_status = \'validated\') AS to_authorize,
-                SUM(order_status = \'authorized\') AS authorized,
-                SUM(is_blocked = 1 AND order_status <> \'cancelled\') AS blocked
-            FROM `' . _DB_PREFIX_ . self::TABLE . '`'
-        ) ?: [];
-
-        return array_map('intval', $row);
-    }
-
-    /**
      * Cambia un estado si está en uno de los de partida. Solo si cambia una fila se apunta en el
      * historial: así un doble clic o dos personas a la vez no repiten el paso.
      *
