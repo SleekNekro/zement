@@ -79,8 +79,8 @@ const it: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Sono un professionista',
-          text: 'Distributori e applicatori: tutti i materiali del sistema, documentazione tecnica e i tuoi ordini nell’area clienti.',
+          title: 'Lo applico io',
+          text: 'Tutti i materiali del sistema e la documentazione tecnica. Nell’area clienti: i tuoi ordini, i tuoi calcoli e, dopo il primo acquisto, i video di applicazione.',
           primary: {
             label: 'Vai al negozio',
             target: { kind: 'shop' },
@@ -105,7 +105,7 @@ const it: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Per i professionisti',
+        title: 'Per chi lo applica',
         text: 'Il sistema, i suoi materiali e la documentazione tecnica: ciò che ti serve per lavorare con Zement.',
         jumpLabel: 'Hai un progetto tuo?',
         jumpTo: 'proyecto',

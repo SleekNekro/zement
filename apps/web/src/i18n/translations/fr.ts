@@ -82,8 +82,8 @@ const fr: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Je suis professionnel',
-          text: 'Distributeurs et applicateurs : tous les matériaux du système, la documentation technique, et vos commandes dans votre espace client.',
+          title: 'Je l’applique moi-même',
+          text: 'Tous les matériaux du système et leur documentation technique. Dans votre espace client : vos commandes, vos calculs et, après votre premier achat, les vidéos d’application.',
           primary: {
             label: 'Aller à la boutique',
             target: { kind: 'shop' },
@@ -108,7 +108,7 @@ const fr: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Pour les professionnels',
+        title: 'Pour ceux qui l’appliquent',
         text: 'Le système, ses matériaux et sa documentation technique : ce qu’il vous faut pour travailler avec Zement.',
         jumpLabel: 'Vous avez votre propre projet ?',
         jumpTo: 'proyecto',

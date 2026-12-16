@@ -79,8 +79,8 @@ const pl: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Jestem profesjonalistą',
-          text: 'Dystrybutorzy i wykonawcy: wszystkie materiały systemu, dokumentacja techniczna oraz zamówienia w strefie klienta.',
+          title: 'Nakładam sam',
+          text: 'Wszystkie materiały systemu i dokumentacja techniczna. W strefie klienta: Twoje zamówienia, obliczenia, a po pierwszym zakupie filmy o nakładaniu.',
           primary: {
             label: 'Przejdź do sklepu',
             target: { kind: 'shop' },
@@ -102,7 +102,7 @@ const pl: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Dla profesjonalistów',
+        title: 'Dla tych, którzy nakładają sami',
         text: 'System, jego materiały i dokumentacja techniczna: wszystko, czego potrzebujesz do pracy z Zement.',
         jumpLabel: 'Masz własny projekt?',
         jumpTo: 'proyecto',

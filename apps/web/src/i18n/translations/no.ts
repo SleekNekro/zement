@@ -80,8 +80,8 @@ const no: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Jeg er fagperson',
-          text: 'Forhandlere og applikatører: alle systemets materialer, teknisk dokumentasjon og bestillingene dine i kundeområdet.',
+          title: 'Jeg legger det selv',
+          text: 'Alle systemets materialer og teknisk dokumentasjon. I kundeområdet: bestillingene dine, beregningene dine og, etter første kjøp, videoene om påføring.',
           primary: {
             label: 'Gå til butikken',
             target: { kind: 'shop' },
@@ -103,7 +103,7 @@ const no: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'For fagfolk',
+        title: 'For deg som legger det selv',
         text: 'Systemet, materialene og den tekniske dokumentasjonen: det du trenger for å jobbe med Zement.',
         jumpLabel: 'Har du et eget prosjekt?',
         jumpTo: 'proyecto',

@@ -30,7 +30,7 @@ if (!system) throw new Error('No hay ningún sistema en src/content/systems.json
 />
 <!--
   Orden: portada → un material, dos maneras (presentación breve) → materiales de cada capa → el
-  sistema y su muestra (mini vídeo por capas) → para profesionales (área de cliente) → dónde se aplica →
+  sistema y su muestra (mini vídeo por capas) → para quien lo aplica (área de cliente) → dónde se aplica →
   cómo trabajamos → contacto.
 -->
 <Manifesto intro={content.intro} />
@@ -49,7 +49,7 @@ if (!system) throw new Error('No hay ningún sistema en src/content/systems.json
   level={2}
 />
 
-<!-- Para profesionales (bloque azul): presentación y área de cliente, debajo del montaje -->
+<!-- Para quien lo aplica (bloque azul): presentación y área de cliente, debajo del montaje -->
 <CustomerArea
   locale={locale}
   id={pro.id}
