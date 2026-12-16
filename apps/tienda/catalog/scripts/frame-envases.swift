@@ -8,6 +8,9 @@
 //     (88 % del alto o del ancho, lo que llegue antes); los demás envases y colores del mismo
 //     producto se escalan igual, así conservan su tamaño relativo.
 //   - Todos apoyan en el mismo suelo (6 % desde abajo) y van centrados en horizontal.
+//   - Los productos de `sameTallest` comparten su envase más alto (el saco de 20 kg de los kits
+//     Dune 2K y Dune 3K): ese envase sale a la misma altura en todas sus fotos, aunque un kit lleve
+//     más envases al lado y por eso sea más ancho. Manda el que menos sitio deja.
 // Es idempotente: pasarlo dos veces deja las fotos igual.
 //
 // Uso, desde la raíz:  swift apps/tienda/catalog/scripts/frame-envases.swift [clave…]
@@ -20,6 +23,7 @@ import UniformTypeIdentifiers
 let boxRatio = 0.88
 let floorRatio = 0.06
 let alphaThreshold: UInt8 = 40
+let sameTallest: [[String]] = [["zement-dune", "zement-dune-3k"]]
 
 let folder = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent()
@@ -93,7 +97,11 @@ func save(_ photo: Photo, scale: Double) throws {
     }
 }
 
-let only = Set(CommandLine.arguments.dropFirst())
+// Si se pide un producto de `sameTallest`, entran también los demás de su lista.
+var only = Set(CommandLine.arguments.dropFirst())
+for linked in sameTallest where !only.isDisjoint(with: linked) {
+    only.formUnion(linked)
+}
 let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == "png" }
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
@@ -109,12 +117,28 @@ for url in files {
     groups[key, default: []].append(photo)
 }
 
+// El envase que antes toca la caja manda: su escala vale para todo el producto.
+var scales: [String: Double] = [:]
+for (key, photos) in groups {
+    let box = Double(photos[0].image.width) * boxRatio
+    scales[key] = photos.map { min(box / $0.bounds.width, box / $0.bounds.height) }.min()!
+}
+
+// Mismo envase más alto: todos a la altura del más bajo, para no salirse de la caja.
+func tallest(_ key: String) -> Double {
+    groups[key]!.map { $0.bounds.height }.max()! * scales[key]!
+}
+for linked in sameTallest {
+    let keys = linked.filter { groups[$0] != nil }
+    guard let target = keys.map(tallest).min() else { continue }
+    for key in keys {
+        scales[key]! *= target / tallest(key)
+    }
+}
+
 for key in groups.keys.sorted() {
     let photos = groups[key]!
-    let size = Double(photos[0].image.width)
-    let box = size * boxRatio
-    // El envase que antes toca la caja manda: su escala vale para todo el producto.
-    let scale = photos.map { min(box / $0.bounds.width, box / $0.bounds.height) }.min()!
+    let scale = scales[key]!
     for photo in photos {
         try save(photo, scale: scale)
     }
