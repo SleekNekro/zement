@@ -46,6 +46,11 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
         ] : null;
         $config['notesMax'] = ZementZoneReview::MAX_NOTES;
         $config['sheets'] = $this->context->link->getModuleLink($this->module->name, 'sheets');
+        // «Guardar en tu cuenta»: lo ofrece el módulo del área de cliente si está activo.
+        $account = Module::isEnabled('zementaccount') ? Module::getInstanceByName('zementaccount') : null;
+        $config['account'] = $account !== false && $account !== null && method_exists($account, 'plannerConfig')
+            ? $account->plannerConfig()
+            : null;
 
         $this->context->smarty->assign([
             'zementPlannerStrings' => $strings,
