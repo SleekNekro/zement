@@ -96,14 +96,8 @@ final class ZementCatalogImporter
         'pl' => 'Karta charakterystyki', 'no' => 'Sikkerhetsdatablad', 'fi' => 'Käyttöturvallisuustiedote',
     ];
 
-    /** Colores de las hojas de seguridad por color, en cada idioma. */
+    /** Colores de las hojas de seguridad por color, si el producto no los trae en «variants.names». */
     private const SAFETY_COLORS = [
-        // Zement Metallic: la traducción que da la propia ficha técnica («Brass (latón)…»).
-        'aluminium' => ['es' => 'Aluminio', 'en' => 'Aluminium', 'de' => 'Aluminium', 'fr' => 'Aluminium', 'it' => 'Alluminio', 'pl' => 'Aluminium', 'no' => 'Aluminium', 'fi' => 'Alumiini'],
-        'brass' => ['es' => 'Latón', 'en' => 'Brass', 'de' => 'Messing', 'fr' => 'Laiton', 'it' => 'Ottone', 'pl' => 'Mosiądz', 'no' => 'Messing', 'fi' => 'Messinki'],
-        'bronze' => ['es' => 'Bronce', 'en' => 'Bronze', 'de' => 'Bronze', 'fr' => 'Bronze', 'it' => 'Bronzo', 'pl' => 'Brąz', 'no' => 'Bronse', 'fi' => 'Pronssi'],
-        'copper' => ['es' => 'Cobre', 'en' => 'Copper', 'de' => 'Kupfer', 'fr' => 'Cuivre', 'it' => 'Rame', 'pl' => 'Miedź', 'no' => 'Kobber', 'fi' => 'Kupari'],
-        'oxide' => ['es' => 'Óxido', 'en' => 'Oxide', 'de' => 'Oxid', 'fr' => 'Oxyde', 'it' => 'Ossido', 'pl' => 'Rdza', 'no' => 'Rust', 'fi' => 'Oksidi'],
         // Color Lab: los PDF traen los nombres en español.
         'amarillo' => ['es' => 'Amarillo', 'en' => 'Yellow', 'de' => 'Gelb', 'fr' => 'Jaune', 'it' => 'Giallo', 'pl' => 'Żółty', 'no' => 'Gul', 'fi' => 'Keltainen'],
         'amarillo-oxido' => ['es' => 'Amarillo óxido', 'en' => 'Yellow oxide', 'de' => 'Oxidgelb', 'fr' => 'Jaune oxyde', 'it' => 'Giallo ossido', 'pl' => 'Żółty tlenkowy', 'no' => 'Oksydgul', 'fi' => 'Oksidikeltainen'],
@@ -116,6 +110,9 @@ final class ZementCatalogImporter
 
     /** @var array<string, array<string, string>>|null clave => color («» si no hay) => nombre en el PDF */
     private ?array $safety = null;
+
+    /** @var array<string, array<string, array<string, string>>> clave => valor => iso => nombre («variants.names») */
+    private array $variantNames = [];
 
     /** @var array<string, array<string, string>> grupo => iso => nombre (formato + variantGroups) */
     private array $groupNames = [];
@@ -423,6 +420,7 @@ final class ZementCatalogImporter
         // muestra del acabado de la ficha.
         // Con colores o acabados, cada uno puede tener su foto; si no, vale la del formato.
         $variants = $entry['variants'] ?? null;
+        $this->variantNames[$key] = $variants['names'] ?? [];
         $packaging = array_map(fn (array $format): ?string => $this->packagingFile($key, $format), $formats);
         $variantPackaging = array_map(
             fn (array $format): array => array_map(
@@ -473,7 +471,7 @@ final class ZementCatalogImporter
      * valor) o, si no la hay, la de su formato.
      *
      * @param list<array<string, mixed>> $formats
-     * @param array{group: string, values: list<string>}|null $variants
+     * @param array{group: string, values: list<string>, names?: array<string, array<string, string>>}|null $variants
      * @param list<list<string|null>> $variantPackaging
      *
      * @return int primera combinación del formato principal (0 si el producto no tiene combinaciones)
@@ -521,10 +519,7 @@ final class ZementCatalogImporter
 
                 $attributes = $withFormat ? [$this->attributeId('format', $names)] : [];
                 if ($value !== null) {
-                    $attributes[] = $this->attributeId(
-                        $variants['group'],
-                        array_fill_keys(array_values($this->languages), $value)
-                    );
+                    $attributes[] = $this->attributeId($variants['group'], $this->variantName($variants, $value));
                 }
 
                 $combination = new Combination();
@@ -585,6 +580,25 @@ final class ZementCatalogImporter
         sort($attributes);
 
         return implode('-', $attributes);
+    }
+
+    /**
+     * Nombre de un color o acabado en cada idioma: el de «variants.names» del producto o, si no
+     * lo trae, el nombre comercial igual en todos. Un valor traducido es un atributo distinto del
+     * mismo valor sin traducir (el «Bronze» de Metallic Lasur no pasa a «Bronce»).
+     *
+     * @param array<string, mixed> $variants
+     *
+     * @return array<int, string> id_lang => nombre
+     */
+    private function variantName(array $variants, string $value): array
+    {
+        $names = [];
+        foreach ($this->languages as $iso => $idLang) {
+            $names[$idLang] = $variants['names'][$value][$iso] ?? $value;
+        }
+
+        return $names;
     }
 
     /** @param array<string, mixed> $format «Cubo de 20 kg», «20 kg bucket»… */
@@ -913,7 +927,7 @@ final class ZementCatalogImporter
                 foreach ($this->languages as $pageIso => $idLang) {
                     $attachment->name[$idLang] = $variant === ''
                         ? self::SAFETY_SHORT[$iso] . ' (' . strtoupper($iso) . ')'
-                        : mb_substr($this->safetyVariantName((string) $variant, (string) $original, $pageIso), 0, self::ATTACHMENT_NAME_SIZE);
+                        : mb_substr($this->safetyVariantName($key, (string) $variant, (string) $original, $pageIso), 0, self::ATTACHMENT_NAME_SIZE);
                     $attachment->description[$idLang] = self::SAFETY_LABEL[$pageIso];
                 }
 
@@ -926,9 +940,18 @@ final class ZementCatalogImporter
         return $ids;
     }
 
-    /** Color de la hoja de seguridad en el idioma de la página (SAFETY_COLORS; si falta, el del PDF). */
-    private function safetyVariantName(string $variant, string $original, string $iso): string
+    /**
+     * Color de la hoja de seguridad en el idioma de la página: el del selector del producto
+     * («variants.names», el mismo valor en minúsculas), si no SAFETY_COLORS, si no el del PDF.
+     */
+    private function safetyVariantName(string $key, string $variant, string $original, string $iso): string
     {
+        foreach ($this->variantNames[$key] ?? [] as $value => $names) {
+            if (strtolower((string) $value) === $variant && isset($names[$iso])) {
+                return $names[$iso];
+            }
+        }
+
         return self::SAFETY_COLORS[$variant][$iso]
             ?? mb_convert_case(mb_strtolower($original), MB_CASE_TITLE);
     }
