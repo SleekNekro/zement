@@ -989,10 +989,14 @@
       "key": "basis-grob-direkt-1k",
       "category": "direkt-1k",
       "reference": null,
-      "photo": {
-        "container": "cubo",
-        "size": "20 kg"
-      },
+      "formats": [
+        {
+          "container": "cubo",
+          "size": "20 kg",
+          "price": 138.67,
+          "reference": null
+        }
+      ],
       "pallet": 36
     },
     {
