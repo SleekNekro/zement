@@ -2019,8 +2019,22 @@
   font-size: 0.8125rem;
 }
 
+.zm-save__form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.zm-save__form .btn-outline-primary {
+  background: var(--zm-color-white);
+}
+
+.zm-save__mine {
+  margin-left: 0.375rem;
+}
+
 @media print {
   .zm-share,
+  .zm-save,
   .zm-planner__shared {
     display: none;
   }

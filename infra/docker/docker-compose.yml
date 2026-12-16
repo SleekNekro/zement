@@ -55,6 +55,7 @@ services:
       - ../../apps/tienda/modules/zementhome:/var/www/html/modules/zementhome
       - ../../apps/tienda/modules/zementcommerce:/var/www/html/modules/zementcommerce
       - ../../apps/tienda/modules/zementshipping:/var/www/html/modules/zementshipping
+      - ../../apps/tienda/modules/zementaccount:/var/www/html/modules/zementaccount
 
   # Buzón de pruebas: recibe los correos de la tienda local sin enviarlos a nadie.
   # Bandeja en http://localhost:8025; la tienda envía a mailpit:1025 (pnpm tienda:mail).
