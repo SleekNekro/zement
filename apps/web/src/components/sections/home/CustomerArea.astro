@@ -7,9 +7,9 @@ import { t, type Locale } from '../../../i18n/ui';
 
 interface Props {
   locale: Locale;
-  /** Ancla de la sección (#profesionales, capítulo de profesionales). */
+  /** Ancla de la sección (#profesionales, capítulo de quien lo aplica). */
   id: string;
-  /** Presentación del público profesional: etiqueta y explicación. */
+  /** Presentación de quien aplica el sistema: etiqueta y explicación. */
   intro: { title: string; text: string };
   shop: HomeContent['shop'];
 }
@@ -18,7 +18,7 @@ const { locale, id, intro, shop } = Astro.props;
 ---
 
 <!--
-  Para profesionales: presentación y área de cliente de la tienda (pedidos, cálculos y vídeos). Primero
+  Para quien lo aplica: presentación y área de cliente de la tienda (pedidos, cálculos y vídeos). Primero
   crear cuenta, después entrar.
 -->
 <section

@@ -81,8 +81,8 @@ const de: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Ich bin Profi',
-          text: 'Händler und Verarbeiter: alle Systemmaterialien, technische Dokumentation sowie Ihre Bestellungen im Kundenbereich.',
+          title: 'Ich verarbeite selbst',
+          text: 'Alle Systemmaterialien und die technische Dokumentation. Im Kundenbereich: Ihre Bestellungen, Ihre Berechnungen und nach dem ersten Kauf die Verarbeitungsvideos.',
           primary: {
             label: 'Zum Shop',
             target: { kind: 'shop' },
@@ -104,7 +104,7 @@ const de: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Für Profis',
+        title: 'Für alle, die selbst verarbeiten',
         text: 'Das System, seine Materialien und die technische Dokumentation: alles, was Sie für die Arbeit mit Zement brauchen.',
         jumpLabel: 'Haben Sie ein eigenes Projekt?',
         jumpTo: 'proyecto',

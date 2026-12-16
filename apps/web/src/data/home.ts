@@ -137,8 +137,8 @@ export const home: Record<Locale, HomeContent> = {
       paths: [
         {
           id: 'pro',
-          title: 'Soy profesional',
-          text: 'Distribuidores y aplicadores: todos los materiales del sistema, documentación técnica y tus pedidos en tu área de cliente.',
+          title: 'Lo aplico yo',
+          text: 'Todos los materiales del sistema y su documentación técnica. En tu área de cliente, tus pedidos, tus cálculos y, tras tu primera compra, los vídeos de aplicación.',
           primary: {
             label: 'Comprar en la tienda',
             target: { kind: 'shop' },
@@ -160,7 +160,7 @@ export const home: Record<Locale, HomeContent> = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Para profesionales',
+        title: 'Para quien lo aplica',
         text: 'El sistema, sus materiales y su documentación técnica: lo que necesitas para trabajar con Zement.',
         jumpLabel: '¿Tienes un proyecto propio?',
         jumpTo: 'proyecto',
@@ -318,8 +318,8 @@ export const home: Record<Locale, HomeContent> = {
       paths: [
         {
           id: 'pro',
-          title: 'I am a professional',
-          text: 'Distributors and applicators: every system material, technical documentation, and your orders in your customer area.',
+          title: 'I apply it myself',
+          text: 'Every system material and its technical documentation. In your customer area: your orders, your calculations and, after your first purchase, the application videos.',
           primary: {
             label: 'Go to the shop',
             target: { kind: 'shop' },
@@ -341,7 +341,7 @@ export const home: Record<Locale, HomeContent> = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'For professionals',
+        title: 'For those who apply it',
         text: 'The system, its materials and its technical documentation: what you need to work with Zement.',
         jumpLabel: 'Do you have your own project?',
         jumpTo: 'proyecto',

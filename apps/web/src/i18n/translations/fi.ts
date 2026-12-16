@@ -80,8 +80,8 @@ const fi: Translation = {
       paths: [
         {
           id: 'pro',
-          title: 'Olen ammattilainen',
-          text: 'Jälleenmyyjät ja asentajat: kaikki järjestelmän materiaalit, tekninen dokumentaatio sekä tilauksesi asiakasalueella.',
+          title: 'Teen itse',
+          text: 'Kaikki järjestelmän materiaalit ja tekninen dokumentaatio. Asiakasalueella tilauksesi, laskelmasi ja ensimmäisen ostoksen jälkeen levitysvideot.',
           primary: {
             label: 'Siirry kauppaan',
             target: { kind: 'shop' },
@@ -103,7 +103,7 @@ const fi: Translation = {
     chapters: {
       pro: {
         id: 'profesionales',
-        title: 'Ammattilaisille',
+        title: 'Itse tekeville',
         text: 'Järjestelmä, sen materiaalit ja tekninen dokumentaatio: kaikki, mitä tarvitset työskennelläksesi Zementin kanssa.',
         jumpLabel: 'Onko sinulla oma projekti?',
         jumpTo: 'proyecto',
