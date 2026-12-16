@@ -22,7 +22,7 @@ const taglineParts = t(locale, 'brand.tagline').toLocaleUpperCase(locale).split(
 // «Sistema» lleva directo a la página del sistema y se marca como actual en ella.
 const systemsCurrent: 'page' | undefined = Astro.url.pathname === systemsPath ? 'page' : undefined;
 // «Contacto» abre su ventana (ContactDialog); sin JavaScript, baja a su sección de la portada.
-// «Área de cliente» lleva a «Mi cuenta» de la tienda (pedidos y facturas).
+// «Área de cliente» lleva a «Mi cuenta» de la tienda (pedidos, cálculos y vídeos).
 const links = [
   { href: systemsPath, label: t(locale, 'nav.system'), current: systemsCurrent },
   // Calculadora de proyecto de la tienda (zonas, sistema y lista de compra).

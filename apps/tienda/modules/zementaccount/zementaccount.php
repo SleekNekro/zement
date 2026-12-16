@@ -2,7 +2,7 @@
 
 /**
  * Área de cliente de Zement (16/12/2026): lo que tiene un cliente con cuenta además de sus
- * pedidos y facturas (nativos de PrestaShop):
+ * pedidos y direcciones (nativos de PrestaShop; las facturas se hacen en Gespymes):
  *
  * - Vídeos de aplicación (/mi-cuenta/videos): solo con acceso (ZementAccountAccess), que llega
  *   con la primera compra pagada o se concede desde la ficha del cliente en el panel. Los vídeos

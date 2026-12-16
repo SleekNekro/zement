@@ -72,7 +72,7 @@ const no: Translation = {
   },
   home: {
     description:
-      'Zement: et lagdelt mikrosementsystem og materialer for sømløse overflater. Nettbutikk med levering til Spania og Europa, og kundeområde med bestillinger og fakturaer.',
+      'Zement: et lagdelt mikrosementsystem og materialer for sømløse overflater. Nettbutikk med levering til Spania og Europa, og kundeområde med bestillinger og lagrede beregninger.',
     hero: {
       title: ['Materialet', 'forandrer alt.'],
       text: 'Mikrosement for unike rom. Vi utfører sømløse løsninger og gir deg materialene som gjør dem til virkelighet.',
@@ -81,7 +81,7 @@ const no: Translation = {
         {
           id: 'pro',
           title: 'Jeg er fagperson',
-          text: 'Forhandlere og applikatører: alle systemets materialer, teknisk dokumentasjon og bestillinger og fakturaer i kundeområdet.',
+          text: 'Forhandlere og applikatører: alle systemets materialer, teknisk dokumentasjon og bestillingene dine i kundeområdet.',
           primary: {
             label: 'Gå til butikken',
             target: { kind: 'shop' },
@@ -218,7 +218,7 @@ const no: Translation = {
       cta: 'Se i butikken',
       accountTitle: 'Ditt kundeområde',
       accountText:
-        'Med kontoen din i butikken ser du bestillingene dine og laster ned fakturaene når du trenger dem.',
+        'Med kontoen din i butikken følger du bestillingene dine, lagrer beregningene dine og ser, etter første kjøp, videoene om påføring.',
       accountCta: 'Opprett konto',
       accountSignInText: 'Har du allerede en konto?',
       accountSignInCta: 'Logg inn',

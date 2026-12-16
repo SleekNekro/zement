@@ -71,7 +71,7 @@ const it: Translation = {
   },
   home: {
     description:
-      'Zement: un sistema di microcemento a strati e materiali per superfici continue. Negozio online con spedizioni in Spagna e in Europa e area clienti con i tuoi ordini e le tue fatture.',
+      'Zement: un sistema di microcemento a strati e materiali per superfici continue. Negozio online con spedizioni in Spagna e in Europa e area clienti con i tuoi ordini e i calcoli salvati.',
     hero: {
       title: ['La materia', 'trasforma tutto.'],
       text: 'Microcemento per creare spazi unici. Applichiamo soluzioni continue e ti mettiamo a disposizione i materiali per realizzarle.',
@@ -80,7 +80,7 @@ const it: Translation = {
         {
           id: 'pro',
           title: 'Sono un professionista',
-          text: 'Distributori e applicatori: tutti i materiali del sistema, documentazione tecnica e i tuoi ordini e le tue fatture nell’area clienti.',
+          text: 'Distributori e applicatori: tutti i materiali del sistema, documentazione tecnica e i tuoi ordini nell’area clienti.',
           primary: {
             label: 'Vai al negozio',
             target: { kind: 'shop' },
@@ -220,7 +220,7 @@ const it: Translation = {
       cta: 'Vedi nel negozio',
       accountTitle: 'La tua area clienti',
       accountText:
-        'Con il tuo account del negozio consulti i tuoi ordini e scarichi le tue fatture quando ti servono.',
+        'Con il tuo account del negozio segui i tuoi ordini, salvi i tuoi calcoli e, dopo il primo acquisto, guardi i video di applicazione.',
       accountCta: 'Crea un account',
       accountSignInText: 'Hai già un account?',
       accountSignInCta: 'Accedi',

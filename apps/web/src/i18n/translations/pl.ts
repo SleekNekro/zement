@@ -71,7 +71,7 @@ const pl: Translation = {
   },
   home: {
     description:
-      'Zement: wielowarstwowy system mikrocementu i materiały do powierzchni bez fug. Sklep internetowy z wysyłką do Hiszpanii i Europy i strefą klienta z zamówieniami i fakturami.',
+      'Zement: wielowarstwowy system mikrocementu i materiały do powierzchni bez fug. Sklep internetowy z wysyłką do Hiszpanii i Europy i strefą klienta z zamówieniami i zapisanymi obliczeniami.',
     hero: {
       title: ['Materiał', 'zmienia wszystko.'],
       text: 'Mikrocement, który tworzy wyjątkowe przestrzenie. Wykonujemy powierzchnie bez fug i dostarczamy materiały, aby stały się rzeczywistością.',
@@ -80,7 +80,7 @@ const pl: Translation = {
         {
           id: 'pro',
           title: 'Jestem profesjonalistą',
-          text: 'Dystrybutorzy i wykonawcy: wszystkie materiały systemu, dokumentacja techniczna oraz zamówienia i faktury w strefie klienta.',
+          text: 'Dystrybutorzy i wykonawcy: wszystkie materiały systemu, dokumentacja techniczna oraz zamówienia w strefie klienta.',
           primary: {
             label: 'Przejdź do sklepu',
             target: { kind: 'shop' },
@@ -217,7 +217,7 @@ const pl: Translation = {
       cta: 'Zobacz w sklepie',
       accountTitle: 'Twoja strefa klienta',
       accountText:
-        'Na koncie w sklepie sprawdzisz swoje zamówienia i pobierzesz faktury, kiedy tylko ich potrzebujesz.',
+        'Na koncie w sklepie śledzisz swoje zamówienia, zapisujesz obliczenia, a po pierwszym zakupie oglądasz filmy o aplikacji.',
       accountCta: 'Załóż konto',
       accountSignInText: 'Masz już konto?',
       accountSignInCta: 'Zaloguj się',

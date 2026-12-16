@@ -29,7 +29,7 @@ return [
             'With your account you can:' => 'Con tu cuenta puedes:',
             'Follow your orders' => 'Seguir tus pedidos',
             'Save your delivery and billing addresses' => 'Guardar tus direcciones de envío y facturación',
-            'Download your invoices' => 'Descargar tus facturas',
+            'Save your project calculations' => 'Guardar los cálculos de tus proyectos',
         ],
         'ShopThemeCheckout' => [
             'Personal Information' => 'Datos personales',
@@ -90,7 +90,7 @@ return [
             'With your account you can:' => 'Mit Ihrem Konto können Sie:',
             'Follow your orders' => 'Ihre Bestellungen verfolgen',
             'Save your delivery and billing addresses' => 'Ihre Liefer- und Rechnungsadressen speichern',
-            'Download your invoices' => 'Ihre Rechnungen herunterladen',
+            'Save your project calculations' => 'Ihre Projektberechnungen speichern',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Warenkorb ansehen',
@@ -129,7 +129,7 @@ return [
             'With your account you can:' => 'Avec votre compte, vous pouvez :',
             'Follow your orders' => 'suivre vos commandes',
             'Save your delivery and billing addresses' => 'enregistrer vos adresses de livraison et de facturation',
-            'Download your invoices' => 'télécharger vos factures',
+            'Save your project calculations' => 'enregistrer les calculs de vos projets',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Voir le panier',
@@ -168,7 +168,7 @@ return [
             'With your account you can:' => 'Con il tuo account puoi:',
             'Follow your orders' => 'seguire i tuoi ordini',
             'Save your delivery and billing addresses' => 'salvare i tuoi indirizzi di spedizione e fatturazione',
-            'Download your invoices' => 'scaricare le tue fatture',
+            'Save your project calculations' => 'salvare i calcoli dei tuoi progetti',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Vedi carrello',
@@ -207,7 +207,7 @@ return [
             'With your account you can:' => 'Dzięki kontu możesz:',
             'Follow your orders' => 'śledzić swoje zamówienia',
             'Save your delivery and billing addresses' => 'zapisać adresy dostawy i rozliczeniowe',
-            'Download your invoices' => 'pobierać swoje faktury',
+            'Save your project calculations' => 'zapisywać obliczenia swoich projektów',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Zobacz koszyk',
@@ -246,7 +246,7 @@ return [
             'With your account you can:' => 'Med kontoen din kan du:',
             'Follow your orders' => 'følge bestillingene dine',
             'Save your delivery and billing addresses' => 'lagre leverings- og fakturaadressene dine',
-            'Download your invoices' => 'laste ned fakturaene dine',
+            'Save your project calculations' => 'lagre beregningene for prosjektene dine',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Se handlekurven',
@@ -285,7 +285,7 @@ return [
             'With your account you can:' => 'Tililläsi voit:',
             'Follow your orders' => 'seurata tilauksiasi',
             'Save your delivery and billing addresses' => 'tallentaa toimitus- ja laskutusosoitteesi',
-            'Download your invoices' => 'ladata laskusi',
+            'Save your project calculations' => 'tallentaa projektiesi laskelmat',
         ],
         'ShopThemeCheckout' => [
             'View cart' => 'Näytä ostoskori',
