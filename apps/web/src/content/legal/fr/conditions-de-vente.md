@@ -15,7 +15,7 @@ La boutique vend et livre en **Espagne et en Europe**. En passant commande, vous
 Il existe deux types de clients, avec des conditions différentes sur certains points :
 
 - **Consommateurs :** personnes physiques qui achètent à des fins étrangères à leur activité commerciale ou professionnelle. Ils bénéficient en outre des droits prévus par le Real Decreto Legislativo 1/2007 espagnol (loi générale pour la défense des consommateurs et des usagers).
-- **Professionnels :** entreprises et travailleurs indépendants disposant d’un compte professionnel validé, qui achètent pour leur activité.
+- **Professionnels :** entreprises et travailleurs indépendants qui achètent pour leur activité.
 
 ## 2. Produits et informations techniques
 
@@ -23,8 +23,7 @@ Les produits sont décrits sur leur fiche produit avec la plus grande exactitude
 
 ## 3. Prix
 
-- **Consommateurs :** les prix sont affichés en euros **TVA comprise**.
-- **Professionnels :** une fois connecté avec un compte professionnel validé, vos tarifs s’affichent en euros **hors TVA** ; la TVA est ajoutée à la commande le cas échéant.
+- Les prix sont affichés en euros **TVA comprise** et sont les mêmes pour tous les clients.
 - Les frais de port sont calculés dans la boutique selon la destination et le nombre de colis, et sont indiqués avant la confirmation de la commande. Les commandes par palettes et les destinations sans tarif font l’objet d’un devis : demandez-nous le prix et nous vous l’envoyons. Si vous préférez retirer la commande à l’usine, vous-même ou par votre transporteur, écrivez-nous avant pour l’organiser ; dans ce cas, il n’y a pas de frais de port.
 - Pour les envois hors d’Espagne, les règles de TVA du pays de destination peuvent s’appliquer (<span class="todo">TODO: à confirmer avec le conseil fiscal — guichet unique OSS et autoliquidation pour les professionnels de l’UE</span>).
 
@@ -70,8 +69,6 @@ Pour toute réclamation, écrivez à {{email}} en indiquant votre numéro de com
 
 ## 9. Conditions spécifiques aux professionnels
 
-- Le compte professionnel se demande sur la boutique avec la raison sociale et le numéro d’identification fiscale. Zement examine la demande et, si elle est validée, attribue les tarifs correspondants.
-- Les tarifs professionnels sont personnels et incessibles et peuvent être révisés moyennant un préavis.
 - Les palettes complètes ne sont pas vendues dans la boutique : notre équipe commerciale vous envoie leur prix sur demande, depuis la fiche produit ou le formulaire de contact.
 - <span class="todo">TODO: minimum de commande et conditions de paiement différé ou de virement, le cas échéant</span>.
 - Le droit de rétractation de la section 7 ne s’applique pas aux achats professionnels.

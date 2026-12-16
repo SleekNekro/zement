@@ -15,7 +15,7 @@ Sklep prowadzi sprzedaż i wysyłkę do **Hiszpanii i Europy**. Składając zam�
 Istnieją dwa rodzaje klientów, z odmiennymi warunkami w niektórych kwestiach:
 
 - **Konsumenci:** osoby fizyczne dokonujące zakupu w celach niezwiązanych z ich działalnością gospodarczą lub zawodową. Przysługują im również prawa wynikające z hiszpańskiego królewskiego dekretu ustawodawczego 1/2007 (Real Decreto Legislativo 1/2007, ogólna ustawa o ochronie konsumentów i użytkowników).
-- **Profesjonaliści:** firmy i osoby prowadzące jednoosobową działalność gospodarczą z zatwierdzonym kontem profesjonalnym, dokonujące zakupu na potrzeby swojej działalności.
+- **Profesjonaliści:** firmy i osoby prowadzące jednoosobową działalność gospodarczą, dokonujące zakupu na potrzeby swojej działalności.
 
 ## 2. Produkty i informacje techniczne
 
@@ -23,8 +23,7 @@ Produkty są opisane na swoich stronach możliwie najdokładniej. Karty technicz
 
 ## 3. Ceny
 
-- **Konsumenci:** ceny są podawane w euro **z VAT**.
-- **Profesjonaliści:** po zalogowaniu na zatwierdzone konto profesjonalne Twój cennik jest wyświetlany w euro **bez VAT**; VAT jest doliczany do zamówienia, gdy ma zastosowanie.
+- Ceny są podawane w euro **z VAT** i są takie same dla wszystkich klientów.
 - Koszty wysyłki są obliczane w sklepie według miejsca dostawy i liczby paczek oraz podawane przed potwierdzeniem zamówienia. Zamówienia na paletach i miejsca dostawy bez stawki wyceniamy osobno: zapytaj o cenę, a ją prześlemy. Jeśli wolisz odebrać zamówienie w fabryce, osobiście lub przez swojego przewoźnika, napisz do nas wcześniej, żeby to ustalić; wtedy nie ma kosztów wysyłki.
 - W przypadku wysyłek poza Hiszpanię mogą mieć zastosowanie przepisy o VAT kraju przeznaczenia (<span class="todo">TODO: potwierdzić z doradcami podatkowymi — procedura OSS i odwrotne obciążenie dla profesjonalistów z UE</span>).
 
@@ -70,8 +69,6 @@ W przypadku reklamacji napisz na adres {{email}}, podając numer zamówienia.
 
 ## 9. Szczególne warunki dla profesjonalistów
 
-- O konto profesjonalne wnioskuje się w sklepie, podając nazwę firmy i NIP. Zement weryfikuje wniosek i, jeśli go zatwierdzi, przypisuje odpowiedni cennik.
-- Cennik profesjonalny jest osobisty i nieprzenoszalny i może zostać zmieniony po uprzednim powiadomieniu.
 - Pełne palety nie są sprzedawane w sklepie: nasz dział handlowy prześle cenę na życzenie, ze strony produktu lub przez formularz kontaktowy.
 - <span class="todo">TODO: minimalna wartość zamówienia oraz warunki płatności odroczonej lub przelewu, jeśli dotyczy</span>.
 - Prawo odstąpienia z punktu 7 nie ma zastosowania do zakupów profesjonalnych.

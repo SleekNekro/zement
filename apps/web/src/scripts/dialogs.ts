@@ -1,5 +1,5 @@
 /**
- * Ventanas del menú (acceso profesional, contacto): cada enlace con `data-dialog-open="<id>"` abre el
+ * Ventanas del menú (contacto): cada enlace con `data-dialog-open="<id>"` abre el
  * <dialog data-dialog> con ese id en lugar de navegar. Se cierran con Esc, con el aspa o pulsando fuera.
  * Sin JavaScript, los enlaces siguen llevando a su sección.
  */

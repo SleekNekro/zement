@@ -3,7 +3,7 @@ import type { Translation } from './types';
 const it: Translation = {
   ui: {
     'nav.system': 'Sistemi',
-    'nav.professionals': 'Professionisti',
+    'nav.account': 'Area clienti',
     'nav.project': 'Il tuo progetto',
     'nav.planner': 'Calcola il tuo progetto',
     'nav.contact': 'Contatti',
@@ -71,7 +71,7 @@ const it: Translation = {
   },
   home: {
     description:
-      'Zement: un sistema di microcemento a strati e materiali per superfici continue. Negozio online con spedizioni in Spagna e in Europa e listino dedicato ai professionisti.',
+      'Zement: un sistema di microcemento a strati e materiali per superfici continue. Negozio online con spedizioni in Spagna e in Europa e area clienti con i tuoi ordini e le tue fatture.',
     hero: {
       title: ['La materia', 'trasforma tutto.'],
       text: 'Microcemento per creare spazi unici. Applichiamo soluzioni continue e ti mettiamo a disposizione i materiali per realizzarle.',
@@ -80,13 +80,13 @@ const it: Translation = {
         {
           id: 'pro',
           title: 'Sono un professionista',
-          text: 'Distributori e applicatori: materiali del sistema, listino dedicato e documentazione tecnica.',
+          text: 'Distributori e applicatori: tutti i materiali del sistema, documentazione tecnica e i tuoi ordini e le tue fatture nell’area clienti.',
           primary: {
-            label: 'Richiedi l’accesso professionale',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Vai al negozio',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'Ho già un account · Accedi',
+            label: 'Area clienti · Accedi',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -106,7 +106,7 @@ const it: Translation = {
       pro: {
         id: 'profesionales',
         title: 'Per i professionisti',
-        text: 'Il sistema, i suoi materiali e il tuo listino: ciò che ti serve per lavorare con Zement.',
+        text: 'Il sistema, i suoi materiali e la documentazione tecnica: ciò che ti serve per lavorare con Zement.',
         jumpLabel: 'Hai un progetto tuo?',
         jumpTo: 'proyecto',
       },
@@ -119,7 +119,7 @@ const it: Translation = {
       title: ['Un materiale.', 'Due modi', 'di trasformare.'],
       paragraphs: [
         'Zement è un sistema di microcemento a strati: preparazione, base, finitura e protezione. Lo vendiamo nel nostro negozio online, con spedizioni in Spagna e in Europa.',
-        'Ogni strato ha un prodotto con una funzione precisa e la sua scheda tecnica. I professionisti acquistano con il proprio listino; se hai un progetto, puoi affidarci l’applicazione o realizzarla tu stesso.',
+        'Ogni strato ha un prodotto con una funzione precisa e la sua scheda tecnica. I professionisti trovano nel negozio il sistema completo; se hai un progetto, puoi affidarci l’applicazione o realizzarla tu stesso.',
       ],
       link: 'Scopri come si costruisce',
     },
@@ -218,14 +218,12 @@ const it: Translation = {
         },
       ],
       cta: 'Vedi nel negozio',
-      proTitle: 'Distributori e professionisti',
-      proText:
-        'Accedi e il negozio ti mostra il tuo listino, IVA esclusa, su ogni prodotto. Senza chiedere i prezzi via email.',
-      proCta: 'Richiedi l’accesso professionale',
-      proSignupText: 'Hai già un account professionale?',
-      proSignupCta: 'Accedi',
-      proSignupSteps:
-        'Registrati nel negozio con i dati della tua azienda (ragione sociale e partita IVA). Esaminiamo la richiesta e attiviamo il tuo listino entro',
+      accountTitle: 'La tua area clienti',
+      accountText:
+        'Con il tuo account del negozio consulti i tuoi ordini e scarichi le tue fatture quando ti servono.',
+      accountCta: 'Crea un account',
+      accountSignInText: 'Hai già un account?',
+      accountSignInCta: 'Accedi',
     },
     method: {
       title: ['Dal primo gesto', 'all’ultimo dettaglio.'],
@@ -250,7 +248,7 @@ const it: Translation = {
       interests: [
         'Applicazione del sistema nel mio spazio',
         'Acquistare prodotti',
-        'Account professionale o informazioni',
+        'Informazioni per professionisti',
         'Altro',
       ],
     },
@@ -281,11 +279,6 @@ const it: Translation = {
       'Raccontaci il supporto e i metri quadrati: ti aiutiamo a scegliere il sistema e a calcolare le quantità.',
     talkToTech: 'Parla con un tecnico',
     quote: 'Richiedi un preventivo di applicazione',
-    proTitle: 'Sei un professionista?',
-    proText:
-      'Accedi al negozio e vedrai il tuo listino, IVA esclusa, su ogni prodotto di questo sistema.',
-    proCta: 'Accesso professionale',
-    proSignup: 'Richiedi la registrazione',
   },
   company: {
     hours: 'Dal lunedì al venerdì, dalle 9 alle 17 (ora spagnola)',
@@ -297,7 +290,6 @@ const it: Translation = {
     payment:
       'Carta, tramite il gateway di pagamento sicuro della nostra banca, o bonifico bancario',
     returns: 'TODO: condizioni di reso',
-    proApprovalTime: '24 h',
   },
   routes: {
     systems: 'sistemi',

@@ -3,7 +3,7 @@ import type { Translation } from './types';
 const fi: Translation = {
   ui: {
     'nav.system': 'Järjestelmät',
-    'nav.professionals': 'Ammattilaiset',
+    'nav.account': 'Asiakasalue',
     'nav.project': 'Projektisi',
     'nav.planner': 'Laske projektisi',
     'nav.contact': 'Yhteystiedot',
@@ -72,7 +72,7 @@ const fi: Translation = {
   },
   home: {
     description:
-      'Zement: kerroksellinen mikrosementtijärjestelmä ja materiaalit saumattomiin pintoihin. Verkkokauppa toimittaa Espanjaan ja muualle Eurooppaan, ja ammattilaisille on oma hinnasto.',
+      'Zement: kerroksellinen mikrosementtijärjestelmä ja materiaalit saumattomiin pintoihin. Verkkokauppa toimittaa Espanjaan ja muualle Eurooppaan, ja asiakasalueella näet tilauksesi ja laskusi.',
     hero: {
       title: ['Materiaali', 'muuttaa kaiken.'],
       text: 'Mikrosementtiä ainutlaatuisiin tiloihin. Toteutamme saumattomia pintoja ja tuomme sinun ulottuvillesi materiaalit, joilla ne syntyvät.',
@@ -81,13 +81,13 @@ const fi: Translation = {
         {
           id: 'pro',
           title: 'Olen ammattilainen',
-          text: 'Jälleenmyyjät ja asentajat: järjestelmän materiaalit, oma hinnasto ja tekninen dokumentaatio.',
+          text: 'Jälleenmyyjät ja asentajat: kaikki järjestelmän materiaalit, tekninen dokumentaatio sekä tilauksesi ja laskusi asiakasalueella.',
           primary: {
-            label: 'Hae ammattilaistiliä',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Siirry kauppaan',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'Minulla on tili · Kirjaudu',
+            label: 'Asiakasalue · Kirjaudu',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -104,7 +104,7 @@ const fi: Translation = {
       pro: {
         id: 'profesionales',
         title: 'Ammattilaisille',
-        text: 'Järjestelmä, sen materiaalit ja hinnastosi: kaikki, mitä tarvitset työskennelläksesi Zementin kanssa.',
+        text: 'Järjestelmä, sen materiaalit ja tekninen dokumentaatio: kaikki, mitä tarvitset työskennelläksesi Zementin kanssa.',
         jumpLabel: 'Onko sinulla oma projekti?',
         jumpTo: 'proyecto',
       },
@@ -117,7 +117,7 @@ const fi: Translation = {
       title: ['Yksi materiaali.', 'Kaksi tapaa', 'muuttaa.'],
       paragraphs: [
         'Zement on kerroksellinen mikrosementtijärjestelmä: esikäsittely, pohja, viimeistely ja suojaus. Myymme sitä verkkokaupassamme, joka toimittaa Espanjaan ja muualle Eurooppaan.',
-        'Jokaisella kerroksella on tuote, jolla on oma tehtävänsä ja oma tekninen tietolehtensä. Ammattilaiset ostavat omalla hinnastollaan. Jos sinulla on projekti, voit tilata asennuksen meiltä tai tehdä sen itse.',
+        'Jokaisella kerroksella on tuote, jolla on oma tehtävänsä ja oma tekninen tietolehtensä. Ammattilaiset löytävät kaupasta koko järjestelmän. Jos sinulla on projekti, voit tilata asennuksen meiltä tai tehdä sen itse.',
       ],
       link: 'Katso, miten pinta rakentuu',
     },
@@ -216,14 +216,11 @@ const fi: Translation = {
         },
       ],
       cta: 'Katso kaupassa',
-      proTitle: 'Jälleenmyyjät ja ammattilaiset',
-      proText:
-        'Kirjaudu sisään, niin kauppa näyttää oman hinnastosi ilman arvonlisäveroa jokaisen tuotteen kohdalla. Hintoja ei tarvitse kysyä sähköpostilla.',
-      proCta: 'Hae ammattilaistiliä',
-      proSignupText: 'Onko sinulla jo ammattilaistili?',
-      proSignupCta: 'Kirjaudu',
-      proSignupSteps:
-        'Rekisteröidy kauppaan yrityksesi tiedoilla (yrityksen nimi ja Y-tunnus). Tarkistamme hakemuksen ja aktivoimme hinnastosi. Käsittelyaika:',
+      accountTitle: 'Asiakasalueesi',
+      accountText: 'Kauppatililläsi näet tilauksesi ja voit ladata laskusi aina tarvittaessa.',
+      accountCta: 'Luo tili',
+      accountSignInText: 'Onko sinulla jo tili?',
+      accountSignInCta: 'Kirjaudu',
     },
     method: {
       title: ['Ensimmäisestä vedosta', 'viimeiseen yksityiskohtaan.'],
@@ -248,7 +245,7 @@ const fi: Translation = {
       interests: [
         'Järjestelmän asennus tilaani',
         'Tuotteiden ostaminen',
-        'Ammattilaistili tai lisätietoja',
+        'Tietoa ammattilaisille',
         'Muu',
       ],
     },
@@ -280,11 +277,6 @@ const fi: Translation = {
       'Kerro alustasta ja pinta-alasta: autamme valitsemaan järjestelmän ja laskemaan määrät.',
     talkToTech: 'Puhu teknisen asiantuntijan kanssa',
     quote: 'Pyydä asennustarjous',
-    proTitle: 'Oletko ammattilainen?',
-    proText:
-      'Kirjaudu kauppaan, niin näet oman hinnastosi ilman arvonlisäveroa jokaisessa tämän järjestelmän tuotteessa.',
-    proCta: 'Ammattilaisille',
-    proSignup: 'Hae tiliä',
   },
   company: {
     hours: 'Maanantaista perjantaihin klo 9–17 (Espanjan aikaa)',
@@ -295,7 +287,6 @@ const fi: Translation = {
     delivery: 'TODO: todellinen toimitusaika',
     payment: 'Kortti pankkimme suojatun maksupalvelun kautta tai tilisiirto',
     returns: 'TODO: palautusehdot',
-    proApprovalTime: '24 h',
   },
   routes: {
     systems: 'jarjestelmat',

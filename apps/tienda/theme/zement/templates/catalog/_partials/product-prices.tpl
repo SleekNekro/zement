@@ -1,8 +1,7 @@
 {**
  * Precios de la ficha (Zement): el precio que ve la cuenta, grande, con «IVA incl.» o «sin IVA»
  * al lado; debajo, pequeño, el precio sin IVA cuando se muestra con IVA. Sustituye a la pastilla
- * «IVA incluido» y al «… sin IVA» sueltos de Hummingbird. A las cuentas profesionales (precio
- * sin IVA) solo se les muestra su precio.
+ * «IVA incluido» y al «… sin IVA» sueltos de Hummingbird.
  *}
 {extends file='parent:catalog/_partials/product-prices.tpl'}
 

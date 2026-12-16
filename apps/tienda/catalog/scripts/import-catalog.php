@@ -33,18 +33,10 @@
  * Productos con «active»: false: se importan desactivados y sin visibilidad (no se venden de
  * momento; no se borran). «name» en un producto con ficha sustituye al nombre de la ficha.
  *
- * Descuentos (discounts): precios específicos por producto, porque no se suman. PrestaShop aplica
- * un solo precio específico por línea (primero el del formato, luego el de mayor cantidad, luego
- * el del grupo) y el descuento del grupo se sumaría encima; por eso los grupos profesionales
- * quedan al 0 % (setup-pro.php) y aquí se crean, para cada producto con precio:
- *   - cada grupo profesional sin importe mínimo, desde 1 unidad: su descuento;
- *   - si hay descuento de palé (discounts.pallet; hoy null: el precio de palé se pide a los
- *     comerciales), todos desde el palé del formato principal: el de palé, y cada grupo
- *     profesional desde el palé: el mayor entre el suyo y el de palé.
- * Un grupo con importe mínimo (`{"percent": 40, "minOrder": 1000}`, euros sin IVA) no lleva
- * precios propios: paga el público (con el de palé) y recibe su descuento en el carrito al llegar
- * al mínimo (ZementOrderDiscounts). La regla completa cada línea hasta su porcentaje sin sumarse
- * al de palé (zementcommerce, ZementBestDiscount).
+ * Descuentos (discounts): no hay descuentos por tipo de cliente (todos pagan el precio público;
+ * decisión del 16/12/2026). Si hay descuento de palé (discounts.pallet; hoy null: el precio de
+ * palé se pide a los comerciales), se crea un precio específico para todos desde el palé del
+ * formato principal. Los cupones no se suman a él (zementcommerce, ZementBestDiscount).
  * Se rehacen en cada importación (se borran los precios específicos del producto que no son de
  * un cliente, un carrito o una regla de catálogo).
  *
@@ -62,7 +54,6 @@ declare(strict_types=1);
 
 require '/var/www/html/config/config.inc.php';
 require __DIR__ . '/ZementSheetHtml.php';
-require __DIR__ . '/ZementOrderDiscounts.php';
 
 final class ZementCatalogImporter
 {
@@ -133,11 +124,7 @@ final class ZementCatalogImporter
     /** @var array<string, array<string, string>> envase => iso => «Cubo de {size}» */
     private array $formatNames = [];
 
-    /** @var array{pallet: float, groups: array<string, array{percent: float, minOrder: float}>} */
-    private array $discounts = ['pallet' => 0.0, 'groups' => []];
-
-    /** @var array<string, int> nombre del grupo en español => id_group */
-    private array $groups = [];
+    private float $palletDiscount = 0.0;
 
     private int $taxGroup = 0;
 
@@ -186,15 +173,7 @@ final class ZementCatalogImporter
             + array_filter($catalog['variantGroups'] ?? [], 'is_array');
         $this->attributeGroups = json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [];
         $this->formatNames = array_filter($catalog['formatNames'], 'is_array');
-        $this->discounts = $this->readDiscounts($catalog['discounts']);
-        $orderDiscounts = [];
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            $this->groups[$name] = $this->groupId($name);
-            if ($discount['minOrder'] > 0) {
-                $orderDiscounts[$this->groups[$name]] = ['name' => $name] + $discount;
-            }
-        }
-        ZementOrderDiscounts::save($orderDiscounts, $this->languages);
+        $this->palletDiscount = (float) ($catalog['discounts']['pallet'] ?? 0);
         $this->taxGroup = $this->saveTaxGroup($catalog['tax']);
 
         $this->descriptions = $this->readJson(self::ROOT . '/descriptions.json');
@@ -609,7 +588,7 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Descuentos de la tarifa como precios específicos (ver la cabecera: no se suman).
+     * Descuento de palé como precio específico (ver la cabecera).
      *
      * @param int $main combinación del formato principal, al que se refiere el palé (0 = producto)
      */
@@ -625,50 +604,17 @@ final class ZementCatalogImporter
             return;
         }
 
-        $palletDiscount = (float) $this->discounts['pallet'];
-
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            if ($discount['minOrder'] <= 0) {
-                $this->addDiscount($productId, 0, $this->groups[$name], 1, $discount['percent']);
-            }
-        }
-
         // Sin descuento de palé (precio de palé solo bajo petición): no hay tramo por cantidad.
-        if ($pallet === null || $palletDiscount <= 0) {
+        if ($pallet === null || $this->palletDiscount <= 0) {
             return;
         }
 
         // TODO: palé de los demás formatos (la ficha solo da el del formato principal).
-        $this->addDiscount($productId, $main, 0, $pallet, $palletDiscount);
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            if ($discount['minOrder'] <= 0) {
-                $this->addDiscount($productId, $main, $this->groups[$name], $pallet, max($discount['percent'], $palletDiscount));
-            }
-        }
-        echo "  · palé: desde {$pallet} uds., −{$palletDiscount} %\n";
+        $this->addDiscount($productId, $main, $pallet, $this->palletDiscount);
+        echo "  · palé: desde {$pallet} uds., −{$this->palletDiscount} %\n";
     }
 
-    /**
-     * catalog.json → discounts: el descuento de cada grupo, como número (%) o como
-     * `{"percent": 40, "minOrder": 1000}` (solo en pedidos desde ese importe sin IVA).
-     *
-     * @param array<string, mixed> $discounts
-     *
-     * @return array{pallet: float, groups: array<string, array{percent: float, minOrder: float}>}
-     */
-    private function readDiscounts(array $discounts): array
-    {
-        $groups = [];
-        foreach ($discounts['groups'] as $name => $discount) {
-            $groups[$name] = is_array($discount)
-                ? ['percent' => (float) $discount['percent'], 'minOrder' => (float) ($discount['minOrder'] ?? 0)]
-                : ['percent' => (float) $discount, 'minOrder' => 0.0];
-        }
-
-        return ['pallet' => (float) ($discounts['pallet'] ?? 0), 'groups' => $groups];
-    }
-
-    private function addDiscount(int $productId, int $combination, int $group, int $fromQuantity, float $percent): void
+    private function addDiscount(int $productId, int $combination, int $fromQuantity, float $percent): void
     {
         $price = new SpecificPrice();
         $price->id_product = $productId;
@@ -676,7 +622,7 @@ final class ZementCatalogImporter
         $price->id_shop = 0;
         $price->id_currency = 0;
         $price->id_country = 0;
-        $price->id_group = $group;
+        $price->id_group = 0;
         $price->id_customer = 0;
         $price->from_quantity = $fromQuantity;
         $price->price = -1;
@@ -686,16 +632,6 @@ final class ZementCatalogImporter
         $price->from = '0000-00-00 00:00:00';
         $price->to = '0000-00-00 00:00:00';
         $price->add();
-    }
-
-    private function groupId(string $name): int
-    {
-        $id = (int) Db::getInstance()->getValue(
-            'SELECT id_group FROM `' . _DB_PREFIX_ . 'group_lang`
-            WHERE id_lang = ' . $this->languages['es'] . " AND name = '" . pSQL($name) . "'"
-        );
-
-        return $id ?: throw new RuntimeException("No existe el grupo «{$name}»: ejecutar antes pnpm tienda:commerce.");
     }
 
     /**

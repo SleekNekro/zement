@@ -20,14 +20,14 @@ La presente informativa spiega come trattiamo i tuoi dati personali in conformit
 ### Modulo di contatto e richieste di preventivo
 
 - **Dati:** nome, email, telefono (facoltativo), CAP e superficie del cantiere (facoltativi), l’interesse che selezioni e il tuo messaggio.
-- **Finalità:** rispondere alla tua richiesta, preparare un preventivo di applicazione o informarti su un account professionale.
+- **Finalità:** rispondere alla tua richiesta, preparare un preventivo di applicazione o informarti sui prodotti.
 - **Base giuridica:** esecuzione di misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR) e, in caso contrario, il tuo consenso all’invio del modulo (art. 6.1.a GDPR).
 - **Conservazione:** per il tempo necessario a gestire la richiesta e, se non ne segue un contratto, per un massimo di <span class="todo">TODO: periodo (ad es. 12 mesi)</span>.
 
-### Account cliente e account professionale nel negozio
+### Account cliente nel negozio
 
-- **Dati:** nome, email, password (cifrata), indirizzi e, per gli account professionali, ragione sociale e partita IVA.
-- **Finalità:** gestire il tuo account, verificare lo status di professionista e applicare il tuo listino.
+- **Dati:** nome, email, password (cifrata), indirizzi e, se desideri la fattura intestata a un’azienda, ragione sociale e partita IVA.
+- **Finalità:** gestire il tuo account e darti accesso ai tuoi ordini e alle tue fatture.
 - **Base giuridica:** il rapporto contrattuale (art. 6.1.b GDPR).
 - **Conservazione:** finché l’account è attivo e, successivamente, per i termini di prescrizione delle eventuali azioni che ne derivano.
 

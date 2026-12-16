@@ -3,7 +3,7 @@ import type { Translation } from './types';
 const de: Translation = {
   ui: {
     'nav.system': 'Systeme',
-    'nav.professionals': 'Profis',
+    'nav.account': 'Kundenbereich',
     'nav.project': 'Ihr Projekt',
     'nav.planner': 'Projekt berechnen',
     'nav.contact': 'Kontakt',
@@ -73,7 +73,7 @@ const de: Translation = {
   },
   home: {
     description:
-      'Zement: ein mehrschichtiges Mikrozement-System und Materialien für fugenlose Oberflächen. Onlineshop mit Versand nach Spanien und Europa und eigenen Konditionen für Profis.',
+      'Zement: ein mehrschichtiges Mikrozement-System und Materialien für fugenlose Oberflächen. Onlineshop mit Versand nach Spanien und Europa und Kundenbereich für Ihre Bestellungen und Rechnungen.',
     hero: {
       title: ['Die Materie', 'verwandelt alles.'],
       text: 'Mikrozement für einzigartige Räume. Wir verarbeiten fugenlose Lösungen und liefern Ihnen die Materialien, um sie zu verwirklichen.',
@@ -82,13 +82,13 @@ const de: Translation = {
         {
           id: 'pro',
           title: 'Ich bin Profi',
-          text: 'Händler und Verarbeiter: Systemmaterialien, eigene Preisliste und technische Dokumentation.',
+          text: 'Händler und Verarbeiter: alle Systemmaterialien, technische Dokumentation sowie Ihre Bestellungen und Rechnungen im Kundenbereich.',
           primary: {
-            label: 'Profi-Zugang beantragen',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Zum Shop',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'Ich habe ein Konto · Anmelden',
+            label: 'Kundenbereich · Anmelden',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -105,7 +105,7 @@ const de: Translation = {
       pro: {
         id: 'profesionales',
         title: 'Für Profis',
-        text: 'Das System, seine Materialien und Ihre Preisliste: alles, was Sie für die Arbeit mit Zement brauchen.',
+        text: 'Das System, seine Materialien und die technische Dokumentation: alles, was Sie für die Arbeit mit Zement brauchen.',
         jumpLabel: 'Haben Sie ein eigenes Projekt?',
         jumpTo: 'proyecto',
       },
@@ -118,7 +118,7 @@ const de: Translation = {
       title: ['Ein Material.', 'Zwei Wege', 'zu verwandeln.'],
       paragraphs: [
         'Zement ist ein mehrschichtiges Mikrozement-System: Vorbereitung, Grundschicht, Deckschicht und Schutz. Wir verkaufen es in unserem Onlineshop mit Versand nach Spanien und Europa.',
-        'Jede Schicht hat ein Produkt mit einer klaren Funktion und einem eigenen technischen Merkblatt. Profis kaufen zu ihrer eigenen Preisliste; wenn Sie ein Projekt haben, können Sie uns mit der Verarbeitung beauftragen oder selbst Hand anlegen.',
+        'Jede Schicht hat ein Produkt mit einer klaren Funktion und einem eigenen technischen Merkblatt. Profis finden im Shop das komplette System; wenn Sie ein Projekt haben, können Sie uns mit der Verarbeitung beauftragen oder selbst Hand anlegen.',
       ],
       link: 'Sehen, wie es aufgebaut ist',
     },
@@ -217,14 +217,12 @@ const de: Translation = {
         },
       ],
       cta: 'Im Shop ansehen',
-      proTitle: 'Händler und Profis',
-      proText:
-        'Melden Sie sich an, und der Shop zeigt Ihnen bei jedem Produkt Ihre Preisliste ohne MwSt. Keine Preisanfragen per E-Mail nötig.',
-      proCta: 'Profi-Zugang beantragen',
-      proSignupText: 'Sie haben bereits ein Profi-Konto?',
-      proSignupCta: 'Anmelden',
-      proSignupSteps:
-        'Registrieren Sie sich im Shop mit Ihren Firmendaten (Firmenname und Steuernummer). Wir prüfen den Antrag und schalten Ihre Preisliste frei. Bearbeitungszeit:',
+      accountTitle: 'Ihr Kundenbereich',
+      accountText:
+        'Mit Ihrem Shop-Konto sehen Sie Ihre Bestellungen und laden Ihre Rechnungen herunter, wann immer Sie sie brauchen.',
+      accountCta: 'Konto erstellen',
+      accountSignInText: 'Sie haben bereits ein Konto?',
+      accountSignInCta: 'Anmelden',
     },
     method: {
       title: ['Vom ersten Handgriff', 'bis zum letzten Detail.'],
@@ -249,7 +247,7 @@ const de: Translation = {
       interests: [
         'Verarbeitung des Systems in meinem Raum',
         'Produkte kaufen',
-        'Profi-Konto oder Informationen für Profis',
+        'Informationen für Profis',
         'Sonstiges',
       ],
     },
@@ -280,11 +278,6 @@ const de: Translation = {
       'Nennen Sie uns Untergrund und Fläche: Wir helfen Ihnen, das System zu wählen und die Mengen zu berechnen.',
     talkToTech: 'Mit einem Techniker sprechen',
     quote: 'Angebot für die Verarbeitung anfordern',
-    proTitle: 'Sind Sie Profi?',
-    proText:
-      'Melden Sie sich im Shop an, um bei jedem Produkt dieses Systems Ihre Preisliste ohne MwSt. zu sehen.',
-    proCta: 'Profi-Zugang',
-    proSignup: 'Konto beantragen',
   },
   company: {
     hours: 'Montag bis Freitag, 9–17 Uhr (spanische Zeit)',
@@ -295,7 +288,6 @@ const de: Translation = {
     delivery: 'TODO: echte Lieferzeit',
     payment: 'Karte über das sichere Zahlungsportal unserer Bank oder Banküberweisung',
     returns: 'TODO: Rückgabebedingungen',
-    proApprovalTime: '24 h',
   },
   routes: {
     systems: 'systeme',

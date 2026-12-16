@@ -219,7 +219,7 @@
     const customer = config.quote?.customer;
     return {
       open: false,
-      mode: customer?.pro ? 'pro' : 'shop',
+      mode: 'shop',
       name: customer?.name ?? '',
       email: customer?.email ?? '',
       company: customer?.company ?? '',

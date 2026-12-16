@@ -20,14 +20,14 @@ This policy explains how we process your personal data in accordance with Regula
 ### Contact form and quote requests
 
 - **Data:** name, email, phone (optional), project postcode and area (optional), the interest you select and your message.
-- **Purpose:** to answer your enquiry, prepare an application quote or inform you about a professional account.
+- **Purpose:** to answer your enquiry, prepare an application quote or inform you about the products.
 - **Legal basis:** taking steps at your request prior to entering into a contract (art. 6.1.b GDPR) and, otherwise, your consent when you submit the form (art. 6.1.a GDPR).
 - **Retention:** as long as needed to handle the enquiry and, if no contract follows, for a maximum of <span class="todo">TODO: period (e.g. 12 months)</span>.
 
-### Customer account and professional account in the shop
+### Customer account in the shop
 
-- **Data:** name, email, password (encrypted), addresses and, for professional accounts, company name and tax ID.
-- **Purpose:** to manage your account, verify professional status and apply your price list.
+- **Data:** name, email, password (encrypted), addresses and, if you want the invoice in a company’s name, company name and tax ID.
+- **Purpose:** to manage your account and give you access to your orders and invoices.
 - **Legal basis:** the contractual relationship (art. 6.1.b GDPR).
 - **Retention:** while the account is active and, afterwards, for the limitation periods of any resulting claims.
 

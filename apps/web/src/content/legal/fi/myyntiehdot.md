@@ -15,7 +15,7 @@ Kauppa myy ja toimittaa **Espanjaan ja muualle Eurooppaan**. Tekemällä tilauks
 Asiakkaita on kahdenlaisia, ja joiltakin osin heitä koskevat eri ehdot:
 
 - **Kuluttajat:** luonnolliset henkilöt, jotka ostavat elinkeino- tai ammattitoimintansa ulkopuolisiin tarkoituksiin. Heillä on lisäksi Espanjan kuninkaallisen lainsäädäntöasetuksen 1/2007 (kuluttajien ja käyttäjien suojaa koskeva yleislaki, Real Decreto Legislativo 1/2007) mukaiset oikeudet.
-- **Ammattilaiset:** yritykset ja itsenäiset ammatinharjoittajat, joilla on hyväksytty ammattilaistili ja jotka ostavat liiketoimintaansa varten.
+- **Ammattilaiset:** yritykset ja itsenäiset ammatinharjoittajat, jotka ostavat liiketoimintaansa varten.
 
 ## 2. Tuotteet ja tekniset tiedot
 
@@ -23,8 +23,7 @@ Tuotteet kuvataan tuotesivuillaan mahdollisimman tarkasti. Tekniset tietolehdet 
 
 ## 3. Hinnat
 
-- **Kuluttajat:** hinnat näytetään euroina **arvonlisäveroineen**.
-- **Ammattilaiset:** kun olet kirjautunut hyväksytyllä ammattilaistilillä, hinnastosi näytetään euroina **ilman arvonlisäveroa**; arvonlisävero lisätään tilaukseen tarvittaessa.
+- Hinnat näytetään euroina **arvonlisäveroineen**, ja ne ovat samat kaikille asiakkaille.
 - Toimituskulut lasketaan kaupassa määräpaikan ja pakettien määrän mukaan, ja ne näytetään ennen tilauksen vahvistamista. Lavatilauksista ja määräpaikoista, joille ei ole hintaa, annamme erillisen tarjouksen: kysy hintaa, niin lähetämme sen. Jos haluat mieluummin noutaa tilauksen tehtaalta itse tai kuljetusliikkeesi kautta, kirjoita meille ensin, niin sovitaan asiasta; silloin toimituskuluja ei ole.
 - Espanjan ulkopuolelle toimitettaessa voidaan soveltaa kohdemaan arvonlisäverosääntöjä (<span class="todo">TODO: vahvista veroneuvojilta – OSS-erityisjärjestelmä ja käännetty verovelvollisuus EU-ammattilaisille</span>).
 
@@ -70,8 +69,6 @@ Lähetä mahdolliset vaatimukset osoitteeseen {{email}} ja mainitse tilausnumero
 
 ## 9. Ammattilaisia koskevat erityisehdot
 
-- Ammattilaistiliä haetaan kaupassa yrityksen nimellä ja Y-tunnuksella. Zement tarkistaa hakemuksen ja hyväksyessään liittää tiliin vastaavan hinnaston.
-- Ammattilaishinnasto on henkilökohtainen eikä sitä voi siirtää, ja sitä voidaan tarkistaa ennakkoilmoituksella.
 - Täysiä lavoja ei myydä verkkokaupassa: myyntitiimimme lähettää hinnan pyynnöstä tuotesivulta tai yhteydenottolomakkeella.
 - <span class="todo">TODO: mahdollinen vähimmäistilaus sekä maksuaika- tai tilisiirtoehdot</span>.
 - Kohdan 7 peruuttamisoikeutta ei sovelleta ammattilaisostoihin.

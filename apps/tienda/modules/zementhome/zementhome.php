@@ -40,19 +40,19 @@ class ZementHome extends Module
     private const HOME_FIRST = ['microcemento', 'imprimaciones', 'morteros', 'proteccion'];
 
     /**
-     * Textos de la portada en los 8 idiomas. El titular y la acción profesional son los de la web
-     * de marca (apps/web: data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla;
-     * en la tienda, la acción principal es ver los productos.
+     * Textos de la portada en los 8 idiomas. El titular es el de la web de marca (apps/web:
+     * data/home.ts e i18n/translations/<iso>.ts → hero), para no contradecirla; en la tienda, la
+     * acción principal es ver los productos y la segunda, el área de cliente.
      */
     private const STRINGS = [
-        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'pro' => 'Solicitar acceso profesional', 'shop' => 'Ver productos', 'proAccount' => 'Tu cuenta profesional'],
-        'en' => ['title' => ['Material', 'transforms everything.'], 'pro' => 'Request professional access', 'shop' => 'Browse products', 'proAccount' => 'Your trade account'],
-        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'pro' => 'Profi-Zugang beantragen', 'shop' => 'Produkte ansehen', 'proAccount' => 'Ihr Profikonto'],
-        'fr' => ['title' => ['La matière', 'transforme tout.'], 'pro' => 'Demander un accès professionnel', 'shop' => 'Voir les produits', 'proAccount' => 'Votre compte pro'],
-        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'pro' => 'Richiedi l’accesso professionale', 'shop' => 'Vedi i prodotti', 'proAccount' => 'Il suo account professionale'],
-        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'pro' => 'Poproś o dostęp profesjonalny', 'shop' => 'Zobacz produkty', 'proAccount' => 'Państwa konto firmowe'],
-        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'pro' => 'Be om profesjonell tilgang', 'shop' => 'Se produktene', 'proAccount' => 'Din proffkonto'],
-        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'pro' => 'Hae ammattilaistiliä', 'shop' => 'Katso tuotteet', 'proAccount' => 'Ammattilaistilisi'],
+        'es' => ['title' => ['La materia', 'lo transforma todo.'], 'shop' => 'Ver productos', 'account' => 'Área de cliente'],
+        'en' => ['title' => ['Material', 'transforms everything.'], 'shop' => 'Browse products', 'account' => 'Customer area'],
+        'de' => ['title' => ['Die Materie', 'verwandelt alles.'], 'shop' => 'Produkte ansehen', 'account' => 'Kundenbereich'],
+        'fr' => ['title' => ['La matière', 'transforme tout.'], 'shop' => 'Voir les produits', 'account' => 'Espace client'],
+        'it' => ['title' => ['La materia', 'trasforma tutto.'], 'shop' => 'Vedi i prodotti', 'account' => 'Area clienti'],
+        'pl' => ['title' => ['Materiał', 'zmienia wszystko.'], 'shop' => 'Zobacz produkty', 'account' => 'Strefa klienta'],
+        'no' => ['title' => ['Materialet', 'forandrer alt.'], 'shop' => 'Se produktene', 'account' => 'Kundeområde'],
+        'fi' => ['title' => ['Materiaali', 'muuttaa kaiken.'], 'shop' => 'Katso tuotteet', 'account' => 'Asiakasalue'],
     ];
 
     /** «Menú» de la cabecera en móvil, en los 8 idiomas. */
@@ -68,41 +68,26 @@ class ZementHome extends Module
     ];
 
     /**
-     * Banda «¿Eres profesional?» de la portada (tras la segunda familia), en los 8 idiomas. Sin
-     * cifras de descuento: son internas. A una cuenta profesional ya aprobada no se le muestra.
-     */
-    private const PRO_BAND = [
-        'es' => ['title' => '¿Eres profesional?', 'text' => 'Aplicadores y distribuidores: pide tu alta y, cuando la aprobemos, verás tu tarifa sin IVA en toda la tienda.', 'cta' => 'Pedir el alta profesional'],
-        'en' => ['title' => 'Are you a professional?', 'text' => 'Applicators and distributors: request your account and, once we approve it, you will see your price list excluding VAT across the shop.', 'cta' => 'Request a professional account'],
-        'de' => ['title' => 'Sind Sie Profi?', 'text' => 'Verarbeiter und Händler: Beantragen Sie Ihren Zugang – nach unserer Freigabe sehen Sie Ihre Preise ohne MwSt. im gesamten Shop.', 'cta' => 'Profi-Zugang beantragen'],
-        'fr' => ['title' => 'Vous êtes professionnel ?', 'text' => 'Applicateurs et distributeurs : demandez votre accès ; une fois validé, vous verrez vos prix HT dans toute la boutique.', 'cta' => 'Demander un accès professionnel'],
-        'it' => ['title' => 'Sei un professionista?', 'text' => 'Applicatori e distributori: richiedi l’accesso e, una volta approvato, vedrai i tuoi prezzi IVA esclusa in tutto il negozio.', 'cta' => 'Richiedi l’accesso professionale'],
-        'pl' => ['title' => 'Jesteś profesjonalistą?', 'text' => 'Wykonawcy i dystrybutorzy: złóż wniosek, a po jego zatwierdzeniu zobaczysz swoje ceny netto w całym sklepie.', 'cta' => 'Poproś o dostęp profesjonalny'],
-        'no' => ['title' => 'Er du profesjonell?', 'text' => 'Applikatører og forhandlere: be om tilgang, så ser du prisene dine uten mva. i hele butikken når vi har godkjent den.', 'cta' => 'Be om profesjonell tilgang'],
-        'fi' => ['title' => 'Oletko ammattilainen?', 'text' => 'Asentajat ja jälleenmyyjät: hae ammattilaistiliä – kun hyväksymme sen, näet hintasi ilman arvonlisäveroa koko kaupassa.', 'cta' => 'Hae ammattilaistiliä'],
-    ];
-
-    /**
      * Pie de todas las páginas (displayFooter): asesoramiento con el teléfono y el correo, y la
      * columna «Tu cuenta», en los 8 idiomas (tono cercano en la tienda; formal en DE y FR).
      */
     private const FOOTER_STRINGS = [
         'es' => ['adviceTitle' => '¿Dudas con tu proyecto?', 'adviceText' => 'Llámanos o escríbenos: te ayudamos a elegir los productos y las cantidades.',
-            'account' => 'Tu cuenta', 'signIn' => 'Iniciar sesión', 'register' => 'Crear cuenta', 'myAccount' => 'Mi cuenta', 'orders' => 'Mis pedidos', 'addresses' => 'Mis direcciones', 'cart' => 'Carrito', 'pro' => 'Alta profesional'],
+            'account' => 'Tu cuenta', 'signIn' => 'Iniciar sesión', 'register' => 'Crear cuenta', 'myAccount' => 'Mi cuenta', 'orders' => 'Mis pedidos', 'addresses' => 'Mis direcciones', 'cart' => 'Carrito'],
         'en' => ['adviceTitle' => 'Questions about your project?', 'adviceText' => 'Call or email us: we will help you choose the products and quantities.',
-            'account' => 'Your account', 'signIn' => 'Sign in', 'register' => 'Create an account', 'myAccount' => 'My account', 'orders' => 'My orders', 'addresses' => 'My addresses', 'cart' => 'Cart', 'pro' => 'Professional account'],
+            'account' => 'Your account', 'signIn' => 'Sign in', 'register' => 'Create an account', 'myAccount' => 'My account', 'orders' => 'My orders', 'addresses' => 'My addresses', 'cart' => 'Cart'],
         'de' => ['adviceTitle' => 'Fragen zu Ihrem Projekt?', 'adviceText' => 'Rufen Sie uns an oder schreiben Sie uns: Wir helfen Ihnen bei der Wahl der Produkte und Mengen.',
-            'account' => 'Ihr Konto', 'signIn' => 'Anmelden', 'register' => 'Konto erstellen', 'myAccount' => 'Mein Konto', 'orders' => 'Meine Bestellungen', 'addresses' => 'Meine Adressen', 'cart' => 'Warenkorb', 'pro' => 'Profi-Zugang'],
+            'account' => 'Ihr Konto', 'signIn' => 'Anmelden', 'register' => 'Konto erstellen', 'myAccount' => 'Mein Konto', 'orders' => 'Meine Bestellungen', 'addresses' => 'Meine Adressen', 'cart' => 'Warenkorb'],
         'fr' => ['adviceTitle' => 'Des questions sur votre projet ?', 'adviceText' => 'Appelez-nous ou écrivez-nous : nous vous aidons à choisir les produits et les quantités.',
-            'account' => 'Votre compte', 'signIn' => 'Se connecter', 'register' => 'Créer un compte', 'myAccount' => 'Mon compte', 'orders' => 'Mes commandes', 'addresses' => 'Mes adresses', 'cart' => 'Panier', 'pro' => 'Accès professionnel'],
+            'account' => 'Votre compte', 'signIn' => 'Se connecter', 'register' => 'Créer un compte', 'myAccount' => 'Mon compte', 'orders' => 'Mes commandes', 'addresses' => 'Mes adresses', 'cart' => 'Panier'],
         'it' => ['adviceTitle' => 'Dubbi sul tuo progetto?', 'adviceText' => 'Chiamaci o scrivici: ti aiutiamo a scegliere i prodotti e le quantità.',
-            'account' => 'Il tuo account', 'signIn' => 'Accedi', 'register' => 'Crea un account', 'myAccount' => 'Il mio account', 'orders' => 'I miei ordini', 'addresses' => 'I miei indirizzi', 'cart' => 'Carrello', 'pro' => 'Accesso professionale'],
+            'account' => 'Il tuo account', 'signIn' => 'Accedi', 'register' => 'Crea un account', 'myAccount' => 'Il mio account', 'orders' => 'I miei ordini', 'addresses' => 'I miei indirizzi', 'cart' => 'Carrello'],
         'pl' => ['adviceTitle' => 'Masz pytania o swój projekt?', 'adviceText' => 'Zadzwoń lub napisz do nas: pomożemy Ci dobrać produkty i ilości.',
-            'account' => 'Twoje konto', 'signIn' => 'Zaloguj się', 'register' => 'Załóż konto', 'myAccount' => 'Moje konto', 'orders' => 'Moje zamówienia', 'addresses' => 'Moje adresy', 'cart' => 'Koszyk', 'pro' => 'Dostęp profesjonalny'],
+            'account' => 'Twoje konto', 'signIn' => 'Zaloguj się', 'register' => 'Załóż konto', 'myAccount' => 'Moje konto', 'orders' => 'Moje zamówienia', 'addresses' => 'Moje adresy', 'cart' => 'Koszyk'],
         'no' => ['adviceTitle' => 'Spørsmål om prosjektet ditt?', 'adviceText' => 'Ring eller skriv til oss, så hjelper vi deg med å velge produkter og mengder.',
-            'account' => 'Din konto', 'signIn' => 'Logg inn', 'register' => 'Opprett konto', 'myAccount' => 'Min konto', 'orders' => 'Mine bestillinger', 'addresses' => 'Mine adresser', 'cart' => 'Handlekurv', 'pro' => 'Profesjonell tilgang'],
+            'account' => 'Din konto', 'signIn' => 'Logg inn', 'register' => 'Opprett konto', 'myAccount' => 'Min konto', 'orders' => 'Mine bestillinger', 'addresses' => 'Mine adresser', 'cart' => 'Handlekurv'],
         'fi' => ['adviceTitle' => 'Kysyttävää projektistasi?', 'adviceText' => 'Soita tai kirjoita meille, niin autamme valitsemaan tuotteet ja määrät.',
-            'account' => 'Oma tili', 'signIn' => 'Kirjaudu sisään', 'register' => 'Luo tili', 'myAccount' => 'Tilin tiedot', 'orders' => 'Omat tilaukset', 'addresses' => 'Omat osoitteet', 'cart' => 'Ostoskori', 'pro' => 'Ammattilaistili'],
+            'account' => 'Oma tili', 'signIn' => 'Kirjaudu sisään', 'register' => 'Luo tili', 'myAccount' => 'Tilin tiedot', 'orders' => 'Omat tilaukset', 'addresses' => 'Omat osoitteet', 'cart' => 'Ostoskori'],
     ];
 
     /**
@@ -172,9 +157,7 @@ class ZementHome extends Module
      */
     public function hookDisplayHome(): string
     {
-        // La banda profesional y el botón de la cabecera cambian si el cliente ya es profesional: caché aparte.
-        $isPro = $this->isProCustomer();
-        $cacheId = $this->getCacheId('zementhome|' . ($isPro ? 'pro' : 'public'));
+        $cacheId = $this->getCacheId('zementhome');
 
         if (!$this->isCached(self::TEMPLATE, $cacheId)) {
             $families = $this->homeOrder(
@@ -191,49 +174,17 @@ class ZementHome extends Module
                 'zementCatalog' => (self::CATALOG_STRINGS[$iso] ?? self::CATALOG_STRINGS['en']) + [
                     'count' => array_sum(array_column($families, 'count')),
                 ],
-                'zementProBand' => $this->proBand($isPro),
                 'zementHero' => [
                     'image' => $this->heroImage() ?? $families[0]['image'] ?? null,
                     'title' => $strings['title'],
                     'shop' => $strings['shop'],
-                    // Al profesional, su cuenta en vez del alta (la portada se cachea aparte para él).
-                    'pro' => $isPro
-                        ? ['label' => $strings['proAccount'], 'url' => $this->context->link->getPageLink('my-account')]
-                        : ['label' => $strings['pro'], 'url' => $this->context->link->getPageLink('registration')],
+                    // «Mi cuenta» lleva al inicio de sesión si no hay sesión: el enlace vale para todos.
+                    'account' => ['label' => $strings['account'], 'url' => $this->context->link->getPageLink('my-account')],
                 ],
             ]);
         }
 
         return $this->fetch(self::TEMPLATE, $cacheId);
-    }
-
-    /** Cliente con sesión en un grupo profesional (ZEMENT_PRO_GROUPS, módulo zementpro). */
-    private function isProCustomer(): bool
-    {
-        $customer = $this->context->customer;
-        if (!$customer || !$customer->isLogged()) {
-            return false;
-        }
-        $groups = array_map('intval', json_decode((string) Configuration::get('ZEMENT_PRO_GROUPS'), true) ?: []);
-
-        return in_array((int) $customer->id_default_group, $groups, true);
-    }
-
-    /**
-     * Banda «¿Eres profesional?»: al público, el alta con «Soy profesional» ya marcado. A quien ya
-     * tiene cuenta profesional aprobada no se le muestra.
-     *
-     * @return array{title: string, text: string, cta: string, url: string}|null
-     */
-    private function proBand(bool $isPro): ?array
-    {
-        if ($isPro) {
-            return null;
-        }
-        $strings = self::PRO_BAND[$this->context->language->iso_code] ?? self::PRO_BAND['en'];
-        $link = $this->context->link;
-
-        return ['title' => $strings['title'], 'text' => $strings['text'], 'cta' => $strings['cta'], 'url' => $link->getPageLink('registration', null, null, ['zm_pro' => 1]) . '#zm-pro'];
     }
 
     /**
@@ -251,8 +202,8 @@ class ZementHome extends Module
 
     /**
      * Pie (displayFooter, lo pinta el tema en _partials/footer.tpl): asesoramiento con el teléfono
-     * y el correo de la tienda, y la columna «Tu cuenta». Cambia con la sesión (con o sin cuenta,
-     * profesional o no), así que no se cachea: son solo enlaces.
+     * y el correo de la tienda, y la columna «Tu cuenta». Cambia con la sesión (con o sin cuenta),
+     * así que no se cachea: son solo enlaces.
      */
     public function hookDisplayFooter(): string
     {
@@ -274,10 +225,6 @@ class ZementHome extends Module
                 ['label' => $strings['register'], 'url' => $link->getPageLink('registration')],
             ];
         $account[] = ['label' => $strings['cart'], 'url' => $link->getPageLink('cart', null, null, ['action' => 'show'])];
-        // El alta profesional, a quien aún no es profesional: en el registro o, con sesión, en sus datos.
-        if (!$this->isProCustomer()) {
-            $account[] = ['label' => $strings['pro'], 'url' => $link->getPageLink($logged ? 'identity' : 'registration', null, null, ['zm_pro' => 1]) . '#zm-pro'];
-        }
 
         $this->context->smarty->assign('zementFooter', [
             'adviceTitle' => $strings['adviceTitle'],

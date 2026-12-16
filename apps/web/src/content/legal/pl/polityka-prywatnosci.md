@@ -20,14 +20,14 @@ Niniejsza polityka wyjaśnia, jak przetwarzamy Twoje dane osobowe zgodnie z rozp
 ### Formularz kontaktowy i zapytania o wycenę
 
 - **Dane:** imię i nazwisko, e-mail, telefon (opcjonalnie), kod pocztowy i powierzchnia inwestycji (opcjonalnie), wybrany obszar zainteresowania i Twoja wiadomość.
-- **Cel:** odpowiedź na Twoje zapytanie, przygotowanie wyceny aplikacji lub informacja o koncie profesjonalnym.
+- **Cel:** odpowiedź na Twoje zapytanie, przygotowanie wyceny aplikacji lub informacja o produktach.
 - **Podstawa prawna:** podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO), a w pozostałych przypadkach Twoja zgoda wyrażona przy wysłaniu formularza (art. 6 ust. 1 lit. a RODO).
 - **Okres przechowywania:** przez czas niezbędny do obsługi zapytania, a jeśli nie dojdzie do zawarcia umowy, maksymalnie przez <span class="todo">TODO: okres (np. 12 miesięcy)</span>.
 
-### Konto klienta i konto profesjonalne w sklepie
+### Konto klienta w sklepie
 
-- **Dane:** imię i nazwisko, e-mail, hasło (zaszyfrowane), adresy, a w przypadku kont profesjonalnych nazwa firmy i NIP.
-- **Cel:** zarządzanie Twoim kontem, weryfikacja statusu profesjonalisty i zastosowanie Twojego cennika.
+- **Dane:** imię i nazwisko, e-mail, hasło (zaszyfrowane), adresy, a jeśli chcesz fakturę na firmę, nazwa firmy i NIP.
+- **Cel:** zarządzanie Twoim kontem i dostęp do Twoich zamówień i faktur.
 - **Podstawa prawna:** stosunek umowny (art. 6 ust. 1 lit. b RODO).
 - **Okres przechowywania:** przez czas aktywności konta, a następnie przez okres przedawnienia ewentualnych roszczeń.
 

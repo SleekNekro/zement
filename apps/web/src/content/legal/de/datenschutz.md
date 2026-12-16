@@ -20,14 +20,14 @@ Diese Erklärung beschreibt, wie wir Ihre personenbezogenen Daten gemäß der Ve
 ### Kontaktformular und Angebotsanfragen
 
 - **Daten:** Name, E-Mail, Telefon (optional), Postleitzahl und Fläche des Objekts (optional), das von Ihnen gewählte Anliegen und Ihre Nachricht.
-- **Zweck:** Ihre Anfrage zu beantworten, ein Angebot für die Verarbeitung zu erstellen oder Sie über ein Profi-Konto zu informieren.
+- **Zweck:** Ihre Anfrage zu beantworten, ein Angebot für die Verarbeitung zu erstellen oder Sie über die Produkte zu informieren.
 - **Rechtsgrundlage:** Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und andernfalls Ihre Einwilligung durch das Absenden des Formulars (Art. 6 Abs. 1 lit. a DSGVO).
 - **Speicherdauer:** so lange, wie es zur Bearbeitung der Anfrage erforderlich ist, und, falls kein Vertrag zustande kommt, höchstens <span class="todo">TODO: Frist (z. B. 12 Monate)</span>.
 
-### Kundenkonto und Profi-Konto im Shop
+### Kundenkonto im Shop
 
-- **Daten:** Name, E-Mail, Passwort (verschlüsselt), Adressen und bei Profi-Konten Firmenname und Steuernummer.
-- **Zweck:** Ihr Konto zu verwalten, den gewerblichen Status zu prüfen und Ihre Preisliste anzuwenden.
+- **Daten:** Name, E-Mail, Passwort (verschlüsselt), Adressen und, wenn Sie die Rechnung auf ein Unternehmen ausgestellt haben möchten, Firmenname und Steuernummer.
+- **Zweck:** Ihr Konto zu verwalten und Ihnen Zugriff auf Ihre Bestellungen und Rechnungen zu geben.
 - **Rechtsgrundlage:** das Vertragsverhältnis (Art. 6 Abs. 1 lit. b DSGVO).
 - **Speicherdauer:** solange das Konto aktiv ist und danach für die Verjährungsfristen etwaiger daraus entstehender Ansprüche.
 
