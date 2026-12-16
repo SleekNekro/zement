@@ -20,14 +20,14 @@ Esta política explica cómo tratamos tus datos personales conforme al Reglament
 ### Formulario de contacto y solicitudes de presupuesto
 
 - **Datos:** nombre, correo electrónico, teléfono (opcional), código postal y superficie de la obra (opcionales), interés seleccionado y el mensaje que escribas.
-- **Finalidad:** responder a tu consulta, preparar un presupuesto de aplicación o informarte sobre el alta profesional.
+- **Finalidad:** responder a tu consulta, preparar un presupuesto de aplicación o informarte sobre los productos.
 - **Base legal:** la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) y, en lo demás, tu consentimiento al enviar el formulario (art. 6.1.a RGPD).
 - **Conservación:** el tiempo necesario para atender la consulta y, si no llega a contratarse, un máximo de <span class="todo">TODO: plazo (p. ej. 12 meses)</span>.
 
-### Cuenta de cliente y alta profesional en la tienda
+### Cuenta de cliente en la tienda
 
-- **Datos:** nombre, correo, contraseña (cifrada), direcciones y, en el alta profesional, razón social e identificación fiscal.
-- **Finalidad:** gestionar tu cuenta, verificar la condición de profesional y aplicar tu tarifa.
+- **Datos:** nombre, correo, contraseña (cifrada), direcciones y, si quieres la factura a nombre de una empresa, razón social e identificación fiscal.
+- **Finalidad:** gestionar tu cuenta y darte acceso a tus pedidos y facturas.
 - **Base legal:** la relación contractual (art. 6.1.b RGPD).
 - **Conservación:** mientras la cuenta esté activa y, después, durante los plazos de prescripción de las acciones derivadas.
 

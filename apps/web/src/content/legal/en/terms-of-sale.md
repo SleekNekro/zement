@@ -15,7 +15,7 @@ The shop sells and ships to **Spain and Europe**. By placing an order you accept
 There are two types of customer, with different terms on some points:
 
 - **Consumers:** individuals buying for purposes outside their trade or profession. They also benefit from the rights under Spanish Royal Legislative Decree 1/2007 (General Law for the Protection of Consumers and Users).
-- **Professionals:** companies and self-employed people with an approved professional account, buying for their business.
+- **Professionals:** companies and self-employed people buying for their business.
 
 ## 2. Products and technical information
 
@@ -23,8 +23,7 @@ Products are described in their product pages as accurately as possible. Technic
 
 ## 3. Prices
 
-- **Consumers:** prices are shown in euros **including VAT**.
-- **Professionals:** when signed in with an approved professional account, your price list is shown in euros **excluding VAT**; VAT is added to the order where applicable.
+- Prices are shown in euros **including VAT** and are the same for every customer.
 - Shipping costs are calculated in the shop according to the destination and the number of parcels, and are shown before you confirm the order. Pallet orders and destinations without a rate are quoted separately: ask us for a price and we will send it to you. If you would rather collect the order from our factory, yourself or through your carrier, write to us first to arrange it; in that case there are no shipping costs.
 - For shipments outside Spain, the VAT rules of the destination country may apply (<span class="todo">TODO: confirm with tax advisers — OSS one-stop shop and reverse charge for EU professionals</span>).
 
@@ -70,8 +69,6 @@ For any claim, write to {{email}} stating your order number.
 
 ## 9. Specific terms for professionals
 
-- Professional accounts are requested in the shop with the company name and tax ID. Zement reviews the request and, if approved, assigns the corresponding price list.
-- The professional price list is personal and non-transferable and may be reviewed with prior notice.
 - Full pallets are not sold in the shop: our sales team will send you the price on request, from the product page or the contact form.
 - <span class="todo">TODO: minimum order and deferred payment or bank transfer terms, if any</span>.
 - The right of withdrawal in section 7 does not apply to professional purchases.

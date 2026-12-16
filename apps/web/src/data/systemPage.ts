@@ -30,11 +30,6 @@ const basePage = {
       'Cuéntanos el soporte y los metros: te ayudamos a elegir el sistema y a calcular las cantidades.',
     talkToTech: 'Hablar con un técnico',
     quote: 'Pedir presupuesto de aplicación',
-    proTitle: '¿Eres profesional?',
-    proText:
-      'Inicia sesión en la tienda y verás tu tarifa, sin IVA, en cada producto de este sistema.',
-    proCta: 'Acceso profesional',
-    proSignup: 'Solicitar el alta',
   },
   en: {
     breadcrumbLabel: 'Breadcrumb',
@@ -62,11 +57,6 @@ const basePage = {
       'Tell us about the substrate and the area: we help you choose the system and work out the quantities.',
     talkToTech: 'Talk to a technician',
     quote: 'Request an application quote',
-    proTitle: 'Are you a professional?',
-    proText:
-      'Sign in to the shop to see your price list, excluding VAT, on every product in this system.',
-    proCta: 'Professional access',
-    proSignup: 'Request an account',
   },
 } as const;
 

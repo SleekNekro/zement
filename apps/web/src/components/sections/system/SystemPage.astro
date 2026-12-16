@@ -3,7 +3,6 @@ import SystemHero from './SystemHero.astro';
 import SystemRange from './SystemRange.astro';
 import SystemFamilies from './SystemFamilies.astro';
 import SystemCombine from './SystemCombine.astro';
-import SystemPro from './SystemPro.astro';
 import SystemSpecs from './SystemSpecs.astro';
 import SystemSteps from './SystemSteps.astro';
 import SystemColors from './SystemColors.astro';
@@ -26,7 +25,7 @@ const text = systemPageText[locale];
 <!--
   Página de sistema: qué es → gama con «Comprar» por producto → las cuatro familias de microcemento →
   cómo se combinan y qué usar en cada zona → datos técnicos → cómo se aplica →
-  acabados (fotos) → colores → acceso profesional → preguntas frecuentes → hablar con un técnico o
+  acabados (fotos) → colores → preguntas frecuentes → hablar con un técnico o
   comprar. La información del producto va seguida; las bandas oscuras no quedan juntas.
 -->
 <SystemHero
@@ -56,10 +55,6 @@ const text = systemPageText[locale];
 <SystemColors
   locale={locale}
   system={system}
-  text={text}
-/>
-<SystemPro
-  locale={locale}
   text={text}
 />
 <SystemFaq

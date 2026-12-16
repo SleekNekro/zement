@@ -7,7 +7,6 @@ import LanguageMenu from './LanguageMenu.astro';
 import Flag from '../ui/Flag.astro';
 import { locales } from '../../i18n/locales';
 import Logo from '../ui/Logo.astro';
-import ProDialog from './ProDialog.astro';
 import ContactDialog from './ContactDialog.astro';
 
 interface Props {
@@ -22,17 +21,13 @@ const systemsPath = mainSystemPath(locale);
 const taglineParts = t(locale, 'brand.tagline').toLocaleUpperCase(locale).split('&');
 // «Sistema» lleva directo a la página del sistema y se marca como actual en ella.
 const systemsCurrent: 'page' | undefined = Astro.url.pathname === systemsPath ? 'page' : undefined;
-// «Profesionales» y «Contacto» abren su ventana (ProDialog, ContactDialog); sin JavaScript, bajan a
-// su sección de la portada.
+// «Contacto» abre su ventana (ContactDialog); sin JavaScript, baja a su sección de la portada.
+// «Área de cliente» lleva a «Mi cuenta» de la tienda (pedidos y facturas).
 const links = [
   { href: systemsPath, label: t(locale, 'nav.system'), current: systemsCurrent },
   // Calculadora de proyecto de la tienda (zonas, sistema y lista de compra).
   { href: shopUrl(locale, 'planner'), label: t(locale, 'nav.planner'), isExternal: true },
-  {
-    href: localePath(locale, '/#profesionales'),
-    label: t(locale, 'nav.professionals'),
-    dialog: 'acceso-profesional-ventana',
-  },
+  { href: shopUrl(locale, 'account'), label: t(locale, 'nav.account'), isExternal: true },
   {
     href: localePath(locale, '/#contacto'),
     label: t(locale, 'nav.contact'),
@@ -204,5 +199,4 @@ const links = [
   </div>
 </header>
 
-<ProDialog locale={locale} />
 <ContactDialog locale={locale} />

@@ -196,7 +196,7 @@ $t = function (string $key) use (&$lang, $messages): string {
 $interestLabels = [
     'application' => 'Aplicación del sistema',
     'products' => 'Comprar productos',
-    'professional' => 'Alta / información profesional',
+    'professional' => 'Información para profesionales',
     'other' => 'Otro',
 ];
 
