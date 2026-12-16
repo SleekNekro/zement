@@ -15,7 +15,7 @@ La tienda vende y envía a **España y Europa**. Al realizar un pedido aceptas e
 Hay dos tipos de cliente, con condiciones distintas en algunos puntos:
 
 - **Particulares (consumidores):** personas que compran para un uso ajeno a su actividad profesional. Les son de aplicación, además, los derechos del Real Decreto Legislativo 1/2007 (Ley General para la Defensa de los Consumidores y Usuarios).
-- **Profesionales:** empresas y autónomos con cuenta profesional aprobada, que compran para su actividad.
+- **Profesionales:** empresas y autónomos que compran para su actividad.
 
 ## 2. Productos e información técnica
 
@@ -23,8 +23,7 @@ Los productos se describen en sus fichas con la mayor exactitud posible. Las fic
 
 ## 3. Precios
 
-- **Particulares:** los precios se muestran en euros con **IVA incluido**.
-- **Profesionales:** al iniciar sesión con una cuenta profesional aprobada se muestra su tarifa, en euros y **sin IVA**; el IVA se añade en el pedido cuando corresponda.
+- Los precios se muestran en euros con **IVA incluido** y son los mismos para todos los clientes.
 - Los gastos de envío se calculan en la tienda según el destino y el número de bultos, y se muestran antes de confirmar el pedido. Los pedidos por palés y los destinos sin tarifa se presupuestan: pídenos precio y te lo enviamos. Si prefieres recoger el pedido en fábrica, tú o tu agencia, escríbenos antes para acordarlo; en ese caso no hay gastos de envío.
 - En envíos fuera de España pueden aplicarse las normas de IVA del país de destino (<span class="todo">TODO: confirmar con la asesoría fiscal — ventanilla única OSS e inversión del sujeto pasivo para profesionales de la UE</span>).
 
@@ -70,8 +69,6 @@ Para cualquier reclamación, escríbenos a {{email}} indicando el número de ped
 
 ## 9. Condiciones específicas para profesionales
 
-- El alta profesional se solicita desde la tienda con la razón social y la identificación fiscal. Zement revisa la solicitud y, si la aprueba, asigna la tarifa correspondiente.
-- La tarifa profesional es personal e intransferible y puede revisarse con aviso previo.
 - Los palés completos no se venden en la tienda: nuestro equipo comercial envía su precio a petición, desde la ficha del producto o el formulario de contacto.
 - <span class="todo">TODO: pedido mínimo y condiciones de pago a plazo o transferencia, si los hay</span>.
 - El derecho de desistimiento del apartado 7 no se aplica a las compras profesionales.

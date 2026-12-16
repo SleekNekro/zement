@@ -7,7 +7,7 @@ export { localePath, locales, type Locale };
 const base = {
   es: {
     'nav.system': 'Sistemas',
-    'nav.professionals': 'Profesionales',
+    'nav.account': 'Área de cliente',
     'nav.project': 'Tu proyecto',
     'nav.planner': 'Calcula tu proyecto',
     'nav.contact': 'Contacto',
@@ -39,7 +39,7 @@ const base = {
   },
   en: {
     'nav.system': 'Systems',
-    'nav.professionals': 'Professionals',
+    'nav.account': 'Customer area',
     'nav.project': 'Your project',
     'nav.planner': 'Plan your project',
     'nav.contact': 'Contact',

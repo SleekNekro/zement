@@ -20,14 +20,14 @@ Cette politique explique comment nous traitons vos données personnelles conform
 ### Formulaire de contact et demandes de devis
 
 - **Données :** nom, e-mail, téléphone (facultatif), code postal et surface du chantier (facultatifs), l’intérêt que vous sélectionnez et votre message.
-- **Finalité :** répondre à votre demande, préparer un devis d’application ou vous informer sur un compte professionnel.
+- **Finalité :** répondre à votre demande, préparer un devis d’application ou vous informer sur les produits.
 - **Base juridique :** mesures précontractuelles prises à votre demande (art. 6.1.b RGPD) et, à défaut, votre consentement lors de l’envoi du formulaire (art. 6.1.a RGPD).
 - **Conservation :** le temps nécessaire au traitement de la demande et, si aucun contrat n’est conclu, pendant <span class="todo">TODO: durée (p. ex. 12 mois)</span> au maximum.
 
-### Compte client et compte professionnel sur la boutique
+### Compte client sur la boutique
 
-- **Données :** nom, e-mail, mot de passe (chiffré), adresses et, pour les comptes professionnels, raison sociale et numéro d’identification fiscale.
-- **Finalité :** gérer votre compte, vérifier le statut professionnel et appliquer vos tarifs.
+- **Données :** nom, e-mail, mot de passe (chiffré), adresses et, si vous souhaitez une facture au nom d’une entreprise, raison sociale et numéro d’identification fiscale.
+- **Finalité :** gérer votre compte et vous donner accès à vos commandes et factures.
 - **Base juridique :** la relation contractuelle (art. 6.1.b RGPD).
 - **Conservation :** tant que le compte est actif puis, ensuite, pendant les délais de prescription des actions qui pourraient en découler.
 

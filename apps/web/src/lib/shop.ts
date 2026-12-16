@@ -15,6 +15,17 @@ const shopRoutes = {
     no: 'calculadora',
     fi: 'calculadora',
   },
+  // Área de cliente (Mi cuenta: pedidos, direcciones, cálculos y vídeos; las facturas salen de Gespymes). Sin sesión, la tienda pide entrar.
+  account: {
+    es: 'mi-cuenta',
+    en: 'my-account',
+    de: 'mein-Konto',
+    fr: 'mon-compte',
+    it: 'account',
+    pl: 'moje-konto',
+    no: 'min-konto',
+    fi: 'asiakastilini',
+  },
   login: {
     es: 'iniciar-sesion',
     en: 'login',

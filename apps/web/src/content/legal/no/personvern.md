@@ -20,14 +20,14 @@ Denne erklæringen forklarer hvordan vi behandler personopplysningene dine i sam
 ### Kontaktskjema og forespørsler om pristilbud
 
 - **Opplysninger:** navn, e-post, telefon (valgfritt), postnummer og areal for prosjektet (valgfritt), interessen du velger og meldingen din.
-- **Formål:** å svare på henvendelsen din, utarbeide et pristilbud på påføring eller informere deg om en profesjonell konto.
+- **Formål:** å svare på henvendelsen din, utarbeide et pristilbud på påføring eller informere deg om produktene.
 - **Rettslig grunnlag:** tiltak på din forespørsel før inngåelse av en avtale (art. 6.1.b GDPR) og ellers ditt samtykke når du sender skjemaet (art. 6.1.a GDPR).
 - **Lagringstid:** så lenge det er nødvendig for å behandle henvendelsen og, dersom det ikke inngås noen avtale, i maksimalt <span class="todo">TODO: periode (f.eks. 12 måneder)</span>.
 
-### Kundekonto og profesjonell konto i butikken
+### Kundekonto i butikken
 
-- **Opplysninger:** navn, e-post, passord (kryptert), adresser og, for profesjonelle kontoer, firmanavn og organisasjonsnummer.
-- **Formål:** å administrere kontoen din, bekrefte profesjonell status og bruke prislisten din.
+- **Opplysninger:** navn, e-post, passord (kryptert), adresser og, hvis du vil ha fakturaen i et firmas navn, firmanavn og organisasjonsnummer.
+- **Formål:** å administrere kontoen din og gi deg tilgang til bestillingene og fakturaene dine.
 - **Rettslig grunnlag:** avtaleforholdet (art. 6.1.b GDPR).
 - **Lagringstid:** så lenge kontoen er aktiv og deretter i foreldelsesfristene for eventuelle krav som følger av den.
 

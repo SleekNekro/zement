@@ -15,7 +15,7 @@ Butikken selger og sender til **Spania og Europa**. Ved å legge inn en bestilli
 Det finnes to typer kunder, med ulike vilkår på enkelte punkter:
 
 - **Forbrukere:** privatpersoner som kjøper til formål som ligger utenfor deres næring eller yrke. De har i tillegg rettighetene etter det spanske kongelige lovdekretet 1/2007 (den alminnelige loven om vern av forbrukere og brukere).
-- **Fagfolk:** selskaper og selvstendig næringsdrivende med en godkjent profesjonell konto som kjøper til sin virksomhet.
+- **Fagfolk:** selskaper og selvstendig næringsdrivende som kjøper til sin virksomhet.
 
 ## 2. Produkter og teknisk informasjon
 
@@ -23,8 +23,7 @@ Produktene beskrives så nøyaktig som mulig på produktsidene. Tekniske databla
 
 ## 3. Priser
 
-- **Forbrukere:** prisene vises i euro **inkludert mva.**
-- **Fagfolk:** når du er logget inn med en godkjent profesjonell konto, vises prislisten din i euro **eksklusive mva.**; mva. legges til bestillingen der det er aktuelt.
+- Prisene vises i euro **inkludert mva.** og er de samme for alle kunder.
 - Fraktkostnadene beregnes i butikken etter leveringssted og antall pakker, og vises før du bekrefter bestillingen. Bestillinger på pall og leveringssteder uten pris får et eget tilbud: be oss om pris, så sender vi den. Vil du heller hente bestillingen på fabrikken, selv eller med transportøren din, skriv til oss først så vi avtaler det; da er det ingen fraktkostnader.
 - For forsendelser utenfor Spania kan mva.-reglene i mottakerlandet gjelde (<span class="todo">TODO: bekreft med skatterådgivere — OSS-ordningen (one-stop shop) og omvendt avgiftsplikt for fagfolk i EU</span>).
 
@@ -70,8 +69,6 @@ Ved enhver reklamasjon, skriv til {{email}} og oppgi ordrenummeret ditt.
 
 ## 9. Særlige vilkår for fagfolk
 
-- Profesjonelle kontoer søkes om i butikken med firmanavn og organisasjonsnummer. Zement går gjennom søknaden og tildeler, dersom den godkjennes, den tilhørende prislisten.
-- Den profesjonelle prislisten er personlig og kan ikke overdras, og den kan revideres etter forhåndsvarsel.
 - Hele paller selges ikke i nettbutikken: salgsteamet vårt sender deg prisen på forespørsel, fra produktsiden eller kontaktskjemaet.
 - <span class="todo">TODO: minste ordrestørrelse og vilkår for utsatt betaling eller bankoverføring, om aktuelt</span>.
 - Angreretten i punkt 7 gjelder ikke for profesjonelle kjøp.

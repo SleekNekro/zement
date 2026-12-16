@@ -159,7 +159,7 @@
     );
   const VIEW_ONLY = new Set(['id', 'seqOpen', 'whyOpen', 'folded']);
 
-  const shareLink = () => {
+  const shareData = () => {
     const defaults = newZone();
     const zones = state.zones.map((zone) =>
       Object.fromEntries(
@@ -169,9 +169,11 @@
         ),
       ),
     );
-    const data = { zones, margin: state.margin, adjust: state.adjust, removed: state.removed };
-    return `${location.origin}${location.pathname}${SHARE_PREFIX}${toBase64(JSON.stringify(data))}`;
+    return { zones, margin: state.margin, adjust: state.adjust, removed: state.removed };
   };
+
+  const shareLink = () =>
+    `${location.origin}${location.pathname}${SHARE_PREFIX}${toBase64(JSON.stringify(shareData()))}`;
 
   const sharedFromUrl = () => {
     if (!location.hash.startsWith(SHARE_PREFIX)) {
@@ -219,7 +221,7 @@
     const customer = config.quote?.customer;
     return {
       open: false,
-      mode: customer?.pro ? 'pro' : 'shop',
+      mode: 'shop',
       name: customer?.name ?? '',
       email: customer?.email ?? '',
       company: customer?.company ?? '',
@@ -1743,6 +1745,67 @@
     button.focus();
   };
 
+  // «Guardar en tu cuenta» (módulo zementaccount): el proyecto en el formato del enlace de
+  // compartir; se abre después desde Mi cuenta → Mis cálculos y presupuestos.
+  const account = config.account ?? null;
+  const saving = { name: '', busy: false, message: '', isDone: false };
+
+  const savedStatus = () =>
+    `${esc(saving.message)}${saving.isDone ? `<a class="zm-save__mine" href="${esc(account.mineUrl)}">${esc(account.strings.saveMine)}</a>` : ''}`;
+
+  const saveHtml = () => {
+    if (!account) {
+      return '';
+    }
+    const A = account.strings;
+    if (!account.isLogged) {
+      return `<section class="zm-sheets zm-save" aria-labelledby="zm-save-title">
+      <h3 class="zm-planner__subtitle" id="zm-save-title">${esc(A.saveTitle)}</h3>
+      <p class="zm-pz__hint">${esc(A.saveLogin)}</p>
+      <div class="zm-sheets__actions">
+        <a class="btn btn-outline-primary zm-sheets__button" href="${esc(account.loginUrl)}">${esc(A.saveLoginCta)}</a>
+      </div>
+    </section>`;
+    }
+    return `<section class="zm-sheets zm-save" aria-labelledby="zm-save-title">
+      <h3 class="zm-planner__subtitle" id="zm-save-title">${esc(A.saveTitle)}</h3>
+      <p class="zm-pz__hint">${esc(A.saveText)}</p>
+      <div class="zm-save__form">
+        <label class="zm-pz__field">
+          <span class="zm-pz__label">${esc(A.saveName)}</span>
+          <input class="form-control" type="text" maxlength="${Number(account.maxName)}" placeholder="${esc(A.saveNamePlaceholder)}" value="${esc(saving.name)}" data-zm-save-name>
+        </label>
+        <button type="button" class="btn btn-outline-primary zm-sheets__button" data-zm-save${saving.busy ? ' disabled' : ''}>${esc(A.saveButton)}</button>
+      </div>
+      <p class="zm-planner__status" role="status" data-zm-save-status>${savedStatus()}</p>
+    </section>`;
+  };
+
+  const saveProject = async () => {
+    const A = account.strings;
+    const status = resultBody.querySelector('[data-zm-save-status]');
+    const button = resultBody.querySelector('[data-zm-save]');
+    saving.busy = true;
+    button.disabled = true;
+    try {
+      const response = await fetch(account.saveUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ name: saving.name, project: shareData(), token: account.token }),
+      });
+      const errors = { 401: A.saveLogin, 409: A.saveFull };
+      saving.isDone = response.ok;
+      saving.message = response.ok ? A.saveDone : (errors[response.status] ?? A.saveError);
+    } catch {
+      saving.isDone = false;
+      saving.message = A.saveError;
+    }
+    saving.busy = false;
+    button.disabled = false;
+    status.innerHTML = savedStatus();
+  };
+
   const DOWNLOAD =
     '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5v9M5 7.5l4 4 4-4M2.75 12v3.25h12.5V12"/></svg>';
   const MAIL =
@@ -1893,6 +1956,7 @@
       </div>
       <p class="zm-planner__status" role="status" data-zm-status></p>
       ${sheetsHtml(rows)}
+      ${saveHtml()}
       ${shareHtml()}`;
   };
 
@@ -2429,6 +2493,9 @@
     if (event.target.closest('[data-zm-print]')) {
       window.print();
     }
+    if (event.target.closest('[data-zm-save]')) {
+      saveProject();
+    }
     const share = event.target.closest('[data-zm-share]');
     if (share) {
       resultBody.querySelector('.zm-share__field')?.remove();
@@ -2452,12 +2519,20 @@
     if (event.target.matches('[data-zm-sheets-email]')) {
       sheets.email = event.target.value;
     }
+    if (event.target.matches('[data-zm-save-name]')) {
+      saving.name = event.target.value;
+      saving.isDone = false;
+    }
   });
 
   resultBody.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && event.target.matches('[data-zm-sheets-email]')) {
       event.preventDefault();
       sendSheets();
+    }
+    if (event.key === 'Enter' && event.target.matches('[data-zm-save-name]') && !saving.busy) {
+      event.preventDefault();
+      saveProject();
     }
   });
 

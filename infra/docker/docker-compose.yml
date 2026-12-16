@@ -54,8 +54,9 @@ services:
       # Módulos propios versionados en Git (apps/tienda/modules).
       - ../../apps/tienda/modules/zementhome:/var/www/html/modules/zementhome
       - ../../apps/tienda/modules/zementcommerce:/var/www/html/modules/zementcommerce
-      - ../../apps/tienda/modules/zementpro:/var/www/html/modules/zementpro
       - ../../apps/tienda/modules/zementshipping:/var/www/html/modules/zementshipping
+      - ../../apps/tienda/modules/zementaccount:/var/www/html/modules/zementaccount
+      - ../../apps/tienda/modules/zementops:/var/www/html/modules/zementops
 
   # Buzón de pruebas: recibe los correos de la tienda local sin enviarlos a nadie.
   # Bandeja en http://localhost:8025; la tienda envía a mailpit:1025 (pnpm tienda:mail).

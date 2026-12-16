@@ -3,10 +3,10 @@
 /**
  * Norma de descuentos de Zement: un solo descuento por línea, siempre el mayor.
  *
- * PrestaShop aplica el porcentaje de un cupón sobre el precio ya rebajado (tarifa profesional o
- * palé), así que los sumaría. Aquí un cupón de porcentaje solo completa la línea hasta su
- * porcentaje contado sobre el precio sin rebajas: con tarifa −12 % y cupón −15 %, la línea queda
- * en −15 %; con palé −22 % y cupón −15 %, el cupón no añade nada.
+ * PrestaShop aplica el porcentaje de un cupón sobre el precio ya rebajado (palé o un precio
+ * específico), así que los sumaría. Aquí un cupón de porcentaje solo completa la línea hasta su
+ * porcentaje contado sobre el precio sin rebajas: con palé −22 % y cupón −15 %, el cupón no
+ * añade nada; con un precio específico −10 % y cupón −15 %, la línea queda en −15 %.
  *
  * Cupones afectados: porcentaje sobre el pedido, sobre un producto o sobre una selección de
  * productos, sin importe fijo, envío gratuito ni regalo (esos siguen el cálculo de PrestaShop).

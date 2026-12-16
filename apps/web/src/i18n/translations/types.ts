@@ -23,14 +23,7 @@ export interface Translation {
   /** Índice de sistemas. */
   /** Textos de empresa y condiciones de compra (los «TODO: …» se traducen también). */
   company: Record<
-    | 'hours'
-    | 'responseTime'
-    | 'area'
-    | 'shipping'
-    | 'delivery'
-    | 'payment'
-    | 'returns'
-    | 'proApprovalTime',
+    'hours' | 'responseTime' | 'area' | 'shipping' | 'delivery' | 'payment' | 'returns',
     string
   >;
   /** Direcciones traducidas (minúsculas, sin acentos ni espacios: palabras unidas con guiones). */

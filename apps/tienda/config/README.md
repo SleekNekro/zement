@@ -2,16 +2,80 @@
 
 Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier cambio de configuración.
 
-## Alta profesional (B2B)
+## Área de cliente (16/12/2026)
 
-- **Modo B2B activado** (`PS_B2B_ENABLE = 1`): el registro (`/registro`, `/en/registration`) pide empresa e identificación fiscal.
-  - Local: `docker exec zement-prestashop-1 php bin/console prestashop:config set PS_B2B_ENABLE --value 1` (aplicado el 25/11/2026).
-  - IONOS: Clientes → Ajustes → «Activar modo B2B».
-- Flujo de la primera versión:
-  1. El profesional se registra desde «Solicitar el alta» en la web de marca.
-  2. Zement revisa la empresa y el CIF en el panel.
-  3. Se le asigna el grupo con su tarifa (Distribuidor, Aplicador o tarifa propia).
-- Pendiente: plazo real de revisión (`apps/web/src/data/company.ts` → `proApprovalTime`) y traducir la etiqueta del campo de identificación fiscal si el tema muestra «SIRET».
+- **Sin área de profesionales ni descuentos por tipo de cliente:** verificar a cada cliente era demasiado complicado. Todos los clientes pagan el precio público (IVA incluido) y tienen la misma cuenta.
+- **Dos tipos de cuenta:** cliente (en la tienda) y administrador o comercial (empleados del panel).
+- **Lo que ve el cliente en «Mi cuenta»** (PrestaShop nativo): pedidos y direcciones. Las facturas se hacen en Gespymes, no en PrestaShop (`PS_INVOICE = 0`, ver Circuito operativo del pedido). Los datos fiscales (razón social, CIF / NIF-IVA) van en la dirección de facturación, no en el registro: **modo B2B desactivado** (`PS_B2B_ENABLE = 0`).
+- **Área de cliente propia** (módulo [`zementaccount`](../modules/zementaccount/zementaccount.php)), instalada con `pnpm tienda:account` ([`scripts/setup-account.php`](scripts/setup-account.php), idempotente):
+  - **Vídeos de aplicación** (`/mi-cuenta/videos`). Se suben en Clientes → Vídeos de aplicación y se guardan fuera de la parte pública, en `var/modules/zementaccount/videos/` (responde 403 si se pide directo). Los entrega el controlador `video` por rangos, solo a clientes con acceso. Si el vídeo pesa más que el límite de subida de PHP, se copia por SFTP a `var/modules/zementaccount/inbox/` y se elige en el formulario.
+  - **Acceso a los vídeos:** llega solo cuando un pedido pasa a un estado pagado (`actionOrderStatusPostUpdate`, estados con «pagado»: no un pedido por transferencia sin cobrar). También se concede o se retira a mano en la ficha del cliente (`displayAdminCustomers`); la retirada manual manda sobre las compras. Tabla `zm_zementaccount_access`; sin fila, el acceso se calcula con los pedidos (también los anteriores al módulo).
+  - **Mis cálculos y presupuestos** (`/mi-cuenta/calculos`): «Guardar en tu cuenta» de la calculadora guarda el proyecto en el formato del enlace de compartir (tabla `zm_zementaccount_calc`, máximo 30 por cliente); «Abrir» es ese enlace. Lista también los presupuestos de `zm_zement_quote` del cliente.
+  - **Perfil de empleado «Comercial»:** clientes, pedidos, presupuestos, servicio al cliente, reglas del carrito y vídeos; productos solo para consultar. Sin precios, reglas de precio del catálogo, configuración ni módulos. El script rehace sus permisos desde `COMMERCIAL_ACCESS`.
+  - **Precios:** los cambia el administrador en el panel; la importación del catálogo ya no los pisa (ver [`catalog/README.md`](../catalog/README.md)).
+  - **Local:** el contenedor monta `modules/zementaccount`; tras `pnpm tienda:up`, `pnpm tienda:account`. **IONOS:** subir la carpeta del módulo y ejecutar el script por SSH (o instalarlo en Módulos y crear la pestaña y el perfil a mano).
+- **Tiendas que ya tenían el área de profesionales:** `pnpm tienda:remove-pro` ([`scripts/remove-pro.php`](scripts/remove-pro.php)) pasa a sus clientes al grupo Cliente, borra los grupos Aplicador y Distribuidor con sus precios específicos, desactiva la regla del −40 %, desinstala `zementpro` (o borra su registro si ya no están sus archivos), desactiva el modo B2B y desengancha el aviso del carrito. Conserva las solicitudes profesionales y sus documentos; con `--purge` los borra (sin vuelta atrás). Después, `pnpm tienda:footer`.
+  - **Local:** ejecutarlo antes de `pnpm tienda:up` (el contenedor deja de montar `zementpro`).
+  - **IONOS:** ejecutarlo antes de borrar la carpeta `modules/zementpro`.
+
+## Circuito operativo del pedido (fase 3a, 16/12/2026)
+
+Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zementops`](../modules/zementops/zementops.php), instalado con `pnpm tienda:ops` ([`scripts/setup-ops.php`](scripts/setup-ops.php), idempotente). Las reglas se prueban con `pnpm test:ops` ([`tests/ops-rules.php`](../tests/ops-rules.php)).
+
+- **Estados independientes** por pedido ([`ZementOpsStatus`](../modules/zementops/classes/ZementOpsStatus.php)):
+  - pedido;
+  - cobro;
+  - albarán;
+  - factura;
+  - contabilidad;
+  - compra.
+  - «Bloqueado» es una marca aparte, con motivo.
+- **Alta:** cada pedido de la web abre su operación en «Pendiente de pago» (`actionValidateOrder`).
+  - Un pago que llega ya cobrado (tarjeta) apunta su cobro solo, que queda «Recibido sin conciliar».
+  - Los pedidos anteriores al módulo se dan de alta al instalarlo: los que PrestaShop daba por pagados entran con el cobro apuntado, pendiente de validar.
+- **Cobros** (Pedidos → Circuito de pedidos → Ver), solo **Administración**:
+  - apuntar cobros: importe, fecha, forma, referencia bancaria, vencimiento, justificante PDF/JPG/PNG en `var/modules/zementops/receipts/`, usuario y fecha;
+  - anularlos con motivo (no se borran);
+  - validar el cobro, solo con todo cobrado;
+  - **autorizar** el pedido, solo con el cobro validado y sin bloqueo.
+- **Sin duplicados:**
+  - cada paso es un UPDATE condicionado al estado de partida;
+  - cada cobro lleva un identificador de formulario único;
+  - un doble clic no repite el paso ni el cobro.
+- **Al autorizar:**
+  - el pedido de PrestaShop pasa a «Pago aceptado» si aún esperaba el pago;
+  - se lanza el gancho `actionZementOpsAuthorized`, donde se engancharán el albarán y el envío a fabricación (fase 3b).
+- **Desde PrestaShop:**
+  - cancelar o reembolsar el pedido se lleva a la operación;
+  - el resto de cambios de estado se apuntan en el historial;
+  - la página del pedido muestra los estados y el enlace a la ficha (`displayAdminOrderSide`).
+- **Historial** (`zm_zementops_log`): solo se añade. Recoge cambios de estado, cobros, anulaciones, bloqueos, notas y cambios de PrestaShop, con usuario y fecha.
+- **Roles** ([`ZementOpsRoles`](../modules/zementops/classes/ZementOpsRoles.php), perfil del empleado → `ZEMENTOPS_PROFILE_ROLES`):
+
+  | Perfil         | Puede                                                        |
+  | -------------- | ------------------------------------------------------------ |
+  | Administración | Cobros, autorización, bloqueos, cancelaciones y estadísticas |
+  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b)       |
+  | Dirección      | Consultar, anotar y estadísticas                             |
+  | Comercial      | Consultar                                                    |
+  | SuperAdmin     | Todo                                                         |
+
+- **Panel general** (fase 3d, [`ZementOpsCounters`](../modules/zementops/classes/ZementOpsCounters.php)): los contadores de la especificación filtran la lista. Una sola definición sirve para contar y para filtrar.
+  - Ya cuentan: nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados y bloqueados.
+  - Marcarán 0 hasta las fases 3b y 3c: en fabricación, cargas pendientes, expedidos, facturas pendientes, pendientes de contabilizar y facturas de proveedor.
+  - Las alertas de margen salen apagadas hasta la 3c.
+- **Control y estadísticas** (Pedidos → Control y estadísticas, solo Administración, Dirección y SuperAdmin; [`ZementOpsStats`](../modules/zementops/classes/ZementOpsStats.php)):
+  - periodo: este mes, mes anterior, este año, últimos 12 meses o fechas a mano ([`ZementOpsPeriod`](../modules/zementops/classes/ZementOpsPeriod.php), con pruebas);
+  - cifras: venta neta de producto, pedidos, pedido medio, portes cobrados, abonado, esperando cobro y pendiente de cobrar;
+  - ventas por país, cliente y artículo, cobros pendientes e incidencias (bloqueos y avisos a administración);
+  - cada tabla se exporta a CSV (punto y coma, para Excel en español).
+  - **Venta:** pedido autorizado o más adelante, por fecha del pedido. **Venta neta de producto:** sin IVA, menos descuentos del pedido y abonos, sin portes (como el margen bruto de la especificación). Por artículo, antes de los descuentos del pedido.
+  - Pendientes: ventas por tarifa (tabla de tramos) y costes y márgenes (fase 3c).
+- **Facturas:** se hacen en **Gespymes**, el programa de gestión de Zement. PrestaShop no emite facturas (`PS_INVOICE = 0`, lo pone `pnpm tienda:ops`), así que «Pago aceptado» no crea ninguna. El estado «Factura» de la operación seguirá al de Gespymes.
+- **Pendiente:**
+  - **Factura en el área de cliente:** el cliente solo la verá si se sube al pedido el PDF de Gespymes (no hecho aún).
+  - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
+  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04).
 
 ## Idiomas
 
@@ -39,7 +103,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 ## Menú de la cabecera (01/12/2026)
 
 - **«☰ Compra por familia»** (módulo `zementhome`, gancho `displayTop`, el primero; plantilla `family-menu.tpl`) sustituye al menú lateral de Hummingbird: familias en el orden de `catalog.json`, con sus subfamilias visibles y su número de productos. Está en todas las páginas, a la izquierda del logotipo; se cachea por idioma y lo vacían los cambios de catálogo.
-- Es un `<details>`: funciona sin JavaScript; con él, Escape lo cierra (y devuelve el foco al botón) y también un clic fuera. Escritorio: panel bajo la cabecera, en 2 o 4 columnas. Móvil: solo el icono, panel a una columna con desplazamiento y, al final, sobre fondo oscuro, lo que llevaba el menú lateral: idioma, moneda, teléfono, «Profesionales» y «Volver a la web» (el tema pasa ahí los bloques `_desktop_*` de la barra superior).
+- Es un `<details>`: funciona sin JavaScript; con él, Escape lo cierra (y devuelve el foco al botón) y también un clic fuera. Escritorio: panel bajo la cabecera, en 2 o 4 columnas. Móvil: solo el icono, panel a una columna con desplazamiento y, al final, sobre fondo oscuro, lo que llevaba el menú lateral: idioma, moneda, teléfono, «Calcula tu proyecto» y «Volver a la web» (el tema pasa ahí los bloques `_desktop_*` de la barra superior).
 - **ps_mainmenu** queda instalado pero **desenganchado de `displayTop`**: lo hace `pnpm tienda:home` (`setup-home.php`), que además engancha `zementhome` a `displayTop` en primera posición. Para volver al menú lateral: enganchar `ps_mainmenu` a `displayTop`, quitar de ahí `zementhome` y recuperar la plantilla `theme/zement/modules/ps_mainmenu/ps_mainmenu.tpl` del historial de Git.
 - **Subfamilias como filtro** (módulo `zementcommerce`, `ZementSubfamilies.php`): una subfamilia no tiene página propia; se ve en la de su familia con `?sub=<clave>` y el filtro «Gama» marcado (el servidor ya pinta la página filtrada; con JavaScript cambia sin recargar y actualiza la dirección). Las URL antiguas de subfamilia redirigen con 301; el menú, las migas de pan, «Volver a…» de la ficha y `z/c/<subfamilia>` llevan a la familia filtrada.
 - IONOS: subir `zementhome` y `zementcommerce`, ejecutar `setup-home.php` y `setup-commerce.php` (registra los ganchos nuevos) y vaciar la caché.
@@ -49,7 +113,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 
 - Script [`scripts/setup-footer.php`](scripts/setup-footer.php) (`pnpm tienda:footer`, 26/11/2026). Rehace los bloques de `ps_linklist` cada vez que se ejecuta:
   - **Productos:** las 8 familias en el orden del catálogo.
-  - **Zement:** Sistema, Profesionales y Contacto de la web de marca.
+  - **Zement:** Sistema, Tu proyecto, Contacto y Web de la web de marca.
   - **Textos legales** (aviso legal, privacidad, cookies y condiciones de venta): van en la barra final, junto a «© año Zement» (`displayFooterAfter`, del que se quita `blockreassurance`).
 - Los enlaces a la web usan `ZEMENT_WEB_URL` (por defecto `http://localhost:4321`). En producción: `ZEMENT_WEB_URL=https://… php setup-footer.php`.
 - La web solo está en español e inglés: en DE, FR, IT, PL, NO y FI los enlaces llevan a la versión inglesa.
@@ -87,7 +151,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
 - Portada (`zementhome` 0.3.0), al estilo de una tienda clásica:
   - Contenido: bloque principal compacto y una fila de productos por familia para cuatro familias, con la tarjeta de escaparate. Orden de las filas: Microcemento, Imprimaciones y Barnices y tapaporos primero (`ZementHome::HOME_FIRST`), después las demás en el orden del catálogo; el menú «Compra por familia» mantiene el orden del catálogo.
   - Caché: por idioma. `pnpm tienda:home` registra los ganchos que la vacían.
-- Correo de la tienda: info@zement.es (`config/company.php`) como remitente, contacto «Servicio al cliente» y destino de los avisos (solicitudes profesionales). Para que los correos salgan de verdad (pedidos, fichas técnicas, presupuestos) hay que configurar el SMTP de ese buzón en el panel de IONOS:
+- Correo de la tienda: info@zement.es (`config/company.php`) como remitente, contacto «Servicio al cliente» y destino de los avisos. Para que los correos salgan de verdad (pedidos, fichas técnicas, presupuestos) hay que configurar el SMTP de ese buzón en el panel de IONOS:
   1. Parámetros avanzados → Correo electrónico → «Configurar manualmente los parámetros SMTP».
   2. Servidor `smtp.ionos.es`, usuario `info@zement.es`, la contraseña del buzón (se escribe a mano en el panel, no se guarda en el repositorio), cifrado SSL y puerto 465 (o TLS y 587).
   3. Guardar y «Enviar un correo de prueba» a una dirección propia.
@@ -97,49 +161,11 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   - **Color y pie:** el tema «modern» trae fijo el azul de PrestaShop y no usa el ajuste «Color» del panel. `zementcommerce` lo cambia por el azul marino de Zement (`#172b3b`) y quita «Powered by PrestaShop» al generar las plantillas (`ZementMailBrand`, gancho `actionGetMailLayoutTransformations`).
 - En local (Docker) no hay servidor de correo: los envíos fallan con «Mailer Error … sendmail» en el registro, y eso es lo esperado.
 
-## Cuentas profesionales
-
-- Módulo propio [`zementpro`](../modules/zementpro/). Se instala con `pnpm tienda:pro`, después de `pnpm tienda:commerce` (que crea los grupos Distribuidor y Aplicador con precio sin IVA).
-- **Alta:** en el registro, «Soy profesional» con el tipo, la razón social y el CIF / NIF-IVA (obligatorios si se marca), y dos campos opcionales: web o red social de la empresa y documento. También desde «Información» de la cuenta.
-- **Tres tipos (01/12/2026):**
-  - **Aplicador:** lo de arriba.
-  - **Distribuidor** (−40 %): además, obligatorios, tipo de negocio (almacén de materiales, tienda de pinturas o decoración, distribuidor de materiales de construcción u otro, con texto), dirección de la tienda o almacén (calle y número, código postal, ciudad y país; el país se propone a partir del prefijo del NIF-IVA) y persona de contacto con teléfono directo. Sirven para comprobar que el negocio existe (en el panel, la dirección enlaza a Google Maps y el teléfono se puede pulsar).
-  - **«Quiero ser distribuidor de Zement»:** solicitud comercial aparte que **no activa ninguna tarifa ni grupo**. Pide razón social, CIF / NIF-IVA (VIES solo informa, nunca bloquea; sin documento), web opcional, persona de contacto con teléfono y por qué le interesa (no se pregunta zona de venta: Zement no da zonas) (hasta 1000 caracteres). El cliente se registra normal y compra con precios públicos. La tienda recibe un aviso (`zementpro_candidate_request`) y el cliente, un correo en su idioma confirmando que la hemos recibido (`zementpro_candidate`).
-  - Con JavaScript, cada tipo enseña solo sus bloques (`data-zm-pro-for` en `customer-form.tpl`) y marca sus campos como obligatorios; sin JavaScript se ven todos con una nota que dice para quién son, y el servidor solo exige los del tipo elegido.
-- **Verificación del NIF-IVA (01/12/2026)**, para que nadie se aproveche de la tarifa: se consulta en VIES (API REST de la Comisión Europea) al enviar. Siempre la aprueba Zement a mano.
-
-  | Caso                                          | Qué pasa                                                                                                                    | Verificación en el panel     |
-  | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-  | VIES lo da por válido (cualquier país)        | Se envía. Se guardan el nombre y la dirección que da VIES, la fecha y el identificador de consulta. El documento se ignora. | Verificada en VIES           |
-  | España, VIES no lo encuentra o no responde    | Se envía igual. El documento (certificado de situación censal o modelo 036/037) es opcional: ayuda a aprobar antes.         | Manual · documento, o Manual |
-  | Otro país, VIES dice que no es válido         | No se puede enviar hasta corregir el número.                                                                                | —                            |
-  | Otro país, VIES no responde (~6 s)            | Se envía para revisar a mano.                                                                                               | Manual                       |
-  | País fuera de VIES (Noruega, Suiza, R. Unido) | Se envía para revisar a mano.                                                                                               | Manual                       |
-  - Sin prefijo, el número se toma como español; GR se convierte en EL (Grecia en VIES).
-  - En las de revisión manual, la web o red social que indique ayuda a comprobar la empresa.
-  - Con JavaScript, al salir del campo CIF / NIF-IVA el formulario avisa del resultado y enseña el documento solo si sirve (controlador `zementpro/vat`, con el token de la tienda y un límite de 10 consultas por IP cada 10 minutos; la IP se guarda como hash y se borra al día). Manda la comprobación del servidor al enviar.
-
-- **Documento:** PDF, JPG o PNG de 5 MB como máximo (tipo comprobado por su contenido con `finfo`). Se guarda con nombre aleatorio en `var/modules/zementpro/documents/` (la web no sirve `var/`: responde 403; la carpeta lleva además su `.htaccess`). Se descarga solo desde el panel. Se borra:
-  - al aprobar, rechazar o retirar la solicitud;
-  - al borrar el cliente (gancho `actionObjectCustomerDeleteAfter`);
-  - si la solicitud lleva más de 60 días en revisión (se comprueba al abrir Solicitudes profesionales en el panel).
-
-  Queda anotado en la solicitud: quién decidió, cuándo, el método de verificación y que el documento se borró.
-
-- Si el formulario devuelve algún error (por ejemplo, la contraseña), hay que volver a elegir el documento: el navegador no lo conserva.
-- **Solicitud:** queda en revisión y el cliente compra con precios públicos. La tienda recibe un aviso en su correo (`PS_SHOP_EMAIL`) con la verificación y la web.
-- **Panel → Clientes → Solicitudes profesionales:** columnas Verificación (VIES con el nombre que da, web como enlace y documento para descargar), Datos (distribuidor: negocio, dirección y contacto; candidato: contacto y por qué, resumido), Decidida y Por. «Ver» abre la ficha completa. Las de «Quiere ser distribuidor» no se aprueban ni se rechazan: desde «Ver» se marcan como contestadas o descartadas, con una nota interna opcional (solo la ve el equipo; el cliente no recibe correo de esa decisión). Aprobar pasa al cliente a su grupo y le escribe en su idioma; rechazar también le avisa; retirar devuelve una cuenta aprobada a los precios públicos y le avisa (se puede volver a aprobar).
-- **Datos:** `pnpm tienda:pro` crea o amplía las tablas sin perder solicitudes (también los scripts de actualización del módulo, 0.2.0 y 0.3.0).
-- **Cómo probar** sin consultar números reales: `ZEMENTPRO_VIES_TEST=1` activa el servicio de pruebas de VIES (número `100` válido, `200` no válido), por ejemplo con `docker exec -e ZEMENTPRO_VIES_TEST=1 zement-prestashop-1 php /tmp/zement-config/scripts/setup-pro.php` tras copiar `config/` como hace `pnpm tienda:pro`. `ZEMENTPRO_VIES_TEST=0` lo quita. Por defecto, VIES real.
-- **Pendiente de revisión legal:** texto de privacidad sobre el documento, la consulta a VIES, la web, los datos del distribuidor y las solicitudes de distribución (borrador en [`docs/LEGAL.md`](../../../docs/LEGAL.md)).
-- **Mi cuenta:** el estado sale del grupo real del cliente; si se cambia el grupo a mano en la ficha, también cuadra.
-- **Descuento de cada grupo:** el de la tarifa (`catalog.json` → `discounts`), en el precio de cada producto. El descuento general del grupo se deja al 0 % para que no se sume al de palé (ver [`pro.php`](pro.php)).
-
 ## Descuentos y cupones
 
 Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**.
 
-- **Tarifa** (palé y grupos profesionales): en `catalog.json` → `discounts`, aplicada con `pnpm tienda:catalog`. No se toca desde el panel. Entre ellos no se suman: cada cliente paga el mejor que le corresponde.
+- **Palé:** en `catalog.json` → `discounts.pallet`, aplicado con `pnpm tienda:catalog`. Hoy sin descuento en la tienda: el precio de palé lo envían los comerciales (15/12/2026). No hay descuentos por tipo de cliente (16/12/2026).
 - **Cupones a medida** (para un cliente, una obra o una feria): los crea Zement en el panel, en **Catálogo → Descuentos → Añadir nueva regla del carrito**.
   - **Información:**
     - nombre (lo ve el cliente en el carrito);
@@ -149,14 +175,13 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
     - cantidad total y por cliente.
   - **Condiciones:** importe mínimo si lo hay. En «Restricciones», dejar **«Compatibilidad con otras reglas del carrito»** desactivada (no acumulable con otros cupones).
   - **Acciones:** un **porcentaje** sobre el pedido, sobre un producto o sobre productos seleccionados. No hace falta marcar «Excluir productos rebajados».
-- **El mayor descuento, automático** (módulo `zementcommerce`, [`ZementBestDiscount.php`](../modules/zementcommerce/ZementBestDiscount.php)): un cupón de porcentaje solo completa cada línea hasta su porcentaje, contado sobre el precio sin rebajas; nunca se suma a la tarifa.
-  - Aplicador (−12 %) con cupón −15 % → paga −15 %.
+- **El mayor descuento, automático** (módulo `zementcommerce`, [`ZementBestDiscount.php`](../modules/zementcommerce/ZementBestDiscount.php)): un cupón de porcentaje solo completa cada línea hasta su porcentaje, contado sobre el precio sin rebajas; nunca se suma al de palé.
   - Palé (−22 %) con cupón −15 % → paga −22 % (el cupón sale a 0,00 €).
   - Palé (−22 %) con cupón −30 % → paga −30 %.
-  - Cupones de **importe fijo, envío gratuito o regalo**, y «el producto más barato»: siguen el cálculo normal de PrestaShop y se suman a la tarifa. Para que no se sumen, marcar en ellos «Excluir productos rebajados».
+  - Cupones de **importe fijo, envío gratuito o regalo**, y «el producto más barato»: siguen el cálculo normal de PrestaShop y se suman al de palé. Para que no se sumen, marcar en ellos «Excluir productos rebajados».
 - **Cómo se ve:** el campo «Código promocional» aparece en el carrito en cuanto existe al menos un cupón activo; sin cupones, no se muestra.
 - **Envío gratuito:** no se ofrece (decisión del 15/12/2026; `freeShippingFrom` en [`company.php`](company.php) vacío).
-- Comprobado el 01/12/2026 en la tienda local con cupones de prueba del −15 % y −30 % (borrados después), como cliente sin cuenta: los tres casos de arriba con el palé de Mittel 0,2 Aqua Mix. El caso profesional usa el mismo mecanismo (precio específico) y no se ha probado con una cuenta real.
+- Comprobado el 01/12/2026 en la tienda local con cupones de prueba del −15 % y −30 % (borrados después), como cliente sin cuenta: los tres casos de arriba con el palé de Mittel 0,2 Aqua Mix.
 
 ## Herramientas de venta (fase 1 de la auditoría comercial)
 
@@ -167,7 +192,7 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
     - calculadora de cantidades;
     - «Complete su sistema», con las cantidades de cada capa.
   - **Portada:** asesor «¿Qué va a hacer?».
-  - **Barra superior:** enlaces «Volver a la web» (portada) y «Profesionales» a la web, en cada idioma; en móvil, al final del menú «Compra por familia».
+  - **Barra superior:** enlaces «Volver a la web» (portada) y «Calcula tu proyecto», en cada idioma; en móvil, al final del menú «Compra por familia».
 - **Datos:** [`catalog/commerce.json`](../catalog/commerce.json): consumos y envases, sistemas, productos relacionados y proyectos.
   - Cada cifra lleva la frase de la ficha de la que sale.
   - Cuando la ficha da un intervalo, se toma el valor que pide más producto.
@@ -176,7 +201,7 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
 - **Enlaces estables para la web de marca:**
   - `/<idioma>/z/p/<clave de producto>` y `/<idioma>/z/c/<clave de familia>` redirigen a la ficha o la familia.
   - La web (`systems.json`, `data/home.ts` y las traducciones) ya los usa: los identificadores de PrestaShop cambian entre instalaciones.
-- **Rutas de la web por idioma** (pie, privacidad, condiciones, profesionales): [`web-routes.php`](web-routes.php), copia de las rutas de `apps/web`. Si cambian allí, hay que cambiarlas aquí.
+- **Rutas de la web por idioma** (pie, privacidad, condiciones): [`web-routes.php`](web-routes.php), copia de las rutas de `apps/web`. Si cambian allí, hay que cambiarlas aquí.
 - **Local:** el módulo se monta desde `infra/docker/docker-compose.yml`. Tras actualizar el repositorio, ejecutar `pnpm tienda:up` y después `pnpm tienda:commerce`.
 - **IONOS:**
   - subir `apps/tienda/modules/zementcommerce` a `modules/` e instalarlo;
@@ -192,12 +217,6 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
   - plazo de respuesta;
   - zona de envío.
   - Plazo de entrega y devoluciones aparecen solos cuando `company.php` los tenga (hoy son TODO).
-- **Aviso de envío gratuito** en el carrito («le faltan X € para…»), con barra de progreso.
-  - Solo aparece si `freeShippingFrom` tiene importe (`PS_SHIPPING_FREE_PRICE`). Hoy no se ve: no hay envío gratis (15/12/2026).
-- **Grupos profesionales** Aplicador y Distribuidor (`pnpm tienda:commerce`):
-  - ven el precio sin IVA y todo el catálogo, con los mismos medios de pago y transportistas que los clientes;
-  - el descuento de cada grupo es el de la tarifa (−12 % Aplicador, −40 % Distribuidor), sin sumarse al de palé;
-  - Zement revisa cada alta profesional (empresa y CIF) y asigna el grupo en Clientes → Clientes.
 - **Formatos y precios** (`catalog.json`, `pnpm tienda:catalog`): los de la tarifa. Sin precio de palé en la tienda: se pide a los comerciales (15/12/2026).
 - **Traducciones que faltaban:** [`translations/missing.php`](translations/missing.php) recoge las cadenas de Hummingbird que no traen los paquetes de idioma.
   - Hoy cubre el teléfono de la cabecera y el buscador.
@@ -220,7 +239,6 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   - Mientras falte el titular o el IBAN, la transferencia no se ofrece en la caja.
   - El pedido queda «En espera de pago por transferencia» hasta que Zement confirma el cobro en el panel.
   - Los días de reserva del pedido se quedan en el valor por defecto del módulo hasta que se decidan.
-  - Si se quiere solo para profesionales: Pago → Preferencias → Restricciones por grupo.
 - **Tarjeta con el TPV virtual de CaixaBank:**
   1. Pedir a CaixaBank (Comercia Global Payments) el alta del TPV virtual para comercio electrónico y el módulo para PrestaShop 9.2 de su plataforma (Addon Payments o Redsys, según el contrato). Comprobar que declara compatibilidad con 9.2 antes de instalarlo.
   2. El banco da un entorno de pruebas y uno real, con el número de comercio, el terminal y la clave de firma. Las claves se ponen en el back office del módulo y **nunca van al repositorio**.
@@ -229,6 +247,7 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
   5. La pasarela avisa a la tienda del pago con una notificación a una URL pública con HTTPS: en `localhost` no llega, así que el pedido no cambia de estado solo. Se prueba completo al subir la tienda a IONOS.
   6. En producción, cambiar al entorno real con las claves reales.
 - `pnpm tienda:payments` informa de los módulos de pago activos además de la transferencia; si no hay ninguno, recuerda instalar el del banco.
+- **Pagos y transportistas:** PrestaShop guarda qué formas de pago se ofrecen con cada transportista. Un transportista creado por script no recibe ninguna, y entonces la caja dice «no hay métodos de pago disponibles». `pnpm tienda:payments` y `pnpm tienda:shipping` permiten cada módulo de pago instalado, activo o no, con todos los transportistas en uso ([`scripts/PaymentCarriers.php`](scripts/PaymentCarriers.php)). Si se instala el módulo del TPV, hay que volver a pasar `pnpm tienda:payments`.
 - Los medios que da el TPV son tarjeta y, si el banco lo incluye, Bizum (solo España). Los medios locales de otros países (iDEAL, BLIK, Klarna…) no están: ver [`AUDITORIA-COMERCIAL.md`](../../../docs/AUDITORIA-COMERCIAL.md) → C4.
 
 ## Portes (15/12/2026)
@@ -256,7 +275,7 @@ Se aplican con `pnpm tienda:shipping` ([`scripts/setup-shipping.php`](scripts/se
 
 ## Presupuestos de la calculadora (04/12/2026)
 
-- En «Calcula tu proyecto» (`/calculadora`), «Crear presupuesto» genera un PDF numerado (`Z<año>-<n.º>`) de dos tipos: **de Zement** (precios de la tienda con la tarifa y los descuentos por cantidad del cliente, base, IVA y total; válido 30 días, `ZementQuote::VALID_DAYS`) o **para el cliente de un profesional** (sus datos, su margen sobre materiales, su mano de obra por m² y zona y su IVA; su precio de compra no aparece).
+- En «Calcula tu proyecto» (`/calculadora`), «Crear presupuesto» genera un PDF numerado (`Z<año>-<n.º>`) de dos tipos: **de Zement** (precios públicos de la tienda, base, IVA y total; válido 30 días, `ZementQuote::VALID_DAYS`) o **para el cliente de un profesional** (sus datos, su margen sobre materiales, su mano de obra por m² y zona y su IVA; su precio de compra no aparece).
 - Se descarga al momento y, si se da un correo, se envía con el PDF adjunto (`mails/<iso>/zement_quote`). Los de Zement llevan copia oculta a `PS_SHOP_EMAIL`; los de profesionales no. Límites por visitante: 10 presupuestos por hora y 3 correos por hora.
 - Cada presupuesto queda guardado (tabla `zm_zement_quote`) con un enlace secreto: `/presupuesto?q=…` abre el PDF y `&cart=1` pone los materiales en el carrito («Pasar a pedido»). Panel: **Pedidos → Presupuestos**.
 - Los precios se calculan en el servidor; el navegador solo manda productos, envases y cantidades.

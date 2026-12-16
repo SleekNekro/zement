@@ -145,7 +145,7 @@ h5,
 
 /*
  * Excepción a «todo recto»: el círculo es lo que distingue una opción única (radio) de una casilla
- * de varias; cuadrado, «Distribuidor / Aplicador» parecían casillas combinables.
+ * de varias; cuadrado, dos opciones excluyentes parecían casillas combinables.
  */
 .form-check-input[type='radio'] {
   border-radius: 50% !important;
@@ -1609,7 +1609,7 @@ img[src*='/img/p/'][src*='-default-'] {
   white-space: nowrap;
 }
 
-/* Móvil: lo que llevaba el menú lateral (idioma, contacto, Profesionales, volver a la web). */
+/* Móvil: lo que llevaba el menú lateral (idioma, contacto, calculadora, volver a la web). */
 .zm-shop-menu__extra {
   display: grid;
   gap: 1rem;
@@ -2122,12 +2122,10 @@ button.zm-buy__format {
 }
 
 /*
- * En pantallas medianas no caben todos los enlaces: el teléfono sigue en el pie y en el menú móvil;
- * «Profesionales», en el pie, en la portada (botón y banda) y en el menú móvil.
+ * En pantallas medianas no caben todos los enlaces: el teléfono sigue en el pie y en el menú móvil.
  */
 @media (width < 1200px) {
-  .header-top__left > [id='_desktop_ps_contactinfo'],
-  .header-top__left > [id='_desktop_zement_pro'] {
+  .header-top__left > [id='_desktop_ps_contactinfo'] {
     display: none;
   }
 
@@ -2137,8 +2135,8 @@ button.zm-buy__format {
 }
 
 /*
- * Barra superior: «Volver a la web» a la izquierda de todo, separado por un filete, y el acceso de
- * profesionales junto al teléfono. En móvil, los dos van al pie del menú lateral.
+ * Barra superior: «Volver a la web» a la izquierda de todo, separado por un filete, y la
+ * calculadora junto al teléfono. En móvil, los dos van al pie del menú lateral.
  */
 .zm-nav-web-wrap {
   order: -1;
@@ -2161,7 +2159,7 @@ button.zm-buy__format {
   color: var(--zm-color-cream);
 }
 
-.zm-nav-pro {
+.zm-nav-link {
   display: inline-flex;
   min-height: 1.5rem;
   align-items: center;
@@ -2170,7 +2168,7 @@ button.zm-buy__format {
   text-decoration: none;
 }
 
-.zm-nav-mobile .zm-nav-pro {
+.zm-nav-mobile .zm-nav-link {
   margin-left: 0;
 }
 
@@ -2210,30 +2208,6 @@ button.zm-buy__format {
 
 .zm-trust__detail {
   color: var(--zm-color-muted);
-}
-
-/* Carrito: cuánto falta para el envío gratuito. */
-.zm-free-shipping {
-  margin-bottom: 1rem;
-  font-size: 0.8125rem;
-}
-
-.zm-free-shipping__text {
-  margin: 0 0 0.5rem;
-  color: var(--zm-color-navy);
-  font-weight: var(--zm-weight-ui);
-}
-
-.zm-free-shipping__bar {
-  height: 0.25rem;
-  overflow: hidden;
-  background: var(--zm-color-stone);
-}
-
-.zm-free-shipping__bar span {
-  display: block;
-  height: 100%;
-  background: var(--zm-color-navy);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -3814,7 +3788,7 @@ a.zm-chip {
   text-underline-offset: 0.2em;
 }
 
-/* Bloques del registro: título con filete; «Cuenta profesional», en tarjeta con borde. */
+/* Bloques del registro: título con filete. */
 .zm-form-section {
   min-width: 0;
   margin: 0 0 2rem;
@@ -3833,24 +3807,6 @@ a.zm-chip {
   font-size: 1.25rem;
   font-weight: var(--zm-weight-display);
   font-stretch: var(--zm-stretch-display);
-}
-
-.zm-form-section--pro {
-  padding: 1.25rem 1.25rem 0.5rem;
-  border: var(--zm-hairline) solid var(--zm-color-navy);
-  background: var(--zm-color-white);
-}
-
-/* Con float, la leyenda queda dentro de la tarjeta en lugar de cortar el borde. */
-.zm-form-section--pro .zm-form-section__title {
-  float: left;
-  margin-bottom: 0.75rem;
-  padding: 0;
-  border: 0;
-}
-
-.zm-form-section--pro .zm-form-section__title + * {
-  clear: both;
 }
 
 .zm-form-section__intro {
@@ -3936,7 +3892,7 @@ a.zm-chip {
 
 /* ---------------------------------------------------------------------------------------------
  * Color con la paleta de la marca (sin colores nuevos): bandas papel y piedra en la portada,
- * banda azul marino para profesionales y un filete oro en el precio. Sin crema: sobre la tienda
+ * y un filete oro en el precio. Sin crema: sobre la tienda
  * quedaba amarillento (decisión del 01/12/2026). Las fotos de envase son PNG transparentes: van
  * sin recuadro, sobre el fondo de la página (03/12/2026; antes, recuadro blanco).
  * ------------------------------------------------------------------------------------------- */
@@ -3968,47 +3924,11 @@ a.zm-chip {
   margin-bottom: 0;
 }
 
-/* Banda «¿Eres profesional?» (zementhome): azul marino a todo el ancho. */
-.zm-pro-band {
-  padding-block: clamp(2.5rem, 5vw, 3.5rem);
-  background: var(--zm-color-navy);
-  color: var(--zm-color-paper);
-}
-
-.zm-pro-band__inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 3rem;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.zm-pro-band__copy {
-  max-width: 40rem;
-}
-
-.zm-pro-band__title {
-  margin: 0 0 0.5rem;
-  color: var(--zm-color-paper);
-  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-}
-
-.zm-pro-band__text {
-  margin: 0;
-  color: var(--zm-color-sand);
-}
-
-.zm-pro-band__cta {
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
 /*
  * Sobre piedra, el gris secundario no llega a 4,5:1 (4,05): los textos
  * pequeños que van en esas cajas pasan a tinta.
  */
-.cart-grid__aside-wrapper :is(.zm-trust__label, .zm-trust__detail, .zm-free-shipping, small),
+.cart-grid__aside-wrapper :is(.zm-trust__label, .zm-trust__detail, small),
 .category__header :is(.category__description, .category__description *, .zm-listing__label),
 .zm-cart-empty__text {
   color: var(--zm-color-ink);

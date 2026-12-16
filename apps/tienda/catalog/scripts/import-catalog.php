@@ -33,36 +33,34 @@
  * Productos con «active»: false: se importan desactivados y sin visibilidad (no se venden de
  * momento; no se borran). «name» en un producto con ficha sustituye al nombre de la ficha.
  *
- * Descuentos (discounts): precios específicos por producto, porque no se suman. PrestaShop aplica
- * un solo precio específico por línea (primero el del formato, luego el de mayor cantidad, luego
- * el del grupo) y el descuento del grupo se sumaría encima; por eso los grupos profesionales
- * quedan al 0 % (setup-pro.php) y aquí se crean, para cada producto con precio:
- *   - cada grupo profesional sin importe mínimo, desde 1 unidad: su descuento;
- *   - si hay descuento de palé (discounts.pallet; hoy null: el precio de palé se pide a los
- *     comerciales), todos desde el palé del formato principal: el de palé, y cada grupo
- *     profesional desde el palé: el mayor entre el suyo y el de palé.
- * Un grupo con importe mínimo (`{"percent": 40, "minOrder": 1000}`, euros sin IVA) no lleva
- * precios propios: paga el público (con el de palé) y recibe su descuento en el carrito al llegar
- * al mínimo (ZementOrderDiscounts). La regla completa cada línea hasta su porcentaje sin sumarse
- * al de palé (zementcommerce, ZementBestDiscount).
+ * Descuentos (discounts): no hay descuentos por tipo de cliente (todos pagan el precio público;
+ * decisión del 16/12/2026). Si hay descuento de palé (discounts.pallet; hoy null: el precio de
+ * palé se pide a los comerciales), se crea un precio específico para todos desde el palé del
+ * formato principal. Los cupones no se suman a él (zementcommerce, ZementBestDiscount).
  * Se rehacen en cada importación (se borran los precios específicos del producto que no son de
  * un cliente, un carrito o una regla de catálogo).
  *
  * IVA (tax): un grupo de reglas con el mismo tipo para los países de la lista; el resto, sin IVA.
  *
  * Es idempotente: el producto se reconoce por su URL amigable en español (= clave del JSON).
- * Al repetirlo se actualizan textos, familias, imagen y fichas PDF; no toca precio ni
- * referencia si ya se han puesto en el panel y catalog.json no trae otros.
+ * Al repetirlo se actualizan textos, familias, imagen y fichas PDF; no toca la referencia si ya
+ * se ha puesto en el panel y catalog.json no trae otra.
+ *
+ * Precios (decisión del 16/12/2026): manda el panel. catalog.json solo da el precio inicial: un
+ * producto que ya tiene precio lo conserva, y cada envase o variante que ya existía conserva su
+ * precio final (se reconoce por sus atributos), aunque las combinaciones se rehagan. Solo los
+ * productos, envases y variantes nuevos toman el precio de catalog.json. Con
+ * --prices-from-catalog se vuelven a poner todos los de catalog.json (pisa los del panel).
  *
  * Uso: docker exec zement-prestashop-1 php /tmp/zement-catalog/scripts/import-catalog.php
- *      [--deactivate-others]  desactiva los productos y categorías de demostración
+ *      [--deactivate-others]    desactiva los productos y categorías de demostración
+ *      [--prices-from-catalog]  pone los precios de catalog.json aunque se hayan cambiado en el panel
  */
 
 declare(strict_types=1);
 
 require '/var/www/html/config/config.inc.php';
 require __DIR__ . '/ZementSheetHtml.php';
-require __DIR__ . '/ZementOrderDiscounts.php';
 
 final class ZementCatalogImporter
 {
@@ -133,11 +131,10 @@ final class ZementCatalogImporter
     /** @var array<string, array<string, string>> envase => iso => «Cubo de {size}» */
     private array $formatNames = [];
 
-    /** @var array{pallet: float, groups: array<string, array{percent: float, minOrder: float}>} */
-    private array $discounts = ['pallet' => 0.0, 'groups' => []];
+    private float $palletDiscount = 0.0;
 
-    /** @var array<string, int> nombre del grupo en español => id_group */
-    private array $groups = [];
+    /** Precio del producto antes de esta importación: base de los impactos de sus combinaciones. */
+    private float $previousPrice = 0.0;
 
     private int $taxGroup = 0;
 
@@ -152,7 +149,7 @@ final class ZementCatalogImporter
 
     private int $homeCategory;
 
-    public function __construct(private readonly bool $deactivateOthers)
+    public function __construct(private readonly bool $deactivateOthers, private readonly bool $pricesFromCatalog = false)
     {
         $this->homeCategory = (int) Configuration::get('PS_HOME_CATEGORY');
     }
@@ -186,15 +183,7 @@ final class ZementCatalogImporter
             + array_filter($catalog['variantGroups'] ?? [], 'is_array');
         $this->attributeGroups = json_decode((string) Configuration::get('ZEMENT_ATTRIBUTE_GROUPS'), true) ?: [];
         $this->formatNames = array_filter($catalog['formatNames'], 'is_array');
-        $this->discounts = $this->readDiscounts($catalog['discounts']);
-        $orderDiscounts = [];
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            $this->groups[$name] = $this->groupId($name);
-            if ($discount['minOrder'] > 0) {
-                $orderDiscounts[$this->groups[$name]] = ['name' => $name] + $discount;
-            }
-        }
-        ZementOrderDiscounts::save($orderDiscounts, $this->languages);
+        $this->palletDiscount = (float) ($catalog['discounts']['pallet'] ?? 0);
         $this->taxGroup = $this->saveTaxGroup($catalog['tax']);
 
         $this->descriptions = $this->readJson(self::ROOT . '/descriptions.json');
@@ -401,7 +390,10 @@ final class ZementCatalogImporter
         $product->minimal_quantity = 1;
 
         // Precio del producto = PVP web (sin IVA) del formato principal; sin tarifa, 0 y sin compra.
-        $product->price = $hasPrice ? (float) $formats[0]['price'] : 0;
+        // Si ya tenía precio, manda el del panel (ver la cabecera).
+        $this->previousPrice = (float) $product->price;
+        $panelPrice = $existingId && !$this->pricesFromCatalog && (float) $product->price > 0 ? (float) $product->price : null;
+        $product->price = $panelPrice ?? ($hasPrice ? (float) $formats[0]['price'] : 0);
         if (($entry['reference'] ?? null) !== null) {
             $product->reference = (string) $entry['reference'];
         }
@@ -487,6 +479,8 @@ final class ZementCatalogImporter
         ?array $variants = null,
         array $variantPackaging = []
     ): int {
+        // Precio final de cada combinación que ya existía, por sus atributos (manda el panel).
+        $kept = $this->pricesFromCatalog ? [] : $this->combinationPrices($product);
         $product->deleteProductAttributes();
 
         if ($variants !== null && $formats === []) {
@@ -529,7 +523,8 @@ final class ZementCatalogImporter
                 $combination = new Combination();
                 $combination->id_product = (int) $product->id;
                 $combination->reference = (string) ($format['reference'] ?? '');
-                $combination->price = (float) $format['price'] - $base;
+                $finalPrice = $kept[$this->attributeKey($attributes)] ?? (float) $format['price'];
+                $combination->price = $finalPrice - $base;
                 $combination->minimal_quantity = 1;
                 $combination->default_on = $position === 0 && $index === 0;
                 $combination->add();
@@ -547,6 +542,42 @@ final class ZementCatalogImporter
             . ($variants === null ? '' : ' × ' . count($values) . " variantes ({$variants['group']})") . "\n";
 
         return $main;
+    }
+
+    /**
+     * Precio final (sin IVA) de cada combinación del producto, por la clave de sus atributos.
+     *
+     * @return array<string, float>
+     */
+    private function combinationPrices(Product $product): array
+    {
+        $base = $this->previousPrice;
+        $rows = Db::getInstance()->executeS(
+            'SELECT pa.id_product_attribute, pa.price, pac.id_attribute FROM `' . _DB_PREFIX_ . 'product_attribute` pa
+            JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
+            WHERE pa.id_product = ' . (int) $product->id
+        ) ?: [];
+        $attributes = [];
+        $prices = [];
+        foreach ($rows as $row) {
+            $id = (int) $row['id_product_attribute'];
+            $attributes[$id][] = (int) $row['id_attribute'];
+            $prices[$id] = $base + (float) $row['price'];
+        }
+        $kept = [];
+        foreach ($attributes as $id => $ids) {
+            $kept[$this->attributeKey($ids)] = $prices[$id];
+        }
+
+        return $kept;
+    }
+
+    /** @param list<int> $attributes */
+    private function attributeKey(array $attributes): string
+    {
+        sort($attributes);
+
+        return implode('-', $attributes);
     }
 
     /** @param array<string, mixed> $format «Cubo de 20 kg», «20 kg bucket»… */
@@ -609,7 +640,7 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Descuentos de la tarifa como precios específicos (ver la cabecera: no se suman).
+     * Descuento de palé como precio específico (ver la cabecera).
      *
      * @param int $main combinación del formato principal, al que se refiere el palé (0 = producto)
      */
@@ -625,50 +656,17 @@ final class ZementCatalogImporter
             return;
         }
 
-        $palletDiscount = (float) $this->discounts['pallet'];
-
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            if ($discount['minOrder'] <= 0) {
-                $this->addDiscount($productId, 0, $this->groups[$name], 1, $discount['percent']);
-            }
-        }
-
         // Sin descuento de palé (precio de palé solo bajo petición): no hay tramo por cantidad.
-        if ($pallet === null || $palletDiscount <= 0) {
+        if ($pallet === null || $this->palletDiscount <= 0) {
             return;
         }
 
         // TODO: palé de los demás formatos (la ficha solo da el del formato principal).
-        $this->addDiscount($productId, $main, 0, $pallet, $palletDiscount);
-        foreach ($this->discounts['groups'] as $name => $discount) {
-            if ($discount['minOrder'] <= 0) {
-                $this->addDiscount($productId, $main, $this->groups[$name], $pallet, max($discount['percent'], $palletDiscount));
-            }
-        }
-        echo "  · palé: desde {$pallet} uds., −{$palletDiscount} %\n";
+        $this->addDiscount($productId, $main, $pallet, $this->palletDiscount);
+        echo "  · palé: desde {$pallet} uds., −{$this->palletDiscount} %\n";
     }
 
-    /**
-     * catalog.json → discounts: el descuento de cada grupo, como número (%) o como
-     * `{"percent": 40, "minOrder": 1000}` (solo en pedidos desde ese importe sin IVA).
-     *
-     * @param array<string, mixed> $discounts
-     *
-     * @return array{pallet: float, groups: array<string, array{percent: float, minOrder: float}>}
-     */
-    private function readDiscounts(array $discounts): array
-    {
-        $groups = [];
-        foreach ($discounts['groups'] as $name => $discount) {
-            $groups[$name] = is_array($discount)
-                ? ['percent' => (float) $discount['percent'], 'minOrder' => (float) ($discount['minOrder'] ?? 0)]
-                : ['percent' => (float) $discount, 'minOrder' => 0.0];
-        }
-
-        return ['pallet' => (float) ($discounts['pallet'] ?? 0), 'groups' => $groups];
-    }
-
-    private function addDiscount(int $productId, int $combination, int $group, int $fromQuantity, float $percent): void
+    private function addDiscount(int $productId, int $combination, int $fromQuantity, float $percent): void
     {
         $price = new SpecificPrice();
         $price->id_product = $productId;
@@ -676,7 +674,7 @@ final class ZementCatalogImporter
         $price->id_shop = 0;
         $price->id_currency = 0;
         $price->id_country = 0;
-        $price->id_group = $group;
+        $price->id_group = 0;
         $price->id_customer = 0;
         $price->from_quantity = $fromQuantity;
         $price->price = -1;
@@ -686,16 +684,6 @@ final class ZementCatalogImporter
         $price->from = '0000-00-00 00:00:00';
         $price->to = '0000-00-00 00:00:00';
         $price->add();
-    }
-
-    private function groupId(string $name): int
-    {
-        $id = (int) Db::getInstance()->getValue(
-            'SELECT id_group FROM `' . _DB_PREFIX_ . 'group_lang`
-            WHERE id_lang = ' . $this->languages['es'] . " AND name = '" . pSQL($name) . "'"
-        );
-
-        return $id ?: throw new RuntimeException("No existe el grupo «{$name}»: ejecutar antes pnpm tienda:commerce.");
     }
 
     /**
@@ -968,4 +956,7 @@ final class ZementCatalogImporter
     }
 }
 
-(new ZementCatalogImporter(in_array('--deactivate-others', $argv, true)))->run();
+(new ZementCatalogImporter(
+    in_array('--deactivate-others', $argv, true),
+    in_array('--prices-from-catalog', $argv, true),
+))->run();

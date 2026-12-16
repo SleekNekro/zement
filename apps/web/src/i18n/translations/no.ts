@@ -3,7 +3,7 @@ import type { Translation } from './types';
 const no: Translation = {
   ui: {
     'nav.system': 'Systemer',
-    'nav.professionals': 'Fagfolk',
+    'nav.account': 'Kundeområde',
     'nav.project': 'Ditt prosjekt',
     'nav.planner': 'Beregn prosjektet ditt',
     'nav.contact': 'Kontakt',
@@ -72,7 +72,7 @@ const no: Translation = {
   },
   home: {
     description:
-      'Zement: et lagdelt mikrosementsystem og materialer for sømløse overflater. Nettbutikk med levering til Spania og Europa, og egne priser for fagfolk.',
+      'Zement: et lagdelt mikrosementsystem og materialer for sømløse overflater. Nettbutikk med levering til Spania og Europa, og kundeområde med bestillinger og lagrede beregninger.',
     hero: {
       title: ['Materialet', 'forandrer alt.'],
       text: 'Mikrosement for unike rom. Vi utfører sømløse løsninger og gir deg materialene som gjør dem til virkelighet.',
@@ -81,13 +81,13 @@ const no: Translation = {
         {
           id: 'pro',
           title: 'Jeg er fagperson',
-          text: 'Forhandlere og applikatører: systemets materialer, egen prisliste og teknisk dokumentasjon.',
+          text: 'Forhandlere og applikatører: alle systemets materialer, teknisk dokumentasjon og bestillingene dine i kundeområdet.',
           primary: {
-            label: 'Be om profesjonell tilgang',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Gå til butikken',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'Jeg har konto · Logg inn',
+            label: 'Kundeområde · Logg inn',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -104,7 +104,7 @@ const no: Translation = {
       pro: {
         id: 'profesionales',
         title: 'For fagfolk',
-        text: 'Systemet, materialene og din prisliste: det du trenger for å jobbe med Zement.',
+        text: 'Systemet, materialene og den tekniske dokumentasjonen: det du trenger for å jobbe med Zement.',
         jumpLabel: 'Har du et eget prosjekt?',
         jumpTo: 'proyecto',
       },
@@ -117,7 +117,7 @@ const no: Translation = {
       title: ['Ett materiale.', 'To måter', 'å forandre på.'],
       paragraphs: [
         'Zement er et lagdelt mikrosementsystem: forarbeid, base, finish og beskyttelse. Vi selger det i nettbutikken vår, med levering til Spania og Europa.',
-        'Hvert lag har et produkt med en bestemt funksjon og sitt eget datablad. Fagfolk handler til egen prisliste; har du et prosjekt, kan du la oss påføre det eller gjøre det selv.',
+        'Hvert lag har et produkt med en bestemt funksjon og sitt eget datablad. Fagfolk finner hele systemet i nettbutikken; har du et prosjekt, kan du la oss påføre det eller gjøre det selv.',
       ],
       link: 'Se hvordan det bygges opp',
     },
@@ -216,14 +216,12 @@ const no: Translation = {
         },
       ],
       cta: 'Se i butikken',
-      proTitle: 'Forhandlere og fagfolk',
-      proText:
-        'Logg inn, så viser butikken din egen prisliste, eks. mva., på hvert produkt. Du slipper å be om priser på e-post.',
-      proCta: 'Be om profesjonell tilgang',
-      proSignupText: 'Har du allerede en profesjonell konto?',
-      proSignupCta: 'Logg inn',
-      proSignupSteps:
-        'Registrer deg i butikken med firmaopplysningene dine (firmanavn og organisasjonsnummer). Vi går gjennom søknaden og aktiverer prislisten din innen',
+      accountTitle: 'Ditt kundeområde',
+      accountText:
+        'Med kontoen din i butikken følger du bestillingene dine, lagrer beregningene dine og ser, etter første kjøp, videoene om påføring.',
+      accountCta: 'Opprett konto',
+      accountSignInText: 'Har du allerede en konto?',
+      accountSignInCta: 'Logg inn',
     },
     method: {
       title: ['Fra første grep', 'til siste detalj.'],
@@ -248,7 +246,7 @@ const no: Translation = {
       interests: [
         'Påføring av systemet i mitt rom',
         'Kjøpe produkter',
-        'Profesjonell konto eller informasjon',
+        'Informasjon for fagfolk',
         'Annet',
       ],
     },
@@ -279,11 +277,6 @@ const no: Translation = {
       'Fortell oss om underlaget og arealet: vi hjelper deg å velge system og beregne mengdene.',
     talkToTech: 'Snakk med en tekniker',
     quote: 'Be om pristilbud på påføring',
-    proTitle: 'Er du fagperson?',
-    proText:
-      'Logg inn i butikken for å se prislisten din, eks. mva., på hvert produkt i dette systemet.',
-    proCta: 'Profesjonell tilgang',
-    proSignup: 'Søk om konto',
   },
   company: {
     hours: 'Mandag til fredag, kl. 9–17 (spansk tid)',
@@ -294,7 +287,6 @@ const no: Translation = {
     delivery: 'TODO: faktisk leveringstid',
     payment: 'Kort, via bankens sikre betalingsløsning, eller bankoverføring',
     returns: 'TODO: returvilkår',
-    proApprovalTime: '24 h',
   },
   routes: {
     systems: 'systemer',

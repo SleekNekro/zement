@@ -1,6 +1,6 @@
 {**
  * Cabecera, solo en móvil: «☰ Menú» con lo que en escritorio va en la barra superior (que en
- * móvil no se ve): idioma, moneda, contacto y los enlaces «Calcula tu proyecto», «Profesionales» y
+ * móvil no se ve): idioma, moneda, contacto y los enlaces «Calcula tu proyecto» y
  * «Volver a la web». El tema pasa ahí los bloques `_desktop_*` de la barra a sus `_mobile_*`.
  * Las familias no van aquí: se eligen en la portada (filtro por familia) y, dentro de cada una,
  * con sus chips de gama.
@@ -24,7 +24,6 @@
                 <div id="_mobile_ps_contactinfo"></div>
                 <div class="zm-nav-mobile">
                     <div id="_mobile_zement_planner"></div>
-                    <div id="_mobile_zement_pro"></div>
                     <div id="_mobile_zement_web"></div>
                 </div>
             </div>

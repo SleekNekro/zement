@@ -103,13 +103,12 @@ export interface HomeContent {
     text: string;
     categories: ShopCategory[];
     cta: string;
-    proTitle: string;
-    proText: string;
-    proCta: string;
-    proSignupText: string;
-    proSignupCta: string;
-    /** Cómo funciona el alta; el plazo sale de data/company.ts. */
-    proSignupSteps: string;
+    /** Área de cliente de la tienda (pedidos, cálculos y vídeos): crear cuenta y, debajo, entrar. */
+    accountTitle: string;
+    accountText: string;
+    accountCta: string;
+    accountSignInText: string;
+    accountSignInCta: string;
   };
   method: { title: string[]; text: string; points: string[] };
   contact: {
@@ -130,7 +129,7 @@ export interface HomeContent {
 export const home: Record<Locale, HomeContent> = {
   es: {
     description:
-      'Zement: sistema de microcemento por capas y materiales para superficies continuas. Tienda online con envíos a España y Europa y tarifa propia para profesionales.',
+      'Zement: sistema de microcemento por capas y materiales para superficies continuas. Tienda online con envíos a España y Europa y área de cliente con tus pedidos y cálculos guardados.',
     hero: {
       title: ['La materia', 'lo transforma todo.'],
       text: 'Microcemento para crear espacios únicos. Aplicamos soluciones continuas y ponemos a tu alcance los materiales para hacerlas realidad.',
@@ -139,13 +138,13 @@ export const home: Record<Locale, HomeContent> = {
         {
           id: 'pro',
           title: 'Soy profesional',
-          text: 'Distribuidores y aplicadores: materiales del sistema, tarifa propia y documentación técnica.',
+          text: 'Distribuidores y aplicadores: todos los materiales del sistema, documentación técnica y tus pedidos en tu área de cliente.',
           primary: {
-            label: 'Solicitar acceso profesional',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Comprar en la tienda',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'Ya tengo cuenta · Entrar',
+            label: 'Área de cliente · Entrar',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -162,7 +161,7 @@ export const home: Record<Locale, HomeContent> = {
       pro: {
         id: 'profesionales',
         title: 'Para profesionales',
-        text: 'El sistema, sus materiales y tu tarifa: lo que necesitas para trabajar con Zement.',
+        text: 'El sistema, sus materiales y su documentación técnica: lo que necesitas para trabajar con Zement.',
         jumpLabel: '¿Tienes un proyecto propio?',
         jumpTo: 'proyecto',
       },
@@ -175,7 +174,7 @@ export const home: Record<Locale, HomeContent> = {
       title: ['Un material.', 'Dos maneras', 'de transformar.'],
       paragraphs: [
         'Zement es un sistema de microcemento por capas: preparación, base, acabado y protección. Lo vendemos en nuestra tienda online, con envíos a España y Europa.',
-        'Cada capa tiene un producto con una función concreta y su ficha técnica. Los profesionales compran con su propia tarifa; si tienes un proyecto, puedes encargarnos la aplicación o hacerlo por tu cuenta.',
+        'Cada capa tiene un producto con una función concreta y su ficha técnica. Los profesionales encuentran en la tienda el sistema completo; si tienes un proyecto, puedes encargarnos la aplicación o hacerlo por tu cuenta.',
       ],
       link: 'Ver cómo se construye',
     },
@@ -274,14 +273,12 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
       cta: 'Ver en la tienda',
-      proTitle: 'Distribuidores y profesionales',
-      proText:
-        'Inicia sesión y la tienda te muestra tu tarifa, sin IVA, en cada producto. Sin pedir precios por correo.',
-      proCta: 'Solicitar acceso profesional',
-      proSignupText: '¿Ya tienes cuenta profesional?',
-      proSignupCta: 'Entrar',
-      proSignupSteps:
-        'Regístrate en la tienda con los datos de tu empresa (razón social y CIF). Revisamos la solicitud y activamos tu tarifa en',
+      accountTitle: 'Tu área de cliente',
+      accountText:
+        'Con tu cuenta en la tienda sigues tus pedidos, guardas tus cálculos y, tras tu primera compra, ves los vídeos de aplicación.',
+      accountCta: 'Crear cuenta',
+      accountSignInText: '¿Ya tienes cuenta?',
+      accountSignInCta: 'Entrar',
     },
     method: {
       title: ['Del primer gesto', 'al último detalle.'],
@@ -306,14 +303,14 @@ export const home: Record<Locale, HomeContent> = {
       interests: [
         'Aplicación del sistema en mi espacio',
         'Comprar productos',
-        'Alta o información profesional',
+        'Información para profesionales',
         'Otro',
       ],
     },
   },
   en: {
     description:
-      'Zement: a layered microcement system and materials for seamless surfaces. Online shop shipping to Spain and Europe, with trade prices for professionals.',
+      'Zement: a layered microcement system and materials for seamless surfaces. Online shop shipping to Spain and Europe, with a customer area for your orders and saved calculations.',
     hero: {
       title: ['Material', 'transforms everything.'],
       text: 'Microcement to create unique spaces. We apply seamless solutions and bring you the materials to make them real.',
@@ -322,13 +319,13 @@ export const home: Record<Locale, HomeContent> = {
         {
           id: 'pro',
           title: 'I am a professional',
-          text: 'Distributors and applicators: system materials, your own price list and technical documentation.',
+          text: 'Distributors and applicators: every system material, technical documentation, and your orders in your customer area.',
           primary: {
-            label: 'Request professional access',
-            target: { kind: 'shop', route: 'register' },
+            label: 'Go to the shop',
+            target: { kind: 'shop' },
           },
           secondary: {
-            label: 'I have an account · Sign in',
+            label: 'Customer area · Sign in',
             target: { kind: 'shop', route: 'login' },
           },
         },
@@ -345,7 +342,7 @@ export const home: Record<Locale, HomeContent> = {
       pro: {
         id: 'profesionales',
         title: 'For professionals',
-        text: 'The system, its materials and your price list: what you need to work with Zement.',
+        text: 'The system, its materials and its technical documentation: what you need to work with Zement.',
         jumpLabel: 'Do you have your own project?',
         jumpTo: 'proyecto',
       },
@@ -358,7 +355,7 @@ export const home: Record<Locale, HomeContent> = {
       title: ['One material.', 'Two ways', 'to transform.'],
       paragraphs: [
         'Zement is a layered microcement system: preparation, base, finish and protection. We sell it in our online shop, shipping to Spain and Europe.',
-        'Each layer has a product with a specific role and its own data sheet. Professionals buy at their own price list; if you have a project, you can have us apply it or do it yourself.',
+        'Each layer has a product with a specific role and its own data sheet. Professionals find the complete system in the shop; if you have a project, you can have us apply it or do it yourself.',
       ],
       link: 'See how it is built',
     },
@@ -457,14 +454,12 @@ export const home: Record<Locale, HomeContent> = {
         },
       ],
       cta: 'View in the shop',
-      proTitle: 'Distributors and professionals',
-      proText:
-        'Sign in and the shop shows your own price list, excluding VAT, on every product. No need to ask for prices by email.',
-      proCta: 'Request professional access',
-      proSignupText: 'Already have a professional account?',
-      proSignupCta: 'Sign in',
-      proSignupSteps:
-        'Register in the shop with your company details (company name and tax ID). We review the request and activate your price list within',
+      accountTitle: 'Your customer area',
+      accountText:
+        'With your shop account you can follow your orders, save your calculations and, after your first purchase, watch the application videos.',
+      accountCta: 'Create an account',
+      accountSignInText: 'Already have an account?',
+      accountSignInCta: 'Sign in',
     },
     method: {
       title: ['From the first gesture', 'to the final detail.'],
@@ -489,7 +484,7 @@ export const home: Record<Locale, HomeContent> = {
       interests: [
         'Applying the system in my space',
         'Buying products',
-        'Professional account or information',
+        'Information for professionals',
         'Other',
       ],
     },

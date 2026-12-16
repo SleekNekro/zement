@@ -1,7 +1,0 @@
-Hola {firstname}:
-
-Hemos revisado tu solicitud de cuenta profesional y no hemos podido activarla. Si quieres enviarnos más datos de tu empresa, responde a este correo o escríbenos a {contact_email}.
-
-Puedes seguir comprando en la tienda con precios públicos.
-
-Zement

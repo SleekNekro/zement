@@ -355,7 +355,7 @@
   }
 }
 
-/* Ventanas del menú (acceso profesional, contacto): aparecen subiendo un poco, con el fondo fundido */
+/* Ventanas del menú (contacto): aparecen subiendo un poco, con el fondo fundido */
 .motion .site-dialog[open] {
   animation: site-dialog-in var(--zm-duration-fast) var(--zm-ease) both;
 }

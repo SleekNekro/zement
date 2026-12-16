@@ -1,7 +1,0 @@
-Hola {firstname}:
-
-Tu cuenta profesional ya está activa como {type}. Al iniciar sesión en la tienda verás tu tarifa, sin IVA, en cada producto.
-
-Ir a la tienda: {shop_url}
-
-Zement

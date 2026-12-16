@@ -5,15 +5,7 @@ type Localized = Record<Locale, string>;
 
 /** Textos de empresa en español e inglés; el resto de idiomas sale de `i18n/translations/`. */
 const pick = (
-  key:
-    | 'hours'
-    | 'responseTime'
-    | 'area'
-    | 'shipping'
-    | 'delivery'
-    | 'payment'
-    | 'returns'
-    | 'proApprovalTime',
+  key: 'hours' | 'responseTime' | 'area' | 'shipping' | 'delivery' | 'payment' | 'returns',
   es: string,
   en: string,
 ): Localized => ({
@@ -80,8 +72,6 @@ export const company = {
     carrier: 'TODO: empresa de transporte',
     updated: '25/11/2026',
   },
-  /** Plazo de revisión de las altas profesionales. */
-  proApprovalTime: pick('proApprovalTime', '24 h', '24 h'),
 } as const;
 
 /** true si el dato está pendiente y no debe usarse como enlace. */

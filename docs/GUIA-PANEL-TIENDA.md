@@ -11,9 +11,9 @@ Entra con tu correo y tu contraseña. Todo lo de esta guía está en el menú de
 
 ## Antes de nada: lo que NO se toca
 
-Los **productos, familias y precios** se cargan desde un archivo y cada carga **borra los cambios hechos a mano**. Así que:
+Los **productos y familias** se cargan desde un archivo y cada carga **borra los cambios hechos a mano** en ellos, **salvo los precios**, que mandan los del panel (ver «Cambiar un precio»). Así que:
 
-- ❌ No cambies nombres, textos, fotos, precios ni formatos de productos.
+- ❌ No cambies nombres, textos, fotos ni formatos de productos.
 - ❌ No actives, desactives ni borres productos o familias.
 - ❌ No pongas descuentos en **Clientes → Grupos** ni en la ficha de un producto.
 - ❌ No uses **Catálogo → Descuentos → Reglas de precio del catálogo**.
@@ -32,25 +32,33 @@ Para cualquiera de estas cosas, **pídeselo al equipo técnico**.
 - **Bloquear la cuenta**: pulsa la marca verde de estado (se pone roja).
 - **Contraseña olvidada**: el cliente la cambia en la tienda con «¿Olvidaste tu contraseña?».
 
-## Profesionales
+## Área de cliente
 
-**Clientes → Solicitudes profesionales**
+No hay cuentas profesionales ni descuentos por tipo de cliente (desde el 16/12/2026): todos los clientes pagan el mismo precio. Para hacer un precio especial a alguien, usa un **cupón** para ese cliente (abajo).
 
-Llega un correo cada vez que alguien pide cuenta profesional.
+En **Mi cuenta**, el cliente:
 
-1. Pulsa **Ver**.
-2. Mira la columna **Verificación**:
-   - **Verificada en VIES**: el CIF existe. Comprueba que el nombre coincide con la empresa.
-   - **Manual** o **Manual · documento**: compruébalo tú (web, Google Maps, documento adjunto).
-3. Pulsa **Aprobar** o **Rechazar**. El cliente recibe un correo.
+- ve sus pedidos y guarda sus direcciones (las facturas salen de Gespymes);
+- abre los **cálculos** que guardó en «Calcula tu proyecto» y los **presupuestos** que creó con su cuenta (**Mis cálculos y presupuestos**);
+- ve los **vídeos de aplicación**, si tiene acceso.
 
-| Tipo         | Descuento | Para quién                            |
-| ------------ | --------- | ------------------------------------- |
-| Aplicador    | −12 %     | Quien aplica el producto en obra      |
-| Distribuidor | −40 %     | Solo tiendas y almacenes que revenden |
+### Vídeos de aplicación
 
-- **Retirar**: quita el descuento a alguien ya aprobado.
-- **«Quiero ser distribuidor»**: no da descuento. Contesta a la empresa y márcala como **contestada** o **descartada**.
+**Clientes → Vídeos de aplicación → Añadir vídeo**
+
+1. **Título** (y descripción, si quieres) en español. Si no lo traduces, sale en español en los demás idiomas.
+2. **Vídeo**: MP4 (el que se ve en todos los navegadores). Desde el panel se suben hasta el tamaño que dice la página (hoy 20 MB en local).
+   - **Más grande:** cópialo por SFTP a la carpeta `var/modules/zementaccount/inbox/` de la tienda; después, en **Añadir vídeo**, elígelo en «O de la carpeta de subida».
+3. **Portada** (opcional): una foto que se ve antes de darle a reproducir.
+4. **Orden**: los números bajos salen primero. **Publicado**: sí.
+5. **Guardar**.
+
+Para quitar uno sin borrarlo, pulsa la marca verde de **Publicado**.
+
+### Quién ve los vídeos
+
+- **Solo**: el cliente que tiene un pedido en **Pago aceptado** (o un estado posterior). Un pedido por transferencia que aún no ha llegado no cuenta.
+- **A mano**: **Clientes → Clientes** → pulsa el cliente → recuadro **Vídeos de aplicación** → **Dar acceso** o **Retirar acceso**. Si retiras el acceso, no vuelve solo con otra compra; **Volver al automático** lo devuelve a la regla de las compras.
 
 ## Cupones y promociones
 
@@ -69,7 +77,7 @@ Llega un correo cada vez que alguien pide cuenta profesional.
    - Sobre el pedido o sobre productos concretos.
 4. **Guardar**.
 
-**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Con un cupón del −15 %, un aplicador (−12 %) paga −15 %, y un distribuidor (−40 %) sigue pagando −40 %.
+**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Si algún día hay precio de palé (−22 %), un cupón del −15 % no le añade nada; uno del −30 % deja la línea en −30 %.
 
 **Cuidado:** usa siempre **porcentaje**. Si haces un cupón de **euros fijos** o de **envío gratis**, marca **«Excluir productos rebajados»**, o se sumará a los otros descuentos.
 
@@ -77,9 +85,40 @@ Llega un correo cada vez que alguien pide cuenta profesional.
 
 **Quitarlo**: pulsa la marca verde de estado. Mejor desactivar que borrar.
 
+## Circuito de pedidos (cobrar y autorizar)
+
+**Pedidos → Circuito de pedidos.** Arriba, los contadores de todo el circuito (nuevos, pendientes de pago, cobros por validar, por autorizar, autorizados, en fabricación, cargas, expedidos, facturas, contabilidad, facturas de proveedor, bloqueados): pulsa uno para ver solo esos pedidos. Los de fabricación en adelante se llenarán cuando estén esos pasos.
+
+Un pedido **no pasa a fabricación** hasta que administración comprueba el cobro y lo autoriza:
+
+1. Pulsa **Ver** en el pedido.
+2. **Apuntar un cobro**: importe, fecha, referencia del banco y, si lo tienes, el justificante. Si llega en varias veces, apunta cada pago.
+3. Con todo cobrado, **1. Validar el cobro**.
+4. **2. Autorizar el pedido**. El pedido pasa a «Pago aceptado» y el cliente recibe su correo.
+
+Las **facturas se hacen en Gespymes**, no en la tienda: PrestaShop no crea facturas al aceptar el pago.
+
+- **Algo mal apuntado:** «Anular» con el motivo (no se borra, queda tachado).
+- **Bloquear:** retiene el pedido (no se puede autorizar) hasta desbloquearlo. Escribe el motivo.
+- **Cancelar:** cancela también el pedido en PrestaShop y avisa al cliente.
+- **Historial:** abajo, todo lo que ha pasado, quién y cuándo. Puedes añadir notas.
+
+Solo el perfil **Administración** (y el administrador) cobra, autoriza, bloquea y cancela. Operaciones y Dirección lo ven y anotan; Comercial lo ve.
+
+## Control y estadísticas
+
+**Pedidos → Control y estadísticas** (Administración y Dirección). Elige el periodo y pulsa **Ver**:
+
+- **Cifras del periodo:** ventas netas de producto (sin IVA ni portes), pedidos, pedido medio, portes cobrados, abonado y lo que espera cobro.
+- **Ventas por país, mejores clientes y artículos más vendidos.**
+- **Cobros pendientes de hoy**, con los días que lleva cada uno.
+- **Incidencias:** pedidos bloqueados y avisos (p. ej., un pedido cancelado después de autorizarlo).
+
+Cada tabla tiene **Exportar CSV**, que se abre en Excel. Solo cuentan como venta los pedidos ya autorizados.
+
 ## Pedidos
 
-**Pedidos → Pedidos** → pulsa el pedido → cambia el estado → **Actualizar estado**.
+**Pedidos → Pedidos** → pulsa el pedido → cambia el estado → **Actualizar estado**. Para cobrar y autorizar, usa el **Circuito de pedidos** (arriba).
 
 ⚠️ Casi todos los estados mandan un correo al cliente.
 
@@ -91,6 +130,27 @@ Llega un correo cada vez que alguien pide cuenta profesional.
 | Enviado                             | Sale de fábrica        |
 | Entregado                           | El cliente lo tiene    |
 | Cancelado                           | Se anula               |
+
+## Cambiar un precio
+
+**Solo el administrador.** **Catálogo → Productos** → pulsa el producto.
+
+- **Un solo formato:** pestaña **Precio** → «Precio de venta (sin IVA)» → **Guardar**.
+- **Varios formatos (cubo, kit…):** pestaña **Combinaciones** → el formato → **Impacto en el precio**. El precio final del formato es el del producto **más** ese impacto.
+
+El precio del panel se conserva aunque se vuelva a cargar el catálogo. Los productos y formatos nuevos llegan con el precio del archivo.
+
+## Equipo (empleados del panel)
+
+**Parámetros avanzados → Equipo → Añadir nuevo empleado** (solo el administrador).
+
+| Perfil         | Para…                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Administración | Cobros y autorización (Circuito de pedidos), clientes, pedidos, cupones y vídeos                                                |
+| Operaciones    | Ve el circuito y los pedidos (fabricación y carga, más adelante)                                                                |
+| Dirección      | Ve el circuito, pedidos, clientes y estadísticas                                                                                |
+| SuperAdmin     | Todo: precios, configuración y módulos                                                                                          |
+| **Comercial**  | Clientes, pedidos, presupuestos, servicio al cliente, cupones y vídeos. Ve el catálogo, pero no cambia precios ni configuración |
 
 ## Precios, para saberlo
 

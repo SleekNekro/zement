@@ -4,13 +4,11 @@
  * Herramientas de venta (módulo zementcommerce, fase 1 del plan comercial):
  *
  * - Instala el módulo y lo engancha (miniaturas, ficha, portada, barra superior, rutas).
- * - Enlace «Profesionales» de la barra superior: sección de profesionales de la web en cada
- *   idioma (config/web-routes.php), guardado en ZEMENT_PROFESSIONALS_URL; «Volver a la web»: portada
- *   de la web en cada idioma, guardada en ZEMENT_WEB_HOME_URL.
+ * - «Volver a la web» de la barra superior: portada de la web en cada idioma
+ *   (config/web-routes.php), guardada en ZEMENT_WEB_HOME_URL.
  * - Productos relacionados nativos (accesorios) que citan las fichas: malla entre capas,
  *   disolvente, imprimación, resina… (apps/tienda/catalog/commerce.json → related).
- * - Fase 2: datos de empresa para la barra de confianza (config/company.php → ZEMENT_COMPANY)
- *   y grupos profesionales Aplicador y Distribuidor con precio sin IVA (ver ZEMENT_PRO_GROUPS).
+ * - Fase 2: datos de empresa para la barra de confianza (config/company.php → ZEMENT_COMPANY).
  * - Presupuestos de la calculadora: tabla zm_zement_quote y pestaña Pedidos → Presupuestos.
  * - Fichas técnicas por correo: tabla zm_zement_sheet_mail (límite de envíos por visitante).
  * - WhatsApp del asistente: tabla zm_zement_wa_message (conversaciones de 24 horas).
@@ -49,17 +47,9 @@ foreach (ZementCommerce::HOOKS as $hook) {
     }
 }
 
-// «Profesionales» en la barra superior, a la derecha de «Contacte con nosotros».
+// Enlaces de la barra superior, a la derecha de «Contacte con nosotros».
 $nav = (int) Hook::getIdByName('displayNav1');
 $module->updatePosition($nav, true, 99);
-
-$professionals = [];
-foreach (Language::getLanguages(false) as $language) {
-    $routes = $webRoutes[$language['iso_code']] ?? $webRoutes['en'];
-    $professionals[(int) $language['id_lang']] = $webUrl . $routes['professionals'];
-}
-Configuration::updateValue('ZEMENT_PROFESSIONALS_URL', $professionals);
-echo "· «Profesionales» → {$webUrl}{$webRoutes['es']['professionals']} (y el resto de idiomas)\n";
 
 // «Volver a la web» en la barra superior: portada de la web en el idioma de la tienda.
 $webHome = [];
@@ -122,51 +112,6 @@ Configuration::updateValue('ZEMENT_GA4_ID', (string) ($company['ga4Id'] ?? ''));
 echo '· aviso de cookies' . (empty($company['ga4Id']) ? ' (sin Google Analytics: TODO ga4Id)' : " con Google Analytics {$company['ga4Id']}") . "\n";
 Configuration::updateValue('ZEMENT_COMPANY', json_encode($company, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 echo "· barra de confianza con los datos de config/company.php\n";
-
-/*
- * Grupos profesionales. Ven el precio sin IVA y todo el catálogo; el descuento de cada grupo
- * es TODO (tarifa de Zement): hasta entonces, 0 %. Las altas profesionales llegan como
- * solicitudes (módulo zementpro, pnpm tienda:pro) y se aprueban en Clientes → Solicitudes
- * profesionales; el descuento de cada grupo está en config/pro.php.
- */
-const ZEMENT_PRO_GROUPS = [
-    'Aplicador' => [
-        'es' => 'Aplicador', 'en' => 'Applicator', 'de' => 'Verarbeiter', 'fr' => 'Applicateur',
-        'it' => 'Applicatore', 'pl' => 'Wykonawca', 'no' => 'Applikatør', 'fi' => 'Asentaja',
-    ],
-    'Distribuidor' => [
-        'es' => 'Distribuidor', 'en' => 'Distributor', 'de' => 'Händler', 'fr' => 'Distributeur',
-        'it' => 'Distributore', 'pl' => 'Dystrybutor', 'no' => 'Forhandler', 'fi' => 'Jälleenmyyjä',
-    ],
-];
-$db = Db::getInstance();
-$customerGroup = (int) Configuration::get('PS_CUSTOMER_GROUP');
-$idEs = (int) Language::getIdByIso('es');
-
-foreach (ZEMENT_PRO_GROUPS as $esName => $names) {
-    $id = (int) $db->getValue('SELECT id_group FROM `' . _DB_PREFIX_ . "group_lang` WHERE id_lang = {$idEs} AND name = '" . pSQL($esName) . "'");
-    $group = new Group($id ?: null);
-    foreach (Language::getLanguages(false) as $language) {
-        $group->name[(int) $language['id_lang']] = $names[$language['iso_code']] ?? $names['en'];
-    }
-    $group->price_display_method = PS_TAX_EXC;
-    $group->show_prices = true;
-    if (!$id) {
-        $group->reduction = 0; // El descuento de la tarifa va en cada producto (config/pro.php).
-    }
-    $group->save();
-    $groupId = (int) $group->id;
-
-    // Mismo acceso que los clientes: categorías, módulos (pagos incluidos) y transportistas.
-    $db->execute('INSERT IGNORE INTO `' . _DB_PREFIX_ . "category_group` (id_category, id_group)
-        SELECT id_category, {$groupId} FROM `" . _DB_PREFIX_ . "category_group` WHERE id_group = {$customerGroup}");
-    $db->execute('INSERT IGNORE INTO `' . _DB_PREFIX_ . "module_group` (id_module, id_shop, id_group)
-        SELECT id_module, id_shop, {$groupId} FROM `" . _DB_PREFIX_ . "module_group` WHERE id_group = {$customerGroup}");
-    $db->execute('INSERT IGNORE INTO `' . _DB_PREFIX_ . "carrier_group` (id_carrier, id_group)
-        SELECT id_carrier, {$groupId} FROM `" . _DB_PREFIX_ . "carrier_group` WHERE id_group = {$customerGroup}");
-
-    echo ($id ? '= ' : '+ ') . "grupo {$esName} (id {$groupId}, precio sin IVA)\n";
-}
 
 // Presupuestos de la calculadora (ZementQuote): tabla y pestaña Pedidos → Presupuestos.
 require_once _PS_MODULE_DIR_ . 'zementcommerce/ZementQuote.php';

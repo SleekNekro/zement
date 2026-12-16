@@ -1,7 +1,7 @@
 {**
  * Portada al estilo de una tienda clásica:
  * 1. bloque principal: titular de la marca (el <h1>), «Ver productos» (baja al catálogo) y el
- *    acceso profesional;
+ *    área de cliente;
  * 2. el catálogo: todos los productos en una rejilla (4 columnas en escritorio, 3 en tableta y 2
  *    en móvil), agrupados por familia (Microcemento, Imprimaciones, Reparadores y Barnices
  *    primero, ZementHome::HOME_FIRST, y después las demás en el orden del catálogo). Encima, un
@@ -9,9 +9,7 @@
  *    (ZementHome::FILTER_FIRST), que muestra solo una familia sin recargar ni cambiar de
  *    página (la dirección guarda la familia elegida en #<familia>, para volver atrás sin
  *    perderla); los productos entran en cascada y, con una familia elegida, «Todos los
- *    productos» lleva a su página. Sin JavaScript no hay filtro y se ven todos los productos;
- * 3. después, la banda azul marino «¿Eres profesional?» (o, para una cuenta profesional
- *    aprobada, el recordatorio de que ve sus precios sin IVA).
+ *    productos» lleva a su página. Sin JavaScript no hay filtro y se ven todos los productos.
  *}
 {if $zementHero}
     <section class="zm-home-hero" aria-labelledby="zm-home-hero-title">
@@ -25,7 +23,7 @@
             </h1>
             <div class="zm-home-hero__actions">
                 <a class="btn zm-btn-light" href="#zm-home-catalog">{$zementHero.shop}</a>
-                <a class="btn zm-btn-outline-light" href="{$zementHero.pro.url}">{$zementHero.pro.label}</a>
+                <a class="btn zm-btn-outline-light" href="{$zementHero.account.url}">{$zementHero.account.label}</a>
             </div>
         </div>
     </section>
@@ -67,21 +65,6 @@
             </div>
         </section>
     </div>
-
-    {if $zementProBand}
-        <section class="zm-pro-band" aria-labelledby="zm-pro-band-title">
-            <div class="zm-pro-band__inner container">
-                <div class="zm-pro-band__copy">
-                    <h2 class="zm-pro-band__title" id="zm-pro-band-title">{$zementProBand.title}</h2>
-                    <p class="zm-pro-band__text">{$zementProBand.text}</p>
-                </div>
-                <a class="btn zm-btn-light zm-pro-band__cta" href="{$zementProBand.url}">
-                    {$zementProBand.cta}
-                    <i class="material-icons rtl-flip" aria-hidden="true">&#xE5C8;</i>
-                </a>
-            </div>
-        </section>
-    {/if}
 
     <script>
         {*

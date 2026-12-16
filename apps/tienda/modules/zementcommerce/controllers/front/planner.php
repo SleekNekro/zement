@@ -46,6 +46,11 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
         ] : null;
         $config['notesMax'] = ZementZoneReview::MAX_NOTES;
         $config['sheets'] = $this->context->link->getModuleLink($this->module->name, 'sheets');
+        // «Guardar en tu cuenta»: lo ofrece el módulo del área de cliente si está activo.
+        $account = Module::isEnabled('zementaccount') ? Module::getInstanceByName('zementaccount') : null;
+        $config['account'] = $account !== false && $account !== null && method_exists($account, 'plannerConfig')
+            ? $account->plannerConfig()
+            : null;
 
         $this->context->smarty->assign([
             'zementPlannerStrings' => $strings,
@@ -59,7 +64,7 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
 
     /**
      * Creador de presupuestos: dirección, validez y, con sesión iniciada, los datos del cliente
-     * para no tener que escribirlos (los profesionales empiezan en el presupuesto para su cliente).
+     * para no tener que escribirlos.
      *
      * @return array<string, mixed>
      */
@@ -67,7 +72,6 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
     {
         $customer = $this->context->customer;
         $logged = $customer->isLogged();
-        $proGroups = array_map('intval', json_decode((string) Configuration::get('ZEMENT_PRO_GROUPS'), true) ?: []);
 
         return [
             'url' => $this->context->link->getModuleLink($this->module->name, 'quote'),
@@ -77,7 +81,6 @@ class ZementCommercePlannerModuleFrontController extends ModuleFrontController
                 'email' => $customer->email,
                 'company' => (string) $customer->company,
                 'taxId' => (string) $customer->siret,
-                'pro' => in_array((int) $customer->id_default_group, $proGroups, true),
             ] : null,
         ];
     }

@@ -1,0 +1,152 @@
+/* Panel del circuito de pedidos (Pedidos → Circuito de pedidos). Solo el panel de PrestaShop. */
+
+.zm-ops-counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.zm-ops-counter {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid #dfe3e7;
+  background: #fff;
+  color: #363a41;
+  text-decoration: none;
+}
+
+.zm-ops-counter:hover,
+.zm-ops-counter:focus {
+  border-color: #25b9d7;
+  text-decoration: none;
+}
+
+.zm-ops-counter--active {
+  border-color: #25b9d7;
+  border-left-width: 4px;
+}
+
+.zm-ops-counter__count {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.zm-ops-counter__title {
+  display: block;
+  color: #6c868e;
+  font-size: 0.8125rem;
+}
+
+.zm-ops-counter--off {
+  background: #f8f9fa;
+  color: #6c868e;
+}
+
+.zm-ops-counter__note {
+  display: block;
+  color: #6c868e;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+.zm-ops-tag {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid #bbcdd2;
+  background: #fff;
+  color: #363a41;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.zm-ops-tag--success {
+  border-color: #70b580;
+  background: #eaf6ec;
+  color: #2f6b3a;
+}
+
+.zm-ops-tag--warning {
+  border-color: #e6b045;
+  background: #fff6e0;
+  color: #7a5200;
+}
+
+.zm-ops-tag--info {
+  border-color: #25b9d7;
+  background: #e6f7fb;
+  color: #0e6a7d;
+}
+
+.zm-ops-tag--danger {
+  border-color: #e08f95;
+  background: #fbeced;
+  color: #9b1c26;
+}
+
+.zm-ops-statuses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.zm-ops-statuses dt {
+  color: #6c868e;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.zm-ops-statuses dd {
+  margin: 0.25rem 0 0;
+}
+
+.zm-ops-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+.zm-ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.zm-ops-actions form {
+  margin: 0;
+}
+
+.zm-ops-void {
+  color: #6c868e;
+  text-decoration: line-through;
+}
+
+.zm-ops-hint {
+  margin: 0.5rem 0 0;
+  color: #6c868e;
+}
+
+.zm-ops-counter--static {
+  cursor: default;
+}
+
+.zm-ops-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.zm-ops-period .zm-ops-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.zm-ops-incidents {
+  padding-left: 1.25rem;
+}

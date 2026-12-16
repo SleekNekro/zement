@@ -1470,12 +1470,8 @@
     }
   },
   "discounts": {
-    "$comment": "Descuentos de la tarifa en % sobre el PVP web. No se suman: cada cliente paga el mejor que le corresponda (26/11/2026). Uso interno: solo los ve quien tiene derecho. Distribuidor: el −40 % solo en pedidos desde 1.000 € sin IVA, en el carrito (09/12/2026). Palé: precio solo bajo petición (15/12/2026): lo envían los comerciales y la tienda no lo publica ni lo aplica («pallet»: null; la tarifa daba −22 %).",
-    "pallet": null,
-    "groups": {
-      "Aplicador": 12,
-      "Distribuidor": { "percent": 40, "minOrder": 1000 }
-    }
+    "$comment": "Descuentos en % sobre el PVP web. Sin descuentos por tipo de cliente: todos pagan el precio público (16/12/2026). Palé: precio solo bajo petición (15/12/2026): lo envían los comerciales y la tienda no lo publica ni lo aplica («pallet»: null; la tarifa daba −22 %).",
+    "pallet": null
   },
   "tax": {
     "$comment": "IVA: 21 % (España) a toda la UE mientras las ventas a particulares de otros países de la UE no pasen de 10.000 € al año (decisión del 27/11/2026; TODO: confirmar con la gestoría; después, IVA de cada país con OSS). Fuera de la UE, sin IVA (exportación; TODO: confirmar).",
