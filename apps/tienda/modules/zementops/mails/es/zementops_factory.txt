@@ -1,0 +1,10 @@
+Hola, {factory_name}:
+
+{intro_txt} Destino: {destination}.
+
+{lines_txt}
+
+Desde este enlace podéis confirmar que lo tenéis, apuntar la carga (cantidades reales, bultos y peso) y subir el albarán firmado cuando salga. No hace falta usuario ni contraseña:
+{link}
+
+El enlace es solo para este pedido: no lo reenviéis fuera de vuestro equipo. Si algo no cuadra, responded a este correo.

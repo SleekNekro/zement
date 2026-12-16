@@ -7,7 +7,8 @@
  *   por autorizar, autorizados y bloqueados) que filtran la lista, y los seis estados de cada
  *   pedido.
  * - Ficha («Ver»): pedido (cliente, artículos, portes aparte, total), estados, cobros
- *   (apuntar, anular, validar), autorizar, bloquear, cancelar, notas e historial.
+ *   (apuntar, anular, validar), autorizar, albarán de carga y fabricación (PDF, reenviar a
+ *   Satine, albarán firmado, validar la salida), bloquear, cancelar, notas e historial.
  *
  * Cada acción comprueba el rol del empleado (ZementOpsRoles) y va por POST con el token del panel.
  */
@@ -114,6 +115,9 @@ class AdminZementOpsController extends ModuleAdminController
         if (Tools::getIsset('zmDownload')) {
             $this->downloadReceipt((int) Tools::getValue('zmDownload'));
         }
+        if (Tools::getIsset('zmDelivery')) {
+            $this->downloadDelivery((int) Tools::getValue('id_order'), (string) Tools::getValue('zmDelivery'));
+        }
         $action = (string) Tools::getValue('zmAction');
         if ($action === '' || $_SERVER['REQUEST_METHOD'] !== 'POST') {
             parent::postProcess();
@@ -130,6 +134,7 @@ class AdminZementOpsController extends ModuleAdminController
             'block', 'unblock' => 'block',
             'cancel' => 'cancel',
             'note' => 'note',
+            'sendFactory', 'validateShipment', 'rectify' => 'delivery',
             default => null,
         };
         if ($permission === null || !ZementOpsRoles::can($employee, $permission)) {
@@ -148,6 +153,9 @@ class AdminZementOpsController extends ModuleAdminController
                 'unblock' => $this->step(fn () => ZementOpsOperations::unblock($idOrder, $idEmployee), 'Pedido desbloqueado.'),
                 'cancel' => ZementOpsOperations::cancel($idOrder, trim((string) Tools::getValue('reason')), $idEmployee, true) ? 'Pedido cancelado.' : 'El pedido ya estaba cancelado.',
                 'note' => $this->addNote($idOrder, $idEmployee),
+                'sendFactory' => $this->sendFactory($idOrder),
+                'validateShipment' => $this->validateShipment($idOrder, $idEmployee),
+                'rectify' => $this->rectify($idOrder, $idEmployee),
             };
         } catch (RuntimeException $exception) {
             $this->errors[] = $exception->getMessage();
@@ -236,12 +244,14 @@ class AdminZementOpsController extends ModuleAdminController
             'validated' => $operation['validated_at'] ? Tools::displayDate($operation['validated_at'], true) . $this->employeeName((int) $operation['validated_by']) : '',
             'authorized' => $operation['authorized_at'] ? Tools::displayDate($operation['authorized_at'], true) . $this->employeeName((int) $operation['authorized_by']) : '',
             'log' => $log,
+            'delivery' => $this->deliveryData($operation),
             'can' => [
                 'payment' => ZementOpsRoles::can($employee, 'payment'),
                 'authorize' => ZementOpsRoles::can($employee, 'authorize'),
                 'block' => ZementOpsRoles::can($employee, 'block'),
                 'cancel' => ZementOpsRoles::can($employee, 'cancel'),
                 'note' => ZementOpsRoles::can($employee, 'note'),
+                'delivery' => ZementOpsRoles::can($employee, 'delivery'),
             ],
             'formUrl' => $this->viewUrl($idOrder),
             'listUrl' => $this->context->link->getAdminLink(ZementOps::ADMIN_TAB),
@@ -343,6 +353,131 @@ class AdminZementOpsController extends ModuleAdminController
         ZementOpsLog::add($idOrder, 'note', mb_substr($note, 0, 2000), $idEmployee);
 
         return 'Nota añadida.';
+    }
+
+    /** Crea el albarán si falta (pedido autorizado) y lo envía, o lo reenvía con un enlace nuevo. */
+    private function sendFactory(int $idOrder): string
+    {
+        $operation = ZementOpsOperations::get($idOrder) ?? throw new RuntimeException('El pedido no está en el circuito.');
+        if (in_array($operation['order_status'], [ZementOpsStatus::ORDER_RECEIVED, ZementOpsStatus::ORDER_PAYMENT_PENDING, ZementOpsStatus::ORDER_CANCELLED], true)) {
+            throw new RuntimeException('Solo se envía a fabricación un pedido autorizado y no cancelado.');
+        }
+        $delivery = ZementOpsDelivery::forOrder($idOrder);
+        if ($delivery !== null && $delivery['validated_at'] !== null) {
+            throw new RuntimeException('La salida ya está validada.');
+        }
+        if ($delivery === null) {
+            ZementOpsDelivery::create($idOrder);
+        }
+
+        return ZementOpsFactory::send($idOrder) ? 'Enviado a fabricación con un enlace nuevo (el anterior ya no sirve).' : throw new RuntimeException('No se pudo enviar: mira el historial.');
+    }
+
+    /** Anula el albarán vigente, emite el rectificado con las líneas actuales y lo envía a Satine. */
+    private function rectify(int $idOrder, int $idEmployee): string
+    {
+        $new = ZementOpsDelivery::rectify($idOrder, (string) Tools::getValue('reason'), $idEmployee);
+        $isSent = ZementOpsFactory::send($idOrder);
+
+        return 'Albarán rectificado: ' . $new['number'] . ($isSent ? ', enviado a Satine.' : '. No se ha podido enviar a Satine: mira el aviso.');
+    }
+
+    private function validateShipment(int $idOrder, int $idEmployee): string
+    {
+        $delivery = ZementOpsDelivery::forOrder($idOrder) ?? throw new RuntimeException('El pedido no tiene albarán.');
+        $note = trim((string) Tools::getValue('note'));
+        if ($note === '') {
+            throw new RuntimeException('Escribe cómo se ha resuelto la diferencia.');
+        }
+        $done = ZementOpsDelivery::validateShipment((int) $delivery['id_zementops_delivery'], $idEmployee, 'Salida validada a mano: ' . mb_substr($note, 0, 500));
+
+        return $done ? 'Salida validada: el pedido pasa a «Enviado» y el cliente recibe su correo.' : 'La salida ya estaba validada.';
+    }
+
+    /** @return array<string, mixed>|null */
+    private function deliveryData(array $operation): ?array
+    {
+        $idOrder = (int) $operation['id_order'];
+        $delivery = ZementOpsDelivery::forOrder($idOrder);
+        $isAuthorized = !in_array($operation['order_status'], [ZementOpsStatus::ORDER_RECEIVED, ZementOpsStatus::ORDER_PAYMENT_PENDING], true);
+        $voided = array_map(fn (array $row): array => [
+            'number' => $row['number'],
+            'date' => Tools::displayDate($row['voided_at'], true),
+            'reason' => $row['void_reason'],
+            'employee' => trim((string) $row['employee']) ?: 'Automático',
+            'pdfUrl' => $this->viewUrl($idOrder, ['zmDelivery' => 'pdf', 'id_delivery' => (int) $row['id_zementops_delivery']]),
+        ], ZementOpsDelivery::voided($idOrder));
+        if ($delivery === null) {
+            return ['exists' => false, 'voided' => $voided, 'canCreate' => $isAuthorized && $operation['order_status'] !== ZementOpsStatus::ORDER_CANCELLED];
+        }
+        $date = static fn (?string $value): string => $value ? Tools::displayDate($value, true) : '';
+        $waiting = ZementOpsDeliveryRules::waiting($delivery);
+
+        return [
+            'exists' => true,
+            'number' => $delivery['number'],
+            'pdfUrl' => $this->viewUrl($idOrder, ['zmDelivery' => 'pdf']),
+            'signedUrl' => $delivery['signed_file'] !== '' ? $this->viewUrl($idOrder, ['zmDelivery' => 'signed']) : '',
+            'steps' => [
+                ['title' => 'Enviado a Satine', 'date' => $date($delivery['sent_at'])],
+                ['title' => 'Recibido por Satine', 'date' => $date($delivery['received_at'])],
+                ['title' => 'Carga preparada', 'date' => $date($delivery['prepared_at'])],
+                ['title' => 'Albarán firmado subido', 'date' => $date($delivery['signed_at'])],
+                ['title' => 'Salida validada', 'date' => $date($delivery['validated_at']) . $this->employeeName((int) $delivery['validated_by'])],
+            ],
+            'sendError' => $delivery['sent_at'] === null ? (string) $delivery['send_error'] : '',
+            'attempts' => (int) $delivery['send_attempts'],
+            'lines' => array_map(static fn (array $line): array => [
+                'name' => $line['name'],
+                'reference' => $line['reference'],
+                'ordered' => (int) $line['quantity_ordered'],
+                'prepared' => $line['quantity_prepared'] === null ? '' : (string) (int) $line['quantity_prepared'],
+                'isDifferent' => $line['quantity_prepared'] !== null && (int) $line['quantity_prepared'] !== (int) $line['quantity_ordered'],
+            ], ZementOpsDelivery::lines((int) $delivery['id_zementops_delivery'])),
+            'packages' => $delivery['packages'] ?? '',
+            'weight' => $delivery['weight'] !== null ? number_format((float) $delivery['weight'], 2, ',', '.') . ' kg' : '',
+            'estimatedWeight' => number_format((float) $delivery['estimated_weight'], 2, ',', '.') . ' kg',
+            'shippedOn' => $delivery['shipped_on'] ? Tools::displayDate($delivery['shipped_on']) : '',
+            'tracking' => $delivery['tracking_number'],
+            'difference' => trim((string) $delivery['difference']),
+            'voided' => $voided,
+            'waiting' => $waiting === null || $operation['order_status'] === ZementOpsStatus::ORDER_CANCELLED ? null : [
+                'what' => ZementOpsDeliveryRules::WAIT_TEXT[$waiting[0]][0],
+                'todo' => ZementOpsDeliveryRules::WAIT_TEXT[$waiting[0]][1],
+                'days' => ZementOpsDeliveryRules::workingDaysSince(new DateTimeImmutable($waiting[1]), new DateTimeImmutable()),
+                'isOverdue' => ZementOpsDeliveryRules::isOverdue($waiting[0], ZementOpsDeliveryRules::workingDaysSince(new DateTimeImmutable($waiting[1]), new DateTimeImmutable()), ZementOpsReminders::limits()),
+            ],
+            'canResend' => $delivery['validated_at'] === null && $operation['order_status'] !== ZementOpsStatus::ORDER_CANCELLED,
+            'canRectify' => $delivery['validated_at'] === null && $operation['order_status'] !== ZementOpsStatus::ORDER_CANCELLED,
+            'canValidate' => $delivery['signed_at'] !== null && $delivery['validated_at'] === null && $operation['order_status'] !== ZementOpsStatus::ORDER_CANCELLED,
+        ];
+    }
+
+    private function downloadDelivery(int $idOrder, string $what): void
+    {
+        $idDelivery = (int) Tools::getValue('id_delivery');
+        $delivery = $idDelivery > 0 ? ZementOpsDelivery::find($idDelivery) : ZementOpsDelivery::forOrder($idOrder);
+        if ($delivery !== null && (int) $delivery['id_order'] !== $idOrder) {
+            $delivery = null;
+        }
+        if (!ZementOpsRoles::can($this->context->employee, 'view') || $delivery === null) {
+            $this->errors[] = 'No hay albarán que descargar.';
+
+            return;
+        }
+        if ($what === 'signed') {
+            ZementOpsFiles::download(ZementOpsFiles::SIGNED, (string) $delivery['signed_file'], $delivery['number'] . '-firmado.' . pathinfo((string) $delivery['signed_file'], PATHINFO_EXTENSION));
+        }
+        $pdf = ZementOpsDeliveryPdf::render($delivery, 'es');
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        header('Content-Type: application/pdf');
+        header('Content-Length: ' . strlen($pdf));
+        header('Content-Disposition: inline; filename="' . ZementOpsDeliveryPdf::fileName($delivery) . '"');
+        header('Cache-Control: private, no-store');
+        echo $pdf;
+        exit;
     }
 
     private function step(callable $step, string $message): string

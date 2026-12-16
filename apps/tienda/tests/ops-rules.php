@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Pruebas de las reglas del circuito del pedido (modules/zementops/classes/ZementOpsRules.php):
- * estado del cobro y cuándo se puede validar y autorizar. No necesita PrestaShop, pero sí PHP:
+ * Pruebas de las reglas del circuito del pedido (modules/zementops/classes/ZementOpsRules.php y
+ * ZementOpsDeliveryRules.php): estado del cobro, cuándo se puede validar y autorizar (también solo,
+ * con tarjeta) y el albarán de carga. No necesita PrestaShop, pero sí PHP:
  * se ejecuta en el contenedor con `pnpm test:ops`.
  */
 
@@ -10,6 +11,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../modules/zementops/classes/ZementOpsRules.php';
 require __DIR__ . '/../modules/zementops/classes/ZementOpsPeriod.php';
+require __DIR__ . '/../modules/zementops/classes/ZementOpsDeliveryRules.php';
 
 $failures = 0;
 
@@ -44,6 +46,63 @@ $check('cobro recibido sin validar: retenido', 'Falta validar el cobro.', Zement
 $check('bloqueado: no se autoriza', true, is_string(ZementOpsRules::authorizationBlocker('payment_pending', 'validated', true)));
 $check('ya autorizado: no se repite', 'El pedido ya está «Autorizado».', ZementOpsRules::authorizationBlocker('authorized', 'validated', false));
 $check('cancelado: no se autoriza', 'El pedido ya está «Cancelado».', ZementOpsRules::authorizationBlocker('cancelled', 'validated', false));
+
+// Autorización automática del pago con tarjeta.
+$check('tarjeta que cuadra: se autoriza sola', true, ZementOpsDeliveryRules::canAutoAuthorize(true, true, false, 1210.0, 1210.0));
+$check('tarjeta que cuadra por coma flotante', true, ZementOpsDeliveryRules::canAutoAuthorize(true, true, false, 0.3, 0.1 + 0.2));
+$check('tarjeta de menos: espera a administración', false, ZementOpsDeliveryRules::canAutoAuthorize(true, true, false, 1210.0, 1200.0));
+$check('tarjeta de más: espera a administración', false, ZementOpsDeliveryRules::canAutoAuthorize(true, true, false, 1210.0, 1300.0));
+$check('estado sin pagar (transferencia): no', false, ZementOpsDeliveryRules::canAutoAuthorize(true, false, false, 100.0, 100.0));
+$check('lo marca un empleado: no', false, ZementOpsDeliveryRules::canAutoAuthorize(true, true, true, 100.0, 100.0));
+$check('interruptor apagado: no', false, ZementOpsDeliveryRules::canAutoAuthorize(false, true, false, 100.0, 100.0));
+$check('pedido a cero: no', false, ZementOpsDeliveryRules::canAutoAuthorize(true, true, false, 0.0, 0.0));
+
+// Albarán de carga.
+$lines = [
+    ['reference' => 'ZB-20', 'name' => 'Basis 20 kg', 'ordered' => 4, 'prepared' => 4],
+    ['reference' => '', 'name' => 'Malla', 'ordered' => 2, 'prepared' => 2],
+];
+$check('carga que cuadra: sin diferencias', [], ZementOpsDeliveryRules::differences($lines));
+$lines[0]['prepared'] = 3;
+$check('falta material: una diferencia', ['Basis 20 kg (ZB-20): pedido 4, preparado 3'], ZementOpsDeliveryRules::differences($lines));
+$lines[1]['prepared'] = 5;
+$check('de más también es diferencia', 2, count(ZementOpsDeliveryRules::differences($lines)));
+$check('primer paso: recibido', 'received', ZementOpsDeliveryRules::nextStep(false, false, false));
+$check('después: carga', 'load', ZementOpsDeliveryRules::nextStep(true, false, false));
+$check('después: salida', 'ship', ZementOpsDeliveryRules::nextStep(true, true, false));
+$check('con la salida: nada más', null, ZementOpsDeliveryRules::nextStep(true, true, true));
+$check('cantidad válida', 12, ZementOpsDeliveryRules::quantity(' 12 '));
+$check('cantidad cero vale (no se preparó)', 0, ZementOpsDeliveryRules::quantity('0'));
+$check('cantidad con decimales: no', null, ZementOpsDeliveryRules::quantity('1,5'));
+$check('cantidad negativa: no', null, ZementOpsDeliveryRules::quantity('-1'));
+$check('peso con coma', 42.5, ZementOpsDeliveryRules::weight('42,5'));
+$check('peso con punto', 42.25, ZementOpsDeliveryRules::weight('42.25'));
+$check('peso con texto: no', null, ZementOpsDeliveryRules::weight('42 kg'));
+$check('número de albarán', 'AC2026-00012', ZementOpsDeliveryRules::number(2026, 12));
+
+// Rectificar el albarán.
+$check('rectificar: se puede', null, ZementOpsDeliveryRules::rectifyBlocker(true, false, false, 'Cambia la dirección'));
+$check('rectificar sin albarán: no', 'El pedido no tiene albarán.', ZementOpsDeliveryRules::rectifyBlocker(false, false, false, 'x'));
+$check('rectificar con la salida validada: no', true, str_starts_with((string) ZementOpsDeliveryRules::rectifyBlocker(true, true, false, 'x'), 'La salida ya está validada'));
+$check('rectificar un pedido cancelado: no', 'El pedido está cancelado.', ZementOpsDeliveryRules::rectifyBlocker(true, false, true, 'x'));
+$check('rectificar sin motivo: no', 'Escribe el motivo de la rectificación.', ZementOpsDeliveryRules::rectifyBlocker(true, false, false, '  '));
+
+// Seguimiento de pedidos en marcha.
+$base = ['date_add' => '2026-12-14 09:00:00', 'sent_at' => null, 'received_at' => null, 'prepared_at' => null, 'signed_at' => null, 'validated_at' => null];
+$check('sin enviar: espera el envío', ['send', '2026-12-14 09:00:00'], ZementOpsDeliveryRules::waiting($base));
+$check('enviado: espera el recibido', ['received', '2026-12-14 10:00:00'], ZementOpsDeliveryRules::waiting(['sent_at' => '2026-12-14 10:00:00'] + $base));
+$check('recibido: espera la carga', 'load', ZementOpsDeliveryRules::waiting(['sent_at' => 'a', 'received_at' => 'b'] + $base)[0]);
+$check('carga lista: espera la salida', 'ship', ZementOpsDeliveryRules::waiting(['sent_at' => 'a', 'received_at' => 'b', 'prepared_at' => 'c'] + $base)[0]);
+$check('firmado con diferencias: espera validar', 'validate', ZementOpsDeliveryRules::waiting(['sent_at' => 'a', 'received_at' => 'b', 'prepared_at' => 'c', 'signed_at' => 'd'] + $base)[0]);
+$check('validado: no espera nada', null, ZementOpsDeliveryRules::waiting(['validated_at' => 'e'] + $base));
+$friday = new DateTimeImmutable('2026-12-18 17:00');
+$check('mismo día: 0 laborables', 0, ZementOpsDeliveryRules::workingDaysSince($friday, new DateTimeImmutable('2026-12-18 19:00')));
+$check('viernes → lunes: 1 laborable', 1, ZementOpsDeliveryRules::workingDaysSince($friday, new DateTimeImmutable('2026-12-21 08:00')));
+$check('viernes → miércoles: 3 laborables', 3, ZementOpsDeliveryRules::workingDaysSince($friday, new DateTimeImmutable('2026-12-23 08:00')));
+$check('sin recibido 1 día: hay que preguntar', true, ZementOpsDeliveryRules::isOverdue('received', 1));
+$check('carga 2 días (plazo 3): en plazo', false, ZementOpsDeliveryRules::isOverdue('load', 2));
+$check('no llegó a Satine: avisa el mismo día', true, ZementOpsDeliveryRules::isOverdue('send', 0));
+$check('plazo ajustado en el panel', false, ZementOpsDeliveryRules::isOverdue('received', 1, ['received' => 2]));
 
 // Periodo de las estadísticas.
 $today = new DateTimeImmutable('2026-03-31 18:00');

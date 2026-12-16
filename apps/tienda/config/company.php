@@ -65,6 +65,16 @@ return [
         'bic' => null,
         'bankName' => null,
     ],
+    /**
+     * Fabricación (circuito del pedido, fase 3b; setup-ops.php): recibe el pedido de fabricación y
+     * el albarán de cada pedido autorizado, con el enlace para confirmar la carga y la salida.
+     * Solo interno: nunca se muestra al cliente. TODO: correo real de Satine (null = se queda el
+     * del panel; sin ninguno, los albaranes se generan pero no se envían).
+     */
+    'factory' => [
+        'name' => 'Satine Factory',
+        'email' => null,
+    ],
     /** Sin envío gratis (decisión del 15/12/2026): el porte se cobra siempre según el destino. */
     'freeShippingFrom' => null,
     // TODO: contenido real (company.ts → shopTerms): mientras sean null no se muestran.

@@ -150,3 +150,7 @@
 .zm-ops-incidents {
   padding-left: 1.25rem;
 }
+
+.zm-ops-reason {
+  width: min(100%, 22rem) !important;
+}

@@ -9,8 +9,8 @@
  *
  * Nada se borra: un cobro mal apuntado se anula con motivo y queda en la lista.
  *
- * Al autorizar se lanza el gancho actionZementOpsAuthorized (id_order): ahí se engancharán el
- * albarán de carga y el envío a fabricación (fase 3b).
+ * Al autorizar se lanza el gancho actionZementOpsAuthorized (id_order): el módulo crea ahí el
+ * albarán de carga y lo envía a fabricación (fase 3b). Al cancelar, actionZementOpsCancelled.
  */
 
 declare(strict_types=1);
@@ -241,7 +241,12 @@ final class ZementOpsOperations
             throw new RuntimeException('El pedido ha cambiado mientras tanto: vuelve a cargar la página.');
         }
 
-        self::markNativePaid($idOrder, $idEmployee);
+        try {
+            self::markNativePaid($idOrder, $idEmployee);
+        } catch (Throwable $exception) {
+            // La autorización ya está hecha: que el albarán salga igualmente.
+            ZementOpsLog::add($idOrder, 'system', 'No se pudo poner el pedido de PrestaShop en «Pago aceptado» (' . $exception->getMessage() . '). Cámbialo a mano.', $idEmployee);
+        }
         Hook::exec('actionZementOpsAuthorized', ['id_order' => $idOrder, 'id_employee' => $idEmployee]);
     }
 
@@ -293,6 +298,7 @@ final class ZementOpsOperations
             // Ya autorizado o más allá: puede haber albarán, fabricación o cobro que ajustar.
             ZementOpsLog::add($idOrder, 'system', 'Aviso a administración: el pedido se ha cancelado después de autorizarlo. Revisa el cobro y los documentos.', 0);
         }
+        Hook::exec('actionZementOpsCancelled', ['id_order' => $idOrder, 'id_employee' => $idEmployee]);
         if ($alsoNative) {
             $order = new Order($idOrder);
             $canceled = (int) Configuration::get('PS_OS_CANCELED');

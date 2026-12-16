@@ -1,0 +1,237 @@
+/*
+ * Página de Satine (controllers/front/satine.php). Va fuera del tema de la tienda, así que copia
+ * los valores de packages/design-tokens/tokens.css que usa. Sin radios ni sombras.
+ */
+
+:root {
+  --zs-navy: #172b3b; /* --zm-color-navy */
+  --zs-paper: #f6f5f1; /* --zm-color-paper */
+  --zs-white: #fffefb; /* --zm-color-white */
+  --zs-ink: #1b2329; /* --zm-color-ink */
+  --zs-muted: #6b7075; /* --zm-color-muted */
+  --zs-gold: #b99a57; /* --zm-color-gold */
+  --zs-line: rgb(23 43 59 / 16%); /* --zm-color-line */
+  --zs-danger: #a8231a; /* --zm-color-danger */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Roboto',
+    'Arial',
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--zs-ink);
+  background: var(--zs-paper);
+}
+
+a {
+  color: var(--zs-navy);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--zs-gold);
+  outline-offset: 2px;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--zs-navy);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: var(--zs-navy);
+}
+
+.zs-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  color: var(--zs-paper);
+  background: var(--zs-navy);
+}
+
+.zs-brand {
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.zs-header__note {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.zs-main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.zs-lead {
+  margin: 0 0 1.25rem;
+}
+
+.zs-muted {
+  font-size: 0.9rem;
+  color: var(--zs-muted);
+}
+
+.zs-alert {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--zs-navy);
+  background: var(--zs-white);
+}
+
+.zs-alert--danger {
+  border-left-color: var(--zs-danger);
+  color: var(--zs-danger);
+}
+
+.zs-steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.zs-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--zs-line);
+  background: var(--zs-white);
+  counter-increment: step;
+}
+
+.zs-steps li::before {
+  content: counter(step) '.';
+  color: var(--zs-muted);
+}
+
+.zs-steps li.is-done {
+  border-left: 4px solid var(--zs-navy);
+}
+
+.zs-steps__title {
+  flex: 1;
+}
+
+.zs-steps__date {
+  font-size: 0.9rem;
+  color: var(--zs-muted);
+}
+
+.zs-card {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--zs-line);
+  background: var(--zs-white);
+}
+
+.zs-card p {
+  margin: 0 0 0.75rem;
+}
+
+.zs-table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+}
+
+.zs-table th,
+.zs-table td {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--zs-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.zs-table th {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--zs-muted);
+}
+
+.zs-table .zs-num {
+  text-align: right;
+}
+
+.zs-fields {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.zs-fields label {
+  display: block;
+  margin: 0 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.zs-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--zs-navy);
+  font: inherit;
+  color: var(--zs-ink);
+  background: var(--zs-white);
+}
+
+.zs-input--qty {
+  width: 5.5rem;
+  text-align: right;
+}
+
+.zs-button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--zs-paper);
+  background: var(--zs-navy);
+  cursor: pointer;
+}
+
+.zs-sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 40rem) {
+  .zs-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zs-button {
+    width: auto;
+  }
+}
