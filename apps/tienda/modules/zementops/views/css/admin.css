@@ -118,7 +118,15 @@
 }
 
 .zm-ops-actions form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
   margin: 0;
+}
+
+.zm-ops-actions form .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .zm-ops-void {
@@ -151,6 +159,19 @@
   padding-left: 1.25rem;
 }
 
+/* Campo de motivo con el botón a su lado; en pantallas estrechas, el campo arriba y a todo lo ancho. */
 .zm-ops-reason {
-  width: min(100%, 22rem) !important;
+  flex: 0 1 18rem;
+  min-width: 10rem;
+  width: auto !important;
+}
+
+@media (width <= 575px) {
+  .zm-ops-actions form {
+    flex-wrap: wrap;
+  }
+
+  .zm-ops-reason {
+    flex-basis: 100%;
+  }
 }
