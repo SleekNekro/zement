@@ -7,7 +7,7 @@ obligatoria), elegidas por mostrar superficies continuas de microcemento. Se gua
 | Archivo                      | Dónde se usa                                                 | Original de Pexels                            |
 | ---------------------------- | ------------------------------------------------------------ | --------------------------------------------- |
 | `pared-microcemento-luz.jpg` | Muestra del sistema: base; referencia de la textura generada | `pexels-nugroho-indro-679382540-17885652.jpg` |
-| `arco-microcemento.jpg`      | Muestra del sistema: fondo del acabado                       | `pexels-thisispav-30059657.jpg`               |
+| `arco-microcemento.jpg`      | Ya no se usa: el acabado lleva vídeo                         | `pexels-thisispav-30059657.jpg`               |
 | `encimera-microcemento.jpg`  | Muestra del sistema: protección                              | `pexels-isabeu-18556925.jpg`                  |
 
 `fase-reparacion.jpg` es propia: fotograma del segundo 0,8 (grietas y mortero recién extendido, nítido) de
@@ -18,8 +18,13 @@ Ya no se usa: la reparación es ahora una nota en la ficha del soporte.
 recortada a 2:1 (2128 × 1064): la malla marcada bajo la capa. Ya no se usa: la preparación lleva
 vídeo (`public/videos/fase-preparacion.*`, de `preparacion2.MOV`, 3840 × 2160 HEVC, 4 s, a 1280 × 720
 sin audio: H.264 CRF 28 y VP9 CRF 40, póster del segundo 3,4). La base también lleva vídeo
-(`public/videos/fase-base.*`, de `IMG_1563.mov`, 2366 × 1860 HEVC, 4 s, a 1280 × 1006, mismos ajustes,
-póster del segundo 2,6); `pared-microcemento-luz.jpg` ya no se usa en la muestra.
+(`public/videos/fase-base.*`, de `IMG_1384.MOV`, vertical 2160 × 3840 HEVC, 9,7 s, recortado a 4:3
+por la zona de la llana y reducido a 1024 × 768 a 30 fps, sin audio: H.264 CRF 30 y VP9 CRF 45, póster
+del primer fotograma); `pared-microcemento-luz.jpg` ya no se usa en la muestra. El acabado también
+lleva vídeo (`public/videos/fase-acabado.*`, de `IMG_6430.mov`, 3840 × 2160 HEVC, 12,6 s, 60 fps:
+recortado a 4:3 por la izquierda, donde trabaja la llana (2880 × 2160 desde x 0, y 0), y reducido a
+1024 × 768 a 30 fps sin audio; solo H.264 a 1,5 Mb/s con AVFoundation, sin WebM; póster del primer
+fotograma).
 
 Las fotos de `acabados/` son propias (no de banco), recortadas y optimizadas para la portada:
 
