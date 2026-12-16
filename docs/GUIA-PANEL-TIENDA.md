@@ -32,25 +32,11 @@ Para cualquiera de estas cosas, **pídeselo al equipo técnico**.
 - **Bloquear la cuenta**: pulsa la marca verde de estado (se pone roja).
 - **Contraseña olvidada**: el cliente la cambia en la tienda con «¿Olvidaste tu contraseña?».
 
-## Profesionales
+## Área de cliente
 
-**Clientes → Solicitudes profesionales**
+No hay cuentas profesionales ni descuentos por tipo de cliente (desde el 16/12/2026): todos los clientes pagan el mismo precio. Para hacer un precio especial a alguien, usa un **cupón** para ese cliente (abajo).
 
-Llega un correo cada vez que alguien pide cuenta profesional.
-
-1. Pulsa **Ver**.
-2. Mira la columna **Verificación**:
-   - **Verificada en VIES**: el CIF existe. Comprueba que el nombre coincide con la empresa.
-   - **Manual** o **Manual · documento**: compruébalo tú (web, Google Maps, documento adjunto).
-3. Pulsa **Aprobar** o **Rechazar**. El cliente recibe un correo.
-
-| Tipo         | Descuento | Para quién                            |
-| ------------ | --------- | ------------------------------------- |
-| Aplicador    | −12 %     | Quien aplica el producto en obra      |
-| Distribuidor | −40 %     | Solo tiendas y almacenes que revenden |
-
-- **Retirar**: quita el descuento a alguien ya aprobado.
-- **«Quiero ser distribuidor»**: no da descuento. Contesta a la empresa y márcala como **contestada** o **descartada**.
+En **Mi cuenta**, el cliente ve sus pedidos, descarga sus facturas y guarda sus direcciones.
 
 ## Cupones y promociones
 
@@ -69,7 +55,7 @@ Llega un correo cada vez que alguien pide cuenta profesional.
    - Sobre el pedido o sobre productos concretos.
 4. **Guardar**.
 
-**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Con un cupón del −15 %, un aplicador (−12 %) paga −15 %, y un distribuidor (−40 %) sigue pagando −40 %.
+**Cómo se cuenta:** nunca se suman descuentos; el cliente paga el mayor. Si algún día hay precio de palé (−22 %), un cupón del −15 % no le añade nada; uno del −30 % deja la línea en −30 %.
 
 **Cuidado:** usa siempre **porcentaje**. Si haces un cupón de **euros fijos** o de **envío gratis**, marca **«Excluir productos rebajados»**, o se sumará a los otros descuentos.
 

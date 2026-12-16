@@ -13,18 +13,18 @@ Web de marca en **Astro** (`apps/web`) y tienda **PrestaShop 9.2** con tema hijo
 
 ## Qué hay en el repositorio
 
-| Carpeta                    | Contenido                                                                                                                   |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web`                 | Web de marca (Astro, estática, 8 idiomas) con su formulario de contacto en PHP                                              |
-| `apps/tienda/theme/zement` | Tema hijo de Hummingbird                                                                                                    |
-| `apps/tienda/modules`      | `zementcommerce` (venta, calculadora, asistente), `zementhome` (portada), `zementpro` (alta pro), `zementshipping` (portes) |
-| `apps/tienda/catalog`      | Catálogo extraído de las fichas técnicas PDF y scripts de importación                                                       |
-| `apps/tienda/config`       | Configuración documentada y los scripts que la aplican (`pnpm tienda:*`)                                                    |
-| `packages/design-tokens`   | Fuente única de colores, tipografías y medidas de la web y la tienda                                                        |
-| `packages/consent`         | Aviso de cookies compartido por la web y la tienda                                                                          |
-| `infra/docker`             | Entorno local: PrestaShop, MySQL y Mailpit                                                                                  |
-| `infra/hosting`            | Configuración privada de ejemplo para IONOS                                                                                 |
-| `docs`                     | Arquitectura, dirección visual, auditorías, textos legales y guía del panel                                                 |
+| Carpeta                    | Contenido                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------- |
+| `apps/web`                 | Web de marca (Astro, estática, 8 idiomas) con su formulario de contacto en PHP                      |
+| `apps/tienda/theme/zement` | Tema hijo de Hummingbird                                                                            |
+| `apps/tienda/modules`      | `zementcommerce` (venta, calculadora, asistente), `zementhome` (portada), `zementshipping` (portes) |
+| `apps/tienda/catalog`      | Catálogo extraído de las fichas técnicas PDF y scripts de importación                               |
+| `apps/tienda/config`       | Configuración documentada y los scripts que la aplican (`pnpm tienda:*`)                            |
+| `packages/design-tokens`   | Fuente única de colores, tipografías y medidas de la web y la tienda                                |
+| `packages/consent`         | Aviso de cookies compartido por la web y la tienda                                                  |
+| `infra/docker`             | Entorno local: PrestaShop, MySQL y Mailpit                                                          |
+| `infra/hosting`            | Configuración privada de ejemplo para IONOS                                                         |
+| `docs`                     | Arquitectura, dirección visual, auditorías, textos legales y guía del panel                         |
 
 ## Requisitos
 
@@ -101,8 +101,8 @@ Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`)
 | `pnpm tienda:home`                                                            | Instala la portada (módulo `zementhome`) y quita los bloques de demostración                                                                     |
 | `pnpm tienda:footer`                                                          | Pone el pie con los datos de Zement: familias, enlaces a la web y textos legales                                                                 |
 | `pnpm tienda:settings`                                                        | Quita restos de demostración: moneda, tiendas, páginas, avisos y traducciones                                                                    |
-| `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza, grupos profesionales y enlaces estables                            |
-| `pnpm tienda:pro`                                                             | Alta profesional: solicitudes de Distribuidor y Aplicador, aprobación en el panel y descuento de cada grupo                                      |
+| `pnpm tienda:commerce`                                                        | Herramientas de venta: calculadora, sistema, relacionados, asesor, confianza y enlaces estables                                                  |
+| `pnpm tienda:remove-pro`                                                      | Paso al área de cliente: quita el área de profesionales y sus descuentos de una tienda que ya los tenía (`--purge` borra las solicitudes)        |
 | `pnpm tienda:payments`                                                        | Formas de pago: transferencia (datos en `apps/tienda/config/company.php`) e informe del módulo del TPV virtual del banco                         |
 | `pnpm tienda:assistant`                                                       | Regenera el manual del asistente (`data/assistant.md`) con las respuestas del equipo técnico y los datos de la tienda                            |
 | `pnpm tienda:mail`                                                            | La tienda local envía el correo a Mailpit (solo con el modo desarrollo de PrestaShop)                                                            |
