@@ -10,6 +10,9 @@
  * Cada idioma lleva su bandera (decorativa: el código va al lado en texto), las mismas del
  * selector de idioma (assets/img/flags).
  *
+ * Los dos documentos son el mismo botón (buttonClass): nombre y, debajo en móvil, «PDF (tamaño)».
+ * «Enviar por correo» va debajo de los dos y deja elegir cuáles enviar (displayZementSheetShare).
+ *
  * Parámetros: product, withLanguages (bool), buttonClass, variant ('link': enlace discreto bajo
  * la compra, en vez de botón).
  *}
@@ -55,7 +58,8 @@
                 aria-label="{l s='Download %attachment_name%' sprintf=['%attachment_name%' => $sheetCurrent.name] d='Shop.Theme.Actions'}"
             >
                 <i class="material-icons" aria-hidden="true">&#xE2C4;</i>
-                {$sheetTitle} · PDF ({$sheetCurrent.file_size_formatted})
+                <span class="zm-sheet-download__label">{$sheetTitle}</span>
+                <span class="zm-sheet-download__meta"><span class="zm-sheet-download__sep" aria-hidden="true">·</span> PDF ({$sheetCurrent.file_size_formatted})</span>
             </a>
 
             {if $withLanguages|default:false && $sheetOthers}
@@ -75,21 +79,18 @@
                     {/foreach}
                 </ul>
             {/if}
-
-            {if $withLanguages|default:false}
-                {hook h='displayZementSheetShare' product=$product id_attachment=$sheetCurrent.id_attachment}
-            {/if}
         </div>
     {/if}
 
     {if $safetyCurrent}
         <div class="zm-sheet-download zm-sheet-download--safety">
-            <a class="zm-sheet-download__link"
+            <a class="{if $variant|default:'' == 'link'}zm-sheet-download__link{else}btn {$buttonClass|default:'btn-primary'} zm-sheet-download__main{/if}"
                 href="{url entity='attachment' params=['id_attachment' => $safetyCurrent.id_attachment]}"
                 aria-label="{l s='Download %attachment_name%' sprintf=['%attachment_name%' => $safetyCurrent.name] d='Shop.Theme.Actions'}"
             >
                 <i class="material-icons" aria-hidden="true">&#xE2C4;</i>
-                {$safetyCurrent.description} · PDF ({$safetyCurrent.file_size_formatted})
+                <span class="zm-sheet-download__label">{$safetyCurrent.description}</span>
+                <span class="zm-sheet-download__meta"><span class="zm-sheet-download__sep" aria-hidden="true">·</span> PDF ({$safetyCurrent.file_size_formatted})</span>
             </a>
 
             {if $withLanguages|default:false && $safetyOthers}
@@ -145,5 +146,14 @@
                 {/foreach}
             </ul>
         </div>
+    {/if}
+
+    {if $withLanguages|default:false && ($sheetCurrent || $safetyCurrent)}
+        {if $sheetCurrent}
+            {assign var='shareAttachment' value=$sheetCurrent.id_attachment}
+        {else}
+            {assign var='shareAttachment' value=$safetyCurrent.id_attachment}
+        {/if}
+        {hook h='displayZementSheetShare' product=$product id_attachment=$shareAttachment}
     {/if}
 {/if}
