@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../modules/zementops/classes/ZementOpsRules.php';
+require __DIR__ . '/../modules/zementops/classes/ZementOpsPeriod.php';
 
 $failures = 0;
 
@@ -43,6 +44,23 @@ $check('cobro recibido sin validar: retenido', 'Falta validar el cobro.', Zement
 $check('bloqueado: no se autoriza', true, is_string(ZementOpsRules::authorizationBlocker('payment_pending', 'validated', true)));
 $check('ya autorizado: no se repite', 'El pedido ya está «Autorizado».', ZementOpsRules::authorizationBlocker('authorized', 'validated', false));
 $check('cancelado: no se autoriza', 'El pedido ya está «Cancelado».', ZementOpsRules::authorizationBlocker('cancelled', 'validated', false));
+
+// Periodo de las estadísticas.
+$today = new DateTimeImmutable('2026-03-31 18:00');
+$period = static function (string $preset, string $from = '', string $to = '') use ($today): string {
+    $resolved = ZementOpsPeriod::resolve($preset, $from, $to, $today);
+
+    return $resolved->preset . ' ' . $resolved->from . ' ' . $resolved->to;
+};
+$check('este mes', 'month 2026-03-01 2026-03-31', $period('month'));
+$check('mes anterior (febrero, sin saltar a marzo)', 'last_month 2026-02-01 2026-02-28', $period('last_month'));
+$check('este año', 'year 2026-01-01 2026-03-31', $period('year'));
+$check('últimos 12 meses: desde el día 1', 'last_12 2025-04-01 2026-03-31', $period('last_12'));
+$check('a mano', 'custom 2025-12-01 2025-12-31', $period('custom', '2025-12-01', '2025-12-31'));
+$check('a mano al revés: se ordena', 'custom 2025-12-01 2025-12-31', $period('custom', '2025-12-31', '2025-12-01'));
+$check('a mano con fecha imposible: mes en curso', 'custom 2026-03-01 2026-03-31', $period('custom', '2026-02-30', 'x'));
+$check('atajo desconocido: este mes', 'month 2026-03-01 2026-03-31', $period('cualquiera'));
+$check('etiqueta', 'Mes anterior (01/02/2026 – 28/02/2026)', ZementOpsPeriod::resolve('last_month', '', '', $today)->label());
 
 echo $failures === 0 ? "\nTodo bien.\n" : "\n{$failures} fallos.\n";
 exit($failures === 0 ? 0 : 1);

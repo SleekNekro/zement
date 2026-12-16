@@ -19,15 +19,6 @@ require_once __DIR__ . '/../../zementops.php';
 class AdminZementOpsController extends ModuleAdminController
 {
     /** Contador => [título, condición SQL sobre la operación «a»]. */
-    private const COUNTERS = [
-        'new_orders' => ['Nuevos sin cobro', 'a.order_status IN (\'received\', \'payment_pending\') AND a.payment_status = \'pending\' AND a.is_blocked = 0'],
-        'payment_pending' => ['Pendientes de pago', 'a.order_status IN (\'received\', \'payment_pending\') AND a.payment_status IN (\'pending\', \'partial\')'],
-        'to_validate' => ['Cobros por validar', 'a.order_status IN (\'received\', \'payment_pending\') AND a.payment_status = \'received\''],
-        'to_authorize' => ['Por autorizar', 'a.order_status IN (\'received\', \'payment_pending\') AND a.payment_status = \'validated\''],
-        'authorized' => ['Autorizados', 'a.order_status = \'authorized\''],
-        'blocked' => ['Bloqueados', 'a.is_blocked = 1 AND a.order_status <> \'cancelled\''],
-    ];
-
     public function __construct()
     {
         $this->bootstrap = true;
@@ -45,9 +36,9 @@ class AdminZementOpsController extends ModuleAdminController
         $this->_select = 'o.reference, o.date_add AS order_date, o.total_paid_tax_incl AS total, CONCAT(c.firstname, \' \', c.lastname, IF(c.company <> \'\', CONCAT(\' · \', c.company), \'\')) AS customer';
         $this->_join = 'JOIN `' . _DB_PREFIX_ . 'orders` o ON o.id_order = a.id_order
             LEFT JOIN `' . _DB_PREFIX_ . 'customer` c ON c.id_customer = o.id_customer';
-        $counter = (string) Tools::getValue('zmCounter');
-        if (isset(self::COUNTERS[$counter])) {
-            $this->_where = ' AND ' . self::COUNTERS[$counter][1];
+        $where = ZementOpsCounters::where((string) Tools::getValue('zmCounter'));
+        if ($where !== null) {
+            $this->_where = ' AND ' . $where;
         }
 
         $this->fields_list = [
@@ -100,14 +91,16 @@ class AdminZementOpsController extends ModuleAdminController
 
     public function renderList(): string
     {
-        $counts = ZementOpsOperations::counters();
+        $counts = ZementOpsCounters::counts();
         $active = (string) Tools::getValue('zmCounter');
         $counters = [];
-        foreach (self::COUNTERS as $key => [$title]) {
+        foreach (ZementOpsCounters::DEFINITIONS as $key => $definition) {
+            $isReady = $definition[1] !== null;
             $counters[] = [
-                'title' => $title,
-                'count' => $counts[$key] ?? 0,
-                'url' => $this->context->link->getAdminLink(ZementOps::ADMIN_TAB, true, [], $active === $key ? [] : ['zmCounter' => $key]),
+                'title' => $definition[0],
+                'count' => $isReady ? $counts[$key] : '—',
+                'note' => $definition[2] ?? '',
+                'url' => $isReady ? $this->context->link->getAdminLink(ZementOps::ADMIN_TAB, true, [], $active === $key ? [] : ['zmCounter' => $key]) : '',
                 'isActive' => $active === $key,
             ];
         }

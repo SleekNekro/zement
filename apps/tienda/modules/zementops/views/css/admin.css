@@ -1,12 +1,14 @@
 /* Panel del circuito de pedidos (Pedidos → Circuito de pedidos). Solo el panel de PrestaShop. */
 
 .zm-ops-counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
 .zm-ops-counter {
   display: block;
-  margin-bottom: 0.75rem;
   padding: 0.75rem 1rem;
   border: 1px solid #dfe3e7;
   background: #fff;
@@ -36,6 +38,18 @@
   display: block;
   color: #6c868e;
   font-size: 0.8125rem;
+}
+
+.zm-ops-counter--off {
+  background: #f8f9fa;
+  color: #6c868e;
+}
+
+.zm-ops-counter__note {
+  display: block;
+  color: #6c868e;
+  font-size: 0.75rem;
+  font-style: italic;
 }
 
 .zm-ops-tag {
@@ -115,4 +129,24 @@
 .zm-ops-hint {
   margin: 0.5rem 0 0;
   color: #6c868e;
+}
+
+.zm-ops-counter--static {
+  cursor: default;
+}
+
+.zm-ops-period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.zm-ops-period .zm-ops-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.zm-ops-incidents {
+  padding-left: 1.25rem;
 }
