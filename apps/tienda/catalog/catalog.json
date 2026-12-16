@@ -1165,7 +1165,59 @@
       ],
       "variants": {
         "group": "color",
-        "values": ["Brass", "Bronze", "Copper", "Aluminium", "Oxide"]
+        "values": ["Brass", "Bronze", "Copper", "Aluminium", "Oxide"],
+        "names": {
+          "Brass": {
+            "es": "Latón",
+            "en": "Brass",
+            "de": "Messing",
+            "fr": "Laiton",
+            "it": "Ottone",
+            "pl": "Mosiądz",
+            "no": "Messing",
+            "fi": "Messinki"
+          },
+          "Bronze": {
+            "es": "Bronce",
+            "en": "Bronze",
+            "de": "Bronze",
+            "fr": "Bronze",
+            "it": "Bronzo",
+            "pl": "Brąz",
+            "no": "Bronse",
+            "fi": "Pronssi"
+          },
+          "Copper": {
+            "es": "Cobre",
+            "en": "Copper",
+            "de": "Kupfer",
+            "fr": "Cuivre",
+            "it": "Rame",
+            "pl": "Miedź",
+            "no": "Kobber",
+            "fi": "Kupari"
+          },
+          "Aluminium": {
+            "es": "Aluminio",
+            "en": "Aluminium",
+            "de": "Aluminium",
+            "fr": "Aluminium",
+            "it": "Alluminio",
+            "pl": "Aluminium",
+            "no": "Aluminium",
+            "fi": "Alumiini"
+          },
+          "Oxide": {
+            "es": "Óxido",
+            "en": "Oxide",
+            "de": "Oxid",
+            "fr": "Oxyde",
+            "it": "Ossido",
+            "pl": "Rdza",
+            "no": "Rust",
+            "fi": "Oksidi"
+          }
+        }
       },
       "pallet": null
     },
@@ -1451,7 +1503,7 @@
     }
   },
   "variantGroups": {
-    "$comment": "Segundo atributo de las combinaciones («variants» de cada producto), en los 8 idiomas. Los valores son los nombres comerciales, iguales en todos los idiomas.",
+    "$comment": "Segundo atributo de las combinaciones («variants» de cada producto), en los 8 idiomas. Los valores son los nombres comerciales, iguales en todos los idiomas, salvo que el producto traiga «names» (valor => nombre por idioma; Zement Metallic, con la traducción que da su ficha: «Brass (latón)»). El valor sigue dando el nombre de la foto y el color de la hoja de seguridad.",
     "color": {
       "es": "Color",
       "en": "Colour",
