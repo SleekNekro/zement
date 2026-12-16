@@ -156,6 +156,9 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
   2. Servidor `smtp.ionos.es`, usuario `info@zement.es`, la contraseña del buzón (se escribe a mano en el panel, no se guarda en el repositorio), cifrado SSL y puerto 465 (o TLS y 587).
   3. Guardar y «Enviar un correo de prueba» a una dirección propia.
   4. Probar una ficha técnica («Enviar por correo» en un producto) y un presupuesto de `/calculadora`, y mirar también la carpeta de spam. Si llegan como spam, revisar SPF y DKIM del dominio en IONOS.
+- **Correos de PrestaShop (pedido, pago, cuenta…):** `pnpm tienda:mails` ([`scripts/setup-mails.php`](scripts/setup-mails.php)) los regenera en los 8 idiomas con la marca y el tono de Zement. Es lo mismo que el botón «Generar» de Diseño → Tema de email; hay que repetirlo tras actualizar PrestaShop o tocar los textos.
+  - **Textos** ([`translations/emails.php`](translations/emails.php)): español de tú, como el resto de la tienda, y sin «descargue su factura desde nuestra tienda» en ningún idioma (las facturas se hacen en Gespymes). Los demás idiomas mantienen el trato formal del paquete de idioma.
+  - **Color y pie:** el tema «modern» trae fijo el azul de PrestaShop y no usa el ajuste «Color» del panel. `zementcommerce` lo cambia por el azul marino de Zement (`#172b3b`) y quita «Powered by PrestaShop» al generar las plantillas (`ZementMailBrand`, gancho `actionGetMailLayoutTransformations`).
 - En local (Docker) no hay servidor de correo: los envíos fallan con «Mailer Error … sendmail» en el registro, y eso es lo esperado.
 
 ## Descuentos y cupones

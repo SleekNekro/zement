@@ -67,6 +67,7 @@ class ZementCommerce extends Module
         'actionFrontControllerSetVariables',
         'actionApplyCartRule',
         'actionGetCartRuleContextualValue',
+        'actionGetMailLayoutTransformations',
     ];
 
     /** Sube al añadir finalidades nuevas al aviso de cookies: se vuelve a pedir el consentimiento. */
@@ -502,6 +503,16 @@ class ZementCommerce extends Module
      * Enlaces estables: /z/p/<clave-de-producto> y /z/c/<clave-de-familia>. «Calcula tu
      * proyecto» en /calculadora (controlador planner).
      */
+    /** Marca de Zement en las plantillas de correo al generarlas (ZementMailBrand). */
+    public function hookActionGetMailLayoutTransformations(array $params): void
+    {
+        if (($params['templateType'] ?? '') !== 'html') {
+            return;
+        }
+        require_once __DIR__ . '/ZementMailBrand.php';
+        $params['layoutTransformations']->add(new ZementMailBrand());
+    }
+
     public function hookModuleRoutes(): array
     {
         return [
