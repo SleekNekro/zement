@@ -1165,59 +1165,7 @@
       ],
       "variants": {
         "group": "color",
-        "values": ["Brass", "Bronze", "Copper", "Aluminium", "Oxide"],
-        "names": {
-          "Brass": {
-            "es": "Latón",
-            "en": "Brass",
-            "de": "Messing",
-            "fr": "Laiton",
-            "it": "Ottone",
-            "pl": "Mosiądz",
-            "no": "Messing",
-            "fi": "Messinki"
-          },
-          "Bronze": {
-            "es": "Bronce",
-            "en": "Bronze",
-            "de": "Bronze",
-            "fr": "Bronze",
-            "it": "Bronzo",
-            "pl": "Brąz",
-            "no": "Bronse",
-            "fi": "Pronssi"
-          },
-          "Copper": {
-            "es": "Cobre",
-            "en": "Copper",
-            "de": "Kupfer",
-            "fr": "Cuivre",
-            "it": "Rame",
-            "pl": "Miedź",
-            "no": "Kobber",
-            "fi": "Kupari"
-          },
-          "Aluminium": {
-            "es": "Aluminio",
-            "en": "Aluminium",
-            "de": "Aluminium",
-            "fr": "Aluminium",
-            "it": "Alluminio",
-            "pl": "Aluminium",
-            "no": "Aluminium",
-            "fi": "Alumiini"
-          },
-          "Oxide": {
-            "es": "Óxido",
-            "en": "Oxide",
-            "de": "Oxid",
-            "fr": "Oxyde",
-            "it": "Ossido",
-            "pl": "Rdza",
-            "no": "Rust",
-            "fi": "Oksidi"
-          }
-        }
+        "values": ["Brass", "Bronze", "Copper", "Aluminium", "Oxide"]
       },
       "pallet": null
     },
@@ -1503,7 +1451,7 @@
     }
   },
   "variantGroups": {
-    "$comment": "Segundo atributo de las combinaciones («variants» de cada producto), en los 8 idiomas. Los valores son los nombres comerciales, iguales en todos los idiomas, salvo que el producto traiga «names» (valor => nombre por idioma; Zement Metallic, con la traducción que da su ficha: «Brass (latón)»). El valor sigue dando el nombre de la foto y el color de la hoja de seguridad.",
+    "$comment": "Segundo atributo de las combinaciones («variants» de cada producto), en los 8 idiomas. Los valores se traducen con variantNames.",
     "color": {
       "es": "Color",
       "en": "Colour",
@@ -1523,6 +1471,79 @@
       "pl": "Wykończenie",
       "no": "Glansgrad",
       "fi": "Kiiltoaste"
+    }
+  },
+  "variantNames": {
+    "$comment": "Nombre de cada color o acabado de «variants» en los 8 idiomas; lo que no está aquí sale con el nombre comercial, igual en todos. El orden de esta lista es el del selector de la ficha. El valor sigue dando el nombre de la foto y el color de la hoja de seguridad. Metales: la traducción de la ficha de Zement Metallic («Brass (latón)»); Gold y Silver, la traducción corriente (la ficha de Metallic Lasur no los traduce).",
+    "Gold": {
+      "es": "Oro",
+      "en": "Gold",
+      "de": "Gold",
+      "fr": "Or",
+      "it": "Oro",
+      "pl": "Złoto",
+      "no": "Gull",
+      "fi": "Kulta"
+    },
+    "Silver": {
+      "es": "Plata",
+      "en": "Silver",
+      "de": "Silber",
+      "fr": "Argent",
+      "it": "Argento",
+      "pl": "Srebro",
+      "no": "Sølv",
+      "fi": "Hopea"
+    },
+    "Brass": {
+      "es": "Latón",
+      "en": "Brass",
+      "de": "Messing",
+      "fr": "Laiton",
+      "it": "Ottone",
+      "pl": "Mosiądz",
+      "no": "Messing",
+      "fi": "Messinki"
+    },
+    "Bronze": {
+      "es": "Bronce",
+      "en": "Bronze",
+      "de": "Bronze",
+      "fr": "Bronze",
+      "it": "Bronzo",
+      "pl": "Brąz",
+      "no": "Bronse",
+      "fi": "Pronssi"
+    },
+    "Copper": {
+      "es": "Cobre",
+      "en": "Copper",
+      "de": "Kupfer",
+      "fr": "Cuivre",
+      "it": "Rame",
+      "pl": "Miedź",
+      "no": "Kobber",
+      "fi": "Kupari"
+    },
+    "Aluminium": {
+      "es": "Aluminio",
+      "en": "Aluminium",
+      "de": "Aluminium",
+      "fr": "Aluminium",
+      "it": "Alluminio",
+      "pl": "Aluminium",
+      "no": "Aluminium",
+      "fi": "Alumiini"
+    },
+    "Oxide": {
+      "es": "Óxido",
+      "en": "Oxide",
+      "de": "Oxid",
+      "fr": "Oxyde",
+      "it": "Ossido",
+      "pl": "Rdza",
+      "no": "Rust",
+      "fi": "Oksidi"
     }
   },
   "discounts": {

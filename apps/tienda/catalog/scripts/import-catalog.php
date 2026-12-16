@@ -96,7 +96,7 @@ final class ZementCatalogImporter
         'pl' => 'Karta charakterystyki', 'no' => 'Sikkerhetsdatablad', 'fi' => 'Käyttöturvallisuustiedote',
     ];
 
-    /** Colores de las hojas de seguridad por color, si el producto no los trae en «variants.names». */
+    /** Colores de las hojas de seguridad por color que no están en variantNames (Color Lab). */
     private const SAFETY_COLORS = [
         // Color Lab: los PDF traen los nombres en español.
         'amarillo' => ['es' => 'Amarillo', 'en' => 'Yellow', 'de' => 'Gelb', 'fr' => 'Jaune', 'it' => 'Giallo', 'pl' => 'Żółty', 'no' => 'Gul', 'fi' => 'Keltainen'],
@@ -111,7 +111,7 @@ final class ZementCatalogImporter
     /** @var array<string, array<string, string>>|null clave => color («» si no hay) => nombre en el PDF */
     private ?array $safety = null;
 
-    /** @var array<string, array<string, array<string, string>>> clave => valor => iso => nombre («variants.names») */
+    /** @var array<string, array<string, string>> valor => iso => nombre (variantNames del catálogo) */
     private array $variantNames = [];
 
     /** @var array<string, array<string, string>> grupo => iso => nombre (formato + variantGroups) */
@@ -191,6 +191,7 @@ final class ZementCatalogImporter
         $this->taxGroup = $this->saveTaxGroup($catalog['tax']);
 
         $this->descriptions = $this->readJson(self::ROOT . '/descriptions.json');
+        $this->variantNames = array_filter($catalog['variantNames'] ?? [], 'is_array');
 
         foreach ($catalog['products'] as $entry) {
             // Sin ficha técnica todavía («sheet»: false): solo nombre y formatos.
@@ -420,7 +421,6 @@ final class ZementCatalogImporter
         // muestra del acabado de la ficha.
         // Con colores o acabados, cada uno puede tener su foto; si no, vale la del formato.
         $variants = $entry['variants'] ?? null;
-        $this->variantNames[$key] = $variants['names'] ?? [];
         $packaging = array_map(fn (array $format): ?string => $this->packagingFile($key, $format), $formats);
         $variantPackaging = array_map(
             fn (array $format): array => array_map(
@@ -471,7 +471,7 @@ final class ZementCatalogImporter
      * valor) o, si no la hay, la de su formato.
      *
      * @param list<array<string, mixed>> $formats
-     * @param array{group: string, values: list<string>, names?: array<string, array<string, string>>}|null $variants
+     * @param array{group: string, values: list<string>}|null $variants
      * @param list<list<string|null>> $variantPackaging
      *
      * @return int primera combinación del formato principal (0 si el producto no tiene combinaciones)
@@ -519,7 +519,14 @@ final class ZementCatalogImporter
 
                 $attributes = $withFormat ? [$this->attributeId('format', $names)] : [];
                 if ($value !== null) {
-                    $attributes[] = $this->attributeId($variants['group'], $this->variantName($variants, $value));
+                    $attribute = $this->attributeId($variants['group'], $this->variantName($value));
+                    $attributes[] = $attribute;
+                    // El selector ordena por la posición del atributo: la de variantNames, no la
+                    // de creación (Cobre y Bronce los comparten varios productos).
+                    $position = array_search($value, array_keys($this->variantNames), true);
+                    if ($position !== false) {
+                        Db::getInstance()->update('attribute', ['position' => (int) $position], 'id_attribute = ' . $attribute);
+                    }
                 }
 
                 $combination = new Combination();
@@ -583,19 +590,17 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Nombre de un color o acabado en cada idioma: el de «variants.names» del producto o, si no
-     * lo trae, el nombre comercial igual en todos. Un valor traducido es un atributo distinto del
-     * mismo valor sin traducir (el «Bronze» de Metallic Lasur no pasa a «Bronce»).
-     *
-     * @param array<string, mixed> $variants
+     * Nombre de un color o acabado en cada idioma: el de variantNames o, si no está, el nombre
+     * comercial igual en todos. Un valor traducido es un atributo distinto del mismo valor sin
+     * traducir (se reconocen por el nombre en español).
      *
      * @return array<int, string> id_lang => nombre
      */
-    private function variantName(array $variants, string $value): array
+    private function variantName(string $value): array
     {
         $names = [];
         foreach ($this->languages as $iso => $idLang) {
-            $names[$idLang] = $variants['names'][$value][$iso] ?? $value;
+            $names[$idLang] = $this->variantNames[$value][$iso] ?? $value;
         }
 
         return $names;
@@ -927,7 +932,7 @@ final class ZementCatalogImporter
                 foreach ($this->languages as $pageIso => $idLang) {
                     $attachment->name[$idLang] = $variant === ''
                         ? self::SAFETY_SHORT[$iso] . ' (' . strtoupper($iso) . ')'
-                        : mb_substr($this->safetyVariantName($key, (string) $variant, (string) $original, $pageIso), 0, self::ATTACHMENT_NAME_SIZE);
+                        : mb_substr($this->safetyVariantName((string) $variant, (string) $original, $pageIso), 0, self::ATTACHMENT_NAME_SIZE);
                     $attachment->description[$idLang] = self::SAFETY_LABEL[$pageIso];
                 }
 
@@ -941,12 +946,12 @@ final class ZementCatalogImporter
     }
 
     /**
-     * Color de la hoja de seguridad en el idioma de la página: el del selector del producto
-     * («variants.names», el mismo valor en minúsculas), si no SAFETY_COLORS, si no el del PDF.
+     * Color de la hoja de seguridad en el idioma de la página: el del selector (variantNames, con
+     * el valor en minúsculas, «brass»), si no SAFETY_COLORS, si no el del PDF.
      */
-    private function safetyVariantName(string $key, string $variant, string $original, string $iso): string
+    private function safetyVariantName(string $variant, string $original, string $iso): string
     {
-        foreach ($this->variantNames[$key] ?? [] as $value => $names) {
+        foreach ($this->variantNames as $value => $names) {
             if (strtolower((string) $value) === $variant && isset($names[$iso])) {
                 return $names[$iso];
             }
