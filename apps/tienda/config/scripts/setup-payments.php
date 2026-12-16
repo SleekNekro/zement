@@ -8,6 +8,8 @@
  *   PrestaShop Checkout. Se pueden volver a activar desde el back office.
  * - Transferencia (ps_wirepayment): titular, IBAN, BIC y banco de config/company.php → bank.
  *   Mientras falte el titular o el IBAN, se desactiva (TODO: datos reales de la cuenta).
+ * - Cada módulo de pago queda permitido con todos los transportistas (PaymentCarriers): sin
+ *   esto, la caja no ofrece la forma de pago con un transportista creado después.
  * - TPV virtual del banco: el módulo lo da el banco (o su procesador, p. ej. Redsys). Ver la
  *   sección «Formas de pago» de config/README.md. Las claves se introducen en el back office del
  *   módulo (nunca en el repositorio).
@@ -24,6 +26,8 @@ require_once _PS_ROOT_DIR_ . '/app/AdminKernel.php';
 global $kernel;
 $kernel = new AdminKernel('prod', false);
 $kernel->boot();
+
+require_once __DIR__ . '/PaymentCarriers.php';
 
 $company = require __DIR__ . '/../company.php';
 
@@ -76,5 +80,7 @@ if ($cardModules === []) {
 } else {
     echo '= pago con tarjeta: ' . implode(', ', $cardModules) . " (claves en el back office del módulo)\n";
 }
+
+echo '= formas de pago permitidas con todos los transportistas (' . PaymentCarriers::allowAll() . " permisos nuevos)\n";
 
 echo "Formas de pago listas.\n";
