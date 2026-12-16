@@ -52,6 +52,31 @@
   font-weight: var(--zm-weight-ui);
 }
 
+.zm-sheet-share__documents {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.875rem;
+  padding: 0;
+  border: 0;
+}
+
+.zm-sheet-share__document {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 1.75rem;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.zm-sheet-share__document input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--zm-color-navy);
+}
+
 .zm-sheet-share__row {
   display: flex;
   gap: 0.5rem;

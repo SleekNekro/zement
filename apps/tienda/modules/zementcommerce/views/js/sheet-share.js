@@ -1,5 +1,5 @@
 /*
- * «Enviar por correo» de la ficha técnica (hook displayZementSheetShare): envía el formulario
+ * «Enviar por correo» de la ficha técnica y la hoja de seguridad (hook displayZementSheetShare): envía el formulario
  * sin salir de la página y muestra el resultado. Sin JavaScript funciona igual, volviendo a la
  * ficha (controllers/front/sheet.php).
  *
@@ -47,8 +47,9 @@
         credentials: 'same-origin',
       });
       const data = await response.json();
-      show(data.message, data.result !== 'sent');
-      if (data.result === 'sent') {
+      const ok = data.result === 'sent' || data.result === 'sentMany';
+      show(data.message, !ok);
+      if (ok) {
         input.value = '';
       }
     } catch {

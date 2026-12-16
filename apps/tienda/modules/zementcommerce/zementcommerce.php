@@ -727,7 +727,8 @@ class ZementCommerce extends Module
 
     /**
      * «Enviar por correo» junto a «Descargar ficha técnica» (catalog/_partials/zement-sheet.tpl):
-     * la tienda manda el PDF adjunto a otra dirección (ZementSheetMail, controllers/front/sheet.php).
+     * la tienda manda a otra dirección los documentos que se marquen (ficha técnica y hoja de
+     * seguridad, las dos por omisión), en un correo (ZementSheetMail, controllers/front/sheet.php).
      */
     public function hookDisplayZementSheetShare(array $params): string
     {
@@ -740,15 +741,21 @@ class ZementCommerce extends Module
         require_once __DIR__ . '/ZementSheetMail.php';
         $strings = ZementSheetMail::strings($this->context->language->iso_code);
         $result = (string) Tools::getValue('zm_sheet');
-        $result = in_array($result, ['sent', 'invalid', 'limit', 'error'], true) ? $result : '';
+        $result = in_array($result, ['sent', 'sentMany', 'invalid', 'none', 'limit', 'error'], true) ? $result : '';
+        $documents = $part === 'panel' ? (new ZementSheetMail($this->context))->documents($this->productId($params)) : [];
+        if ($part === 'panel' && $documents === []) {
+            $documents = [['id' => $idAttachment, 'label' => '', 'checked' => true]];
+        }
+        $short = ['sent' => 'sentShort', 'sentMany' => 'sentShortMany'];
 
         $this->context->smarty->assign([
             'zementSheetPart' => $part,
             'zementSheetStrings' => $strings,
             'zementSheetAction' => $this->context->link->getModuleLink($this->name, 'sheet'),
-            'zementSheetAttachment' => $idAttachment,
+            'zementSheetDocuments' => $documents,
             'zementSheetResult' => $result,
-            'zementSheetMessage' => $result === '' ? '' : $strings[$result === 'sent' ? 'sentShort' : $result],
+            'zementSheetOk' => isset($short[$result]),
+            'zementSheetMessage' => $result === '' ? '' : $strings[$short[$result] ?? $result],
         ]);
 
         return $this->fetch('module:' . $this->name . '/views/templates/hook/sheet-share.tpl');

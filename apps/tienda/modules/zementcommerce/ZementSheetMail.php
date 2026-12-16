@@ -26,14 +26,14 @@ final class ZementSheetMail
         'es' => [
             'toggle' => 'Enviar por correo',
             'email' => 'Correo del destinatario',
-            'send' => 'Enviar ficha',
+            'send' => 'Enviar',
             'sending' => 'Enviando…',
             'sent' => 'Ficha enviada a %s.',
             'sentShort' => 'Ficha enviada.',
             'invalid' => 'Revisa el correo electrónico.',
             'limit' => 'Has enviado muchas fichas en poco tiempo. Inténtalo de nuevo más tarde.',
             'error' => 'No se ha podido enviar la ficha. Inténtalo de nuevo o descárgala.',
-            'hint' => 'Le llega el PDF adjunto desde la tienda Zement.',
+            'hint' => 'Le llegan adjuntos en PDF desde la tienda Zement.',
             'subject' => 'Ficha técnica: %s',
             'intro' => 'Te enviamos la ficha técnica de %s desde la tienda Zement. Va adjunta en PDF.',
             'product' => 'Ver el producto en la tienda',
@@ -42,18 +42,24 @@ final class ZementSheetMail
             'introMany' => 'Te enviamos desde la tienda Zement las fichas técnicas de los productos de tu proyecto. Van adjuntas en PDF: %s.',
             'projectLink' => 'Volver a la calculadora',
             'ignoreMany' => 'Alguien ha escrito tu dirección en la tienda para enviarte estas fichas. Si no las esperabas, puedes ignorar este correo.',
+            'documents' => 'Qué enviar',
+            'none' => 'Elige al menos un documento.',
+            'sentMany' => 'Documentos enviados a %s.',
+            'sentShortMany' => 'Documentos enviados.',
+            'subjectDocs' => 'Documentación técnica: %s',
+            'introDocs' => 'Te enviamos desde la tienda Zement la documentación de %s: %s. Va adjunta en PDF.',
         ],
         'en' => [
             'toggle' => 'Send by email',
             'email' => 'Recipient\'s email',
-            'send' => 'Send data sheet',
+            'send' => 'Send',
             'sending' => 'Sending…',
             'sent' => 'Data sheet sent to %s.',
             'sentShort' => 'Data sheet sent.',
             'invalid' => 'Please check the email address.',
             'limit' => 'You have sent many data sheets in a short time. Please try again later.',
             'error' => 'The data sheet could not be sent. Try again or download it.',
-            'hint' => 'They get the PDF attached, sent by the Zement shop.',
+            'hint' => 'They get the PDFs attached, sent by the Zement shop.',
             'subject' => 'Technical data sheet: %s',
             'intro' => 'Here is the technical data sheet for %s from the Zement shop, attached as a PDF.',
             'product' => 'See the product in the shop',
@@ -62,18 +68,24 @@ final class ZementSheetMail
             'introMany' => 'Here are the technical data sheets for the products in your project, from the Zement shop. They are attached as PDFs: %s.',
             'projectLink' => 'Back to the calculator',
             'ignoreMany' => 'Someone entered your address in our shop to send you these data sheets. If you were not expecting them, you can ignore this email.',
+            'documents' => 'What to send',
+            'none' => 'Choose at least one document.',
+            'sentMany' => 'Documents sent to %s.',
+            'sentShortMany' => 'Documents sent.',
+            'subjectDocs' => 'Technical documents: %s',
+            'introDocs' => 'Here are the documents for %s from the Zement shop: %s. They are attached as PDFs.',
         ],
         'de' => [
             'toggle' => 'Per E-Mail senden',
             'email' => 'E-Mail des Empfängers',
-            'send' => 'Datenblatt senden',
+            'send' => 'Senden',
             'sending' => 'Wird gesendet…',
             'sent' => 'Datenblatt an %s gesendet.',
             'sentShort' => 'Datenblatt gesendet.',
             'invalid' => 'Bitte prüfen Sie die E-Mail-Adresse.',
             'limit' => 'Sie haben in kurzer Zeit viele Datenblätter gesendet. Bitte versuchen Sie es später erneut.',
             'error' => 'Das Datenblatt konnte nicht gesendet werden. Versuchen Sie es erneut oder laden Sie es herunter.',
-            'hint' => 'Das PDF kommt als Anhang vom Zement-Shop.',
+            'hint' => 'Die PDFs kommen als Anhang vom Zement-Shop.',
             'subject' => 'Technisches Datenblatt: %s',
             'intro' => 'Anbei das technische Datenblatt zu %s aus dem Zement-Shop als PDF.',
             'product' => 'Produkt im Shop ansehen',
@@ -82,18 +94,24 @@ final class ZementSheetMail
             'introMany' => 'Hier sind die technischen Datenblätter der Produkte deines Projekts aus dem Zement-Shop. Sie sind als PDF angehängt: %s.',
             'projectLink' => 'Zurück zum Rechner',
             'ignoreMany' => 'Jemand hat deine Adresse in unserem Shop eingegeben, um dir diese Datenblätter zu senden. Wenn du sie nicht erwartet hast, kannst du diese E-Mail ignorieren.',
+            'documents' => 'Was senden',
+            'none' => 'Wählen Sie mindestens ein Dokument.',
+            'sentMany' => 'Dokumente an %s gesendet.',
+            'sentShortMany' => 'Dokumente gesendet.',
+            'subjectDocs' => 'Technische Unterlagen: %s',
+            'introDocs' => 'Anbei die Unterlagen zu %s aus dem Zement-Shop: %s. Sie sind als PDF angehängt.',
         ],
         'fr' => [
             'toggle' => 'Envoyer par e-mail',
             'email' => 'E-mail du destinataire',
-            'send' => 'Envoyer la fiche',
+            'send' => 'Envoyer',
             'sending' => 'Envoi en cours…',
             'sent' => 'Fiche envoyée à %s.',
             'sentShort' => 'Fiche envoyée.',
             'invalid' => 'Vérifiez l\'adresse e-mail.',
             'limit' => 'Vous avez envoyé beaucoup de fiches en peu de temps. Réessayez plus tard.',
             'error' => 'La fiche n\'a pas pu être envoyée. Réessayez ou téléchargez-la.',
-            'hint' => 'Le destinataire reçoit le PDF en pièce jointe, envoyé par la boutique Zement.',
+            'hint' => 'Le destinataire reçoit les PDF en pièce jointe, envoyés par la boutique Zement.',
             'subject' => 'Fiche technique : %s',
             'intro' => 'Voici la fiche technique de %s, envoyée depuis la boutique Zement en PDF.',
             'product' => 'Voir le produit dans la boutique',
@@ -102,18 +120,24 @@ final class ZementSheetMail
             'introMany' => 'Voici les fiches techniques des produits de votre projet, envoyées par la boutique Zement. Elles sont jointes en PDF : %s.',
             'projectLink' => 'Retour au calculateur',
             'ignoreMany' => 'Quelqu\'un a saisi votre adresse dans notre boutique pour vous envoyer ces fiches. Si vous ne les attendiez pas, vous pouvez ignorer cet e-mail.',
+            'documents' => 'À envoyer',
+            'none' => 'Choisissez au moins un document.',
+            'sentMany' => 'Documents envoyés à %s.',
+            'sentShortMany' => 'Documents envoyés.',
+            'subjectDocs' => 'Documentation technique : %s',
+            'introDocs' => 'Voici les documents de %s, envoyés par la boutique Zement : %s. Ils sont joints en PDF.',
         ],
         'it' => [
             'toggle' => 'Invia per e-mail',
             'email' => 'E-mail del destinatario',
-            'send' => 'Invia la scheda',
+            'send' => 'Invia',
             'sending' => 'Invio in corso…',
             'sent' => 'Scheda inviata a %s.',
             'sentShort' => 'Scheda inviata.',
             'invalid' => 'Controlla l\'indirizzo e-mail.',
             'limit' => 'Hai inviato molte schede in poco tempo. Riprova più tardi.',
             'error' => 'Non è stato possibile inviare la scheda. Riprova o scaricala.',
-            'hint' => 'Riceve il PDF in allegato dal negozio Zement.',
+            'hint' => 'Riceve i PDF in allegato dal negozio Zement.',
             'subject' => 'Scheda tecnica: %s',
             'intro' => 'Ecco la scheda tecnica di %s dal negozio Zement, in allegato in PDF.',
             'product' => 'Vedi il prodotto nel negozio',
@@ -122,18 +146,24 @@ final class ZementSheetMail
             'introMany' => 'Ti inviamo dal negozio Zement le schede tecniche dei prodotti del tuo progetto. Sono allegate in PDF: %s.',
             'projectLink' => 'Torna al calcolatore',
             'ignoreMany' => 'Qualcuno ha inserito il tuo indirizzo nel nostro negozio per inviarti queste schede. Se non le aspettavi, puoi ignorare questa email.',
+            'documents' => 'Cosa inviare',
+            'none' => 'Scegli almeno un documento.',
+            'sentMany' => 'Documenti inviati a %s.',
+            'sentShortMany' => 'Documenti inviati.',
+            'subjectDocs' => 'Documentazione tecnica: %s',
+            'introDocs' => 'Ecco i documenti di %s dal negozio Zement: %s. Sono allegati in PDF.',
         ],
         'pl' => [
             'toggle' => 'Wyślij e-mailem',
             'email' => 'E-mail odbiorcy',
-            'send' => 'Wyślij kartę',
+            'send' => 'Wyślij',
             'sending' => 'Wysyłanie…',
             'sent' => 'Karta wysłana do %s.',
             'sentShort' => 'Karta wysłana.',
             'invalid' => 'Sprawdź adres e-mail.',
             'limit' => 'Wysłano wiele kart w krótkim czasie. Spróbuj ponownie później.',
             'error' => 'Nie udało się wysłać karty. Spróbuj ponownie lub ją pobierz.',
-            'hint' => 'Odbiorca dostanie PDF w załączniku ze sklepu Zement.',
+            'hint' => 'Odbiorca dostanie pliki PDF w załączniku ze sklepu Zement.',
             'subject' => 'Karta techniczna: %s',
             'intro' => 'Przesyłamy kartę techniczną produktu %s ze sklepu Zement w załączniku PDF.',
             'product' => 'Zobacz produkt w sklepie',
@@ -142,18 +172,24 @@ final class ZementSheetMail
             'introMany' => 'Przesyłamy ze sklepu Zement karty techniczne produktów z Twojego projektu. Są w załącznikach PDF: %s.',
             'projectLink' => 'Wróć do kalkulatora',
             'ignoreMany' => 'Ktoś wpisał Twój adres w naszym sklepie, aby wysłać Ci te karty. Jeśli się ich nie spodziewasz, możesz zignorować tę wiadomość.',
+            'documents' => 'Co wysłać',
+            'none' => 'Wybierz co najmniej jeden dokument.',
+            'sentMany' => 'Dokumenty wysłane do %s.',
+            'sentShortMany' => 'Dokumenty wysłane.',
+            'subjectDocs' => 'Dokumentacja techniczna: %s',
+            'introDocs' => 'Przesyłamy ze sklepu Zement dokumenty produktu %s: %s. Są w załącznikach PDF.',
         ],
         'no' => [
             'toggle' => 'Send på e-post',
             'email' => 'Mottakerens e-post',
-            'send' => 'Send datablad',
+            'send' => 'Send',
             'sending' => 'Sender…',
             'sent' => 'Datablad sendt til %s.',
             'sentShort' => 'Datablad sendt.',
             'invalid' => 'Sjekk e-postadressen.',
             'limit' => 'Du har sendt mange datablad på kort tid. Prøv igjen senere.',
             'error' => 'Databladet kunne ikke sendes. Prøv igjen eller last det ned.',
-            'hint' => 'Mottakeren får PDF-en som vedlegg fra Zement-butikken.',
+            'hint' => 'Mottakeren får PDF-ene som vedlegg fra Zement-butikken.',
             'subject' => 'Teknisk datablad: %s',
             'intro' => 'Her er det tekniske databladet for %s fra Zement-butikken, vedlagt som PDF.',
             'product' => 'Se produktet i butikken',
@@ -162,18 +198,24 @@ final class ZementSheetMail
             'introMany' => 'Her er de tekniske databladene for produktene i prosjektet ditt, fra Zement-butikken. De er vedlagt som PDF: %s.',
             'projectLink' => 'Tilbake til kalkulatoren',
             'ignoreMany' => 'Noen har skrevet inn adressen din i butikken vår for å sende deg disse databladene. Hvis du ikke ventet dem, kan du se bort fra denne e-posten.',
+            'documents' => 'Hva skal sendes',
+            'none' => 'Velg minst ett dokument.',
+            'sentMany' => 'Dokumenter sendt til %s.',
+            'sentShortMany' => 'Dokumenter sendt.',
+            'subjectDocs' => 'Teknisk dokumentasjon: %s',
+            'introDocs' => 'Her er dokumentene for %s fra Zement-butikken: %s. De er vedlagt som PDF.',
         ],
         'fi' => [
             'toggle' => 'Lähetä sähköpostilla',
             'email' => 'Vastaanottajan sähköposti',
-            'send' => 'Lähetä tekninen tiedote',
+            'send' => 'Lähetä',
             'sending' => 'Lähetetään…',
             'sent' => 'Tiedote lähetetty osoitteeseen %s.',
             'sentShort' => 'Tiedote lähetetty.',
             'invalid' => 'Tarkista sähköpostiosoite.',
             'limit' => 'Olet lähettänyt monta tiedotetta lyhyessä ajassa. Yritä myöhemmin uudelleen.',
             'error' => 'Tiedotetta ei voitu lähettää. Yritä uudelleen tai lataa se.',
-            'hint' => 'Vastaanottaja saa PDF:n liitteenä Zement-kaupasta.',
+            'hint' => 'Vastaanottaja saa PDF-tiedostot liitteinä Zement-kaupasta.',
             'subject' => 'Tekninen tiedote: %s',
             'intro' => 'Tässä Zement-kaupan tekninen tiedote tuotteesta %s PDF-liitteenä.',
             'product' => 'Katso tuote kaupassa',
@@ -182,6 +224,12 @@ final class ZementSheetMail
             'introMany' => 'Tässä projektisi tuotteiden tekniset tietolehdet Zement-kaupasta. Ne ovat liitteinä PDF-muodossa: %s.',
             'projectLink' => 'Takaisin laskuriin',
             'ignoreMany' => 'Joku kirjoitti osoitteesi kauppaamme lähettääkseen sinulle nämä tietolehdet. Jos et odottanut niitä, voit jättää tämän viestin huomiotta.',
+            'documents' => 'Mitä lähetetään',
+            'none' => 'Valitse vähintään yksi asiakirja.',
+            'sentMany' => 'Asiakirjat lähetetty osoitteeseen %s.',
+            'sentShortMany' => 'Asiakirjat lähetetty.',
+            'subjectDocs' => 'Tekninen dokumentaatio: %s',
+            'introDocs' => 'Tässä Zement-kaupan asiakirjat tuotteesta %s: %s. Ne ovat liitteinä PDF-muodossa.',
         ],
     ];
 
@@ -211,18 +259,104 @@ final class ZementSheetMail
     }
 
     /**
-     * Envía la ficha. Devuelve la clave del texto con el resultado (sent, invalid, limit, error).
+     * Envía una ficha. Devuelve la clave del texto con el resultado (sent, invalid, limit, error).
      */
     public function send(int $idAttachment, string $email): string
+    {
+        return $this->sendDocuments([$idAttachment], $email);
+    }
+
+    /**
+     * Documentos que se pueden enviar desde la ficha de un producto, en el idioma de la página (o
+     * en inglés o español si no está): la ficha técnica y la hoja de seguridad, marcadas; si la
+     * hoja va por color (metálicos), una por color, sin marcar. Mismos nombres de archivo que
+     * import-catalog.php: <clave>-<iso>.pdf, <clave>-sds-<iso>.pdf, <clave>-sds--<color>-<iso>.pdf.
+     *
+     * @return list<array{id: int, label: string, checked: bool}>
+     */
+    public function documents(int $productId): array
+    {
+        if ($productId <= 0) {
+            return [];
+        }
+        $idLang = (int) $this->context->language->id;
+        $rows = Db::getInstance()->executeS(
+            'SELECT a.id_attachment, a.file_name, al.name, al.description
+            FROM `' . _DB_PREFIX_ . 'attachment` a
+            JOIN `' . _DB_PREFIX_ . 'product_attachment` pa ON pa.id_attachment = a.id_attachment
+            LEFT JOIN `' . _DB_PREFIX_ . 'attachment_lang` al ON al.id_attachment = a.id_attachment AND al.id_lang = ' . $idLang . '
+            WHERE pa.id_product = ' . $productId . '
+            ORDER BY a.file_name'
+        ) ?: [];
+
+        // tipo («sheet», «safety» o «safety--<color>») → idioma → fila
+        $byKind = [];
+        foreach ($rows as $row) {
+            if (!preg_match('/(-sds(?:--([a-z0-9-]+))?)?-([a-z]{2})\.pdf$/i', (string) $row['file_name'], $match)) {
+                continue;
+            }
+            $kind = ($match[1] ?? '') === '' ? 'sheet' : 'safety' . (($match[2] ?? '') === '' ? '' : '--' . $match[2]);
+            $byKind[$kind][strtolower($match[3])] = $row;
+        }
+
+        $iso = (string) $this->context->language->iso_code;
+        $documents = [];
+        foreach ($byKind as $kind => $languages) {
+            $row = $languages[$iso] ?? $languages['en'] ?? $languages['es'] ?? reset($languages);
+            $name = (string) preg_replace('/\s*\([A-Z]{2}\)$/', '', (string) $row['name']);
+            $label = match (true) {
+                $kind === 'sheet' => $name,
+                $kind === 'safety' => (string) $row['description'],
+                default => $row['description'] . ' · ' . $name,
+            };
+            $documents[] = [
+                'id' => (int) $row['id_attachment'],
+                'label' => $label,
+                'checked' => $kind === 'sheet' || $kind === 'safety',
+                'kind' => $kind,
+            ];
+        }
+        // Ficha técnica, hoja de seguridad y, después, las hojas por color en orden alfabético.
+        $rank = static fn (string $kind): string => match ($kind) {
+            'sheet' => '0',
+            'safety' => '1',
+            default => '2' . $kind,
+        };
+        usort($documents, static fn (array $a, array $b): int => strcmp($rank($a['kind']), $rank($b['kind'])));
+
+        return array_map(static fn (array $document): array => [
+            'id' => $document['id'],
+            'label' => $document['label'],
+            'checked' => $document['checked'],
+        ], $documents);
+    }
+
+    /**
+     * Envía en un correo los documentos elegidos de UN producto (ficha técnica, hoja de seguridad).
+     * Devuelve la clave del texto con el resultado (sent, sentMany, invalid, none, limit, error).
+     *
+     * @param list<int> $idAttachments
+     */
+    public function sendDocuments(array $idAttachments, string $email): string
     {
         $email = trim($email);
         if (!Validate::isEmail($email) || mb_strlen($email) > 255) {
             return 'invalid';
         }
 
-        $sheet = $this->sheet($idAttachment);
-        if ($sheet === null) {
-            return 'error';
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $idAttachments), static fn (int $id): bool => $id > 0))), 0, 10);
+        if ($ids === []) {
+            return 'none';
+        }
+
+        $sheets = [];
+        foreach ($ids as $id) {
+            $sheet = $this->sheet($id);
+            // Todos del mismo producto: el formulario es el de una ficha.
+            if ($sheet === null || ($sheets !== [] && (int) $sheet['id_product'] !== (int) $sheets[0]['id_product'])) {
+                return 'error';
+            }
+            $sheets[] = $sheet;
         }
 
         self::ensureTable();
@@ -230,33 +364,48 @@ final class ZementSheetMail
             return 'limit';
         }
 
-        $idLang = (int) $this->context->language->id;
-        $strings = self::strings($this->context->language->iso_code);
-        $path = _PS_DOWNLOAD_DIR_ . $sheet['file'];
-        $content = is_file($path) ? file_get_contents($path) : false;
-        if ($content === false) {
-            return 'error';
+        $files = [];
+        $size = 0;
+        foreach ($sheets as $sheet) {
+            $path = _PS_DOWNLOAD_DIR_ . $sheet['file'];
+            $content = is_file($path) ? file_get_contents($path) : false;
+            $size += $content === false ? 0 : strlen($content);
+            if ($content === false || $size > self::MAX_MAIL_BYTES) {
+                return 'error';
+            }
+            $files[] = ['content' => $content, 'name' => $sheet['file_name'], 'mime' => $sheet['mime'] ?: 'application/pdf'];
         }
 
+        $idLang = (int) $this->context->language->id;
+        $strings = self::strings($this->context->language->iso_code);
+        $product = (string) $sheets[0]['product'];
+        // Solo la ficha técnica: el correo de siempre. Si no, «documentación» con su lista.
+        $onlySheet = count($sheets) === 1 && !str_contains((string) $sheets[0]['file_name'], '-sds');
+        $names = implode(', ', array_column($sheets, 'file_name'));
+        $subject = $onlySheet ? $this->fill($strings['subject'], $product) : $this->fill($strings['subjectDocs'], $product);
+        $intro = $onlySheet
+            ? $this->fill($strings['intro'], $product)
+            : $this->fill($this->fill($strings['introDocs'], $product), $names);
+
         $e = fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
-        $productUrl = $this->context->link->getProductLink((int) $sheet['id_product'], null, null, null, $idLang);
+        $productUrl = $this->context->link->getProductLink((int) $sheets[0]['id_product'], null, null, null, $idLang);
         $shopEmail = (string) Configuration::get('PS_SHOP_EMAIL');
 
         $sent = Mail::send(
             $idLang,
             'zement_sheet',
-            $this->fill($strings['subject'], $sheet['product']),
+            $subject,
             [
-                '{intro}' => $e($this->fill($strings['intro'], $sheet['product'])),
+                '{intro}' => $e($intro),
                 '{product_text}' => $e($strings['product']),
                 '{product_url}' => $e($productUrl),
-                '{ignore}' => $e($strings['ignore']),
+                '{ignore}' => $e($strings[$onlySheet ? 'ignore' : 'ignoreMany']),
             ],
             $email,
             null,
             null,
             null,
-            ['content' => $content, 'name' => $sheet['file_name'], 'mime' => $sheet['mime'] ?: 'application/pdf'],
+            count($files) === 1 ? $files[0] : $files,
             null,
             _PS_MODULE_DIR_ . 'zementcommerce/mails/',
             false,
@@ -265,14 +414,18 @@ final class ZementSheetMail
             Validate::isEmail($shopEmail) ? $shopEmail : null
         );
 
-        // Cuenta también los fallidos: el límite frena igual a quien insiste.
+        // Cuenta también los fallidos: el límite frena igual a quien insiste. Un registro por envío.
         Db::getInstance()->insert(self::TABLE, [
-            'id_attachment' => $idAttachment,
+            'id_attachment' => $ids[0],
             'visitor' => pSQL($this->visitor()),
             'date_add' => date('Y-m-d H:i:s'),
         ]);
 
-        return $sent ? 'sent' : 'error';
+        if (!$sent) {
+            return 'error';
+        }
+
+        return count($sheets) === 1 && $onlySheet ? 'sent' : 'sentMany';
     }
 
     /**
