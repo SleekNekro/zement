@@ -44,6 +44,11 @@ services:
       PS_DEV_MODE: 1
       ADMIN_MAIL: ${ADMIN_MAIL}
       ADMIN_PASSWD: ${ADMIN_PASSWD}
+      # Dirección de la web de marca para los enlaces de la tienda (pnpm tienda:settings, :footer,
+      # :commerce y :home la leen de aquí). En red local, la IP del equipo (ver README).
+      ZEMENT_WEB_URL: ${ZEMENT_WEB_URL:-http://localhost:4321}
+      # Orígenes extra que pueden usar el asistente desde la web, separados por comas.
+      ZEMENT_WEB_ORIGINS: ${ZEMENT_WEB_ORIGINS:-http://localhost:4321}
     ports:
       # TIENDA_HOST=0.0.0.0 la abre a la red local (pnpm tienda:lan); por defecto solo este equipo.
       - '${TIENDA_HOST:-127.0.0.1}:8090:80'

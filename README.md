@@ -67,17 +67,17 @@ Para abrir la web y la tienda desde el móvil u otro equipo de la misma wifi, co
    docker exec -u www-data zement-prestashop-1 php -r 'require "config/config.inc.php"; Tools::generateHtaccess();'
    ```
 
-5. **Enlaces de la tienda a la web** (pie, portada, asistente): repite la configuración con la dirección de la web. `pnpm tienda:commerce` y los demás no pasan la variable al contenedor, así que se lanzan así:
+5. **Enlaces de la tienda a la web** («Volver a la web», pie, portada, asistente): pon la dirección de la web en `infra/docker/.env` (queda fija para el contenedor), arranca otra vez con `pnpm tienda:lan` y repite la configuración:
 
    ```sh
-   for s in commerce footer home; do
-     docker exec zement-prestashop-1 rm -rf /tmp/zement-config
-     docker cp apps/tienda/config zement-prestashop-1:/tmp/zement-config
-     docker exec -e ZEMENT_WEB_URL=http://192.168.0.20:4321 zement-prestashop-1 php /tmp/zement-config/scripts/setup-$s.php
-   done
+   ZEMENT_WEB_URL=http://192.168.0.20:4321
    ```
 
-Si el router da otra IP al equipo, repite los pasos 1, 3, 4 y 5 con la nueva. Para volver a `localhost`, haz lo mismo con `localhost:8090` y `http://localhost:4321`, y arranca la tienda con `pnpm tienda:up`.
+   ```sh
+   pnpm tienda:settings && pnpm tienda:footer && pnpm tienda:commerce && pnpm tienda:home
+   ```
+
+Si el router da otra IP al equipo, repite los pasos 1, 3, 4 y 5 con la nueva. Para volver a `localhost`, haz lo mismo con `localhost:8090` y `ZEMENT_WEB_URL=http://localhost:4321`, y arranca la tienda con `pnpm tienda:up`.
 
 Para refrescar plantillas, borra solo la caché de Smarty (`var/cache/*/smarty`) y el CSS y JS combinados del tema (`themes/zement/assets/cache`). Si se vacía todo `var/cache`, PrestaShop pierde `appParameters.php` y da un error fatal; se arregla con `docker exec -u www-data zement-prestashop-1 php bin/console cache:warmup --env=prod` (y `--env=dev`).
 
