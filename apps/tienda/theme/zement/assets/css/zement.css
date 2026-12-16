@@ -842,7 +842,99 @@ img[src*='/img/p/'][src*='-default-'] {
 }
 
 .product__actions .zm-sheet-download {
+  gap: 0.5rem 1rem;
   margin-block: 0.75rem 1.5rem;
+}
+
+/*
+ * Documentos de la ficha con el mismo peso: ficha técnica y hoja de seguridad, botones de contorno
+ * iguales; los demás idiomas, una fila ligera de enlaces bajo cada uno (antes, cajas con borde que
+ * en móvil ocupaban dos filas por documento).
+ */
+.product__actions .zm-sheet-download__languages {
+  flex: 0 1 auto;
+  gap: 0 0.125rem;
+}
+
+.product__actions .zm-sheet-download__languages a {
+  min-width: 0;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.375rem;
+  border-color: transparent;
+  color: var(--zm-color-navy);
+  letter-spacing: 0.08em;
+}
+
+.product__actions .zm-sheet-download__languages a:hover {
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* En móvil, los siete idiomas en una fila (cada enlace sigue midiendo 28 px de alto). */
+@media (width < 576px) {
+  .product__actions .zm-sheet-download__languages {
+    gap: 0;
+  }
+
+  .product__actions .zm-sheet-download__languages a {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.product__actions .zm-sheet-download--safety {
+  margin-top: 0;
+}
+
+.product__actions .zm-sheet-download--safety > .zm-sheet-download__link {
+  justify-content: center;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.5rem 1rem;
+  border: var(--zm-hairline) solid var(--zm-color-navy);
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--zm-duration-fast) var(--zm-ease),
+    color var(--zm-duration-fast) var(--zm-ease);
+}
+
+.product__actions .zm-sheet-download--safety > .zm-sheet-download__link:hover,
+.product__actions .zm-sheet-download--safety > .zm-sheet-download__link:focus-visible {
+  background: var(--zm-color-navy);
+  color: var(--zm-color-paper);
+}
+
+/* Hoja de seguridad por color (metálicos): etiqueta en mayúsculas y un chip por color, como envases. */
+.product__actions .zm-sheet-download__colors {
+  gap: 0.375rem;
+}
+
+.product__actions .zm-sheet-download__colors-label {
+  flex-basis: 100%;
+  margin-bottom: 0.125rem;
+  font-size: 0.6875rem;
+  font-weight: var(--zm-weight-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product__actions .zm-sheet-download__colors .zm-sheet-download__link {
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: var(--zm-hairline) solid var(--zm-color-line);
+  font-size: 0.75rem;
+  font-weight: var(--zm-weight-ui);
+  text-decoration: none;
+}
+
+.product__actions .zm-sheet-download__colors .zm-sheet-download__link:hover {
+  border-color: var(--zm-color-navy);
 }
 
 /* Producto que aún no se vende: sin aviso de «Notificarme cuando esté disponible». */
@@ -1939,10 +2031,6 @@ button.zm-buy__format {
   }
 }
 
-.zm-buy__actions {
-  margin-top: auto;
-}
-
 .zm-buy__form {
   margin: 0;
 }
@@ -1955,12 +2043,123 @@ button.zm-buy__format {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 2.75rem;
+
+  /* = altura con el icono del carrito: «Elige acabado» (sin icono) no queda más bajo en la fila. */
+  min-height: 3.25rem;
   letter-spacing: 0.08em;
 }
 
 .zm-buy__button .material-icons {
   font-size: 1.125rem;
+}
+
+/*
+ * Rejilla alineada por filas: cada tarjeta ocupa seis filas de la rejilla de productos (foto,
+ * nombre, frase, precio, envases y botón) y las comparte con sus vecinas, así un nombre en dos
+ * líneas, una frase más larga, envases que saltan de línea o un producto sin frase no descuadran
+ * la fila. Hummingbird hace de la tarjeta un contenedor (solo para encoger sus insignias, que aquí
+ * tienen tamaño fijo) y eso anula subgrid: se quita. Sin subgrid queda la columna flexible, con
+ * precio, envases y botón juntos al pie (justify-content de .zm-buy).
+ */
+@supports (grid-template-rows: subgrid) {
+  .products > .product-miniature {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    container-type: normal;
+  }
+
+  .products
+    > .product-miniature
+    :is(.product-miniature__inner, .product-miniature__bottom, .product-miniature__infos, .zm-buy) {
+    display: contents;
+  }
+
+  .products > .product-miniature .product-miniature__top {
+    grid-row: 1;
+  }
+
+  .products > .product-miniature .product-miniature__title {
+    grid-row: 2;
+  }
+
+  .products > .product-miniature .zm-card__pitch {
+    grid-row: 3;
+  }
+
+  .products > .product-miniature .zm-buy__price {
+    grid-row: 4;
+    align-self: start;
+    margin-top: 0.875rem;
+  }
+
+  .products > .product-miniature .zm-buy__formats {
+    grid-row: 5;
+    align-self: start;
+    margin-top: 0.75rem;
+  }
+
+  .products > .product-miniature .zm-buy__actions {
+    grid-row: 6;
+    align-self: end;
+    margin-top: 0.75rem;
+  }
+
+  /*
+   * Un solo producto en la sección (p. ej. «También te puede interesar» con un complemento):
+   * tarjeta horizontal, foto a la izquierda y datos a la derecha, en vez de una columna de cuatro
+   * con tres huecos vacíos al lado.
+   */
+  .products:has(> .product-miniature:only-child) {
+    grid-template-columns: minmax(0, 40rem);
+  }
+
+  .products > .product-miniature:only-child {
+    grid-row: auto;
+    grid-template-columns: minmax(0, min(14rem, 40%)) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto);
+    column-gap: 1.5rem;
+  }
+
+  .products > .product-miniature:only-child .product-miniature__top {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .products
+    > .product-miniature:only-child
+    :is(
+      .product-miniature__title,
+      .zm-card__pitch,
+      .zm-buy__price,
+      .zm-buy__formats,
+      .zm-buy__actions
+    ) {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .products > .product-miniature:only-child .product-miniature__title {
+    grid-row: 1;
+  }
+
+  .products > .product-miniature:only-child .zm-card__pitch {
+    grid-row: 2;
+  }
+
+  .products > .product-miniature:only-child .zm-buy__price {
+    grid-row: 3;
+  }
+
+  .products > .product-miniature:only-child .zm-buy__formats {
+    grid-row: 4;
+  }
+
+  .products > .product-miniature:only-child .zm-buy__actions {
+    grid-row: 5;
+  }
 }
 
 /* Las insignias (novedad, descuento) van sobre la foto de la tarjeta, arriba a la izquierda. */
@@ -2176,6 +2375,24 @@ button.zm-buy__format {
 .zm-trust {
   margin-block: 1.5rem;
   border-top: var(--zm-hairline) solid var(--zm-color-line);
+}
+
+/*
+ * En la ficha, bajo «Sobre el producto»: el filete del desplegable hace de filete superior. Antes
+ * quedaban dos filetes con una franja vacía entre ellos.
+ */
+.product__bottom-left:has(.zm-info) {
+  margin-block-end: 0;
+}
+
+.product__bottom-left:has(.zm-info) + .product__bottom-right .zm-trust {
+  margin-block-start: 0;
+  border-top: 0;
+}
+
+/* Sin «Sobre el producto» (producto sin ficha): el bloque vacío no deja su margen de 3rem. */
+.product__bottom-left:not(:has(.zm-info)) {
+  margin-block-end: 0;
 }
 
 .zm-trust__list {
@@ -2934,6 +3151,7 @@ a.zm-chip {
  */
 .zm-back {
   display: inline-flex;
+  place-self: start;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.5rem;

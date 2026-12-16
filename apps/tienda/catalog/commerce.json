@@ -941,6 +941,46 @@
       "pl": "Pigmenty do barwienia mikrocementu i zapraw Zement",
       "no": "Pigmenter for å farge Zement-mikrosement og -mørtler",
       "fi": "Pigmentit Zement-mikrosementin ja -laastien sävyttämiseen"
+    },
+    "zement-prime-2k": {
+      "es": "Recubrimiento epoxi al agua que protege suelos de hormigón en interior",
+      "en": "Water-based epoxy coating that protects indoor concrete floors",
+      "de": "Epoxidbeschichtung auf Wasserbasis zum Schutz von Betonböden innen",
+      "fr": "Revêtement époxy à l'eau qui protège les sols en béton intérieurs",
+      "it": "Rivestimento epossidico all'acqua per pavimenti in calcestruzzo interni",
+      "pl": "Wodna powłoka epoksydowa chroniąca betonowe posadzki wewnątrz",
+      "no": "Vannbasert epoksybelegg som beskytter betonggulv innendørs",
+      "fi": "Vesiohenteinen epoksipinnoite sisätilojen betonilattioiden suojaan"
+    },
+    "zement-prime-pu-2k": {
+      "es": "Imprimación para soportes muy absorbentes antes del acabado, en interior y exterior",
+      "en": "Primer for highly absorbent substrates before the finish, indoors and out",
+      "de": "Grundierung für stark saugende Untergründe vor der Endschicht, innen und außen",
+      "fr": "Primaire pour supports très absorbants avant la finition, intérieur et extérieur",
+      "it": "Primer per supporti molto assorbenti prima della finitura, interno ed esterno",
+      "pl": "Grunt do bardzo chłonnych podłoży przed wykończeniem, wewnątrz i na zewnątrz",
+      "no": "Primer for svært sugende underlag før sluttstrøk, inne og ute",
+      "fi": "Pohjuste erittäin imukykyisille alustoille ennen viimeistelyä, sisällä ja ulkona"
+    },
+    "zement-level-floor": {
+      "es": "Autonivelante coloreado para nivelar y decorar suelos de interior",
+      "en": "Coloured self-levelling mortar to level and decorate indoor floors",
+      "de": "Eingefärbter Fließmörtel zum Nivellieren und Gestalten von Innenböden",
+      "fr": "Mortier autonivelant coloré pour niveler et décorer les sols intérieurs",
+      "it": "Autolivellante colorato per livellare e decorare pavimenti interni",
+      "pl": "Barwiona masa samopoziomująca do wyrównania i dekoracji posadzek",
+      "no": "Innfarget avrettingsmasse som jevner og pynter innendørs gulv",
+      "fi": "Värjätty tasoite sisälattioiden tasoitukseen ja koristeluun"
+    },
+    "zement-dune-3k": {
+      "es": "Resina transparente para pavimentos de piedra aglomerada que no amarillea",
+      "en": "Clear, non-yellowing resin for bound-stone paving",
+      "de": "Transparentes, nicht vergilbendes Harz für Steinteppich-Beläge",
+      "fr": "Résine transparente qui ne jaunit pas, pour sols en pierre agglomérée",
+      "it": "Resina trasparente che non ingiallisce, per pavimenti in pietra agglomerata",
+      "pl": "Przezroczysta, nieżółknąca żywica do nawierzchni z kamienia",
+      "no": "Klar harpiks som ikke gulner, for steinteppe",
+      "fi": "Kirkas, kellastumaton hartsi kivimattopinnoille"
     }
   }
 }

@@ -1,9 +1,11 @@
 // Fotos de envase hechas fuera (PNG de 1200 × 1200 con fondo transparente, una carpeta por familia)
-// → images/envases/, con el nombre que busca import-catalog.php. Se copian tal cual: la tienda las
-// enseña sin recuadro, sobre el fondo de la página.
+// → images/envases/, con el nombre que busca import-catalog.php. Se copian tal cual y luego se
+// reencuadran con frame-envases.swift: la tienda las enseña sin recuadro, sobre el fondo de la página.
 //
 // Uso: node apps/tienda/catalog/scripts/import-envases.mjs "<carpeta de las fotos>"
-// Después: pnpm tienda:catalog "<carpeta de fichas>" para cargarlas en la tienda.
+// Después: swift apps/tienda/catalog/scripts/frame-envases.swift (encuadre común: el envase mayor de
+// cada producto llena la misma caja y todos apoyan en el mismo suelo) y
+// pnpm tienda:catalog "<carpeta de fichas>" para cargarlas en la tienda.
 //
 // Nombres de salida:
 //   <clave>--<envase>-<tamaño>.png            foto del formato

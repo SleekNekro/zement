@@ -3742,7 +3742,7 @@
      "label": "Mischung A : B nach Gewicht"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Transparentes, nicht vergilbendes Harz für Steinteppich-Beläge"
    },
    "en": {
     "subtitle": "TWO-COMPONENT ALIPHATIC POLYURETHANE FOR BINDING DECORATIVE STONE",
@@ -3757,7 +3757,7 @@
      "label": "Mix ratio A : B by weight"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Clear, non-yellowing resin for bound-stone paving"
    },
    "es": {
     "subtitle": "POLIURETANO ALIFÁTICO BICOMPONENTE PARA AGLOMERAR PIEDRA DECORATIVA",
@@ -3772,7 +3772,7 @@
      "label": "Mezcla A : B en peso"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Resina transparente para pavimentos de piedra aglomerada que no amarillea"
    },
    "fi": {
     "subtitle": "KAKSIKOMPONENTTINEN ALIFAATTINEN POLYURETAANI KORISTEKIVEN SIDONTAAN",
@@ -3787,7 +3787,7 @@
      "label": "Seos A : B painon mukaan"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Kirkas, kellastumaton hartsi kivimattopinnoille"
    },
    "fr": {
     "subtitle": "POLYURÉTHANE ALIPHATIQUE BICOMPOSANT POUR AGGLOMÉRER DES GRANULATS",
@@ -3802,7 +3802,7 @@
      "label": "Mélange A : B en poids"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Résine transparente qui ne jaunit pas, pour sols en pierre agglomérée"
    },
    "it": {
     "subtitle": "POLIURETANO ALIFATICO BICOMPONENTE PER LEGARE PIETRA DECORATIVA",
@@ -3817,7 +3817,7 @@
      "label": "Miscela A : B in peso"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Resina trasparente che non ingiallisce, per pavimenti in pietra agglomerata"
    },
    "no": {
     "subtitle": "TOKOMPONENT ALIFATISK POLYURETAN FOR BINDING AV DEKORATIV STEIN",
@@ -3832,7 +3832,7 @@
      "label": "Blanding A : B etter vekt"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Klar harpiks som ikke gulner, for steinteppe"
    },
    "pl": {
     "subtitle": "DWUSKŁADNIKOWY ALIFATYCZNY POLIURETAN DO KAMIENIA DEKORACYJNEGO",
@@ -3847,7 +3847,7 @@
      "label": "Mieszanka A : B wagowo"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Przezroczysta, nieżółknąca żywica do nawierzchni z kamienia"
    }
   },
   "zement-dune-fix": {
@@ -4479,7 +4479,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Eingefärbter Fließmörtel zum Nivellieren und Gestalten von Innenböden"
    },
    "en": {
     "subtitle": "DECORATIVE INTEGRALLY COLOURED SELF-LEVELLING MORTAR, INDOOR",
@@ -4499,7 +4499,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Coloured self-levelling mortar to level and decorate indoor floors"
    },
    "es": {
     "subtitle": "MORTERO AUTONIVELANTE DECORATIVO COLOREADO PARA INTERIOR",
@@ -4519,7 +4519,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Autonivelante coloreado para nivelar y decorar suelos de interior"
    },
    "fi": {
     "subtitle": "KORISTEELLINEN VÄRJÄTTY ITSETASOITTUVA LAASTI SISÄTILOIHIN",
@@ -4539,7 +4539,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Värjätty tasoite sisälattioiden tasoitukseen ja koristeluun"
    },
    "fr": {
     "subtitle": "MORTIER AUTOLISSANT DÉCORATIF COLORÉ POUR L'INTÉRIEUR",
@@ -4559,7 +4559,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Mortier autonivelant coloré pour niveler et décorer les sols intérieurs"
    },
    "it": {
     "subtitle": "MALTA AUTOLIVELLANTE DECORATIVA COLORATA PER INTERNI",
@@ -4579,7 +4579,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Autolivellante colorato per livellare e decorare pavimenti interni"
    },
    "no": {
     "subtitle": "DEKORATIV, FARGET SELVUTJEVNENDE MØRTEL FOR INNENDØRS BRUK",
@@ -4599,7 +4599,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Innfarget avrettingsmasse som jevner og pynter innendørs gulv"
    },
    "pl": {
     "subtitle": "DEKORACYJNA ZAPRAWA SAMOPOZIOMUJĄCA BARWIONA DO WNĘTRZ",
@@ -4619,7 +4619,7 @@
       "value": "CT-C40-F10-A22"
      }
     ],
-    "pitch": null
+    "pitch": "Barwiona masa samopoziomująca do wyrównania i dekoracji posadzek"
    }
   },
   "zement-metallic": {
@@ -4758,7 +4758,7 @@
      "label": "Mischung A : B nach Gewicht"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Epoxidbeschichtung auf Wasserbasis zum Schutz von Betonböden innen"
    },
    "en": {
     "subtitle": "TWO-COMPONENT WATER-BASED EPOXY COATING, SELF-LEVELLING",
@@ -4773,7 +4773,7 @@
      "label": "Mix ratio A : B by weight"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Water-based epoxy coating that protects indoor concrete floors"
    },
    "es": {
     "subtitle": "RECUBRIMIENTO EPOXI BICOMPONENTE AL AGUA, AUTONIVELANTE",
@@ -4788,7 +4788,7 @@
      "label": "Mezcla A : B en peso"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Recubrimiento epoxi al agua que protege suelos de hormigón en interior"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN EPOKSIPINNOITE, ITSETASOITTUVA",
@@ -4803,7 +4803,7 @@
      "label": "Seos A : B painon mukaan"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Vesiohenteinen epoksipinnoite sisätilojen betonilattioiden suojaan"
    },
    "fr": {
     "subtitle": "REVÊTEMENT ÉPOXY BICOMPOSANT À L'EAU, AUTOLISSANT",
@@ -4818,7 +4818,7 @@
      "label": "Mélange A : B en poids"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Revêtement époxy à l'eau qui protège les sols en béton intérieurs"
    },
    "it": {
     "subtitle": "RIVESTIMENTO EPOSSIDICO BICOMPONENTE ALL'ACQUA, AUTOLIVELLANTE",
@@ -4833,7 +4833,7 @@
      "label": "Miscela A : B in peso"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Rivestimento epossidico all'acqua per pavimenti in calcestruzzo interni"
    },
    "no": {
     "subtitle": "TOKOMPONENT EPOKSYBELEGG PÅ VANNBASIS, SELVUTJEVNENDE",
@@ -4848,7 +4848,7 @@
      "label": "Blanding A : B etter vekt"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Vannbasert epoksybelegg som beskytter betonggulv innendørs"
    },
    "pl": {
     "subtitle": "DWUSKŁADNIKOWA EPOKSYDOWA POWŁOKA WODNA, SAMOPOZIOMUJĄCA",
@@ -4863,7 +4863,7 @@
      "label": "Mieszanka A : B wagowo"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Wodna powłoka epoksydowa chroniąca betonowe posadzki wewnątrz"
    }
   },
   "zement-prime-grip": {
@@ -5002,7 +5002,7 @@
      "label": "Mischung A+B : Wasser"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Grundierung für stark saugende Untergründe vor der Endschicht, innen und außen"
    },
    "en": {
     "subtitle": "TWO-COMPONENT WATER-BASED PRIMER FOR POROUS SUBSTRATES",
@@ -5017,7 +5017,7 @@
      "label": "Mix A+B : water"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Primer for highly absorbent substrates before the finish, indoors and out"
    },
    "es": {
     "subtitle": "IMPRIMACIÓN BICOMPONENTE AL AGUA PARA SOPORTES POROSOS",
@@ -5032,7 +5032,7 @@
      "label": "Mezcla A+B : agua"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Imprimación para soportes muy absorbentes antes del acabado, en interior y exterior"
    },
    "fi": {
     "subtitle": "VESIPOHJAINEN KAKSIKOMPONENTTINEN POHJUSTE HUOKOISILLE ALUSTOILLE",
@@ -5047,7 +5047,7 @@
      "label": "Seos A+B : vesi"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Pohjuste erittäin imukykyisille alustoille ennen viimeistelyä, sisällä ja ulkona"
    },
    "fr": {
     "subtitle": "PRIMAIRE BICOMPOSANT À L'EAU POUR SUPPORTS POREUX",
@@ -5062,7 +5062,7 @@
      "label": "Mélange A+B : eau"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Primaire pour supports très absorbants avant la finition, intérieur et extérieur"
    },
    "it": {
     "subtitle": "PRIMER BICOMPONENTE ALL'ACQUA PER SUPPORTI POROSI",
@@ -5077,7 +5077,7 @@
      "label": "Miscela A+B : acqua"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Primer per supporti molto assorbenti prima della finitura, interno ed esterno"
    },
    "no": {
     "subtitle": "VANNBASERT TOKOMPONENTS GRUNNING FOR PORØSE UNDERLAG",
@@ -5092,7 +5092,7 @@
      "label": "Blanding A+B : vann"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Primer for svært sugende underlag før sluttstrøk, inne og ute"
    },
    "pl": {
     "subtitle": "WODNY GRUNT DWUSKŁADNIKOWY DO PODŁOŻY POROWATYCH",
@@ -5107,7 +5107,7 @@
      "label": "Mieszanina A+B : woda"
     },
     "norms": [],
-    "pitch": null
+    "pitch": "Grunt do bardzo chłonnych podłoży przed wykończeniem, wewnątrz i na zewnątrz"
    }
   },
   "zement-prime-tack": {
