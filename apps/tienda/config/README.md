@@ -92,6 +92,7 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   2. Servidor `smtp.ionos.es`, usuario `info@zement.es`, la contraseña del buzón (se escribe a mano en el panel, no se guarda en el repositorio), cifrado SSL y puerto 465 (o TLS y 587).
   3. Guardar y «Enviar un correo de prueba» a una dirección propia.
   4. Probar una ficha técnica («Enviar por correo» en un producto) y un presupuesto de `/calculadora`, y mirar también la carpeta de spam. Si llegan como spam, revisar SPF y DKIM del dominio en IONOS.
+- **Color de los correos:** el tema de correo «modern» trae fijo el azul de PrestaShop y no usa el ajuste «Color» del panel. `pnpm tienda:mails` ([`scripts/setup-mails.php`](scripts/setup-mails.php)) regenera las plantillas en los 8 idiomas con el azul marino de Zement (`#172b3b`, el de los correos propios del módulo): `zementcommerce` lo cambia al generarlas (`ZementMailColors`, gancho `actionGetMailLayoutTransformations`). Es lo mismo que el botón «Generar» de Diseño → Tema de email; hay que repetirlo tras actualizar PrestaShop. Los textos siguen siendo los de serie de PrestaShop (de usted y con «descargue su factura»): TODO, adaptarlos.
 - En local (Docker) no hay servidor de correo: los envíos fallan con «Mailer Error … sendmail» en el registro, y eso es lo esperado.
 
 ## Cuentas profesionales
