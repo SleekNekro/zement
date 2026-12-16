@@ -771,12 +771,12 @@
   "basis-grob-direkt-1k": {
    "de": {
     "subtitle": "GEBRAUCHSFERTIGER EINKOMPONENTEN-MIKROZEMENT",
-    "formats": "Eimer à 20 kg",
+    "formats": "Eimer 20 kg",
     "layer": "Basis",
     "aggregate": "Körnung 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,6 bis 1 mm",
-    "format": "Eimer à 20 kg",
+    "format": "Eimer 20 kg",
     "stat": {
      "value": "A1",
      "label": "Brandverhalten (EN 13501-1)"
@@ -843,12 +843,12 @@
    },
    "fi": {
     "subtitle": "KÄYTTÖVALMIS YKSIKOMPONENTTINEN MIKROSEMENTTI",
-    "formats": "20 kg:n sanko",
+    "formats": "Sanko 20 kg",
     "layer": "Pohja",
     "aggregate": "Raekoko 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,6–1 mm",
-    "format": "20 kg:n sanko",
+    "format": "Sanko 20 kg",
     "stat": {
      "value": "A1",
      "label": "Palonkestävyys (EN 13501-1)"
@@ -915,12 +915,12 @@
    },
    "no": {
     "subtitle": "ENKOMPONENTS MIKROSEMENT KLAR TIL BRUK",
-    "formats": "Bøtte på 20 kg",
+    "formats": "Spann 20 kg",
     "layer": "Grunn",
     "aggregate": "Tilslag 0,6 mm",
     "aggregateValue": "0,6 mm",
     "thickness": "0,6 til 1 mm",
-    "format": "Bøtte på 20 kg",
+    "format": "Spann 20 kg",
     "stat": {
      "value": "A1",
      "label": "Brannreaksjon (EN 13501-1)"
