@@ -18,6 +18,53 @@ Ajustes que deben aplicarse igual en local y en IONOS. Registrar aquí cualquier
   - **Local:** ejecutarlo antes de `pnpm tienda:up` (el contenedor deja de montar `zementpro`).
   - **IONOS:** ejecutarlo antes de borrar la carpeta `modules/zementpro`.
 
+## Circuito operativo del pedido (fase 3a, 16/12/2026)
+
+Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zementops`](../modules/zementops/zementops.php), instalado con `pnpm tienda:ops` ([`scripts/setup-ops.php`](scripts/setup-ops.php), idempotente). Las reglas se prueban con `pnpm test:ops` ([`tests/ops-rules.php`](../tests/ops-rules.php)).
+
+- **Estados independientes** por pedido ([`ZementOpsStatus`](../modules/zementops/classes/ZementOpsStatus.php)):
+  - pedido;
+  - cobro;
+  - albarán;
+  - factura;
+  - contabilidad;
+  - compra.
+  - «Bloqueado» es una marca aparte, con motivo.
+- **Alta:** cada pedido de la web abre su operación en «Pendiente de pago» (`actionValidateOrder`).
+  - Un pago que llega ya cobrado (tarjeta) apunta su cobro solo, que queda «Recibido sin conciliar».
+  - Los pedidos anteriores al módulo se dan de alta al instalarlo: los que PrestaShop daba por pagados entran con el cobro apuntado, pendiente de validar.
+- **Cobros** (Pedidos → Circuito de pedidos → Ver), solo **Administración**:
+  - apuntar cobros: importe, fecha, forma, referencia bancaria, vencimiento, justificante PDF/JPG/PNG en `var/modules/zementops/receipts/`, usuario y fecha;
+  - anularlos con motivo (no se borran);
+  - validar el cobro, solo con todo cobrado;
+  - **autorizar** el pedido, solo con el cobro validado y sin bloqueo.
+- **Sin duplicados:**
+  - cada paso es un UPDATE condicionado al estado de partida;
+  - cada cobro lleva un identificador de formulario único;
+  - un doble clic no repite el paso ni el cobro.
+- **Al autorizar:**
+  - el pedido de PrestaShop pasa a «Pago aceptado» si aún esperaba el pago;
+  - se lanza el gancho `actionZementOpsAuthorized`, donde se engancharán el albarán y el envío a fabricación (fase 3b).
+- **Desde PrestaShop:**
+  - cancelar o reembolsar el pedido se lleva a la operación;
+  - el resto de cambios de estado se apuntan en el historial;
+  - la página del pedido muestra los estados y el enlace a la ficha (`displayAdminOrderSide`).
+- **Historial** (`zm_zementops_log`): solo se añade. Recoge cambios de estado, cobros, anulaciones, bloqueos, notas y cambios de PrestaShop, con usuario y fecha.
+- **Roles** ([`ZementOpsRoles`](../modules/zementops/classes/ZementOpsRoles.php), perfil del empleado → `ZEMENTOPS_PROFILE_ROLES`):
+
+  | Perfil         | Puede                                                  |
+  | -------------- | ------------------------------------------------------ |
+  | Administración | Cobros, autorización, bloqueos, cancelaciones          |
+  | Operaciones    | Consultar y anotar (fabricación y carga en la fase 3b) |
+  | Dirección      | Consultar y anotar (estadísticas en la fase 3d)        |
+  | Comercial      | Consultar                                              |
+  | SuperAdmin     | Todo                                                   |
+
+- **Pendiente:**
+  - **Factura de PrestaShop:** el estado «Pago aceptado» crea la factura (`PS_INVOICE`), pero la especificación quiere facturar solo tras el albarán firmado. Decidirlo con la facturación (Verifactu, asesoría).
+  - **Tarifa aplicada** (unidad, palé combinado, completo, ≥10 palés): TODO, falta la tabla de tramos.
+  - **Fases siguientes:** 3b albarán de carga, envío a Satine y albarán firmado; 3c proveedores, compras y márgenes (WEB01–04); 3d panel general completo y estadísticas.
+
 ## Idiomas
 
 - 8 idiomas, los de las fichas técnicas: ES (por defecto), EN, DE, FR, IT, PL, NO, FI.
