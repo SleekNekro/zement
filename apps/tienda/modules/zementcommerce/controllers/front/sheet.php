@@ -1,7 +1,8 @@
 <?php
 
 /**
- * «Enviar por correo» de la ficha técnica (ZementSheetMail). Con JavaScript
+ * «Enviar por correo» de la ficha técnica y la hoja de seguridad (ZementSheetMail): los documentos
+ * marcados (id_attachment[]) en un solo correo. Con JavaScript
  * (views/js/sheet-share.js) responde en JSON; sin él, vuelve a la ficha del producto con el
  * resultado (?zm_sheet=…), que muestra el gancho displayZementSheetShare.
  */
@@ -16,26 +17,29 @@ class ZementCommerceSheetModuleFrontController extends ModuleFrontController
     {
         $strings = ZementSheetMail::strings($this->context->language->iso_code);
         $json = str_contains((string) ($_SERVER['HTTP_ACCEPT'] ?? ''), 'application/json');
-        $idAttachment = (int) Tools::getValue('id_attachment');
+        $chosen = Tools::getValue('id_attachment');
+        $ids = array_values(array_map('intval', is_array($chosen) ? $chosen : [$chosen]));
+        $idAttachment = $ids[0] ?? 0;
         $email = trim((string) Tools::getValue('email'));
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || Tools::getValue('token') !== Tools::getToken(false)) {
             $result = 'error';
         } else {
             try {
-                $result = (new ZementSheetMail($this->context))->send($idAttachment, $email);
+                $result = (new ZementSheetMail($this->context))->sendDocuments($ids, $email);
             } catch (Throwable $error) {
                 PrestaShopLogger::addLog('Ficha por correo: ' . $error->getMessage(), 2, null, 'ZementSheetMail', $idAttachment);
                 $result = 'error';
             }
         }
 
-        $message = $result === 'sent'
-            ? str_replace('%s', $email, $strings['sent'])
+        $message = in_array($result, ['sent', 'sentMany'], true)
+            ? str_replace('%s', $email, $strings[$result])
             : $strings[$result];
+        $ok = in_array($result, ['sent', 'sentMany'], true);
 
         if ($json) {
-            http_response_code($result === 'sent' ? 200 : ($result === 'error' ? 500 : 422));
+            http_response_code($ok ? 200 : ($result === 'error' ? 500 : 422));
             header('Content-Type: application/json; charset=utf-8');
             header('Cache-Control: no-store');
             echo json_encode(['result' => $result, 'message' => $message], JSON_UNESCAPED_UNICODE);
