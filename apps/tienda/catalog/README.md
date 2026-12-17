@@ -98,13 +98,20 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
-- **Productos PRO y kit (17/12/2026)**, sin ficha técnica y sin precio («Solicitar presupuesto»); textos sacados del «Manual técnico y comercial» de Zement. Fotos montadas con las de los envases (campo `photo`):
+- **Productos PRO y kit (17/12/2026)**, sin ficha técnica y con **precio provisional** (no está en la tarifa), ya a la venta:
+  - Basis Grob PRO y Mittel Grob PRO, «Kit de 20+8 kg»: 184,52 € con IVA (dado por Zement). Se guarda 152,495868 € sin IVA para que con el 21 % salga 184,52 € justo.
+  - Zement Latex PRO, «Bote de 8 kg»: 60,65 € sin IVA (73,39 € con IVA). Calculado como el kit PRO menos el cubo de Basis Grob 0,6 Aqua Mix (152,50 − 91,85).
+  - Kit Repair 10 + Latex Flex, «Kit de 20 kg + 5 L»: 94,70 € sin IVA (114,59 € con IVA). Suma del cubo de Repair 10 (54,85) y la garrafa de Latex Flex (39,85).
+  - Al tener precio, el panel manda: si se cambia en el back office, la importación lo conserva.
+
+  Textos sacados del «Manual técnico y comercial» de Zement. Fotos montadas con las de los envases:
   - El bote de Zement Latex PRO, con `packaging-photos.mjs --png zement-latex-pro` (pegatina sobre el cubo chato de los botes; sin ficha, el subtítulo sale de `LABEL_SUBTITLES`). Se copia la PNG de `envases-png/` a `envases/` y se borra la JPG.
   - Los dos PRO (cubo + bote de Latex PRO) y el kit (cubo de Repair 10 + garrafa de Latex Flex), con `swift apps/tienda/catalog/scripts/compose-kits.swift`, y después `frame-envases.swift`. Cambiarlas por fotos reales cuando las haya.
   - **Basis Grob PRO** (`basis-grob-pro`, En polvo): un cubo de Basis Grob 0,6 Aqua Mix + un bote de Zement Latex PRO, sin agua (manual: 20 kg + 8 kg, 1,2 kg de polvo y 0,48 kg de resina por m² y capa).
   - **Mittel Grob PRO** (`mittel-grob-pro`, En polvo): lo mismo con Mittel 0,2 Aqua Mix (textura media). El manual no lo trae: sin consumos.
   - **Zement Latex PRO** (`zement-latex-pro`, Correctores): producto nuevo, bote de 8 kg listo al uso (manual). No es el Zement Latex desactivado (resina de Direkt 2K, garrafa de 5 L).
-  - **Kit Repair 10 + Latex Flex** (`kit-repair-10-latex-flex`, Correctores): amasada del manual 25 kg + 5 kg + 5 kg de agua, 16 m² por capa. Falta saber qué envases lleva el kit (la ficha de Repair 10 dice saco de 25 kg; la tarifa, cubo de 20 kg).
+  - **Kit Repair 10 + Latex Flex** (`kit-repair-10-latex-flex`, Correctores): amasada del manual 25 kg + 5 kg + 5 kg de agua, 16 m² por capa. El formato «20 kg + 5 L» sigue la tarifa (cubo de Repair 10 y garrafa de Latex Flex); la ficha de Repair 10 dice saco de 25 kg: confirmar con Zement.
+
 - **Muestras de acabado** (`images/<clave>.jpg`): ampliadas a 1440 × 1440 (la mayor imagen de la tienda, `product_main_2x`) el 17/12/2026, recortadas al centro las que no eran cuadradas. PrestaShop no amplía: una imagen menor sale centrada sobre fondo blanco. Si se vuelven a extraer de las fichas, repetir la ampliación.
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
 - **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026.

@@ -38,7 +38,7 @@ let kits = [
         front: Part(file: "zement-latex-pro--bote-8-kg.png", height: 0.62)
     ),
     Kit(
-        output: "kit-repair-10-latex-flex--kit-cubo-garrafa.png",
+        output: "kit-repair-10-latex-flex--kit-20-kg-5-l.png",
         back: Part(file: "zement-repair-10--cubo-20-kg.png", height: 1),
         front: Part(file: "zement-latex-flex--garrafa-5-l.png", height: 0.8)
     ),

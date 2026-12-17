@@ -772,7 +772,14 @@
       "reference": null,
       "sheet": false,
       "name": "Zement Latex PRO",
-      "photo": { "container": "bote", "size": "8 kg" },
+      "formats": [
+        {
+          "container": "bote",
+          "size": "8 kg",
+          "price": 60.65,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -781,7 +788,14 @@
       "reference": null,
       "sheet": false,
       "name": "Kit Repair 10 + Latex Flex",
-      "photo": { "container": "kit", "size": "cubo + garrafa" },
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg + 5 L",
+          "price": 94.7,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -1009,7 +1023,14 @@
       "reference": null,
       "sheet": false,
       "name": "Basis Grob PRO",
-      "photo": { "container": "kit", "size": "20+8 kg" },
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20+8 kg",
+          "price": 152.495868,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
@@ -1018,7 +1039,14 @@
       "reference": null,
       "sheet": false,
       "name": "Mittel Grob PRO",
-      "photo": { "container": "kit", "size": "20+8 kg" },
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20+8 kg",
+          "price": 152.495868,
+          "reference": null
+        }
+      ],
       "pallet": null
     },
     {
