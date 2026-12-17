@@ -6097,7 +6097,7 @@
     "format": "Bote de 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Resina para amasar las preparaciones reforzadas PRO"
    },
    "en": {
     "subtitle": null,
@@ -6109,7 +6109,7 @@
     "format": "8 kg tin",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Resin for mixing the PRO reinforced preparations"
    },
    "de": {
     "subtitle": null,
@@ -6121,7 +6121,7 @@
     "format": "Dose 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Harz zum Anmischen der verstärkten PRO-Vorbereitungen"
    },
    "fr": {
     "subtitle": null,
@@ -6133,7 +6133,7 @@
     "format": "Pot de 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Résine pour gâcher les préparations renforcées PRO"
    },
    "it": {
     "subtitle": null,
@@ -6145,7 +6145,7 @@
     "format": "Barattolo da 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Resina per impastare le preparazioni rinforzate PRO"
    },
    "pl": {
     "subtitle": null,
@@ -6157,7 +6157,7 @@
     "format": "Puszka 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Żywica do mieszania wzmocnionych mieszanek PRO"
    },
    "no": {
     "subtitle": null,
@@ -6169,7 +6169,7 @@
     "format": "Boks 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Harpiks til å blande de forsterkede PRO-blandingene"
    },
    "fi": {
     "subtitle": null,
@@ -6181,7 +6181,7 @@
     "format": "Purkki 8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Hartsi vahvistettujen PRO-seosten sekoittamiseen"
    }
   },
   "kit-repair-10-latex-flex": {
@@ -6195,7 +6195,7 @@
     "format": "Kit de 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Regulariza y cubre la malla en reparaciones reforzadas"
    },
    "en": {
     "subtitle": null,
@@ -6207,7 +6207,7 @@
     "format": "20 kg + 5 L kit",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Levels and covers the mesh in reinforced repairs"
    },
    "de": {
     "subtitle": null,
@@ -6219,7 +6219,7 @@
     "format": "Set 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Gleicht aus und deckt das Gewebe bei verstärkten Reparaturen ab"
    },
    "fr": {
     "subtitle": null,
@@ -6231,7 +6231,7 @@
     "format": "Kit de 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Régularise et recouvre le treillis dans les réparations renforcées"
    },
    "it": {
     "subtitle": null,
@@ -6243,7 +6243,7 @@
     "format": "Kit da 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Regolarizza e copre la rete nelle riparazioni rinforzate"
    },
    "pl": {
     "subtitle": null,
@@ -6255,7 +6255,7 @@
     "format": "Zestaw 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Wyrównuje i przykrywa siatkę przy wzmocnionych naprawach"
    },
    "no": {
     "subtitle": null,
@@ -6267,7 +6267,7 @@
     "format": "Sett 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Avretter og dekker nettingen ved forsterkede reparasjoner"
    },
    "fi": {
     "subtitle": null,
@@ -6279,7 +6279,7 @@
     "format": "Sarja 20 kg + 5 L",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Tasoittaa ja peittää verkon vahvistetuissa korjauksissa"
    }
   },
   "basis-grob-pro": {
@@ -6293,7 +6293,7 @@
     "format": "Kit de 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Base reforzada para soportes fisurados o inestables"
    },
    "en": {
     "subtitle": null,
@@ -6305,7 +6305,7 @@
     "format": "20+8 kg kit",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Reinforced base for cracked or unstable substrates"
    },
    "de": {
     "subtitle": null,
@@ -6317,7 +6317,7 @@
     "format": "Set 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Verstärkte Basis für rissige oder instabile Untergründe"
    },
    "fr": {
     "subtitle": null,
@@ -6329,7 +6329,7 @@
     "format": "Kit de 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Base renforcée pour supports fissurés ou instables"
    },
    "it": {
     "subtitle": null,
@@ -6341,7 +6341,7 @@
     "format": "Kit da 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Base rinforzata per supporti fessurati o instabili"
    },
    "pl": {
     "subtitle": null,
@@ -6353,7 +6353,7 @@
     "format": "Zestaw 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Wzmocniona baza na podłoża spękane lub niestabilne"
    },
    "no": {
     "subtitle": null,
@@ -6365,7 +6365,7 @@
     "format": "Sett 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Forsterket grunnlag for sprukne eller ustabile underlag"
    },
    "fi": {
     "subtitle": null,
@@ -6377,7 +6377,7 @@
     "format": "Sarja 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Vahvistettu pohja halkeilleille tai epävakaille alustoille"
    }
   },
   "mittel-grob-pro": {
@@ -6391,7 +6391,7 @@
     "format": "Kit de 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Capa reforzada de textura media para soportes fisurados"
    },
    "en": {
     "subtitle": null,
@@ -6403,7 +6403,7 @@
     "format": "20+8 kg kit",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Medium-texture reinforced coat for cracked substrates"
    },
    "de": {
     "subtitle": null,
@@ -6415,7 +6415,7 @@
     "format": "Set 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Verstärkte Schicht mit mittlerer Struktur für rissige Untergründe"
    },
    "fr": {
     "subtitle": null,
@@ -6427,7 +6427,7 @@
     "format": "Kit de 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Couche renforcée de texture moyenne pour supports fissurés"
    },
    "it": {
     "subtitle": null,
@@ -6439,7 +6439,7 @@
     "format": "Kit da 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Strato rinforzato a texture media per supporti fessurati"
    },
    "pl": {
     "subtitle": null,
@@ -6451,7 +6451,7 @@
     "format": "Zestaw 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Wzmocniona warstwa o średniej fakturze na spękane podłoża"
    },
    "no": {
     "subtitle": null,
@@ -6463,7 +6463,7 @@
     "format": "Sett 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Forsterket lag med middels struktur for sprukne underlag"
    },
    "fi": {
     "subtitle": null,
@@ -6475,7 +6475,7 @@
     "format": "Sarja 20+8 kg",
     "stat": null,
     "norms": [],
-    "pitch": null
+    "pitch": "Keskikarkea vahvistettu kerros halkeilleille alustoille"
    }
   },
   "metallic-direkt": {

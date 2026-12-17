@@ -981,6 +981,46 @@
       "pl": "Przezroczysta, nieżółknąca żywica do nawierzchni z kamienia",
       "no": "Klar harpiks som ikke gulner, for steinteppe",
       "fi": "Kirkas, kellastumaton hartsi kivimattopinnoille"
+    },
+    "basis-grob-pro": {
+      "es": "Base reforzada para soportes fisurados o inestables",
+      "en": "Reinforced base for cracked or unstable substrates",
+      "de": "Verstärkte Basis für rissige oder instabile Untergründe",
+      "fr": "Base renforcée pour supports fissurés ou instables",
+      "it": "Base rinforzata per supporti fessurati o instabili",
+      "pl": "Wzmocniona baza na podłoża spękane lub niestabilne",
+      "no": "Forsterket grunnlag for sprukne eller ustabile underlag",
+      "fi": "Vahvistettu pohja halkeilleille tai epävakaille alustoille"
+    },
+    "mittel-grob-pro": {
+      "es": "Capa reforzada de textura media para soportes fisurados",
+      "en": "Medium-texture reinforced coat for cracked substrates",
+      "de": "Verstärkte Schicht mit mittlerer Struktur für rissige Untergründe",
+      "fr": "Couche renforcée de texture moyenne pour supports fissurés",
+      "it": "Strato rinforzato a texture media per supporti fessurati",
+      "pl": "Wzmocniona warstwa o średniej fakturze na spękane podłoża",
+      "no": "Forsterket lag med middels struktur for sprukne underlag",
+      "fi": "Keskikarkea vahvistettu kerros halkeilleille alustoille"
+    },
+    "zement-latex-pro": {
+      "es": "Resina para amasar las preparaciones reforzadas PRO",
+      "en": "Resin for mixing the PRO reinforced preparations",
+      "de": "Harz zum Anmischen der verstärkten PRO-Vorbereitungen",
+      "fr": "Résine pour gâcher les préparations renforcées PRO",
+      "it": "Resina per impastare le preparazioni rinforzate PRO",
+      "pl": "Żywica do mieszania wzmocnionych mieszanek PRO",
+      "no": "Harpiks til å blande de forsterkede PRO-blandingene",
+      "fi": "Hartsi vahvistettujen PRO-seosten sekoittamiseen"
+    },
+    "kit-repair-10-latex-flex": {
+      "es": "Regulariza y cubre la malla en reparaciones reforzadas",
+      "en": "Levels and covers the mesh in reinforced repairs",
+      "de": "Gleicht aus und deckt das Gewebe bei verstärkten Reparaturen ab",
+      "fr": "Régularise et recouvre le treillis dans les réparations renforcées",
+      "it": "Regolarizza e copre la rete nelle riparazioni rinforzate",
+      "pl": "Wyrównuje i przykrywa siatkę przy wzmocnionych naprawach",
+      "no": "Avretter og dekker nettingen ved forsterkede reparasjoner",
+      "fi": "Tasoittaa ja peittää verkon vahvistetuissa korjauksissa"
     }
   }
 }
