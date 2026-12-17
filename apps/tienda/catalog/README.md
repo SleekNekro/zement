@@ -56,6 +56,8 @@ catalog/
    - Mandan las cifras de la ficha técnica donde el PDF no coincidía: Basis Grob 0,6 Aqua Mix (> 70 N/mm², capas de 0,6–1 mm), capas de 0,4–0,8 mm en Basis 0,4 Aqua Mix, Basis Direkt 1K y Basis Direkt 2K, Basis Direkt 2K (> 80 / > 4,5 N/mm²), Mittel Direkt 2K (> 75 N/mm²), Fein Direkt 2K (> 65 / > 5,5 N/mm²), capas de 0,1–0,3 mm en Fein Direkt 1K y 2K, Zement Dune 2K (resina al 5–7 %) y Protect Aqua 2K (acrílico alifático, no poliuretano).
    - Zement Prime: «pistola» → «pulverizador» (como la ficha). Zement Prime Grip: la ficha no dice que se aplique pura, sino que se puede diluir según el soporte. Zement Seal Pore: se rehízo la última frase, que no se entendía.
    - Zement Seal 2K conserva la frase prudente del PDF sobre la inmersión, aunque la ficha la declara apta (decisión del 15/12/2026).
+   - 17/12/2026: Basis Grob 0,6 Aqua Mix añade la mezcla con Zement Latex PRO (un cubo por un bote) sobre soportes fisurados o inestables y la consolidación con Zement Prime diluida 1:4 a regadera en soportes muy porosos o arenosos (texto de Zement).
+   - La descripción corta puede pasar de los 800 caracteres que permite PrestaShop de serie: la importación sube `PS_PRODUCT_SHORT_DESC_LIMIT` a 2000.
    - «Fein Direkt Level 2K» del PDF es Fein Direkt Pro 2K. Sin texto en el PDF (conservan el resumen de la ficha): Basis Grob Direkt 1K, Protect Sanitary 2K, Protect Diluent, Zement Latex, Mittel Direkt Pro 2K y Zement Dune Fix.
 
 ## Familias
@@ -94,6 +96,14 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
+- **Productos PRO y kit (17/12/2026)**, sin ficha técnica y sin precio («Solicitar presupuesto»); textos sacados del «Manual técnico y comercial» de Zement. Fotos montadas con las de los envases (campo `photo`):
+  - El bote de Zement Latex PRO, con `packaging-photos.mjs --png zement-latex-pro` (pegatina sobre el cubo chato de los botes; sin ficha, el subtítulo sale de `LABEL_SUBTITLES`). Se copia la PNG de `envases-png/` a `envases/` y se borra la JPG.
+  - Los dos PRO (cubo + bote de Latex PRO) y el kit (cubo de Repair 10 + garrafa de Latex Flex), con `swift apps/tienda/catalog/scripts/compose-kits.swift`, y después `frame-envases.swift`. Cambiarlas por fotos reales cuando las haya.
+  - **Basis Grob PRO** (`basis-grob-pro`, En polvo): un cubo de Basis Grob 0,6 Aqua Mix + un bote de Zement Latex PRO, sin agua (manual: 20 kg + 8 kg, 1,2 kg de polvo y 0,48 kg de resina por m² y capa).
+  - **Mittel Grob PRO** (`mittel-grob-pro`, En polvo): lo mismo con Mittel 0,2 Aqua Mix (textura media). El manual no lo trae: sin consumos.
+  - **Zement Latex PRO** (`zement-latex-pro`, Correctores): producto nuevo, bote de 8 kg listo al uso (manual). No es el Zement Latex desactivado (resina de Direkt 2K, garrafa de 5 L).
+  - **Kit Repair 10 + Latex Flex** (`kit-repair-10-latex-flex`, Correctores): amasada del manual 25 kg + 5 kg + 5 kg de agua, 16 m² por capa. Falta saber qué envases lleva el kit (la ficha de Repair 10 dice saco de 25 kg; la tarifa, cubo de 20 kg).
+- **Muestras de acabado** (`images/<clave>.jpg`): ampliadas a 1440 × 1440 (la mayor imagen de la tienda, `product_main_2x`) el 17/12/2026, recortadas al centro las que no eran cuadradas. PrestaShop no amplía: una imagen menor sale centrada sobre fondo blanco. Si se vuelven a extraer de las fichas, repetir la ampliación.
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
 - **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026.
 - **Zement Prime PU 2K**: ficha corregida el 09/12/2026 por la tarde (carpeta aparte, `ZEMENT PRIME PU 2K`). El kit pasa de 3 + 1 kg a **14 + 1 kg** (catalizador al 7 %, ≈ 45 L de imprimación por kit) y se vende al mismo precio que el anterior (139,85 €, decisión del 09/12/2026). Al importar, usar esta carpeta en lugar de la de la tanda de la mañana. No tiene foto del kit nuevo todavía: la del de 3 + 1 kg se quitó porque su etiqueta dice «3 kg».

@@ -254,6 +254,11 @@ const catalog = JSON.parse(readFileSync(join(CATALOG, 'catalog.json'), 'utf8'));
 const commerce = JSON.parse(readFileSync(join(CATALOG, 'commerce.json'), 'utf8'));
 const categories = Object.fromEntries(catalog.categories.map((c) => [c.key, c]));
 
+/** Subtítulo de la pegatina de los productos que aún no tienen ficha técnica. */
+const LABEL_SUBTITLES = {
+  'zement-latex-pro': 'Resina lista al uso',
+};
+
 function productData(entry) {
   const file = join(CATALOG, 'products', `${entry.key}.json`);
   const sheet = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).languages.es : {};
@@ -262,7 +267,8 @@ function productData(entry) {
   const name = typeof entry.name === 'string' ? entry.name : (entry.name?.es ?? sheet.name);
   return {
     name: name ?? entry.key,
-    subtitle: sheet.subtitle ?? '',
+    // Sin ficha técnica, el subtítulo de la pegatina sale de LABEL_SUBTITLES.
+    subtitle: sheet.subtitle ?? LABEL_SUBTITLES[entry.key] ?? '',
     family: (parent ?? category).name.es,
     range: parent ? category.name.es : '',
     // Dune 2K: su frase de venta habla de arena y su ficha de resina (pendiente de aclarar).
@@ -1339,10 +1345,13 @@ if (png) mkdirSync(OUTPUT_PNG, { recursive: true });
 try {
   ensureMasks(work);
   for (const entry of catalog.products) {
-    if (entry.active === false || !entry.formats || (only.length && !only.includes(entry.key))) {
+    // Sin formatos de venta (sin precio todavía), «photo» dice qué envase enseñar, como en la
+    // importación.
+    const formats = entry.formats ?? (entry.photo ? [entry.photo] : null);
+    if (entry.active === false || !formats || (only.length && !only.includes(entry.key))) {
       continue;
     }
-    for (const format of entry.formats) {
+    for (const format of formats) {
       const done = renderFormat(entry, format, work, png);
       console.log(
         `${done ? '✓' : '·'} ${entry.key} · ${format.container} ${format.size}${done ? '' : ' (sin foto real)'}`,
