@@ -168,7 +168,7 @@ const de: Translation = {
       supportNote:
         'Beton, Mörtel, Putze, Gips oder Fliesen, an Boden oder Wand. Er muss nur fest und tragfähig sein.',
       thicknessNote:
-        'Schichtdicke: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K mind. 120 µm',
+        'Schichtdicke: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K mind. 120 µm',
       fullSystemText:
         'Technische Daten, Verarbeitung Schritt für Schritt, Farben und Merkblätter zum Herunterladen: alles auf der Systemseite.',
       fullSystemCta: 'Das ganze System ansehen',

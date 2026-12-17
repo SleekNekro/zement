@@ -6,8 +6,9 @@ import protection from '../assets/fotos/encimera-microcemento.jpg';
  * Fondo de la muestra del sistema (portada): una foto real por fase. Orden: soporte, preparación,
  * base, acabado y protección. Preparación, base y acabado no llevan foto: llevan vídeo (`phaseVideos`).
  *
- * Protección: foto de banco de imágenes (assets/fotos/README.md). Soporte:
- * provisional de Unsplash (assets/provisional/README.md), hasta tener una foto de obra propia.
+ * Protección: foto de banco de imágenes (assets/fotos/README.md). Soporte: mosaico provisional de
+ * cuatro soportes de Unsplash (azulejo, terrazo, hormigón y revoco; assets/provisional/README.md),
+ * para que se vea que vale casi cualquiera, hasta tener fotos de obra propias.
  */
 export const sampleBackdrops: (ImageMetadata | undefined)[] = [
   support,
@@ -50,3 +51,10 @@ export const phaseVideos: PhaseVideo[] = [
     poster: '/videos/fase-acabado.jpg',
   },
 ];
+
+/**
+ * Fases sin datos técnicos en la muestra (posición en `sampleBackdrops`). La preparación depende del
+ * soporte (Zement Prime, Prime PU 2K, Prime 2K o Seal 2K, según el manual), así que no muestra las
+ * cifras de un solo producto; la página del sistema sí las da en la ficha de Zement Prime.
+ */
+export const phasesWithoutSpecs: number[] = [1];

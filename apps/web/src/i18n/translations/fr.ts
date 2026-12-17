@@ -172,7 +172,7 @@ const fr: Translation = {
       supportNote:
         'Béton, mortiers, enduits, plâtre ou carrelage, au sol comme au mur. Il suffit qu’il soit solide et offre une bonne accroche.',
       thicknessNote:
-        'Épaisseur par couche : Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
+        'Épaisseur par couche : Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
         'Données techniques, application pas à pas, couleurs et fiches à télécharger : tout sur la page du système.',
       fullSystemCta: 'Voir le système complet',

@@ -167,7 +167,7 @@ const fi: Translation = {
       supportNote:
         'Betoni, laastit, rappaukset, kipsi tai keraamiset laatat, lattiassa tai seinässä. Riittää, että alusta on luja ja antaa hyvän tartunnan.',
       thicknessNote:
-        'Kerrospaksuus: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K väh. 120 µm.',
+        'Kerrospaksuus: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K väh. 120 µm.',
       fullSystemText:
         'Tekniset tiedot, asennus vaihe vaiheelta, värit ja ladattavat tietolehdet: kaikki järjestelmän sivulla.',
       fullSystemCta: 'Katso koko järjestelmä',

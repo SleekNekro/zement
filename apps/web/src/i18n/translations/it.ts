@@ -169,7 +169,7 @@ const it: Translation = {
       supportNote:
         'Calcestruzzo, malte, intonaci, gesso o ceramica, a pavimento o a parete. Basta che sia solido e con buona presa.',
       thicknessNote:
-        'Spessore per strato: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
+        'Spessore per strato: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
         'Dati tecnici, applicazione passo dopo passo, colori e schede da scaricare: tutto nella pagina del sistema.',
       fullSystemCta: 'Scopri il sistema completo',

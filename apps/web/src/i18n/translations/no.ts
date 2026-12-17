@@ -167,7 +167,7 @@ const no: Translation = {
       supportNote:
         'Betong, mørtel, puss, gips eller keramiske fliser, på gulv eller vegg. Det holder at underlaget er fast og har god heft.',
       thicknessNote:
-        'Tykkelse per strøk: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
+        'Tykkelse per strøk: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
       fullSystemText:
         'Tekniske data, påføring trinn for trinn, farger og datablad til nedlasting: alt på systemsiden.',
       fullSystemCta: 'Se hele systemet',

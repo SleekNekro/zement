@@ -4,7 +4,7 @@ import RevealHeading from '../../ui/RevealHeading.astro';
 import Button from '../../ui/Button.astro';
 import Value from '../../ui/Value.astro';
 import RepairNote from './RepairNote.astro';
-import { phaseVideos, sampleBackdrops } from '../../../data/systemSample';
+import { phaseVideos, phasesWithoutSpecs, sampleBackdrops } from '../../../data/systemSample';
 import SampleVideo from './SampleVideo.astro';
 import type { LocalizedSystem } from '../../../lib/systems';
 import type { HomeContent } from '../../../data/home';
@@ -37,7 +37,9 @@ const support = {
 };
 const layers = system.steps.map((step, index) => ({
   ...step,
-  values: specs.map((row) => row.values[index] ?? 'TODO'),
+  values: phasesWithoutSpecs.includes(index + 1)
+    ? []
+    : specs.map((row) => row.values[index] ?? 'TODO'),
   note: '',
 }));
 const phases = [support, ...layers].map((phase, index) => ({
