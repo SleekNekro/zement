@@ -130,7 +130,6 @@ Especificación «Circuito operativo del pedido» (16/12/2026). Módulo [`zement
 - Bloques de demostración **quitados de la portada** (desenganchados de `displayHome`, no desinstalados): `ps_imageslider`, `ps_banner`, `ps_customtext`, `ps_featuredproducts` y `ps_newproducts`. `ps_bestsellers` y `ps_specials` se quedan: no muestran nada hasta que haya ventas u ofertas.
 - Local: `pnpm tienda:home` (25/11/2026). El módulo se monta en el contenedor desde `infra/docker/docker-compose.yml`; tras actualizar el repo, `pnpm tienda:up` recrea el contenedor con el montaje.
 - IONOS: subir `apps/tienda/modules/zementhome` a `modules/`, instalarlo desde Módulos y desenganchar esos bloques en Diseño → Posiciones.
-- TODO: fotos para las familias sin imagen (imprimaciones, barnices, morteros, aditivos); hasta entonces muestran una superficie azul de marca.
 
 ## Menú de la cabecera (01/12/2026)
 
@@ -248,7 +247,7 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
   - asesoramiento técnico (teléfono y horario);
   - plazo de respuesta;
   - zona de envío.
-  - Plazo de entrega y devoluciones aparecen solos cuando `company.php` los tenga (hoy son TODO).
+  - Devoluciones: 14 días, envío a cargo del cliente (17/12/2026). El plazo de entrega aparece solo cuando `company.php` lo tenga (hoy es TODO).
 - **Formatos y precios** (`catalog.json`, `pnpm tienda:catalog`): los de la tarifa. Sin precio de palé en la tienda: se pide a los comerciales (15/12/2026).
 - **Traducciones que faltaban:** [`translations/missing.php`](translations/missing.php) recoge las cadenas de Hummingbird que no traen los paquetes de idioma.
   - Hoy cubre el teléfono de la cabecera y el buscador.
@@ -259,9 +258,9 @@ Norma de Zement (01/12/2026): **un solo descuento por línea, siempre el mayor**
 Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/setup-payments.php)). Decisión del 15/12/2026: **transferencia bancaria y tarjeta con el TPV virtual de CaixaBank** (sustituye a la del 26/11/2026, que era Stripe).
 
 - **Pendiente:**
-  - **Plataforma del TPV:** el banco es CaixaBank. Su TPV virtual lo gestiona Comercia Global Payments, que tiene su propia plataforma (Addon Payments) y en algunos contratos usa Redsys. Hay que preguntar al gestor de CaixaBank qué plataforma lleva el contrato de Zement, si incluye Bizum y qué módulo de PrestaShop 9.2 dan o recomiendan. De eso depende el módulo.
+  - **Plataforma del TPV:** el banco es CaixaBank. Su TPV virtual lo gestiona Comercia Global Payments, que tiene su propia plataforma (Addon Payments) y en algunos contratos usa Redsys. Hay que preguntar al gestor de CaixaBank qué plataforma lleva el contrato de Zement, y qué módulo de PrestaShop 9.2 dan o recomiendan. De eso depende el módulo. Sin Bizum (decisión del 17/12/2026).
   - **Transferencia:** titular e IBAN de la cuenta de Zement en `company.php` → `bank`, y después `pnpm tienda:payments`.
-  - **Pedido:** días de reserva del pedido pagado por transferencia.
+  - **Pedido:** el pedido pagado por transferencia se reserva 3 días laborables y, si no llega el importe, se anula (17/12/2026; así figura en las condiciones de venta). TODO: la tienda aún no lo anula sola.
   - **Transporte:** ver [Portes](#portes-15122026).
 
 - **Métodos de ejemplo de PrestaShop:** se desactivan (no se desinstalan) el cheque, el contra reembolso y PrestaShop Checkout.

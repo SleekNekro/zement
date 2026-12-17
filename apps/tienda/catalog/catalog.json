@@ -839,7 +839,7 @@
           "reference": null
         }
       ],
-      "pallet": null
+      "pallet": 48
     },
     {
       "key": "zement-prime",
@@ -1277,7 +1277,7 @@
           "reference": null
         }
       ],
-      "pallet": null
+      "pallet": 72
     },
     {
       "key": "fein-0-02-0-06-kork",
@@ -1645,7 +1645,7 @@
     "pallet": null
   },
   "tax": {
-    "$comment": "IVA: 21 % (España) a toda la UE mientras las ventas a particulares de otros países de la UE no pasen de 10.000 € al año (decisión del 27/11/2026; TODO: confirmar con la gestoría; después, IVA de cada país con OSS). Fuera de la UE, sin IVA (exportación; TODO: confirmar).",
+    "$comment": "IVA: 21 % (España) en la UE, salvo a empresas de otro país de la UE con NIF-IVA válido, que compran al 0 % (inversión del sujeto pasivo; decisión del 17/12/2026; TODO: que la tienda lo aplique según el NIF-IVA). A particulares de otros países de la UE, 21 % mientras no pasen de 10.000 € al año (27/11/2026). Fuera de la UE, sin IVA (exportación; TODO: confirmar).",
     "name": "IVA 21 % (UE)",
     "rate": 21,
     "countries": [

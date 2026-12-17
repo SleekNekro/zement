@@ -22,7 +22,7 @@ Esta política explica cómo tratamos tus datos personales conforme al Reglament
 - **Datos:** nombre, correo electrónico, teléfono (opcional), código postal y superficie de la obra (opcionales), interés seleccionado y el mensaje que escribas.
 - **Finalidad:** responder a tu consulta, preparar un presupuesto de aplicación o informarte sobre los productos.
 - **Base legal:** la aplicación de medidas precontractuales a petición tuya (art. 6.1.b RGPD) y, en lo demás, tu consentimiento al enviar el formulario (art. 6.1.a RGPD).
-- **Conservación:** el tiempo necesario para atender la consulta y, si no llega a contratarse, un máximo de <span class="todo">TODO: plazo (p. ej. 12 meses)</span>.
+- **Conservación:** el tiempo necesario para atender la consulta y, si no llega a contratarse, un máximo de 12 meses.
 
 ### Cuenta de cliente en la tienda
 
@@ -63,10 +63,10 @@ No cedemos tus datos a terceros salvo obligación legal. Para prestar el servici
 | IONOS                  | Alojamiento de la web y la tienda, y correo electrónico | Unión Europea                             |
 | Cloudflare (Turnstile) | Verificación antispam del formulario                    | Estados Unidos                            |
 | Anthropic (Claude)     | Foto del soporte y asistente de la tienda               | Estados Unidos                            |
-| {{paymentProvider}}    | Cobro de pedidos                                        | <span class="todo">TODO: ubicación</span> |
+| {{paymentProvider}}    | Cobro de pedidos                                        | España (UE)                               |
 | {{carrier}}            | Entrega de pedidos                                      | <span class="todo">TODO: ubicación</span> |
 
-Las transferencias a Estados Unidos se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea (<span class="todo">TODO: confirmar el mecanismo de cada proveedor</span>).
+Las transferencias a Estados Unidos se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en cláusulas contractuales tipo aprobadas por la Comisión Europea.
 
 ## 4. Tus derechos
 

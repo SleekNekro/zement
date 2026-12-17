@@ -25,7 +25,7 @@ Die Produkte werden auf ihren Produktseiten so genau wie möglich beschrieben. T
 
 - Die Preise werden in Euro **inklusive MwSt.** angezeigt und sind für alle Kunden gleich.
 - Die Versandkosten werden im Shop nach Zielort und Anzahl der Pakete berechnet und vor der Bestätigung der Bestellung angezeigt. Bestellungen auf Paletten und Zielorte ohne Tarif erhalten ein eigenes Angebot: Fragen Sie uns nach dem Preis, wir senden ihn Ihnen zu. Wenn Sie die Bestellung lieber selbst oder durch Ihre Spedition im Werk abholen möchten, schreiben Sie uns vorher, um es abzustimmen; in diesem Fall fallen keine Versandkosten an.
-- Bei Lieferungen außerhalb Spaniens können die Mehrwertsteuervorschriften des Bestimmungslandes gelten (<span class="todo">TODO: mit der Steuerberatung bestätigen — einzige Anlaufstelle OSS und Umkehrung der Steuerschuldnerschaft für Profis in der EU</span>).
+- Unternehmen und Gewerbetreibende aus anderen EU-Ländern mit gültiger USt-IdNr. (im VIES registriert) kaufen ohne Mehrwertsteuer (0 %, Umkehrung der Steuerschuldnerschaft). In allen anderen Fällen gilt die spanische Mehrwertsteuer von 21 %.
 
 ## 4. Bestellvorgang
 
@@ -38,7 +38,7 @@ Sie erhalten eine Bestellbestätigung per E-Mail. Der Vertrag kommt mit dem Vers
 
 ## 5. Zahlungsarten
 
-Sie können mit Karte über das sichere virtuelle Zahlungsterminal unserer Bank ({{paymentProvider}}) oder per Banküberweisung bezahlen. Bei Zahlung per Überweisung bereiten wir die Bestellung vor, sobald der Betrag eingegangen ist. <span class="todo">TODO: Bizum, falls das Zahlungsterminal der Bank es anbietet, und Reservierungsfrist für per Überweisung bezahlte Bestellungen</span>
+Sie können mit Karte über das sichere virtuelle Zahlungsterminal unserer Bank ({{paymentProvider}}) oder per Banküberweisung bezahlen. Bei Zahlung per Überweisung bereiten wir die Bestellung vor, sobald der Betrag eingegangen ist. Geht er nicht innerhalb von 3 Werktagen ein, wird die Bestellung storniert.
 
 Kartenzahlungen werden über die sichere Plattform des Zahlungsdienstleisters abgewickelt; Zement sieht und speichert keine Kartendaten.
 
@@ -47,7 +47,7 @@ Kartenzahlungen werden über die sichere Plattform des Zahlungsdienstleisters ab
 - **Liefergebiete:** Spanien und Europa.
 - **Versanddienstleister:** {{carrier}}.
 - **Lieferzeiten:** <span class="todo">TODO: Lieferzeiten nach Gebiet</span>. Die Fristen beginnen mit der Bestätigung der Zahlung.
-- Die Lieferung erfolgt an die angegebene Adresse. Prüfen Sie bei Erhalt den Zustand der Pakete und vermerken Sie etwaige Mängel auf dem Lieferschein des Versanddienstleisters; teilen Sie sie uns innerhalb von <span class="todo">TODO: Frist (z. B. 48 Stunden)</span> mit.
+- Die Lieferung erfolgt an die angegebene Adresse. Prüfen Sie bei Erhalt den Zustand der Pakete und vermerken Sie etwaige Mängel auf dem Lieferschein des Versanddienstleisters; teilen Sie sie uns innerhalb von einem Monat mit.
 
 ## 7. Widerrufsrecht (nur für Verbraucher)
 
@@ -56,21 +56,21 @@ Wenn Sie Verbraucher sind, haben Sie das Recht, **binnen 14 Kalendertagen** ab E
 Um es auszuüben, teilen Sie uns dies schriftlich an {{email}} mit, zum Beispiel mit dem Formular in Abschnitt 12. Senden Sie die Produkte unverzüglich und spätestens 14 Kalendertage nach dieser Mitteilung zurück.
 
 - Wir erstatten alle erhaltenen Zahlungen, einschließlich der Standardlieferkosten, binnen 14 Kalendertagen ab Eingang Ihres Widerrufs. Wir können die Rückzahlung zurückhalten, bis wir die Produkte oder einen Nachweis ihrer Rücksendung erhalten haben.
-- Die unmittelbaren Kosten der Rücksendung tragen Sie (<span class="todo">TODO: bestätigen</span>).
+- Die unmittelbaren Kosten der Rücksendung tragen Sie.
 - Die Produkte müssen ungeöffnet oder in dem Zustand zurückgegeben werden, in dem sie empfangen wurden; Sie haften für einen etwaigen Wertverlust, der auf einen Umgang zurückzuführen ist, der zur Prüfung ihrer Beschaffenheit nicht notwendig war.
-- **Ausnahmen:** Kein Widerrufsrecht besteht bei Waren, die nach Ihren Vorgaben angefertigt oder eindeutig personalisiert wurden (Art. 103.c), wie <span class="todo">TODO: bestätigen, ob individuell abgetönte Produkte darunter fallen</span>, sowie bei versiegelten Waren, die aus Sicherheitsgründen nach dem Öffnen nicht zurückgegeben werden können (Art. 103.e).
+- **Ausnahmen:** Kein Widerrufsrecht besteht bei Waren, die nach Ihren Vorgaben angefertigt oder eindeutig personalisiert wurden (Art. 103.c), wie mit Zement Color Lab individuell abgetönte Produkte, sowie bei versiegelten Waren, die aus Sicherheitsgründen nach dem Öffnen nicht zurückgegeben werden können (Art. 103.e).
 
 ## 8. Gewährleistung
 
 - **Verbraucher:** Für die Produkte gilt die gesetzliche Gewährleistung für die Vertragsmäßigkeit von **3 Jahren** ab Lieferung (Art. 120 des Real Decreto Legislativo 1/2007). Die Gewährleistung umfasst keine Mängel, die durch eine nicht dem technischen Merkblatt entsprechende Verarbeitung, einen ungeeigneten Untergrund oder falsche Nutzung oder Pflege verursacht werden.
-- **Profis:** Es gelten die Vorschriften des spanischen Handelsgesetzbuchs (Código de Comercio) und des Zivilgesetzbuchs (Código Civil) über den Handelskauf. Mängel sind innerhalb von <span class="todo">TODO: Frist für Profis</span> ab Lieferung anzuzeigen.
+- **Profis:** Es gelten die Vorschriften des spanischen Handelsgesetzbuchs (Código de Comercio) und des Zivilgesetzbuchs (Código Civil) über den Handelskauf. Mängel sind innerhalb von einem Monat ab Lieferung anzuzeigen.
 
 Für jede Reklamation schreiben Sie an {{email}} unter Angabe Ihrer Bestellnummer.
 
 ## 9. Besondere Bedingungen für Profis
 
 - Ganze Paletten werden nicht im Shop verkauft: Unser Vertrieb schickt Ihnen den Preis auf Anfrage, über die Produktseite oder das Kontaktformular.
-- <span class="todo">TODO: Mindestbestellwert und Zahlungsziel oder Überweisung, falls vorhanden</span>.
+- Es gibt keinen Mindestbestellwert und kein Zahlungsziel: Die Bestellung wird bei Aufgabe bezahlt, per Karte oder Überweisung.
 - Das Widerrufsrecht nach Abschnitt 7 gilt nicht für Käufe von Profis.
 
 ## 10. Haftung
@@ -79,7 +79,7 @@ Zement haftet nicht für Schäden, die aus einer fehlerhaften Verarbeitung der P
 
 ## 11. Anwendbares Recht und Beschwerden
 
-Diese Bedingungen unterliegen spanischem Recht. Wenn Sie Verbraucher sind, sind die Gerichte an Ihrem Wohnsitz zuständig, und Sie können sich an die Verbraucherschutzstellen Ihrer Region wenden. <span class="todo">TODO: angeben, ob Zement der Verbraucherschiedsstelle (Junta Arbitral de Consumo) angeschlossen ist</span>.
+Diese Bedingungen unterliegen spanischem Recht. Wenn Sie Verbraucher sind, sind die Gerichte an Ihrem Wohnsitz zuständig, und Sie können sich an die Verbraucherschutzstellen Ihrer Region wenden. Zement ist der Verbraucherschiedsstelle (Junta Arbitral de Consumo) nicht angeschlossen.
 
 ## 12. Muster-Widerrufsformular
 

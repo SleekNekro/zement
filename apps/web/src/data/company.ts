@@ -53,7 +53,11 @@ export const company = {
       'Tarjeta, en la pasarela segura del TPV de nuestro banco, o transferencia bancaria',
       'Card, through our bank’s secure payment gateway, or bank transfer',
     ),
-    returns: pick('returns', 'TODO: condiciones de devolución', 'TODO: return conditions'),
+    returns: pick(
+      'returns',
+      '14 días desde la recepción; el envío de la devolución corre a cargo del cliente',
+      '14 days from receipt; return shipping is paid by the customer',
+    ),
   },
   /**
    * Datos legales del titular de la web y la tienda (LSSI art. 10, RGPD art. 13).
@@ -67,8 +71,7 @@ export const company = {
     email: 'info@zement.es',
     website: 'TODO: dominio de la web',
     shopWebsite: 'TODO: dominio de la tienda',
-    paymentProvider:
-      'TODO: CaixaBank / Comercia Global Payments (confirmar la entidad que procesa el pago)',
+    paymentProvider: 'CaixaBank (Comercia Global Payments)',
     carrier: 'TODO: empresa de transporte',
     updated: '25/11/2026',
   },

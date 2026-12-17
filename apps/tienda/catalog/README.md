@@ -153,9 +153,10 @@ Tarifa online de Zement del 27/11/2026: PVP web en euros por envase, **sin IVA**
   - Sin `formats`, el producto no tiene precio: se ve la ficha con «Solicitar presupuesto».
   - **Manda el panel (16/12/2026):** `price` es solo el precio inicial. Un producto que ya tiene precio lo conserva, y cada formato o variante que ya existía conserva su precio final (se reconoce por sus atributos), aunque las combinaciones se rehagan. Solo los productos, formatos y variantes nuevos toman el precio de `catalog.json`. Para volver a poner todos los de la tarifa (pisa los del panel): `pnpm tienda:catalog "<fichas>" --prices-from-catalog`.
   - También dan el formato que se ve en las tarjetas (`build_commerce.py`).
-- `pallet`: unidades del formato principal en un palé, según la ficha.
+- `pallet`: unidades del formato principal en un palé, según la ficha (17/12/2026: añadidos Zement Level Floor, 48 sacos, y Protect Repel, 72 garrafas; el de Zement Flex Sanitary no vale porque la ficha lo da para el saco de 20 kg).
 - `discounts`: sin descuentos por tipo de cliente (16/12/2026): todos pagan el PVP web. Palé sin descuento en la tienda (`pallet`: null; el precio de palé lo envían los comerciales desde el 15/12/2026, la tarifa daba −22 %).
   - Si `discounts.pallet` tuviera valor, se crea un precio específico para todos desde el palé del formato principal. Los cupones no se suman a él (`ZementBestDiscount`).
 - `tax`: «IVA 21 % (UE)», el 21 % en los 27 países de la UE; fuera de la UE, sin IVA (exportación).
-  - Decisión del 27/11/2026: vale mientras las ventas a particulares de otros países de la UE no pasen de 10.000 € al año. TODO: confirmarlo con la gestoría; después, IVA de cada país (OSS). TODO: confirmar también la exportación sin IVA y la inversión del sujeto pasivo para empresas de la UE con NIF-IVA.
+  - Empresas de otro país de la UE con NIF-IVA válido: 0 % (inversión del sujeto pasivo; decisión del 17/12/2026). TODO: la tienda todavía cobra el 21 %; falta que lo quite según el NIF-IVA del cliente.
+  - Particulares de otros países de la UE: 21 % mientras sus ventas no pasen de 10.000 € al año (27/11/2026); después, IVA de cada país (OSS). TODO: confirmar también la exportación sin IVA fuera de la UE.
 - Tras cambiar la tarifa: `pnpm tienda:catalog "<carpeta de fichas>"` y después `pnpm tienda:commerce`.

@@ -22,7 +22,7 @@ Diese Erklärung beschreibt, wie wir Ihre personenbezogenen Daten gemäß der Ve
 - **Daten:** Name, E-Mail, Telefon (optional), Postleitzahl und Fläche des Objekts (optional), das von Ihnen gewählte Anliegen und Ihre Nachricht.
 - **Zweck:** Ihre Anfrage zu beantworten, ein Angebot für die Verarbeitung zu erstellen oder Sie über die Produkte zu informieren.
 - **Rechtsgrundlage:** Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und andernfalls Ihre Einwilligung durch das Absenden des Formulars (Art. 6 Abs. 1 lit. a DSGVO).
-- **Speicherdauer:** so lange, wie es zur Bearbeitung der Anfrage erforderlich ist, und, falls kein Vertrag zustande kommt, höchstens <span class="todo">TODO: Frist (z. B. 12 Monate)</span>.
+- **Speicherdauer:** so lange, wie es zur Bearbeitung der Anfrage erforderlich ist, und, falls kein Vertrag zustande kommt, höchstens 12 Monaten.
 
 ### Kundenkonto im Shop
 
@@ -63,10 +63,10 @@ Wir geben Ihre Daten nicht an Dritte weiter, sofern wir nicht gesetzlich dazu ve
 | IONOS                  | Hosting der Website und des Shops sowie E-Mail | Europäische Union                        |
 | Cloudflare (Turnstile) | Spam-Prüfung des Formulars                     | Vereinigte Staaten                       |
 | Anthropic (Claude)     | Foto des Untergrunds und Shop-Assistent        | Vereinigte Staaten                       |
-| {{paymentProvider}}    | Zahlung der Bestellungen                       | <span class="todo">TODO: Standort</span> |
+| {{paymentProvider}}    | Zahlung der Bestellungen                       | Spanien (EU)                             |
 | {{carrier}}            | Lieferung der Bestellungen                     | <span class="todo">TODO: Standort</span> |
 
-Übermittlungen in die Vereinigten Staaten stützen sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework) oder auf von der Europäischen Kommission genehmigte Standardvertragsklauseln (<span class="todo">TODO: Mechanismus für jeden Dienstleister bestätigen</span>).
+Übermittlungen in die Vereinigten Staaten stützen sich auf den EU-US-Datenschutzrahmen (Data Privacy Framework) oder auf von der Europäischen Kommission genehmigte Standardvertragsklauseln.
 
 ## 4. Ihre Rechte
 

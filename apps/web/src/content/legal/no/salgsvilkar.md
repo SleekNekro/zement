@@ -25,7 +25,7 @@ Produktene beskrives så nøyaktig som mulig på produktsidene. Tekniske databla
 
 - Prisene vises i euro **inkludert mva.** og er de samme for alle kunder.
 - Fraktkostnadene beregnes i butikken etter leveringssted og antall pakker, og vises før du bekrefter bestillingen. Bestillinger på pall og leveringssteder uten pris får et eget tilbud: be oss om pris, så sender vi den. Vil du heller hente bestillingen på fabrikken, selv eller med transportøren din, skriv til oss først så vi avtaler det; da er det ingen fraktkostnader.
-- For forsendelser utenfor Spania kan mva.-reglene i mottakerlandet gjelde (<span class="todo">TODO: bekreft med skatterådgivere — OSS-ordningen (one-stop shop) og omvendt avgiftsplikt for fagfolk i EU</span>).
+- Bedrifter og fagfolk i andre EU-land med gyldig EU-mva-nummer (registrert i VIES) kjøper uten mva. (0 %, omvendt avgiftsplikt). I alle andre tilfeller gjelder spansk mva. på 21 %.
 
 ## 4. Bestillingsprosess
 
@@ -38,7 +38,7 @@ Du mottar en ordrebekreftelse på e-post. Avtalen er inngått når denne bekreft
 
 ## 5. Betalingsmåter
 
-Du kan betale med kort, via den sikre betalingsløsningen til bankens virtuelle betalingsterminal ({{paymentProvider}}), eller med bankoverføring. Betaler du med bankoverføring, klargjør vi bestillingen når vi har mottatt beløpet. <span class="todo">TODO: Bizum, hvis bankens terminal tilbyr det, og hvor lenge en bestilling betalt med bankoverføring holdes av</span>
+Du kan betale med kort, via den sikre betalingsløsningen til bankens virtuelle betalingsterminal ({{paymentProvider}}), eller med bankoverføring. Betaler du med bankoverføring, klargjør vi bestillingen når vi har mottatt beløpet. Har vi ikke mottatt beløpet innen 3 virkedager, kanselleres bestillingen.
 
 Kortbetalinger behandles i betalingsleverandørens sikre betalingsløsning; Zement verken ser eller lagrer kortopplysninger.
 
@@ -47,7 +47,7 @@ Kortbetalinger behandles i betalingsleverandørens sikre betalingsløsning; Zeme
 - **Områder:** Spania og Europa.
 - **Transportør:** {{carrier}}.
 - **Leveringstider:** <span class="todo">TODO: leveringstider per område</span>. Tidene regnes fra betalingen er bekreftet.
-- Levering skjer til oppgitt adresse. Ved mottak må du kontrollere kollienes tilstand og notere eventuelle avvik på transportørens fraktbrev; meld fra til oss innen <span class="todo">TODO: frist (f.eks. 48 timer)</span>.
+- Levering skjer til oppgitt adresse. Ved mottak må du kontrollere kollienes tilstand og notere eventuelle avvik på transportørens fraktbrev; meld fra til oss innen én måned.
 
 ## 7. Angrerett (kun forbrukere)
 
@@ -56,21 +56,21 @@ Er du forbruker, har du rett til å gå fra avtalen **innen 14 kalenderdager** e
 For å benytte angreretten må du gi oss skriftlig melding til {{email}}, for eksempel ved å bruke skjemaet i punkt 12. Returner produktene uten unødig opphold og senest 14 kalenderdager etter denne meldingen.
 
 - Vi tilbakebetaler alle innbetalinger vi har mottatt, inkludert standard leveringskostnader, innen 14 kalenderdager etter at vi har fått melding om at du går fra avtalen. Vi kan holde tilbake tilbakebetalingen til vi har mottatt produktene eller dokumentasjon på at de er returnert.
-- Den direkte kostnaden ved å returnere varene dekkes av deg (<span class="todo">TODO: bekreft</span>).
+- Den direkte kostnaden ved å returnere varene dekkes av deg.
 - Produktene må returneres uåpnet eller i den stand de ble mottatt; du er ansvarlig for eventuell verdiforringelse som skyldes håndtering utover det som er nødvendig for å fastslå varenes art.
-- **Unntak:** det er ingen angrerett for varer som er laget etter dine spesifikasjoner eller som er tydelig tilpasset deg (art. 103.c), slik som <span class="todo">TODO: bekreft om produkter med spesialtilpasset farge omfattes av dette</span>, og heller ikke for forseglede varer som av sikkerhetsgrunner ikke kan returneres når forseglingen er brutt (art. 103.e).
+- **Unntak:** det er ingen angrerett for varer som er laget etter dine spesifikasjoner eller som er tydelig tilpasset deg (art. 103.c), slik som produkter med spesialtilpasset farge fra Zement Color Lab, og heller ikke for forseglede varer som av sikkerhetsgrunner ikke kan returneres når forseglingen er brutt (art. 103.e).
 
 ## 8. Garanti
 
 - **Forbrukere:** produktene har den lovbestemte garantien for samsvar på **3 år** fra levering (art. 120 i kongelig lovdekret 1/2007). Garantien dekker ikke feil som skyldes påføring som ikke følger det tekniske databladet, et uegnet underlag eller feil bruk eller vedlikehold.
-- **Fagfolk:** reglene i den spanske handelsloven og sivilloven om handelskjøp gjelder. Avvik må meldes innen <span class="todo">TODO: frist for fagfolk</span> etter levering.
+- **Fagfolk:** reglene i den spanske handelsloven og sivilloven om handelskjøp gjelder. Avvik må meldes innen én måned etter levering.
 
 Ved enhver reklamasjon, skriv til {{email}} og oppgi ordrenummeret ditt.
 
 ## 9. Særlige vilkår for fagfolk
 
 - Hele paller selges ikke i nettbutikken: salgsteamet vårt sender deg prisen på forespørsel, fra produktsiden eller kontaktskjemaet.
-- <span class="todo">TODO: minste ordrestørrelse og vilkår for utsatt betaling eller bankoverføring, om aktuelt</span>.
+- Det er ingen minste ordrestørrelse og ingen utsatt betaling: bestillingen betales når den legges inn, med kort eller bankoverføring.
 - Angreretten i punkt 7 gjelder ikke for profesjonelle kjøp.
 
 ## 10. Ansvar
@@ -79,7 +79,7 @@ Zement er ikke ansvarlig for skade som følge av feil påføring av produktene, 
 
 ## 11. Gjeldende lov og klager
 
-Disse vilkårene er underlagt spansk lov. Er du forbruker, er domstolene på ditt bosted kompetente, og du kan kontakte forbrukermyndighetene i din region. <span class="todo">TODO: angi om Zement er tilsluttet den spanske forbrukervoldgiftsordningen</span>.
+Disse vilkårene er underlagt spansk lov. Er du forbruker, er domstolene på ditt bosted kompetente, og du kan kontakte forbrukermyndighetene i din region. Zement er ikke tilsluttet den spanske forbrukervoldgiftsordningen (Junta Arbitral de Consumo).
 
 ## 12. Standard angreskjema
 

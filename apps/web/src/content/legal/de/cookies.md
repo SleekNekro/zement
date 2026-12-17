@@ -34,7 +34,7 @@ Der Shop verwendet **technische Cookies**, die für seine Funktion unerlässlich
 | `_ga_<id>` | Google (Drittanbieter) | Google Analytics: Status des Besuchs speichern | 2 Jahre |
 | `_gcl_au`  | Google (Drittanbieter) | Werbung: Wirksamkeit unserer Anzeigen messen   | 90 Tage |
 
-<span class="todo">TODO: Übermittlung von Daten an Google LLC (außerhalb des EWR) mit der Rechtsberatung prüfen</span>
+Google LLC ist nach dem EU-US-Datenschutzrahmen (Data Privacy Framework) zertifiziert, der die Übermittlung dieser Daten in die USA abdeckt.
 
 ## 4. Cookies verwalten oder löschen
 

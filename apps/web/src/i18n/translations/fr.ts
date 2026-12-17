@@ -291,7 +291,7 @@ const fr: Translation = {
       'Selon la destination et le nombre de colis, calculés au paiement. Palettes : sur devis. Retrait à l’usine : contactez-nous avant',
     delivery: 'TODO: délai de livraison réel',
     payment: 'Carte, via la passerelle de paiement sécurisée de notre banque, ou virement bancaire',
-    returns: 'TODO: conditions de retour',
+    returns: '14 jours à compter de la réception ; les frais de retour sont à la charge du client',
   },
   routes: {
     systems: 'systemes',

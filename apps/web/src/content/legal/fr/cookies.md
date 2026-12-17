@@ -34,7 +34,7 @@ La boutique utilise des **cookies techniques**, indispensables à son fonctionne
 | `_ga_<id>` | Google (tiers) | Google Analytics : conserver l’état de la visite           | 2 ans    |
 | `_gcl_au`  | Google (tiers) | Publicité : mesurer l’efficacité de nos annonces           | 90 jours |
 
-<span class="todo">TODO: vérifier avec le conseil juridique le transfert de données à Google LLC (hors de l’Espace économique européen)</span>
+Google LLC adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework), qui encadre le transfert de ces données vers les États-Unis.
 
 ## 4. Comment gérer ou supprimer les cookies
 

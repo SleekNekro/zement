@@ -22,7 +22,7 @@ La presente informativa spiega come trattiamo i tuoi dati personali in conformit
 - **Dati:** nome, email, telefono (facoltativo), CAP e superficie del cantiere (facoltativi), l’interesse che selezioni e il tuo messaggio.
 - **Finalità:** rispondere alla tua richiesta, preparare un preventivo di applicazione o informarti sui prodotti.
 - **Base giuridica:** esecuzione di misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR) e, in caso contrario, il tuo consenso all’invio del modulo (art. 6.1.a GDPR).
-- **Conservazione:** per il tempo necessario a gestire la richiesta e, se non ne segue un contratto, per un massimo di <span class="todo">TODO: periodo (ad es. 12 mesi)</span>.
+- **Conservazione:** per il tempo necessario a gestire la richiesta e, se non ne segue un contratto, per un massimo di 12 mesi.
 
 ### Account cliente nel negozio
 
@@ -63,10 +63,10 @@ Non comunichiamo i tuoi dati a terzi, salvo obbligo di legge. Per fornire il ser
 | IONOS                  | Hosting del sito web e del negozio, e posta elettronica | Unione europea                             |
 | Cloudflare (Turnstile) | Verifica antispam del modulo                            | Stati Uniti                                |
 | Anthropic (Claude)     | Foto del supporto e assistente del negozio              | Stati Uniti                                |
-| {{paymentProvider}}    | Pagamento degli ordini                                  | <span class="todo">TODO: ubicazione</span> |
+| {{paymentProvider}}    | Pagamento degli ordini                                  | Spagna (UE)                                |
 | {{carrier}}            | Consegna degli ordini                                   | <span class="todo">TODO: ubicazione</span> |
 
-I trasferimenti verso gli Stati Uniti sono coperti dal Data Privacy Framework UE-USA o da clausole contrattuali tipo approvate dalla Commissione europea (<span class="todo">TODO: confermare il meccanismo per ciascun fornitore</span>).
+I trasferimenti verso gli Stati Uniti sono coperti dal Data Privacy Framework UE-USA o da clausole contrattuali tipo approvate dalla Commissione europea.
 
 ## 4. I tuoi diritti
 

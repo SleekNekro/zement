@@ -287,7 +287,7 @@ const fi: Translation = {
       'Määräpaikan ja pakettien määrän mukaan, lasketaan kassalla. Lavat: tarjouksesta. Nouto tehtaalta: ota ensin yhteyttä',
     delivery: 'TODO: todellinen toimitusaika',
     payment: 'Kortti pankkimme suojatun maksupalvelun kautta tai tilisiirto',
-    returns: 'TODO: palautusehdot',
+    returns: '14 päivää vastaanotosta; asiakas maksaa palautuksen lähetyskulut',
   },
   routes: {
     systems: 'jarjestelmat',

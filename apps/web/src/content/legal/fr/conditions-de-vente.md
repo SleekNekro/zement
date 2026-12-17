@@ -25,7 +25,7 @@ Les produits sont décrits sur leur fiche produit avec la plus grande exactitude
 
 - Les prix sont affichés en euros **TVA comprise** et sont les mêmes pour tous les clients.
 - Les frais de port sont calculés dans la boutique selon la destination et le nombre de colis, et sont indiqués avant la confirmation de la commande. Les commandes par palettes et les destinations sans tarif font l’objet d’un devis : demandez-nous le prix et nous vous l’envoyons. Si vous préférez retirer la commande à l’usine, vous-même ou par votre transporteur, écrivez-nous avant pour l’organiser ; dans ce cas, il n’y a pas de frais de port.
-- Pour les envois hors d’Espagne, les règles de TVA du pays de destination peuvent s’appliquer (<span class="todo">TODO: à confirmer avec le conseil fiscal — guichet unique OSS et autoliquidation pour les professionnels de l’UE</span>).
+- Les entreprises et professionnels d’autres pays de l’UE disposant d’un numéro de TVA intracommunautaire valide (enregistré dans VIES) achètent hors TVA (0 %, autoliquidation). Dans tous les autres cas, la TVA espagnole de 21 % s’applique.
 
 ## 4. Processus de commande
 
@@ -38,7 +38,7 @@ Vous recevrez une confirmation de commande par e-mail. Le contrat est conclu à 
 
 ## 5. Moyens de paiement
 
-Vous pouvez payer par carte, via la passerelle sécurisée du terminal de paiement virtuel de notre banque ({{paymentProvider}}), ou par virement bancaire. Si vous payez par virement, nous préparons la commande dès réception du montant. <span class="todo">TODO: Bizum, si le terminal de la banque le propose, et délai de réservation des commandes payées par virement</span>
+Vous pouvez payer par carte, via la passerelle sécurisée du terminal de paiement virtuel de notre banque ({{paymentProvider}}), ou par virement bancaire. Si vous payez par virement, nous préparons la commande dès réception du montant. Si nous ne l’avons pas reçu sous 3 jours ouvrés, la commande est annulée.
 
 Les paiements par carte sont traités sur la passerelle sécurisée du prestataire de paiement ; Zement ne voit ni ne conserve les données de carte.
 
@@ -47,7 +47,7 @@ Les paiements par carte sont traités sur la passerelle sécurisée du prestatai
 - **Zones :** Espagne et Europe.
 - **Transporteur :** {{carrier}}.
 - **Délais de livraison :** <span class="todo">TODO: délais de livraison par zone</span>. Les délais courent à compter de la confirmation du paiement.
-- La livraison est effectuée à l’adresse indiquée. À la réception, vérifiez l’état des colis et notez tout problème sur le bon de livraison du transporteur ; signalez-le-nous dans un délai de <span class="todo">TODO: délai (p. ex. 48 heures)</span>.
+- La livraison est effectuée à l’adresse indiquée. À la réception, vérifiez l’état des colis et notez tout problème sur le bon de livraison du transporteur ; signalez-le-nous dans un délai de un mois.
 
 ## 7. Droit de rétractation (consommateurs uniquement)
 
@@ -56,21 +56,21 @@ Si vous êtes consommateur, vous disposez d’un droit de rétractation **de 14 
 Pour l’exercer, notifiez-le-nous par écrit à {{email}}, par exemple au moyen du formulaire de la section 12. Renvoyez les produits sans retard injustifié et au plus tard 14 jours calendaires après cette notification.
 
 - Nous vous rembourserons tous les paiements reçus, y compris les frais de livraison standard, dans un délai de 14 jours calendaires à compter de la notification de votre rétractation. Nous pouvons différer le remboursement jusqu’à la réception des produits ou de la preuve de leur renvoi.
-- Le coût direct du renvoi des biens est à votre charge (<span class="todo">TODO: à confirmer</span>).
+- Le coût direct du renvoi des biens est à votre charge.
 - Les produits doivent être renvoyés non ouverts ou dans l’état où ils ont été reçus ; vous êtes responsable de toute dépréciation résultant de manipulations autres que celles nécessaires pour établir leur nature.
-- **Exceptions :** le droit de rétractation ne s’applique pas aux biens confectionnés selon vos spécifications ou nettement personnalisés (art. 103.c), tels que <span class="todo">TODO: confirmer si les produits teintés sur mesure en relèvent</span>, ni aux biens scellés qui ne peuvent être renvoyés pour des raisons de sécurité une fois descellés (art. 103.e).
+- **Exceptions :** le droit de rétractation ne s’applique pas aux biens confectionnés selon vos spécifications ou nettement personnalisés (art. 103.c), tels que les produits teintés sur mesure avec Zement Color Lab, ni aux biens scellés qui ne peuvent être renvoyés pour des raisons de sécurité une fois descellés (art. 103.e).
 
 ## 8. Garantie
 
 - **Consommateurs :** les produits bénéficient de la garantie légale de conformité de **3 ans** à compter de la livraison (art. 120 du Real Decreto Legislativo 1/2007). La garantie ne couvre pas les défauts dus à une application non conforme à la fiche technique, à un support inadapté ou à une utilisation ou un entretien incorrects.
-- **Professionnels :** les règles du Code de commerce et du Code civil espagnols relatives à la vente commerciale s’appliquent. Les problèmes doivent être signalés dans un délai de <span class="todo">TODO: délai pour les professionnels</span> à compter de la livraison.
+- **Professionnels :** les règles du Code de commerce et du Code civil espagnols relatives à la vente commerciale s’appliquent. Les problèmes doivent être signalés dans un délai de un mois à compter de la livraison.
 
 Pour toute réclamation, écrivez à {{email}} en indiquant votre numéro de commande.
 
 ## 9. Conditions spécifiques aux professionnels
 
 - Les palettes complètes ne sont pas vendues dans la boutique : notre équipe commerciale vous envoie leur prix sur demande, depuis la fiche produit ou le formulaire de contact.
-- <span class="todo">TODO: minimum de commande et conditions de paiement différé ou de virement, le cas échéant</span>.
+- Il n’y a ni minimum de commande ni paiement différé : la commande se paie au moment de la passer, par carte ou par virement.
 - Le droit de rétractation de la section 7 ne s’applique pas aux achats professionnels.
 
 ## 10. Responsabilité
@@ -79,7 +79,7 @@ Zement n’est pas responsable des dommages résultant d’une application incor
 
 ## 11. Droit applicable et réclamations
 
-Les présentes conditions sont régies par le droit espagnol. Si vous êtes consommateur, les juridictions de votre lieu de résidence sont compétentes et vous pouvez vous adresser aux services de consommation de votre région. <span class="todo">TODO: indiquer si Zement adhère au système d’arbitrage de la consommation (Junta Arbitral de Consumo)</span>.
+Les présentes conditions sont régies par le droit espagnol. Si vous êtes consommateur, les juridictions de votre lieu de résidence sont compétentes et vous pouvez vous adresser aux services de consommation de votre région. Zement n’adhère pas au système d’arbitrage de la consommation (Junta Arbitral de Consumo).
 
 ## 12. Modèle de formulaire de rétractation
 

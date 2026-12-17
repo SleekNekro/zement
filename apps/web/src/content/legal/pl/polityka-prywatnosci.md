@@ -22,7 +22,7 @@ Niniejsza polityka wyjaśnia, jak przetwarzamy Twoje dane osobowe zgodnie z rozp
 - **Dane:** imię i nazwisko, e-mail, telefon (opcjonalnie), kod pocztowy i powierzchnia inwestycji (opcjonalnie), wybrany obszar zainteresowania i Twoja wiadomość.
 - **Cel:** odpowiedź na Twoje zapytanie, przygotowanie wyceny aplikacji lub informacja o produktach.
 - **Podstawa prawna:** podjęcie działań na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO), a w pozostałych przypadkach Twoja zgoda wyrażona przy wysłaniu formularza (art. 6 ust. 1 lit. a RODO).
-- **Okres przechowywania:** przez czas niezbędny do obsługi zapytania, a jeśli nie dojdzie do zawarcia umowy, maksymalnie przez <span class="todo">TODO: okres (np. 12 miesięcy)</span>.
+- **Okres przechowywania:** przez czas niezbędny do obsługi zapytania, a jeśli nie dojdzie do zawarcia umowy, maksymalnie przez 12 miesięcy.
 
 ### Konto klienta w sklepie
 
@@ -63,10 +63,10 @@ Nie przekazujemy Twoich danych osobom trzecim, chyba że wymagają tego przepisy
 | IONOS                  | Hosting serwisu i sklepu oraz poczta e-mail | Unia Europejska                             |
 | Cloudflare (Turnstile) | Weryfikacja antyspamowa formularza          | Stany Zjednoczone                           |
 | Anthropic (Claude)     | Zdjęcie podłoża i asystent sklepu           | Stany Zjednoczone                           |
-| {{paymentProvider}}    | Płatności za zamówienia                     | <span class="todo">TODO: lokalizacja</span> |
+| {{paymentProvider}}    | Płatności za zamówienia                     | Hiszpania (UE)                              |
 | {{carrier}}            | Dostawa zamówień                            | <span class="todo">TODO: lokalizacja</span> |
 
-Przekazywanie danych do Stanów Zjednoczonych odbywa się na podstawie Ramowych zasad ochrony prywatności danych UE-USA (EU-US Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską (<span class="todo">TODO: potwierdzić mechanizm dla każdego dostawcy</span>).
+Przekazywanie danych do Stanów Zjednoczonych odbywa się na podstawie Ramowych zasad ochrony prywatności danych UE-USA (EU-US Data Privacy Framework) lub standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.
 
 ## 4. Twoje prawa
 

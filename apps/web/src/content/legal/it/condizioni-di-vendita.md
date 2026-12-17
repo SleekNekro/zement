@@ -25,7 +25,7 @@ I prodotti sono descritti nelle rispettive schede prodotto nel modo più accurat
 
 - I prezzi sono indicati in euro **IVA inclusa** e sono gli stessi per tutti i clienti.
 - I costi di spedizione sono calcolati nel negozio in base alla destinazione e al numero di colli, e sono indicati prima della conferma dell’ordine. Gli ordini su pallet e le destinazioni senza tariffa sono soggetti a preventivo: chiedici il prezzo e te lo inviamo. Se preferisci ritirare l’ordine in fabbrica, tu o il tuo corriere, scrivici prima per organizzarlo; in tal caso non ci sono costi di spedizione.
-- Per le spedizioni al di fuori della Spagna possono applicarsi le norme IVA del paese di destinazione (<span class="todo">TODO: confermare con i consulenti fiscali — sportello unico OSS e inversione contabile per i professionisti dell’UE</span>).
+- Le imprese e i professionisti di altri paesi dell’UE con partita IVA intracomunitaria valida (registrata nel VIES) acquistano senza IVA (0 %, inversione contabile). In tutti gli altri casi si applica l’IVA spagnola del 21 %.
 
 ## 4. Procedura d’ordine
 
@@ -38,7 +38,7 @@ Riceverai una conferma d’ordine via email. Il contratto si considera concluso 
 
 ## 5. Metodi di pagamento
 
-Puoi pagare con carta, tramite il gateway sicuro del POS virtuale della nostra banca ({{paymentProvider}}), oppure con bonifico bancario. Se paghi con bonifico, prepariamo l'ordine quando riceviamo l'importo. <span class="todo">TODO: Bizum, se il POS della banca lo include, e giorni di riserva degli ordini pagati con bonifico</span>
+Puoi pagare con carta, tramite il gateway sicuro del POS virtuale della nostra banca ({{paymentProvider}}), oppure con bonifico bancario. Se paghi con bonifico, prepariamo l'ordine quando riceviamo l'importo. Se non lo riceviamo entro 3 giorni lavorativi, l’ordine viene annullato.
 
 I pagamenti con carta sono elaborati sul gateway sicuro del fornitore di pagamento; Zement non vede né conserva i dati della carta.
 
@@ -47,7 +47,7 @@ I pagamenti con carta sono elaborati sul gateway sicuro del fornitore di pagamen
 - **Aree:** Spagna ed Europa.
 - **Corriere:** {{carrier}}.
 - **Tempi di consegna:** <span class="todo">TODO: tempi di consegna per area</span>. I tempi decorrono dalla conferma del pagamento.
-- La consegna avviene all’indirizzo indicato. Al ricevimento, controlla lo stato dei colli e annota qualsiasi problema sul documento di consegna del corriere; comunicacelo entro <span class="todo">TODO: termine (ad es. 48 ore)</span>.
+- La consegna avviene all’indirizzo indicato. Al ricevimento, controlla lo stato dei colli e annota qualsiasi problema sul documento di consegna del corriere; comunicacelo entro un mese.
 
 ## 7. Diritto di recesso (solo consumatori)
 
@@ -56,21 +56,21 @@ Se sei un consumatore, hai il diritto di recedere dal contratto **entro 14 giorn
 Per esercitarlo, comunicacelo per iscritto a {{email}}, ad esempio utilizzando il modulo della sezione 12. Restituisci i prodotti senza indebito ritardo e comunque entro 14 giorni di calendario da tale comunicazione.
 
 - Ti rimborseremo tutti i pagamenti ricevuti, comprese le spese di consegna standard, entro 14 giorni di calendario dalla comunicazione del recesso. Potremo trattenere il rimborso finché non avremo ricevuto i prodotti o la prova della loro restituzione.
-- Il costo diretto della restituzione dei beni è a tuo carico (<span class="todo">TODO: confermare</span>).
+- Il costo diretto della restituzione dei beni è a tuo carico.
 - I prodotti devono essere restituiti chiusi o nello stato in cui sono stati ricevuti; sei responsabile della diminuzione di valore derivante da una manipolazione diversa da quella necessaria per stabilirne la natura.
-- **Eccezioni:** il diritto di recesso non si applica ai beni confezionati secondo le tue specifiche o chiaramente personalizzati (art. 103.c), come <span class="todo">TODO: confermare se vi rientrano i prodotti colorati su misura</span>, né ai beni sigillati che non si prestano a essere restituiti per motivi di sicurezza una volta aperti (art. 103.e).
+- **Eccezioni:** il diritto di recesso non si applica ai beni confezionati secondo le tue specifiche o chiaramente personalizzati (art. 103.c), come i prodotti colorati su misura con Zement Color Lab, né ai beni sigillati che non si prestano a essere restituiti per motivi di sicurezza una volta aperti (art. 103.e).
 
 ## 8. Garanzia
 
 - **Consumatori:** i prodotti godono della garanzia legale di conformità di **3 anni** dalla consegna (art. 120 del Real Decreto Legislativo 1/2007). La garanzia non copre i difetti causati da un’applicazione non conforme alla scheda tecnica, da un supporto non idoneo o da un uso o una manutenzione non corretti.
-- **Professionisti:** si applicano le norme del Codice di commercio e del Codice civile spagnoli sulla compravendita commerciale. I problemi devono essere segnalati entro <span class="todo">TODO: termine per i professionisti</span> dalla consegna.
+- **Professionisti:** si applicano le norme del Codice di commercio e del Codice civile spagnoli sulla compravendita commerciale. I problemi devono essere segnalati entro un mese dalla consegna.
 
 Per qualsiasi reclamo, scrivi a {{email}} indicando il numero d’ordine.
 
 ## 9. Condizioni specifiche per i professionisti
 
 - I pallet completi non si vendono nel negozio: il nostro team commerciale ti invia il prezzo su richiesta, dalla scheda del prodotto o dal modulo di contatto.
-- <span class="todo">TODO: ordine minimo e pagamento differito o bonifico bancario, se previsti</span>.
+- Non c’è un ordine minimo né pagamento differito: l’ordine si paga al momento, con carta o bonifico.
 - Il diritto di recesso di cui alla sezione 7 non si applica agli acquisti professionali.
 
 ## 10. Responsabilità
@@ -79,7 +79,7 @@ Zement non è responsabile dei danni derivanti da un’applicazione non corretta
 
 ## 11. Legge applicabile e reclami
 
-Le presenti condizioni sono disciplinate dalla legge spagnola. Se sei un consumatore, sono competenti i tribunali del tuo luogo di residenza e puoi rivolgerti ai servizi per i consumatori della tua regione. <span class="todo">TODO: indicare se Zement aderisce al Sistema arbitrale di consumo (Junta Arbitral de Consumo)</span>.
+Le presenti condizioni sono disciplinate dalla legge spagnola. Se sei un consumatore, sono competenti i tribunali del tuo luogo di residenza e puoi rivolgerti ai servizi per i consumatori della tua regione. Zement non aderisce al Sistema arbitrale di consumo (Junta Arbitral de Consumo).
 
 ## 12. Modulo tipo di recesso
 

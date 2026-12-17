@@ -22,7 +22,7 @@ Denne erklæringen forklarer hvordan vi behandler personopplysningene dine i sam
 - **Opplysninger:** navn, e-post, telefon (valgfritt), postnummer og areal for prosjektet (valgfritt), interessen du velger og meldingen din.
 - **Formål:** å svare på henvendelsen din, utarbeide et pristilbud på påføring eller informere deg om produktene.
 - **Rettslig grunnlag:** tiltak på din forespørsel før inngåelse av en avtale (art. 6.1.b GDPR) og ellers ditt samtykke når du sender skjemaet (art. 6.1.a GDPR).
-- **Lagringstid:** så lenge det er nødvendig for å behandle henvendelsen og, dersom det ikke inngås noen avtale, i maksimalt <span class="todo">TODO: periode (f.eks. 12 måneder)</span>.
+- **Lagringstid:** så lenge det er nødvendig for å behandle henvendelsen og, dersom det ikke inngås noen avtale, i maksimalt 12 måneder.
 
 ### Kundekonto i butikken
 
@@ -63,10 +63,10 @@ Vi utleverer ikke opplysningene dine til tredjeparter med mindre loven krever de
 | IONOS                  | Hosting av nettstedet og butikken, og e-post | Den europeiske union                 |
 | Cloudflare (Turnstile) | Antispamkontroll for skjemaet                | USA                                  |
 | Anthropic (Claude)     | Bilde av underlaget og butikkassistenten     | USA                                  |
-| {{paymentProvider}}    | Betaling av bestillinger                     | <span class="todo">TODO: sted</span> |
+| {{paymentProvider}}    | Betaling av bestillinger                     | Spania (EU)                          |
 | {{carrier}}            | Levering av bestillinger                     | <span class="todo">TODO: sted</span> |
 
-Overføringer til USA er dekket av EU–US Data Privacy Framework eller av standardavtaleklausuler godkjent av Europakommisjonen (<span class="todo">TODO: bekreft mekanismen for hver leverandør</span>).
+Overføringer til USA er dekket av EU–US Data Privacy Framework eller av standardavtaleklausuler godkjent av Europakommisjonen.
 
 ## 4. Dine rettigheter
 

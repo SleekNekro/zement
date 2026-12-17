@@ -25,7 +25,7 @@ Tuotteet kuvataan tuotesivuillaan mahdollisimman tarkasti. Tekniset tietolehdet 
 
 - Hinnat näytetään euroina **arvonlisäveroineen**, ja ne ovat samat kaikille asiakkaille.
 - Toimituskulut lasketaan kaupassa määräpaikan ja pakettien määrän mukaan, ja ne näytetään ennen tilauksen vahvistamista. Lavatilauksista ja määräpaikoista, joille ei ole hintaa, annamme erillisen tarjouksen: kysy hintaa, niin lähetämme sen. Jos haluat mieluummin noutaa tilauksen tehtaalta itse tai kuljetusliikkeesi kautta, kirjoita meille ensin, niin sovitaan asiasta; silloin toimituskuluja ei ole.
-- Espanjan ulkopuolelle toimitettaessa voidaan soveltaa kohdemaan arvonlisäverosääntöjä (<span class="todo">TODO: vahvista veroneuvojilta – OSS-erityisjärjestelmä ja käännetty verovelvollisuus EU-ammattilaisille</span>).
+- Muiden EU-maiden yritykset ja ammattilaiset, joilla on voimassa oleva EU-alv-tunniste (rekisteröity VIES-järjestelmään), ostavat ilman arvonlisäveroa (0 %, käännetty verovelvollisuus). Muissa tapauksissa sovelletaan Espanjan 21 %:n arvonlisäveroa.
 
 ## 4. Tilausprosessi
 
@@ -38,7 +38,7 @@ Saat tilausvahvistuksen sähköpostitse. Sopimus syntyy, kun vahvistus on lähet
 
 ## 5. Maksutavat
 
-Voit maksaa kortilla pankkimme virtuaalisen maksupäätteen suojatussa maksupalvelussa ({{paymentProvider}}) tai tilisiirrolla. Jos maksat tilisiirrolla, valmistelemme tilauksen, kun maksu on saapunut. <span class="todo">TODO: Bizum, jos pankin maksupääte tukee sitä, sekä tilisiirrolla maksetun tilauksen varausaika</span>
+Voit maksaa kortilla pankkimme virtuaalisen maksupäätteen suojatussa maksupalvelussa ({{paymentProvider}}) tai tilisiirrolla. Jos maksat tilisiirrolla, valmistelemme tilauksen, kun maksu on saapunut. Jos maksua ei ole saatu 3 arkipäivän kuluessa, tilaus perutaan.
 
 Korttimaksut käsitellään maksupalveluntarjoajan suojatussa maksupalvelussa; Zement ei näe eikä tallenna korttitietoja.
 
@@ -47,7 +47,7 @@ Korttimaksut käsitellään maksupalveluntarjoajan suojatussa maksupalvelussa; Z
 - **Toimitusalue:** Espanja ja muu Eurooppa.
 - **Kuljetusliike:** {{carrier}}.
 - **Toimitusajat:** <span class="todo">TODO: toimitusajat alueittain</span>. Ajat lasketaan maksun vahvistamisesta.
-- Toimitus tehdään ilmoittamaasi osoitteeseen. Tarkista vastaanottaessasi pakkausten kunto ja merkitse mahdolliset ongelmat kuljetusliikkeen rahtikirjaan; ilmoita niistä meille <span class="todo">TODO: määräaika (esim. 48 tuntia)</span> kuluessa.
+- Toimitus tehdään ilmoittamaasi osoitteeseen. Tarkista vastaanottaessasi pakkausten kunto ja merkitse mahdolliset ongelmat kuljetusliikkeen rahtikirjaan; ilmoita niistä meille kuukauden kuluessa.
 
 ## 7. Peruuttamisoikeus (vain kuluttajat)
 
@@ -56,21 +56,21 @@ Jos olet kuluttaja, sinulla on oikeus peruuttaa sopimus **14 kalenteripäivän k
 Käyttääksesi oikeutta ilmoita meille kirjallisesti osoitteeseen {{email}}, esimerkiksi kohdan 12 lomakkeella. Palauta tuotteet ilman aiheetonta viivytystä ja viimeistään 14 kalenteripäivän kuluessa ilmoituksesta.
 
 - Palautamme kaikki saamamme maksut, myös tavanomaiset toimituskulut, 14 kalenteripäivän kuluessa siitä, kun olemme saaneet tiedon peruutuksestasi. Voimme pidättää palautuksen, kunnes olemme saaneet tuotteet tai todisteen niiden palauttamisesta.
-- Tavaroiden palauttamisen välittömät kustannukset ovat sinun vastuullasi (<span class="todo">TODO: vahvista</span>).
+- Tavaroiden palauttamisen välittömät kustannukset ovat sinun vastuullasi.
 - Tuotteet on palautettava avaamattomina tai siinä kunnossa, jossa ne vastaanotettiin; vastaat tuotteiden arvon alenemisesta, joka johtuu muusta kuin niiden luonteen toteamiseksi tarpeellisesta käsittelystä.
-- **Poikkeukset:** peruuttamisoikeutta ei ole tavaroihin, jotka on valmistettu ohjeidesi mukaan tai selvästi yksilöity (103 artiklan c alakohta), kuten <span class="todo">TODO: vahvista, kuuluvatko tilauksesta sävytetyt tuotteet tähän</span>, eikä sinetöityihin tavaroihin, joita ei turvallisuussyistä voida palauttaa sinetin avaamisen jälkeen (103 artiklan e alakohta).
+- **Poikkeukset:** peruuttamisoikeutta ei ole tavaroihin, jotka on valmistettu ohjeidesi mukaan tai selvästi yksilöity (103 artiklan c alakohta), kuten Zement Color Labilla tilauksesta sävytetyt tuotteet, eikä sinetöityihin tavaroihin, joita ei turvallisuussyistä voida palauttaa sinetin avaamisen jälkeen (103 artiklan e alakohta).
 
 ## 8. Takuu
 
 - **Kuluttajat:** tuotteilla on **3 vuoden** lakisääteinen virhevastuu toimituksesta lukien (kuninkaallisen lainsäädäntöasetuksen 1/2007 120 artikla). Virhevastuu ei kata vikoja, jotka johtuvat teknisen tietolehden vastaisesta levityksestä, sopimattomasta alustasta tai virheellisestä käytöstä tai kunnossapidosta.
-- **Ammattilaiset:** sovelletaan Espanjan kauppalain ja siviililain kauppaa koskevia säännöksiä. Ongelmista on ilmoitettava <span class="todo">TODO: määräaika ammattilaisille</span> kuluessa toimituksesta.
+- **Ammattilaiset:** sovelletaan Espanjan kauppalain ja siviililain kauppaa koskevia säännöksiä. Ongelmista on ilmoitettava kuukauden kuluessa toimituksesta.
 
 Lähetä mahdolliset vaatimukset osoitteeseen {{email}} ja mainitse tilausnumerosi.
 
 ## 9. Ammattilaisia koskevat erityisehdot
 
 - Täysiä lavoja ei myydä verkkokaupassa: myyntitiimimme lähettää hinnan pyynnöstä tuotesivulta tai yhteydenottolomakkeella.
-- <span class="todo">TODO: mahdollinen vähimmäistilaus sekä maksuaika- tai tilisiirtoehdot</span>.
+- Vähimmäistilausta tai maksuaikaa ei ole: tilaus maksetaan tilattaessa kortilla tai tilisiirrolla.
 - Kohdan 7 peruuttamisoikeutta ei sovelleta ammattilaisostoihin.
 
 ## 10. Vastuu
@@ -79,7 +79,7 @@ Zement ei vastaa vahingoista, jotka johtuvat tuotteiden virheellisestä levityks
 
 ## 11. Sovellettava laki ja reklamaatiot
 
-Näihin ehtoihin sovelletaan Espanjan lakia. Jos olet kuluttaja, toimivaltainen on asuinpaikkasi tuomioistuin, ja voit kääntyä alueesi kuluttajapalvelujen puoleen. <span class="todo">TODO: ilmoita, onko Zement sitoutunut kuluttajariitojen välimieslautakunnan (Junta Arbitral de Consumo) menettelyyn</span>.
+Näihin ehtoihin sovelletaan Espanjan lakia. Jos olet kuluttaja, toimivaltainen on asuinpaikkasi tuomioistuin, ja voit kääntyä alueesi kuluttajapalvelujen puoleen. Zement ei ole sitoutunut kuluttajariitojen välimieslautakunnan (Junta Arbitral de Consumo) menettelyyn.
 
 ## 12. Peruuttamislomakkeen malli
 
