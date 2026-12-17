@@ -135,7 +135,7 @@ const it: Translation = {
         {
           code: 'Z.01',
           name: 'Preparazione',
-          text: 'Zement Prime: primer all’acqua che regola l’assorbimento del supporto e migliora l’adesione.',
+          text: 'In base al supporto: Zement Prime regola l’assorbimento, Prime PU 2K consolida il supporto sfarinante, Prime 2K lo rinforza con rete e silice e Seal 2K tratta l’umidità. Se è solido e poco poroso, si passa direttamente alla base.',
         },
         {
           code: 'Z.02',

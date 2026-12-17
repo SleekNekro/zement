@@ -133,7 +133,7 @@ const no: Translation = {
         {
           code: 'Z.01',
           name: 'Forarbeid',
-          text: 'Zement Prime: vannbasert primer som regulerer underlagets sugeevne og gir bedre heft.',
+          text: 'Etter underlaget: Zement Prime regulerer sugeevnen, Prime PU 2K konsoliderer smuldrende underlag, Prime 2K forsterker det med nett og kvartssand, og Seal 2K behandler fukt. Er det fast og lite porøst, legges basen direkte.',
         },
         {
           code: 'Z.02',

@@ -138,7 +138,7 @@ const fr: Translation = {
         {
           code: 'Z.01',
           name: 'Préparation',
-          text: 'Zement Prime : primaire en phase aqueuse qui régule l’absorption du support et améliore l’adhérence.',
+          text: 'Selon le support : Zement Prime régule l’absorption, Prime PU 2K consolide un support friable, Prime 2K le renforce avec trame et silice, et Seal 2K traite l’humidité. S’il est solide et peu poreux, on passe directement à la base.',
         },
         {
           code: 'Z.02',

@@ -190,7 +190,7 @@ export const home: Record<Locale, HomeContent> = {
         {
           code: 'Z.01',
           name: 'Preparación',
-          text: 'Zement Prime: imprimación al agua que regula la absorción del soporte y mejora el anclaje.',
+          text: 'Según el soporte: Zement Prime regula la absorción, Prime PU 2K consolida el soporte disgregado, Prime 2K lo refuerza con malla y sílice y Seal 2K trata la humedad. Si está firme y poco poroso, va directo a la base.',
         },
         {
           code: 'Z.02',
@@ -371,7 +371,7 @@ export const home: Record<Locale, HomeContent> = {
         {
           code: 'Z.01',
           name: 'Preparation',
-          text: 'Zement Prime: water-based primer that regulates substrate absorption and improves bonding.',
+          text: 'Depending on the substrate: Zement Prime regulates absorption, Prime PU 2K consolidates a crumbling substrate, Prime 2K reinforces it with mesh and silica, and Seal 2K treats damp. If it is firm and not very porous, the base goes straight on.',
         },
         {
           code: 'Z.02',
