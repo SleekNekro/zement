@@ -45,7 +45,7 @@ catalog/
 
    El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor. Los **precios** no se pisan (ver «Tarifa, formatos, descuentos e IVA»).
 
-3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
+3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). En `text`, una línea en blanco (`\n\n`) separa párrafos y las líneas que empiezan por `- ` forman una lista. Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
 
    ```sh
    pnpm tienda:descriptions
