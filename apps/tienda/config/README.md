@@ -297,11 +297,12 @@ Decisión de Zement: las empresas de otro país de la UE con NIF-IVA válido com
 - **Resumen del carrito y de la caja** (`displayCheckoutSummaryTop`), en los 8 idiomas:
   - Si va sin IVA, avisa: «Compra sin IVA (0 %): inversión del sujeto pasivo, NIF-IVA …».
   - Si VIES no ha respondido, avisa de que de momento se cobra el 21 %.
-- **Pendiente:**
-  - Las etiquetas «IVA incl.» de las fichas de producto no cambian para estos clientes. El precio que ven ya es sin IVA.
-  - La factura de Gespymes debe llevar la mención de inversión del sujeto pasivo y el NIF-IVA del cliente.
-  - Hay que declarar estas ventas en el modelo 349.
-  - IONOS: subir `modules/zementvat`, instalarlo desde Módulos y comprobar que el hosting deja salir peticiones a `ec.europa.eu`.
+- **Etiquetas de precio** (`actionPresentProduct`, `actionPresentProductListing`, `actionPresentCart`): para un cliente exento, «IVA incl.» pasa a «sin IVA» en fichas, listados y carrito, y el total de la caja a «Total (sin IVA)». Usa las cadenas «(tax excl.)» y «Total (tax excl.)» de [`translations/zement.php`](translations/zement.php). La ficha no repite el precio sin IVA cuando ya es el mismo ([`product-prices.tpl`](../theme/zement/templates/catalog/_partials/product-prices.tpl)).
+- **Pedido** (`actionValidateOrder`): el pedido exento lleva una nota privada, visible en el panel, para quien facture:
+  - Factura en Gespymes al 0 % con el NIF-IVA del cliente y la mención «Entrega intracomunitaria exenta (art. 25 de la Ley 37/1992 del IVA)».
+  - Declarar la venta en el modelo 349.
+  - La factura y el modelo 349 siguen fuera de la tienda: Gespymes no tiene API y la declaración la presenta la gestoría.
+- **IONOS (pendiente, sin tocar sin autorización):** subir `modules/zementvat`, instalarlo desde Módulos o con `setup-vat.php`, y comprobar que el hosting deja salir peticiones a `ec.europa.eu`. Sin salida a VIES, la tienda cobra siempre el IVA.
 
 ## Portes (15/12/2026)
 

@@ -11,6 +11,11 @@
  *   dirección lo marca; si VIES no responde, se guarda y se cobra el IVA hasta poder validarlo.
  * - actionSubmitCustomerAddressForm: guarda el NIF-IVA en mayúsculas y sin espacios.
  * - displayCheckoutSummaryTop: aviso en el resumen del carrito y de la caja.
+ * - actionPresentProduct, actionPresentProductListing y actionPresentCart: para un cliente exento,
+ *   «IVA incl.» pasa a «sin IVA» (los textos «(tax excl.)» que ya traduce la tienda) y el total
+ *   de la caja, a «Total (sin IVA)».
+ * - actionValidateOrder: nota privada en el pedido para facturarlo en Gespymes como entrega
+ *   intracomunitaria exenta y declararlo en el modelo 349.
  *
  * Reglas: ZementVatRules (sin PrestaShop, con pruebas en tests/vat-rules.php). VIES y su caché:
  * ZementVies. Instalación: config/scripts/setup-vat.php (pnpm tienda:vat).
@@ -35,7 +40,19 @@ class ZementVat extends Module
         'actionValidateCustomerAddressForm',
         'actionSubmitCustomerAddressForm',
         'displayCheckoutSummaryTop',
+        'actionPresentProduct',
+        'actionPresentProductListing',
+        'actionPresentCart',
+        'actionValidateOrder',
     ];
+
+    /** Nota interna del pedido exento (solo en el panel, en español). %s = NIF-IVA. */
+    public const ORDER_NOTE = 'Venta intracomunitaria sin IVA: NIF-IVA %s válido en VIES. Factura en Gespymes al 0 %% '
+        . 'con el NIF-IVA del cliente y la mención «Entrega intracomunitaria exenta (art. 25 de la Ley 37/1992 del IVA)»; '
+        . 'declarar en el modelo 349.';
+
+    /** @var array<int, string|null> dirección de impuestos → NIF-IVA exento, en esta petición */
+    private static array $contextVat = [];
 
     public function __construct()
     {
@@ -144,6 +161,90 @@ class ZementVat extends Module
         ]);
 
         return $this->fetch('module:zementvat/views/templates/hook/summary.tpl');
+    }
+
+    /** @param array{presentedProduct: mixed} $params */
+    public function hookActionPresentProduct(array $params): void
+    {
+        $this->relabelProduct($params['presentedProduct'] ?? null);
+    }
+
+    /** @param array{presentedProduct: mixed} $params */
+    public function hookActionPresentProductListing(array $params): void
+    {
+        $this->relabelProduct($params['presentedProduct'] ?? null);
+    }
+
+    /** @param array{presentedCart: mixed} $params */
+    public function hookActionPresentCart(array $params): void
+    {
+        $cart = $params['presentedCart'] ?? null;
+        if (!$cart instanceof ArrayAccess || self::contextExemptVat() === null) {
+            return;
+        }
+
+        $cart['labels'] = $this->exemptLabels();
+        $totals = $cart['totals'];
+        if (is_array($totals) && isset($totals['total_including_tax'])) {
+            $totals['total_including_tax']['label'] = $this->trans('Total (tax excl.)', [], 'Shop.Theme.Checkout');
+            $cart['totals'] = $totals;
+        }
+    }
+
+    /**
+     * Nota privada del pedido (se ve en el panel): la factura de Gespymes va al 0 % con el NIF-IVA
+     * del cliente y la mención de entrega intracomunitaria exenta, y la venta va al modelo 349.
+     *
+     * @param array{order: Order} $params
+     */
+    public function hookActionValidateOrder(array $params): void
+    {
+        $order = $params['order'] ?? null;
+        if (!$order instanceof Order) {
+            return;
+        }
+
+        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE') ?: 'id_address_delivery'});
+        $vat = self::exemptVat($address);
+        if ($vat === null) {
+            return;
+        }
+
+        $note = sprintf(self::ORDER_NOTE, $vat);
+        $order->note = trim(($order->note ? $order->note . "\n" : '') . $note);
+        $order->update();
+    }
+
+    /** NIF-IVA exento de la dirección de impuestos del carrito actual; null si paga el IVA. */
+    public static function contextExemptVat(): ?string
+    {
+        $cart = Context::getContext()->cart;
+        $idAddress = $cart ? (int) $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE') ?: 'id_address_delivery'} : 0;
+        if (!$idAddress) {
+            return null;
+        }
+
+        if (!array_key_exists($idAddress, self::$contextVat)) {
+            self::$contextVat[$idAddress] = self::exemptVat(new Address($idAddress));
+        }
+
+        return self::$contextVat[$idAddress];
+    }
+
+    private function relabelProduct(mixed $product): void
+    {
+        if ($product instanceof ArrayAccess && self::contextExemptVat() !== null) {
+            $product['labels'] = $this->exemptLabels();
+        }
+    }
+
+    /** @return array{tax_short: string, tax_long: string} */
+    private function exemptLabels(): array
+    {
+        return [
+            'tax_short' => $this->trans('(tax excl.)', [], 'Shop.Theme.Global'),
+            'tax_long' => $this->trans('Tax excluded', [], 'Shop.Theme.Global'),
+        ];
     }
 
     /** @return array{country: string, number: string}|null */
