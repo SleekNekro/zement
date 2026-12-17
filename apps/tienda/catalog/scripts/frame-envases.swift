@@ -24,6 +24,10 @@ let boxRatio = 0.88
 let floorRatio = 0.06
 let alphaThreshold: UInt8 = 40
 let sameTallest: [[String]] = [["zement-dune", "zement-dune-3k"]]
+// Envases más anchos que altos que, llenando la caja a lo ancho, se verían más grandes que un cubo
+// de 20 kg: su alto no pasa de esa fracción de la caja (el bote de 8 kg de Zement Latex PRO, como
+// en la foto del kit PRO, en compose-kits.swift).
+let maxHeight: [String: Double] = ["zement-latex-pro": 0.62]
 
 let folder = URL(fileURLWithPath: #filePath)
     .deletingLastPathComponent()
@@ -122,6 +126,12 @@ var scales: [String: Double] = [:]
 for (key, photos) in groups {
     let box = Double(photos[0].image.width) * boxRatio
     scales[key] = photos.map { min(box / $0.bounds.width, box / $0.bounds.height) }.min()!
+}
+
+for (key, ratio) in maxHeight {
+    guard let photos = groups[key] else { continue }
+    let box = Double(photos[0].image.width) * boxRatio
+    scales[key] = min(scales[key]!, box * ratio / photos.map { $0.bounds.height }.max()!)
 }
 
 // Mismo envase más alto: todos a la altura del más bajo, para no salirse de la caja.

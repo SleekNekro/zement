@@ -66,6 +66,9 @@ final class ZementCatalogImporter
 {
     private const ROOT = '/tmp/zement-catalog';
     private const ATTACHMENT_NAME_SIZE = 32;
+    // Límite de la descripción corta (PS_PRODUCT_SHORT_DESC_LIMIT, 800 de serie): el resumen junto
+    // al botón de compra es el titular y el párrafo de descriptions.json, que puede pasar de 800.
+    private const SHORT_DESC_LIMIT = 2000;
 
     /** Atributo de los formatos de venta, en los 8 idiomas. */
     private const FORMAT_GROUP = [
@@ -161,6 +164,10 @@ final class ZementCatalogImporter
     public function run(): void
     {
         $catalog = $this->readJson(self::ROOT . '/catalog.json');
+
+        if ((int) Configuration::get('PS_PRODUCT_SHORT_DESC_LIMIT') < self::SHORT_DESC_LIMIT) {
+            Configuration::updateValue('PS_PRODUCT_SHORT_DESC_LIMIT', self::SHORT_DESC_LIMIT);
+        }
 
         foreach ($catalog['languages'] as $iso) {
             $id = (int) Language::getIdByIso($iso, true);
@@ -523,9 +530,10 @@ final class ZementCatalogImporter
                     $attributes[] = $attribute;
                     // El selector ordena por la posición del atributo: la de variantNames, no la
                     // de creación (Cobre y Bronce los comparten varios productos).
-                    $position = array_search($value, array_keys($this->variantNames), true);
-                    if ($position !== false) {
-                        Db::getInstance()->update('attribute', ['position' => (int) $position], 'id_attribute = ' . $attribute);
+                    // Variable propia: $position es la del formato (combinación por defecto y fotos).
+                    $valuePosition = array_search($value, array_keys($this->variantNames), true);
+                    if ($valuePosition !== false) {
+                        Db::getInstance()->update('attribute', ['position' => (int) $valuePosition], 'id_attribute = ' . $attribute);
                     }
                 }
 

@@ -146,12 +146,50 @@ final class ZementSheetHtml
     public static function descriptionSummary(array $description): string
     {
         return '<p class="zm-sheet__subtitle">' . self::escapeText($description['title']) . '</p>'
-            . '<p>' . self::escapeText($description['text']) . '</p>';
+            . self::textBlocks($description['text']);
+    }
+
+    /**
+     * Texto plano de descriptions.json en bloques: una línea en blanco separa párrafos y las
+     * líneas seguidas que empiezan por «- » forman una lista.
+     */
+    private static function textBlocks(string $text): string
+    {
+        $html = '';
+
+        foreach (preg_split('/\n\s*\n/', trim($text)) ?: [] as $block) {
+            $paragraph = [];
+            $items = [];
+            foreach (explode("\n", $block) as $line) {
+                $line = trim($line);
+                if (str_starts_with($line, '- ')) {
+                    $html .= self::paragraph($paragraph);
+                    $paragraph = [];
+                    $items[] = '<li>' . self::escapeText(substr($line, 2)) . '</li>';
+                } elseif ($line !== '') {
+                    $html .= $items === [] ? '' : '<ul class="zm-sheet__list">' . implode('', $items) . '</ul>';
+                    $items = [];
+                    $paragraph[] = $line;
+                }
+            }
+            $html .= self::paragraph($paragraph);
+            $html .= $items === [] ? '' : '<ul class="zm-sheet__list">' . implode('', $items) . '</ul>';
+        }
+
+        return $html;
+    }
+
+    /** @param list<string> $lines */
+    private static function paragraph(array $lines): string
+    {
+        return $lines === [] ? '' : '<p>' . self::escapeText(implode(' ', $lines)) . '</p>';
     }
 
     /** Texto recortado a la longitud de la meta descripción, sin partir palabras. */
     public static function shorten(string $text): string
     {
+        // Sin los saltos de línea ni las viñetas de descriptions.json.
+        $text = trim((string) preg_replace('/\s+/', ' ', (string) preg_replace('/^\s*- /m', '', $text)));
         if (mb_strlen($text) <= self::META_LENGTH) {
             return $text;
         }

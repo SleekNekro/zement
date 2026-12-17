@@ -767,6 +767,38 @@
       "pallet": 144
     },
     {
+      "key": "zement-latex-pro",
+      "category": "correctores",
+      "reference": null,
+      "sheet": false,
+      "name": "Zement Latex PRO",
+      "formats": [
+        {
+          "container": "bote",
+          "size": "8 kg",
+          "price": 60.65,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
+      "key": "kit-repair-10-latex-flex",
+      "category": "correctores",
+      "reference": null,
+      "sheet": false,
+      "name": "Kit Repair 10 + Latex Flex",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20 kg + 5 L",
+          "price": 94.7,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
       "key": "malla-160g",
       "category": "correctores",
       "reference": null,
@@ -984,6 +1016,38 @@
         }
       ],
       "pallet": 36
+    },
+    {
+      "key": "basis-grob-pro",
+      "category": "aqua-mix",
+      "reference": null,
+      "sheet": false,
+      "name": "Basis Grob PRO",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20+8 kg",
+          "price": 152.495868,
+          "reference": null
+        }
+      ],
+      "pallet": null
+    },
+    {
+      "key": "mittel-grob-pro",
+      "category": "aqua-mix",
+      "reference": null,
+      "sheet": false,
+      "name": "Mittel Grob PRO",
+      "formats": [
+        {
+          "container": "kit",
+          "size": "20+8 kg",
+          "price": 152.495868,
+          "reference": null
+        }
+      ],
+      "pallet": null
     },
     {
       "key": "basis-grob-direkt-1k",

@@ -39,13 +39,15 @@ catalog/
 
    Sin `--safety` se importan solo las fichas técnicas y el producto se queda sin hojas de seguridad.
 
+   La carpeta de fichas tiene que llevar todas las fichas vigentes, como carpetas o PDF de verdad: la preparación (`stage_pdfs.py`) no entra en carpetas enlazadas (enlaces simbólicos) y un producto sin su PDF se queda sin ficha técnica en la tienda. Con la tanda del 09/12/2026 son la carpeta `ZEMENT FT` y, sustituyendo o añadiendo a las suyas, las carpetas sueltas `ZEMENT PRIME PU 2K`, `FEIN DIREKT PRO 2K` y `MITTEL DIREKT PRO 2K`. Al terminar, la importación debe avisar solo de que falta Zement Dune Fix.
+
    **Hojas de seguridad**: se llaman `HOJA DE SEGURIDAD <PRODUCTO> [<COLOR>] <IDIOMA>.pdf`. El producto se reconoce por el nombre de su ficha técnica; lo que sobra es el color (Color Lab y Zement Metallic traen una por color). Se adjuntan como `<clave>-sds-<idioma>.pdf` o `<clave>-sds--<color>-<idioma>.pdf`. En la ficha del producto salen bajo la ficha técnica: «Hoja de seguridad · PDF» con los demás idiomas, o «Hoja de seguridad:» y un enlace por color (en el idioma de la página, si no en inglés). Los colores de Color Lab vienen en español y se traducen en `import-catalog.php` (`SAFETY_COLORS`). El ZIP y el correo de la calculadora (`sheets`) las incluyen solas.
 
    Con la tanda del 09/12/2026 tienen hoja 38 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
 
    El producto se reconoce por su URL en español (= clave del JSON) y la familia, por su clave (configuración `ZEMENT_CATEGORIES`, clave → id de categoría), así que se pueden renombrar. Al repetir se actualizan textos, familias, imagen, PDF, formatos, variantes, descuentos e IVA; la referencia solo cambia si `catalog.json` trae un valor. Los **precios** no se pisan (ver «Tarifa, formatos, descuentos e IVA»).
 
-3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
+3. **Descripciones comerciales** (`descriptions.json`): `{ "<clave>": { "title": {idioma: texto}, "text": {idioma: texto} } }`, texto plano (la importación lo escapa). En `text`, una línea en blanco (`\n\n`) separa párrafos y las líneas que empiezan por `- ` forman una lista. Sustituyen al resumen de la ficha junto al botón de compra; el párrafo «Producto» de la ficha pasa entonces a la pestaña «Descripción». Un producto sin entrada conserva el resumen de la ficha, y uno sin ficha técnica (Metallic Direkt) enseña solo su descripción. Para cargar un cambio de textos sin las carpetas de fichas:
 
    ```sh
    pnpm tienda:descriptions
@@ -56,6 +58,8 @@ catalog/
    - Mandan las cifras de la ficha técnica donde el PDF no coincidía: Basis Grob 0,6 Aqua Mix (> 70 N/mm², capas de 0,6–1 mm), capas de 0,4–0,8 mm en Basis 0,4 Aqua Mix, Basis Direkt 1K y Basis Direkt 2K, Basis Direkt 2K (> 80 / > 4,5 N/mm²), Mittel Direkt 2K (> 75 N/mm²), Fein Direkt 2K (> 65 / > 5,5 N/mm²), capas de 0,1–0,3 mm en Fein Direkt 1K y 2K, Zement Dune 2K (resina al 5–7 %) y Protect Aqua 2K (acrílico alifático, no poliuretano).
    - Zement Prime: «pistola» → «pulverizador» (como la ficha). Zement Prime Grip: la ficha no dice que se aplique pura, sino que se puede diluir según el soporte. Zement Seal Pore: se rehízo la última frase, que no se entendía.
    - Zement Seal 2K conserva la frase prudente del PDF sobre la inmersión, aunque la ficha la declara apta (decisión del 15/12/2026).
+   - 17/12/2026: Basis Grob 0,6 Aqua Mix añade la mezcla con Zement Latex PRO (un cubo por un bote) sobre soportes fisurados o inestables y la consolidación con Zement Prime diluida 1:4 a regadera en soportes muy porosos o arenosos (texto de Zement).
+   - La descripción corta puede pasar de los 800 caracteres que permite PrestaShop de serie: la importación sube `PS_PRODUCT_SHORT_DESC_LIMIT` a 2000.
    - «Fein Direkt Level 2K» del PDF es Fein Direkt Pro 2K. Sin texto en el PDF (conservan el resumen de la ficha): Basis Grob Direkt 1K, Protect Sanitary 2K, Protect Diluent, Zement Latex, Mittel Direkt Pro 2K y Zement Dune Fix.
 
 ## Familias
@@ -94,6 +98,21 @@ catalog/
 
 ## Pendiente (TODO: contenido real)
 
+- **Productos PRO y kit (17/12/2026)**, sin ficha técnica y con **precio provisional** (no está en la tarifa), ya a la venta:
+  - Basis Grob PRO y Mittel Grob PRO, «Kit de 20+8 kg»: 184,52 € con IVA (dado por Zement). Se guarda 152,495868 € sin IVA para que con el 21 % salga 184,52 € justo.
+  - Zement Latex PRO, «Bote de 8 kg»: 60,65 € sin IVA (73,39 € con IVA). Calculado como el kit PRO menos el cubo de Basis Grob 0,6 Aqua Mix (152,50 − 91,85).
+  - Kit Repair 10 + Latex Flex, «Kit de 20 kg + 5 L»: 94,70 € sin IVA (114,59 € con IVA). Suma del cubo de Repair 10 (54,85) y la garrafa de Latex Flex (39,85).
+  - Al tener precio, el panel manda: si se cambia en el back office, la importación lo conserva.
+
+  Textos sacados del «Manual técnico y comercial» de Zement. Fotos montadas con las de los envases:
+  - El bote de Zement Latex PRO, con `packaging-photos.mjs --png zement-latex-pro` (pegatina sobre el cubo chato de los botes; sin ficha, el subtítulo sale de `LABEL_SUBTITLES`). Se copia la PNG de `envases-png/` a `envases/` y se borra la JPG.
+  - Los dos PRO (cubo + bote de Latex PRO) y el kit (cubo de Repair 10 + garrafa de Latex Flex), con `swift apps/tienda/catalog/scripts/compose-kits.swift`, y después `frame-envases.swift`. Cambiarlas por fotos reales cuando las haya.
+  - **Basis Grob PRO** (`basis-grob-pro`, En polvo): un cubo de Basis Grob 0,6 Aqua Mix + un bote de Zement Latex PRO, sin agua (manual: 20 kg + 8 kg, 1,2 kg de polvo y 0,48 kg de resina por m² y capa).
+  - **Mittel Grob PRO** (`mittel-grob-pro`, En polvo): lo mismo con Mittel 0,2 Aqua Mix (textura media). El manual no lo trae: sin consumos.
+  - **Zement Latex PRO** (`zement-latex-pro`, Correctores): producto nuevo, bote de 8 kg listo al uso (manual). No es el Zement Latex desactivado (resina de Direkt 2K, garrafa de 5 L).
+  - **Kit Repair 10 + Latex Flex** (`kit-repair-10-latex-flex`, Correctores): amasada del manual 25 kg + 5 kg + 5 kg de agua, 16 m² por capa. El formato «20 kg + 5 L» sigue la tarifa (cubo de Repair 10 y garrafa de Latex Flex); la ficha de Repair 10 dice saco de 25 kg: confirmar con Zement.
+
+- **Muestras de acabado** (`images/<clave>.jpg`): ampliadas a 1440 × 1440 (la mayor imagen de la tienda, `product_main_2x`) el 17/12/2026, recortadas al centro las que no eran cuadradas. PrestaShop no amplía: una imagen menor sale centrada sobre fondo blanco. Si se vuelven a extraer de las fichas, repetir la ampliación.
 - **Productos sin precio** (no están en la tarifa del 27/11/2026): Repair 10, 20 y 40, Flex Sanitary, Dune 2K, Latex Flex, Color Lab, Quartz Sand, Level Floor, Dune 3K, las mallas de 80 y 160 g y Basis Grob Direkt 1K (09/12/2026). Se ven con «Solicitar presupuesto».
 - **Zement Prime 2K y Prime PU 2K**: tienen ficha técnica desde el 09/12/2026.
 - **Zement Prime PU 2K**: ficha corregida el 09/12/2026 por la tarde (carpeta aparte, `ZEMENT PRIME PU 2K`). El kit pasa de 3 + 1 kg a **14 + 1 kg** (catalizador al 7 %, ≈ 45 L de imprimación por kit) y se vende al mismo precio que el anterior (139,85 €, decisión del 09/12/2026). Al importar, usar esta carpeta en lugar de la de la tanda de la mañana. No tiene foto del kit nuevo todavía: la del de 3 + 1 kg se quitó porque su etiqueta dice «3 kg».
@@ -114,7 +133,7 @@ catalog/
 - **Fotos de producto**: 22 productos no traen imagen en la ficha (imprimaciones, barnices, morteros, aditivos, mallas).
   - Los que se venden en cubo, garrafa o bote llevan una foto de su envase: `node apps/tienda/catalog/scripts/generate-packaging.mjs` (necesita Google Chrome y macOS) la compone sobre fotos reales de los envases, con el logotipo de Zement, la etiqueta de imprenta y un círculo con el acabado del producto. Las fotos base van en `images/envases-base/` (`cubo.webp`, `garrafa.webp`, `tarrina.webp`): es una carpeta local que no se sube a Git. Genera `images/envases/`; después hay que repetir `pnpm tienda:catalog`.
   - Cada formato enseña su envase; la foto del formato principal es la portada.
-  - **Desde el 03/12/2026, las fotos son las corregidas a mano** (PNG de 1200 × 1200, una carpeta por familia): `node apps/tienda/catalog/scripts/import-envases.mjs "<carpeta>"` las copia a `images/envases/` (PNG transparentes, sin recuadro en la tienda) con el nombre que busca la importación; `swift apps/tienda/catalog/scripts/frame-envases.swift` les da un encuadre común (desde el 16/12/2026: el envase mayor de cada producto llena la misma caja, los demás envases del producto conservan su tamaño relativo y todos apoyan en el mismo suelo; los productos de `sameTallest`, como Dune 2K y Dune 3K, que comparten el saco de 20 kg, lo enseñan a la misma altura), y después `pnpm tienda:catalog`; la importación las guarda en PNG para conservar la transparencia. Zement Metallic, Metallic Lasur, Metallic Direkt y Protect Aqua 2K llevan una foto por color o acabado (`<clave>--<envase>-<tamaño>--<valor>.png`), y cada combinación enseña la suya. No volver a ejecutar `packaging-photos.mjs` ni `generate-packaging.mjs`, que las pisarían.
+  - **Desde el 03/12/2026, las fotos son las corregidas a mano** (PNG de 1200 × 1200, una carpeta por familia): `node apps/tienda/catalog/scripts/import-envases.mjs "<carpeta>"` las copia a `images/envases/` (PNG transparentes, sin recuadro en la tienda) con el nombre que busca la importación; `swift apps/tienda/catalog/scripts/frame-envases.swift` les da un encuadre común (desde el 16/12/2026: el envase mayor de cada producto llena la misma caja, los demás envases del producto conservan su tamaño relativo y todos apoyan en el mismo suelo; los de `maxHeight`, como el bote de Zement Latex PRO, no pasan de esa fracción del alto para no verse mayores que un cubo de 20 kg; los productos de `sameTallest`, como Dune 2K y Dune 3K, que comparten el saco de 20 kg, lo enseñan a la misma altura), y después `pnpm tienda:catalog`; la importación las guarda en PNG para conservar la transparencia. Zement Metallic, Metallic Lasur, Metallic Direkt y Protect Aqua 2K llevan una foto por color o acabado (`<clave>--<envase>-<tamaño>--<valor>.png`), y cada combinación enseña la suya. No volver a ejecutar `packaging-photos.mjs` ni `generate-packaging.mjs`, que las pisarían.
   - Faltan los kits (2K y protectores) y los productos sin formato de venta.
 - **Nombres de las familias y subfamilias** en EN, DE, FR, IT, PL, NO y FI: traducción propuesta, revisar con Zement.
 
