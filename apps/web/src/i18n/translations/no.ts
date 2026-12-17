@@ -286,7 +286,7 @@ const no: Translation = {
       'Etter leveringssted og antall pakker, beregnes i kassen. Paller: etter tilbud. Henting på fabrikken: kontakt oss først',
     delivery: 'TODO: faktisk leveringstid',
     payment: 'Kort, via bankens sikre betalingsløsning, eller bankoverføring',
-    returns: 'TODO: returvilkår',
+    returns: '14 dager fra mottak; kunden betaler returfrakten',
   },
   routes: {
     systems: 'systemer',

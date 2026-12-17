@@ -25,7 +25,7 @@ Produkty są opisane na swoich stronach możliwie najdokładniej. Karty technicz
 
 - Ceny są podawane w euro **z VAT** i są takie same dla wszystkich klientów.
 - Koszty wysyłki są obliczane w sklepie według miejsca dostawy i liczby paczek oraz podawane przed potwierdzeniem zamówienia. Zamówienia na paletach i miejsca dostawy bez stawki wyceniamy osobno: zapytaj o cenę, a ją prześlemy. Jeśli wolisz odebrać zamówienie w fabryce, osobiście lub przez swojego przewoźnika, napisz do nas wcześniej, żeby to ustalić; wtedy nie ma kosztów wysyłki.
-- W przypadku wysyłek poza Hiszpanię mogą mieć zastosowanie przepisy o VAT kraju przeznaczenia (<span class="todo">TODO: potwierdzić z doradcami podatkowymi — procedura OSS i odwrotne obciążenie dla profesjonalistów z UE</span>).
+- Firmy i profesjonaliści z innych krajów UE z ważnym numerem VAT UE (zarejestrowanym w VIES) kupują bez VAT (0 %, odwrotne obciążenie). W pozostałych przypadkach obowiązuje hiszpański VAT w wysokości 21 %.
 
 ## 4. Proces składania zamówienia
 
@@ -38,7 +38,7 @@ Otrzymasz e-mail z potwierdzeniem zamówienia. Umowa zostaje zawarta z chwilą w
 
 ## 5. Metody płatności
 
-Możesz zapłacić kartą, przez bezpieczną bramkę wirtualnego terminala płatniczego naszego banku ({{paymentProvider}}), lub przelewem bankowym. Jeśli płacisz przelewem, przygotowujemy zamówienie po otrzymaniu kwoty. <span class="todo">TODO: Bizum, jeśli terminal banku go obsługuje, oraz czas rezerwacji zamówienia opłacanego przelewem</span>
+Możesz zapłacić kartą, przez bezpieczną bramkę wirtualnego terminala płatniczego naszego banku ({{paymentProvider}}), lub przelewem bankowym. Jeśli płacisz przelewem, przygotowujemy zamówienie po otrzymaniu kwoty. Jeśli nie otrzymamy jej w ciągu 3 dni roboczych, zamówienie zostanie anulowane.
 
 Płatności kartą są przetwarzane w bezpiecznej bramce dostawcy płatności; Zement nie widzi ani nie przechowuje danych kart.
 
@@ -47,7 +47,7 @@ Płatności kartą są przetwarzane w bezpiecznej bramce dostawcy płatności; Z
 - **Obszary:** Hiszpania i Europa.
 - **Przewoźnik:** {{carrier}}.
 - **Terminy dostawy:** <span class="todo">TODO: terminy dostawy według obszaru</span>. Terminy liczone są od potwierdzenia płatności.
-- Dostawa następuje pod wskazany adres. Przy odbiorze sprawdź stan przesyłek i odnotuj ewentualne nieprawidłowości w dokumencie dostawy przewoźnika; zgłoś je nam w ciągu <span class="todo">TODO: okres (np. 48 godzin)</span>.
+- Dostawa następuje pod wskazany adres. Przy odbiorze sprawdź stan przesyłek i odnotuj ewentualne nieprawidłowości w dokumencie dostawy przewoźnika; zgłoś je nam w ciągu jednego miesiąca.
 
 ## 7. Prawo odstąpienia od umowy (tylko konsumenci)
 
@@ -56,21 +56,21 @@ Jeśli jesteś konsumentem, masz prawo odstąpić od umowy **w ciągu 14 dni kal
 Aby z niego skorzystać, powiadom nas pisemnie na adres {{email}}, na przykład za pomocą formularza z punktu 12. Zwróć produkty bez zbędnej zwłoki, nie później niż 14 dni kalendarzowych od tego powiadomienia.
 
 - Zwrócimy wszystkie otrzymane płatności, w tym standardowe koszty dostawy, w ciągu 14 dni kalendarzowych od otrzymania informacji o odstąpieniu. Możemy wstrzymać zwrot do czasu otrzymania produktów lub dowodu ich odesłania.
-- Bezpośredni koszt zwrotu towaru ponosisz Ty (<span class="todo">TODO: potwierdzić</span>).
+- Bezpośredni koszt zwrotu towaru ponosisz Ty.
 - Produkty należy zwrócić nieotwarte lub w stanie, w jakim zostały otrzymane; odpowiadasz za zmniejszenie ich wartości wynikające z korzystania z nich w sposób wykraczający poza konieczny do stwierdzenia ich charakteru.
-- **Wyjątki:** prawo odstąpienia nie przysługuje w przypadku towarów wyprodukowanych według Twojej specyfikacji lub wyraźnie spersonalizowanych (art. 103 lit. c), takich jak <span class="todo">TODO: potwierdzić, czy obejmuje to produkty barwione na zamówienie</span>, ani w przypadku towarów dostarczanych w zapieczętowanym opakowaniu, których po otwarciu nie można zwrócić ze względów bezpieczeństwa (art. 103 lit. e).
+- **Wyjątki:** prawo odstąpienia nie przysługuje w przypadku towarów wyprodukowanych według Twojej specyfikacji lub wyraźnie spersonalizowanych (art. 103 lit. c), takich jak produkty barwione na zamówienie w Zement Color Lab, ani w przypadku towarów dostarczanych w zapieczętowanym opakowaniu, których po otwarciu nie można zwrócić ze względów bezpieczeństwa (art. 103 lit. e).
 
 ## 8. Gwarancja
 
 - **Konsumenci:** produkty są objęte **3-letnią** ustawową gwarancją zgodności liczoną od dostawy (art. 120 królewskiego dekretu ustawodawczego 1/2007). Gwarancja nie obejmuje wad spowodowanych aplikacją niezgodną z kartą techniczną, nieodpowiednim podłożem ani niewłaściwym użytkowaniem lub konserwacją.
-- **Profesjonaliści:** zastosowanie mają przepisy hiszpańskiego Kodeksu handlowego i Kodeksu cywilnego dotyczące sprzedaży handlowej. Nieprawidłowości należy zgłosić w ciągu <span class="todo">TODO: okres dla profesjonalistów</span> od dostawy.
+- **Profesjonaliści:** zastosowanie mają przepisy hiszpańskiego Kodeksu handlowego i Kodeksu cywilnego dotyczące sprzedaży handlowej. Nieprawidłowości należy zgłosić w ciągu jednego miesiąca od dostawy.
 
 W przypadku reklamacji napisz na adres {{email}}, podając numer zamówienia.
 
 ## 9. Szczególne warunki dla profesjonalistów
 
 - Pełne palety nie są sprzedawane w sklepie: nasz dział handlowy prześle cenę na życzenie, ze strony produktu lub przez formularz kontaktowy.
-- <span class="todo">TODO: minimalna wartość zamówienia oraz warunki płatności odroczonej lub przelewu, jeśli dotyczy</span>.
+- Nie ma minimalnej wartości zamówienia ani płatności odroczonej: zamówienie opłaca się przy składaniu, kartą lub przelewem.
 - Prawo odstąpienia z punktu 7 nie ma zastosowania do zakupów profesjonalnych.
 
 ## 10. Odpowiedzialność
@@ -79,7 +79,7 @@ Zement nie odpowiada za szkody wynikające z nieprawidłowej aplikacji produktó
 
 ## 11. Prawo właściwe i reklamacje
 
-Niniejsze warunki podlegają prawu hiszpańskiemu. Jeśli jesteś konsumentem, właściwe są sądy Twojego miejsca zamieszkania i możesz zwrócić się do służb ochrony konsumentów w swoim regionie. <span class="todo">TODO: wskazać, czy Zement przystępuje do Systemu Arbitrażu Konsumenckiego (Junta Arbitral de Consumo)</span>.
+Niniejsze warunki podlegają prawu hiszpańskiemu. Jeśli jesteś konsumentem, właściwe są sądy Twojego miejsca zamieszkania i możesz zwrócić się do służb ochrony konsumentów w swoim regionie. Zement nie przystąpił do Systemu Arbitrażu Konsumenckiego (Junta Arbitral de Consumo).
 
 ## 12. Wzór formularza odstąpienia od umowy
 

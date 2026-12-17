@@ -25,7 +25,7 @@ Los productos se describen en sus fichas con la mayor exactitud posible. Las fic
 
 - Los precios se muestran en euros con **IVA incluido** y son los mismos para todos los clientes.
 - Los gastos de envío se calculan en la tienda según el destino y el número de bultos, y se muestran antes de confirmar el pedido. Los pedidos por palés y los destinos sin tarifa se presupuestan: pídenos precio y te lo enviamos. Si prefieres recoger el pedido en fábrica, tú o tu agencia, escríbenos antes para acordarlo; en ese caso no hay gastos de envío.
-- En envíos fuera de España pueden aplicarse las normas de IVA del país de destino (<span class="todo">TODO: confirmar con la asesoría fiscal — ventanilla única OSS e inversión del sujeto pasivo para profesionales de la UE</span>).
+- Las empresas y profesionales de otros países de la UE con número de IVA intracomunitario válido (dado de alta en VIES) compran sin IVA (0 %, inversión del sujeto pasivo). En el resto de casos se aplica el IVA español del 21 %.
 
 ## 4. Proceso de compra
 
@@ -38,7 +38,7 @@ Recibirás por correo la confirmación del pedido. El contrato se entiende celeb
 
 ## 5. Formas de pago
 
-Puedes pagar con tarjeta, en la pasarela segura del TPV virtual de nuestro banco ({{paymentProvider}}), o por transferencia bancaria. Si pagas por transferencia, preparamos el pedido cuando recibimos el importe. <span class="todo">TODO: Bizum, si el TPV del banco lo incluye, y días de reserva del pedido pagado por transferencia</span>
+Puedes pagar con tarjeta, en la pasarela segura del TPV virtual de nuestro banco ({{paymentProvider}}), o por transferencia bancaria. Si pagas por transferencia, preparamos el pedido cuando recibimos el importe. Si en 3 días laborables no lo hemos recibido, el pedido se anula.
 
 Los pagos con tarjeta se procesan en la pasarela segura del proveedor de pago; Zement no conoce ni guarda los datos de la tarjeta.
 
@@ -47,7 +47,7 @@ Los pagos con tarjeta se procesan en la pasarela segura del proveedor de pago; Z
 - **Zonas:** España y Europa.
 - **Transportista:** {{carrier}}.
 - **Plazos:** <span class="todo">TODO: plazos de entrega por zona</span>. Los plazos se cuentan desde la confirmación del pago.
-- La entrega se realiza en la dirección indicada. Al recibir el pedido, comprueba el estado de los bultos y anota cualquier incidencia en el albarán del transportista; comunícanosla en un plazo de <span class="todo">TODO: plazo (p. ej. 48 horas)</span>.
+- La entrega se realiza en la dirección indicada. Al recibir el pedido, comprueba el estado de los bultos y anota cualquier incidencia en el albarán del transportista; comunícanosla en un plazo de un mes.
 
 ## 7. Derecho de desistimiento (solo particulares)
 
@@ -56,21 +56,21 @@ Si eres consumidor, tienes derecho a desistir del contrato **en un plazo de 14 d
 Para ejercerlo, comunícanoslo por escrito a {{email}}, por ejemplo con el modelo del apartado 12. Devuelve los productos sin demora y, como máximo, en 14 días naturales desde esa comunicación.
 
 - Te reembolsaremos todos los pagos recibidos, incluidos los gastos de envío ordinarios, en un plazo máximo de 14 días naturales desde que nos comuniques el desistimiento. Podemos retener el reembolso hasta recibir los productos o la prueba de su devolución.
-- Los costes directos de devolución corren a tu cargo (<span class="todo">TODO: confirmar</span>).
+- Los costes directos de devolución corren a tu cargo.
 - Los productos deben devolverse sin abrir o en el estado en que se recibieron; respondes de su depreciación por una manipulación distinta a la necesaria para conocerlos.
-- **Excepciones:** no hay derecho de desistimiento en productos confeccionados conforme a tus especificaciones o claramente personalizados (art. 103.c), como <span class="todo">TODO: confirmar si los productos tintados a medida entran aquí</span>, ni en productos precintados que no puedan devolverse por razones de seguridad una vez abiertos (art. 103.e).
+- **Excepciones:** no hay derecho de desistimiento en productos confeccionados conforme a tus especificaciones o claramente personalizados (art. 103.c), como los productos tintados a medida con Zement Color Lab, ni en productos precintados que no puedan devolverse por razones de seguridad una vez abiertos (art. 103.e).
 
 ## 8. Garantía
 
 - **Particulares:** los productos tienen la garantía legal de conformidad de **3 años** desde la entrega (art. 120 del RDL 1/2007). La garantía no cubre defectos causados por una aplicación que no siga la ficha técnica, por un soporte inadecuado o por un uso o mantenimiento incorrectos.
-- **Profesionales:** se aplican las normas del Código de Comercio y del Código Civil sobre compraventa mercantil. Las incidencias deben comunicarse en un plazo de <span class="todo">TODO: plazo para profesionales</span> desde la entrega.
+- **Profesionales:** se aplican las normas del Código de Comercio y del Código Civil sobre compraventa mercantil. Las incidencias deben comunicarse en un plazo de un mes desde la entrega.
 
 Para cualquier reclamación, escríbenos a {{email}} indicando el número de pedido.
 
 ## 9. Condiciones específicas para profesionales
 
 - Los palés completos no se venden en la tienda: nuestro equipo comercial envía su precio a petición, desde la ficha del producto o el formulario de contacto.
-- <span class="todo">TODO: pedido mínimo y condiciones de pago a plazo o transferencia, si los hay</span>.
+- No hay pedido mínimo ni pago aplazado: el pedido se paga al hacerlo, con tarjeta o por transferencia.
 - El derecho de desistimiento del apartado 7 no se aplica a las compras profesionales.
 
 ## 10. Responsabilidad
@@ -79,7 +79,7 @@ Zement no es responsable de los daños derivados de una aplicación incorrecta d
 
 ## 11. Legislación aplicable y reclamaciones
 
-Estas condiciones se rigen por la legislación española. Si eres consumidor, son competentes los juzgados de tu domicilio y puedes acudir a los servicios de consumo de tu comunidad autónoma. <span class="todo">TODO: indicar si Zement se adhiere a la Junta Arbitral de Consumo</span>.
+Estas condiciones se rigen por la legislación española. Si eres consumidor, son competentes los juzgados de tu domicilio y puedes acudir a los servicios de consumo de tu comunidad autónoma. Zement no está adherida a la Junta Arbitral de Consumo.
 
 ## 12. Modelo de formulario de desistimiento
 

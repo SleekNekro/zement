@@ -285,7 +285,7 @@ const pl: Translation = {
       'Zależnie od miejsca dostawy i liczby paczek, obliczane przy kasie. Palety: na zapytanie. Odbiór w fabryce: napisz do nas wcześniej',
     delivery: 'TODO: rzeczywisty czas dostawy',
     payment: 'Karta, przez bezpieczną bramkę płatniczą naszego banku, lub przelew bankowy',
-    returns: 'TODO: warunki zwrotu',
+    returns: '14 dni od otrzymania; koszt odesłania ponosi klient',
   },
   routes: {
     systems: 'systemy',

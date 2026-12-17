@@ -34,7 +34,7 @@ Sklep używa **technicznych plików cookies**, niezbędnych do jego działania: 
 | `_ga_<id>` | Google (podmiot trzeci) | Google Analytics: zachowanie stanu odwiedzin       | 2 lata              |
 | `_gcl_au`  | Google (podmiot trzeci) | Reklama: mierzenie skuteczności naszych reklam     | 90 dni              |
 
-<span class="todo">TODO: sprawdzić z doradcą prawnym przekazywanie danych do Google LLC (poza Europejski Obszar Gospodarczy)</span>
+Google LLC uczestniczy w Ramach ochrony danych UE-USA (Data Privacy Framework), które obejmują przekazywanie tych danych do Stanów Zjednoczonych.
 
 ## 4. Jak zarządzać plikami cookies lub je usuwać
 

@@ -22,7 +22,7 @@ This policy explains how we process your personal data in accordance with Regula
 - **Data:** name, email, phone (optional), project postcode and area (optional), the interest you select and your message.
 - **Purpose:** to answer your enquiry, prepare an application quote or inform you about the products.
 - **Legal basis:** taking steps at your request prior to entering into a contract (art. 6.1.b GDPR) and, otherwise, your consent when you submit the form (art. 6.1.a GDPR).
-- **Retention:** as long as needed to handle the enquiry and, if no contract follows, for a maximum of <span class="todo">TODO: period (e.g. 12 months)</span>.
+- **Retention:** as long as needed to handle the enquiry and, if no contract follows, for a maximum of 12 months.
 
 ### Customer account in the shop
 
@@ -63,10 +63,10 @@ We do not disclose your data to third parties unless required by law. To provide
 | IONOS                  | Hosting of the website and the shop, and email | European Union                           |
 | Cloudflare (Turnstile) | Anti-spam check for the form                   | United States                            |
 | Anthropic (Claude)     | Substrate photo and shop assistant             | United States                            |
-| {{paymentProvider}}    | Order payments                                 | <span class="todo">TODO: location</span> |
+| {{paymentProvider}}    | Order payments                                 | Spain (EU)                               |
 | {{carrier}}            | Order delivery                                 | <span class="todo">TODO: location</span> |
 
-Transfers to the United States are covered by the EU-US Data Privacy Framework or by standard contractual clauses approved by the European Commission (<span class="todo">TODO: confirm the mechanism for each provider</span>).
+Transfers to the United States are covered by the EU-US Data Privacy Framework or by standard contractual clauses approved by the European Commission.
 
 ## 4. Your rights
 

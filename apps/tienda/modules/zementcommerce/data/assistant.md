@@ -13,7 +13,7 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
   "slug": "microcemento",
   "name": "Sistema de microcemento Zement",
   "audience": "Para aplicadores profesionales y para proyectos de suelos, paredes, baños y cocinas que buscan una superficie continua.",
-  "summary": "Cuatro productos que se aplican en orden sobre el soporte existente: Zement Prime, Basis, Fein y Protect Aqua 2K. Cada capa cumple una función y cada producto se compra por separado en la tienda.",
+  "summary": "Cuatro capas sobre el soporte existente: preparación, base, acabado y protección. La base y el acabado se hacen con microcemento Zement, en cuatro familias —Aqua Mix, Direkt 1K, Direkt 2K y Direkt Pro 2K— que eliges según la zona y cómo prefieras trabajar. Cada producto se compra por separado en la tienda.",
   "shopQuery": "microcemento",
   "products": [
    {
@@ -68,9 +68,9 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
     "label": "Número de capas",
     "values": [
      "1",
-     "TODO",
+     "1–2",
      "2",
-     "1–2"
+     "2–5"
     ],
     "highlight": false
    },
@@ -78,21 +78,11 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
     "label": "Secado entre capas",
     "values": [
      "4 h mín.",
-     "TODO",
-     "TODO",
+     "≈ 2 h (fresco sobre fresco)",
+     "6 h mín. (24 h por capa)",
      "6 h mín. (24 h por capa)"
     ],
     "highlight": true
-   },
-   {
-    "label": "Norma de ensayo",
-    "values": [
-     "TODO",
-     "EN 13813 · CT-C50-F15-B2,0",
-     "EN 13813 · CT-C50-F15-B2,0",
-     "TODO"
-    ],
-    "highlight": false
    },
    {
     "label": "Envases",
@@ -114,13 +104,13 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
    },
    {
     "title": "Imprimación",
-    "text": "Remover y aplicar Zement Prime a brocha, rodillo o pulverizador en una capa uniforme, sin encharcar; puro o diluido 1/1 a 1/3 con agua según la porosidad del soporte.",
+    "text": "Remover y aplicar Zement Prime a brocha, rodillo o pulverizador en una capa uniforme, sin encharcar: unos 50 g de producto por m², diluido en 3 a 5 partes de agua según la porosidad del soporte.",
     "time": "Mín. 4 h antes de la siguiente capa",
     "code": "Z.01"
    },
    {
     "title": "Capas de base",
-    "text": "Mezclar Basis con agua hasta formar una pasta y extenderla a llana. Espesor máximo por capa de 0,5 a 1 mm; consumo aproximado de 0,9 kg/m² por capa.",
+    "text": "Mezclar Basis con agua hasta formar una pasta y extenderla a llana. Espesor máximo por capa de 0,5 a 1 mm; consumo aproximado de 0,9 kg/m² por capa. En suelos y sobre azulejo, antes dos manos de Basis Grob 0,6 (1,2 kg/m² por capa); entre manos de base, unas 2 h.",
     "time": "Vida de la mezcla: 2 h",
     "code": "Z.02"
    },
@@ -132,7 +122,7 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
    },
    {
     "title": "Sellado y protección",
-    "text": "Mezclar los dos componentes de Protect Aqua 2K a bajas revoluciones, sin espumar, y aplicar en capa uniforme. Si se da una segunda capa, comprobar antes que la anterior esté completamente seca.",
+    "text": "Si la última capa es en polvo, antes una mano de Zement Seal Pore. Mezclar los dos componentes de Protect Aqua 2K a bajas revoluciones, sin espumar, y aplicar en capa uniforme. Antes de cada mano, comprobar que la anterior esté completamente seca. Con rasqueta, de 3 a 5 manos; con rodillo o pistola, 2 o 3.",
     "time": "Tacto: 1 h · repintado: desde 6 h",
     "code": "Z.04"
    }
@@ -156,8 +146,12 @@ Las fichas técnicas no están en este conocimiento. Si el cliente pide un dato 
     "answer": "Sobre soportes firmes y con mordiente: hormigón, morteros, revocos, yeso y cerámica, en suelos y paredes, en interior y exterior. El soporte debe estar sano, seco y limpio; las grietas se reparan antes con Zement Repair."
    },
    {
+    "question": "¿Qué diferencia hay entre Aqua Mix, Direkt 1K, Direkt 2K y Direkt Pro 2K?",
+    "answer": "Cómo se trabajan. Aqua Mix es en polvo y se mezcla con agua en obra; con él se hace la base. Direkt 1K es listo al uso: abres el cubo y aplicas. Direkt 2K lleva endurecedor y da más dureza, para suelos de mucho uso y escaleras. Direkt Pro 2K es autonivelante, solo para suelos de interior. Sobre una base en polvo, antes de Direkt 2K o Pro 2K va una mano de Zement Latex Flex diluido 1:1."
+   },
+   {
     "question": "¿Se puede aplicar en baños y duchas?",
-    "answer": "Sí: las fichas técnicas recogen su uso sobre el alicatado de baños y cocinas. En zonas húmedas, la protección final es imprescindible. TODO: confirmar el barniz recomendado para duchas."
+    "answer": "Sí: las fichas técnicas recogen su uso sobre el alicatado de baños y cocinas. En zonas húmedas, la protección final es imprescindible: en baños y duchas se usa Protect Aqua 2K."
    },
    {
     "question": "¿Cuánto material necesito para mi superficie?",
@@ -193,6 +187,12 @@ Formatos a la venta: Cubo de 5 kg.
 ### Zement Latex Flex (clave: zement-latex-flex)
 Qué es: Ligante en dispersión acuosa para consolidar y anclar soportes.
 Formatos a la venta: Garrafa de 5 L.
+
+### zement-latex-pro (clave: zement-latex-pro)
+Formatos a la venta: Bote de 8 kg.
+
+### kit-repair-10-latex-flex (clave: kit-repair-10-latex-flex)
+Formatos a la venta: Kit de 20 kg + 5 L.
 
 ### Malla 160G (clave: malla-160g)
 Qué es: Malla de fibra de vidrio para reforzar sistemas de microcemento.
@@ -268,12 +268,18 @@ Formatos a la venta: Cubo de 20 kg, Cubo de 5 kg.
 Qué es: Microcemento monocomponente.
 Formatos a la venta: Cubo de 15 kg, Cubo de 5 kg.
 
+### basis-grob-pro (clave: basis-grob-pro)
+Formatos a la venta: Kit de 20+8 kg.
+
+### mittel-grob-pro (clave: mittel-grob-pro)
+Formatos a la venta: Kit de 20+8 kg.
+
 ### Familia: Listo al uso 1K (Direkt 1K)
 Listo al uso: abres el cubo y aplicas, en base (Basis) o en acabado medio (Mittel) y fino (Fein).
 
 ### Basis Grob Direkt 1K (clave: basis-grob-direkt-1k)
 Qué es: Microcemento monocomponente listo al uso.
-No está a la venta en la tienda ahora mismo.
+Formatos a la venta: Cubo de 20 kg.
 
 ### Basis Direkt 1K (clave: basis-direkt-1k)
 Qué es: Microcemento monocomponente listo al uso.

@@ -287,7 +287,7 @@ const de: Translation = {
       'Nach Zielort und Anzahl der Pakete, an der Kasse berechnet. Paletten: auf Anfrage. Abholung im Werk: bitte vorher anfragen',
     delivery: 'TODO: echte Lieferzeit',
     payment: 'Karte über das sichere Zahlungsportal unserer Bank oder Banküberweisung',
-    returns: 'TODO: Rückgabebedingungen',
+    returns: '14 Tage ab Erhalt; die Rücksendekosten trägt der Kunde',
   },
   routes: {
     systems: 'systeme',

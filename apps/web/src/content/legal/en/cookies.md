@@ -34,7 +34,7 @@ The shop uses **technical cookies**, which are essential for it to work: keeping
 | `_ga_<id>` | Google (third party) | Google Analytics: keep the state of the visit     | 2 years  |
 | `_gcl_au`  | Google (third party) | Advertising: measure the effectiveness of our ads | 90 days  |
 
-<span class="todo">TODO: review with legal advisers the transfer of data to Google LLC (outside the European Economic Area)</span>
+Google LLC participates in the EU-U.S. Data Privacy Framework, which covers the transfer of this data to the United States.
 
 ## 4. How to manage or delete cookies
 

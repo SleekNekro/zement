@@ -34,7 +34,7 @@ La tienda usa **cookies técnicas**, imprescindibles para que funcione: mantener
 | `_ga_<id>` | Google (tercero) | Google Analytics: mantener el estado de la visita     | 2 años   |
 | `_gcl_au`  | Google (tercero) | Publicidad: medir la eficacia de nuestros anuncios    | 90 días  |
 
-<span class="todo">TODO: revisar con la asesoría legal la transferencia de datos a Google LLC (fuera del Espacio Económico Europeo)</span>
+Google LLC está adherida al Marco de Privacidad de Datos UE-EE. UU., que ampara la transferencia de estos datos a Estados Unidos.
 
 ## 4. Cómo gestionar o eliminar las cookies
 

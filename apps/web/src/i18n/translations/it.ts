@@ -289,7 +289,7 @@ const it: Translation = {
     delivery: 'TODO: tempi di consegna reali',
     payment:
       'Carta, tramite il gateway di pagamento sicuro della nostra banca, o bonifico bancario',
-    returns: 'TODO: condizioni di reso',
+    returns: '14 giorni dal ricevimento; le spese di reso sono a carico del cliente',
   },
   routes: {
     systems: 'sistemi',

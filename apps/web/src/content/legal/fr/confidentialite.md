@@ -22,7 +22,7 @@ Cette politique explique comment nous traitons vos données personnelles conform
 - **Données :** nom, e-mail, téléphone (facultatif), code postal et surface du chantier (facultatifs), l’intérêt que vous sélectionnez et votre message.
 - **Finalité :** répondre à votre demande, préparer un devis d’application ou vous informer sur les produits.
 - **Base juridique :** mesures précontractuelles prises à votre demande (art. 6.1.b RGPD) et, à défaut, votre consentement lors de l’envoi du formulaire (art. 6.1.a RGPD).
-- **Conservation :** le temps nécessaire au traitement de la demande et, si aucun contrat n’est conclu, pendant <span class="todo">TODO: durée (p. ex. 12 mois)</span> au maximum.
+- **Conservation :** le temps nécessaire au traitement de la demande et, si aucun contrat n’est conclu, pendant 12 mois au maximum.
 
 ### Compte client sur la boutique
 
@@ -63,10 +63,10 @@ Nous ne communiquons pas vos données à des tiers, sauf obligation légale. Pou
 | IONOS                  | Hébergement du site et de la boutique, et messagerie | Union européenne                             |
 | Cloudflare (Turnstile) | Vérification anti-spam du formulaire                 | États-Unis                                   |
 | Anthropic (Claude)     | Photo du support et assistant de la boutique         | États-Unis                                   |
-| {{paymentProvider}}    | Paiement des commandes                               | <span class="todo">TODO: localisation</span> |
+| {{paymentProvider}}    | Paiement des commandes                               | Espagne (UE)                                 |
 | {{carrier}}            | Livraison des commandes                              | <span class="todo">TODO: localisation</span> |
 
-Les transferts vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par des clauses contractuelles types approuvées par la Commission européenne (<span class="todo">TODO: confirmer le mécanisme pour chaque prestataire</span>).
+Les transferts vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par des clauses contractuelles types approuvées par la Commission européenne.
 
 ## 4. Vos droits
 

@@ -22,7 +22,7 @@ Tässä selosteessa kerrotaan, miten käsittelemme henkilötietojasi asetuksen (
 - **Tiedot:** nimi, sähköposti, puhelinnumero (valinnainen), kohteen postinumero ja pinta-ala (valinnainen), valitsemasi kiinnostuksen kohde ja viestisi.
 - **Tarkoitus:** vastata kyselyysi, laatia asennustarjous tai antaa tietoa tuotteista.
 - **Oikeusperuste:** pyynnöstäsi toteutettavat toimenpiteet ennen sopimuksen tekemistä (GDPR 6.1 b artikla) ja muissa tapauksissa suostumuksesi, jonka annat lähettäessäsi lomakkeen (GDPR 6.1 a artikla).
-- **Säilytysaika:** niin kauan kuin kyselyn käsittely edellyttää ja, jos sopimusta ei synny, enintään <span class="todo">TODO: aika (esim. 12 kuukautta)</span>.
+- **Säilytysaika:** niin kauan kuin kyselyn käsittely edellyttää ja, jos sopimusta ei synny, enintään 12 kuukautta.
 
 ### Asiakastili kaupassa
 
@@ -63,10 +63,10 @@ Emme luovuta tietojasi kolmansille osapuolille, ellei laki sitä edellytä. Palv
 | IONOS                  | Verkkosivuston ja kaupan hosting sekä sähköposti | Euroopan unioni                          |
 | Cloudflare (Turnstile) | Lomakkeen roskapostitarkistus                    | Yhdysvallat                              |
 | Anthropic (Claude)     | Alustan valokuva ja kaupan avustaja              | Yhdysvallat                              |
-| {{paymentProvider}}    | Tilausten maksut                                 | <span class="todo">TODO: sijainti</span> |
+| {{paymentProvider}}    | Tilausten maksut                                 | Espanja (EU)                             |
 | {{carrier}}            | Tilausten toimitus                               | <span class="todo">TODO: sijainti</span> |
 
-Siirrot Yhdysvaltoihin perustuvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework) tai Euroopan komission hyväksymiin vakiosopimuslausekkeisiin (<span class="todo">TODO: vahvista mekanismi kunkin palveluntarjoajan osalta</span>).
+Siirrot Yhdysvaltoihin perustuvat EU:n ja Yhdysvaltojen väliseen tietosuojakehykseen (Data Privacy Framework) tai Euroopan komission hyväksymiin vakiosopimuslausekkeisiin.
 
 ## 4. Oikeutesi
 

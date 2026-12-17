@@ -77,7 +77,16 @@ return [
     ],
     /** Sin envío gratis (decisión del 15/12/2026): el porte se cobra siempre según el destino. */
     'freeShippingFrom' => null,
-    // TODO: contenido real (company.ts → shopTerms): mientras sean null no se muestran.
+    // TODO: contenido real (company.ts → shopTerms): mientras sea null no se muestra.
     'delivery' => null,
-    'returns' => null,
+    'returns' => [
+        'es' => '14 días desde la recepción; el envío de la devolución corre a cargo del cliente',
+        'en' => '14 days from receipt; return shipping is paid by the customer',
+        'de' => '14 Tage ab Erhalt; die Rücksendekosten trägt der Kunde',
+        'fr' => '14 jours à compter de la réception ; les frais de retour sont à la charge du client',
+        'it' => '14 giorni dal ricevimento; le spese di reso sono a carico del cliente',
+        'pl' => '14 dni od otrzymania; koszt odesłania ponosi klient',
+        'no' => '14 dager fra mottak; kunden betaler returfrakten',
+        'fi' => '14 päivää vastaanotosta; asiakas maksaa palautuksen lähetyskulut',
+    ],
 ];
