@@ -13,18 +13,18 @@ Web de marca en **Astro** (`apps/web`) y tienda **PrestaShop 9.2** con tema hijo
 
 ## Qué hay en el repositorio
 
-| Carpeta                    | Contenido                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------- |
-| `apps/web`                 | Web de marca (Astro, estática, 8 idiomas) con su formulario de contacto en PHP                      |
-| `apps/tienda/theme/zement` | Tema hijo de Hummingbird                                                                            |
-| `apps/tienda/modules`      | `zementcommerce` (venta, calculadora, asistente), `zementhome` (portada), `zementshipping` (portes) |
-| `apps/tienda/catalog`      | Catálogo extraído de las fichas técnicas PDF y scripts de importación                               |
-| `apps/tienda/config`       | Configuración documentada y los scripts que la aplican (`pnpm tienda:*`)                            |
-| `packages/design-tokens`   | Fuente única de colores, tipografías y medidas de la web y la tienda                                |
-| `packages/consent`         | Aviso de cookies compartido por la web y la tienda                                                  |
-| `infra/docker`             | Entorno local: PrestaShop, MySQL y Mailpit                                                          |
-| `infra/hosting`            | Configuración privada de ejemplo para IONOS                                                         |
-| `docs`                     | Arquitectura, dirección visual, auditorías, textos legales y guía del panel                         |
+| Carpeta                    | Contenido                                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`                 | Web de marca (Astro, estática, 8 idiomas) con su formulario de contacto en PHP                                                          |
+| `apps/tienda/theme/zement` | Tema hijo de Hummingbird                                                                                                                |
+| `apps/tienda/modules`      | `zementcommerce` (venta, calculadora, asistente), `zementhome` (portada), `zementshipping` (portes), `zementvat` (IVA intracomunitario) |
+| `apps/tienda/catalog`      | Catálogo extraído de las fichas técnicas PDF y scripts de importación                                                                   |
+| `apps/tienda/config`       | Configuración documentada y los scripts que la aplican (`pnpm tienda:*`)                                                                |
+| `packages/design-tokens`   | Fuente única de colores, tipografías y medidas de la web y la tienda                                                                    |
+| `packages/consent`         | Aviso de cookies compartido por la web y la tienda                                                                                      |
+| `infra/docker`             | Entorno local: PrestaShop, MySQL y Mailpit                                                                                              |
+| `infra/hosting`            | Configuración privada de ejemplo para IONOS                                                                                             |
+| `docs`                     | Arquitectura, dirección visual, auditorías, textos legales y guía del panel                                                             |
 
 ## Requisitos
 

@@ -157,6 +157,6 @@ Tarifa online de Zement del 27/11/2026: PVP web en euros por envase, **sin IVA**
 - `discounts`: sin descuentos por tipo de cliente (16/12/2026): todos pagan el PVP web. Palé sin descuento en la tienda (`pallet`: null; el precio de palé lo envían los comerciales desde el 15/12/2026, la tarifa daba −22 %).
   - Si `discounts.pallet` tuviera valor, se crea un precio específico para todos desde el palé del formato principal. Los cupones no se suman a él (`ZementBestDiscount`).
 - `tax`: «IVA 21 % (UE)», el 21 % en los 27 países de la UE; fuera de la UE, sin IVA (exportación).
-  - Empresas de otro país de la UE con NIF-IVA válido: 0 % (inversión del sujeto pasivo; decisión del 17/12/2026). TODO: la tienda todavía cobra el 21 %; falta que lo quite según el NIF-IVA del cliente.
+  - Empresas de otro país de la UE con NIF-IVA válido: 0 % (inversión del sujeto pasivo; decisión del 17/12/2026). Lo aplica el módulo `zementvat` comprobando el NIF-IVA en VIES (`pnpm tienda:vat`; ver config/README.md → IVA intracomunitario).
   - Particulares de otros países de la UE: 21 % mientras sus ventas no pasen de 10.000 € al año (27/11/2026); después, IVA de cada país (OSS). TODO: confirmar también la exportación sin IVA fuera de la UE.
 - Tras cambiar la tarifa: `pnpm tienda:catalog "<carpeta de fichas>"` y después `pnpm tienda:commerce`.

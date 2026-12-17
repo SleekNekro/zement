@@ -1645,7 +1645,7 @@
     "pallet": null
   },
   "tax": {
-    "$comment": "IVA: 21 % (España) en la UE, salvo a empresas de otro país de la UE con NIF-IVA válido, que compran al 0 % (inversión del sujeto pasivo; decisión del 17/12/2026; TODO: que la tienda lo aplique según el NIF-IVA). A particulares de otros países de la UE, 21 % mientras no pasen de 10.000 € al año (27/11/2026). Fuera de la UE, sin IVA (exportación; TODO: confirmar).",
+    "$comment": "IVA: 21 % (España) en la UE, salvo a empresas de otro país de la UE con NIF-IVA válido, que compran al 0 % (inversión del sujeto pasivo; decisión del 17/12/2026; lo aplica el módulo zementvat con VIES). A particulares de otros países de la UE, 21 % mientras no pasen de 10.000 € al año (27/11/2026). Fuera de la UE, sin IVA (exportación; TODO: confirmar).",
     "name": "IVA 21 % (UE)",
     "rate": 21,
     "countries": [
