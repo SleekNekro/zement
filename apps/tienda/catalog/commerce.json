@@ -449,7 +449,13 @@
     "zement-prime-tack": ["zement-prime"],
     "zement-seal-pore": ["zement-seal"],
     "basis-0-4-aqua-mix": ["malla-80g", "malla-160g", "zement-color-lab"],
-    "basis-grob-0-6-aqua-mix": ["malla-80g", "malla-160g", "zement-color-lab"],
+    "basis-grob-0-6-aqua-mix": [
+      "zement-latex-pro",
+      "zement-prime",
+      "malla-80g",
+      "malla-160g",
+      "zement-color-lab"
+    ],
     "mittel-0-2-aqua-mix": ["zement-color-lab"],
     "fein-0-02-0-06-aqua-mix": ["zement-color-lab"]
   },
