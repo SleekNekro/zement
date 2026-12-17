@@ -413,14 +413,14 @@
             "fi": "≈ 2 h (märkää märälle)"
           },
           {
-            "es": "TODO",
-            "en": "TODO",
-            "de": "TODO",
-            "fr": "TODO",
-            "it": "TODO",
-            "pl": "TODO",
-            "no": "TODO",
-            "fi": "TODO"
+            "es": "6 h mín. (24 h por capa)",
+            "en": "6 h min. (24 h per coat)",
+            "de": "mind. 6 h (24 h pro Schicht)",
+            "fr": "6 h min. (24 h par couche)",
+            "it": "6 h min. (24 h per strato)",
+            "pl": "min. 6 h (24 h na warstwę)",
+            "no": "min. 6 h (24 h per strøk)",
+            "fi": "väh. 6 h (24 h kerrosta kohden)"
           },
           {
             "es": "6 h mín. (24 h por capa)",
@@ -434,61 +434,6 @@
           }
         ],
         "highlight": true
-      },
-      {
-        "label": {
-          "es": "Norma de ensayo",
-          "en": "Test standard",
-          "de": "Prüfnorm",
-          "fr": "Norme d’essai",
-          "it": "Norma di prova",
-          "pl": "Norma badania",
-          "no": "Prøvingsstandard",
-          "fi": "Testausstandardi"
-        },
-        "values": [
-          {
-            "es": "TODO",
-            "en": "TODO",
-            "de": "TODO",
-            "fr": "TODO",
-            "it": "TODO",
-            "pl": "TODO",
-            "no": "TODO",
-            "fi": "TODO"
-          },
-          {
-            "es": "EN 13813 · CT-C50-F15-B2,0",
-            "en": "EN 13813 · CT-C50-F15-B2,0",
-            "de": "EN 13813 · CT-C50-F15-B2,0",
-            "fr": "EN 13813 · CT-C50-F15-B2,0",
-            "it": "EN 13813 · CT-C50-F15-B2,0",
-            "pl": "EN 13813 · CT-C50-F15-B2,0",
-            "no": "EN 13813 · CT-C50-F15-B2,0",
-            "fi": "EN 13813 · CT-C50-F15-B2,0"
-          },
-          {
-            "es": "EN 13813 · CT-C50-F15-B2,0",
-            "en": "EN 13813 · CT-C50-F15-B2,0",
-            "de": "EN 13813 · CT-C50-F15-B2,0",
-            "fr": "EN 13813 · CT-C50-F15-B2,0",
-            "it": "EN 13813 · CT-C50-F15-B2,0",
-            "pl": "EN 13813 · CT-C50-F15-B2,0",
-            "no": "EN 13813 · CT-C50-F15-B2,0",
-            "fi": "EN 13813 · CT-C50-F15-B2,0"
-          },
-          {
-            "es": "TODO",
-            "en": "TODO",
-            "de": "TODO",
-            "fr": "TODO",
-            "it": "TODO",
-            "pl": "TODO",
-            "no": "TODO",
-            "fi": "TODO"
-          }
-        ],
-        "highlight": false
       },
       {
         "label": {
@@ -810,14 +755,14 @@
           "fi": "Voiko sitä käyttää kylpyhuoneissa ja suihkuissa?"
         },
         "answer": {
-          "es": "Sí: las fichas técnicas recogen su uso sobre el alicatado de baños y cocinas. En zonas húmedas, la protección final es imprescindible. TODO: confirmar el barniz recomendado para duchas.",
-          "en": "Yes: the data sheets cover its use over bathroom and kitchen tiling. In wet areas the final protection is essential. TODO: confirm the recommended varnish for showers.",
-          "de": "Ja: Die technischen Merkblätter sehen die Verarbeitung auf Fliesen in Bädern und Küchen vor. In Nassbereichen ist der abschließende Schutz unverzichtbar. TODO: empfohlenen Lack für Duschen bestätigen.",
-          "fr": "Oui : les fiches techniques prévoient son application sur le carrelage de salles de bains et de cuisines. En zones humides, la protection finale est indispensable. TODO: confirmer le vernis recommandé pour les douches.",
-          "it": "Sì: le schede tecniche ne prevedono l’uso sulle piastrelle di bagni e cucine. Nelle zone umide la protezione finale è indispensabile. TODO: confermare la vernice consigliata per le docce.",
-          "pl": "Tak: karty techniczne przewidują jego stosowanie na płytkach w łazienkach i kuchniach. W strefach mokrych końcowa ochrona jest niezbędna. TODO: potwierdzić zalecany lakier do pryszniców.",
-          "no": "Ja: databladene omfatter bruk over fliser på bad og kjøkken. I våtrom er den endelige beskyttelsen avgjørende. TODO: bekreft anbefalt lakk for dusjer.",
-          "fi": "Kyllä: tietolehdet kattavat sen käytön kylpyhuoneiden ja keittiöiden laatoitusten päällä. Märkätiloissa loppusuojaus on välttämätön. TODO: vahvista suihkutiloihin suositeltu lakka."
+          "es": "Sí: las fichas técnicas recogen su uso sobre el alicatado de baños y cocinas. En zonas húmedas, la protección final es imprescindible: en baños y duchas se usa Protect Aqua 2K.",
+          "en": "Yes: the data sheets cover its use over bathroom and kitchen tiling. In wet areas the final protection is essential: in bathrooms and showers, use Protect Aqua 2K.",
+          "de": "Ja: Die technischen Merkblätter sehen die Verarbeitung auf Fliesen in Bädern und Küchen vor. In Nassbereichen ist der abschließende Schutz unverzichtbar: In Bädern und Duschen wird Protect Aqua 2K verwendet.",
+          "fr": "Oui : les fiches techniques prévoient son application sur le carrelage de salles de bains et de cuisines. En zones humides, la protection finale est indispensable : dans les salles de bains et les douches, on utilise Protect Aqua 2K.",
+          "it": "Sì: le schede tecniche ne prevedono l’uso sulle piastrelle di bagni e cucine. Nelle zone umide la protezione finale è indispensabile: in bagni e docce si usa Protect Aqua 2K.",
+          "pl": "Tak: karty techniczne przewidują jego stosowanie na płytkach w łazienkach i kuchniach. W strefach mokrych końcowa ochrona jest niezbędna: w łazienkach i pod prysznicem stosuje się Protect Aqua 2K.",
+          "no": "Ja: databladene omfatter bruk over fliser på bad og kjøkken. I våtrom er den endelige beskyttelsen avgjørende: på bad og i dusjer brukes Protect Aqua 2K.",
+          "fi": "Kyllä: tietolehdet kattavat sen käytön kylpyhuoneiden ja keittiöiden laatoitusten päällä. Märkätiloissa loppusuojaus on välttämätön: kylpyhuoneissa ja suihkutiloissa käytetään Protect Aqua 2K:ta."
         }
       },
       {
