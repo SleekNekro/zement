@@ -134,7 +134,7 @@ const de: Translation = {
         {
           code: 'Z.01',
           name: 'Vorbereitung',
-          text: 'Zement Prime: Grundierung auf Wasserbasis, die die Saugfähigkeit des Untergrunds reguliert und die Haftung verbessert.',
+          text: 'Je nach Untergrund: Zement Prime reguliert die Saugfähigkeit, Prime PU 2K festigt sandende Untergründe, Prime 2K verstärkt sie mit Gewebe und Quarzsand und Seal 2K behandelt Feuchtigkeit. Ist er fest und wenig porös, folgt direkt die Basis.',
         },
         {
           code: 'Z.02',

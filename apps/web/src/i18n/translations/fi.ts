@@ -133,7 +133,7 @@ const fi: Translation = {
         {
           code: 'Z.01',
           name: 'Esikäsittely',
-          text: 'Zement Prime: vesiohenteinen pohjuste, joka tasaa alustan imukykyä ja parantaa tartuntaa.',
+          text: 'Alustan mukaan: Zement Prime tasaa imukykyä, Prime PU 2K lujittaa murenevan alustan, Prime 2K vahvistaa sen verkolla ja kvartsihiekalla ja Seal 2K käsittelee kosteuden. Jos alusta on luja eikä liian huokoinen, pohjamassa levitetään suoraan.',
         },
         {
           code: 'Z.02',

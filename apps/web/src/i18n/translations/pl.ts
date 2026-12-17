@@ -132,7 +132,7 @@ const pl: Translation = {
         {
           code: 'Z.01',
           name: 'Przygotowanie',
-          text: 'Zement Prime: wodny grunt, który reguluje chłonność podłoża i poprawia przyczepność.',
+          text: 'Zależnie od podłoża: Zement Prime reguluje chłonność, Prime PU 2K wzmacnia podłoże pylące, Prime 2K zbroi je siatką i piaskiem kwarcowym, a Seal 2K zabezpiecza przed wilgocią. Jeśli jest nośne i mało porowate, od razu nakłada się bazę.',
         },
         {
           code: 'Z.02',
