@@ -224,7 +224,7 @@ export const home: Record<Locale, HomeContent> = {
       supportNote:
         'Hormigón, morteros, revocos, yeso o cerámica, en suelo o en pared. Basta con que esté firme y tenga mordiente.',
       thicknessNote:
-        'Espesor por capa: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm mín.',
+        'Espesor por capa: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K 120 µm mín.',
       fullSystemText:
         'Datos técnicos, aplicación paso a paso, colores y fichas para descargar: todo en la página del sistema.',
       fullSystemCta: 'Ver el sistema completo',
@@ -405,7 +405,7 @@ export const home: Record<Locale, HomeContent> = {
       supportNote:
         'Concrete, mortars, renders, plaster or ceramic tiles, on floors or walls. It just needs to be firm with a good key.',
       thicknessNote:
-        'Thickness per coat: Zement Prime 50 µm · Basis 0.5–1 mm · Fein 0.1–0.5 mm · Protect Aqua 2K 120 µm min.',
+        'Thickness per coat: Basis 0.5–1 mm · Fein 0.1–0.5 mm · Protect Aqua 2K 120 µm min.',
       fullSystemText:
         'Technical data, step-by-step application, colours and downloadable sheets: all on the system page.',
       fullSystemCta: 'See the full system',

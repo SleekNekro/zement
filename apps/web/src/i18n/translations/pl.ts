@@ -166,7 +166,7 @@ const pl: Translation = {
       supportNote:
         'Beton, zaprawy, tynki, gips lub płytki ceramiczne, na podłodze lub ścianie. Wystarczy, że podłoże jest stabilne i ma dobrą przyczepność.',
       thicknessNote:
-        'Grubość warstwy: Zement Prime 50 µm · Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
+        'Grubość warstwy: Basis 0,5–1 mm · Fein 0,1–0,5 mm · Protect Aqua 2K min. 120 µm.',
       fullSystemText:
         'Dane techniczne, aplikacja krok po kroku, kolory i karty do pobrania: wszystko na stronie systemu.',
       fullSystemCta: 'Zobacz cały system',

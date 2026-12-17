@@ -50,3 +50,10 @@ export const phaseVideos: PhaseVideo[] = [
     poster: '/videos/fase-acabado.jpg',
   },
 ];
+
+/**
+ * Fases sin datos técnicos en la muestra (posición en `sampleBackdrops`). La preparación depende del
+ * soporte (Zement Prime, Prime PU 2K, Prime 2K o Seal 2K, según el manual), así que no muestra las
+ * cifras de un solo producto; la página del sistema sí las da en la ficha de Zement Prime.
+ */
+export const phasesWithoutSpecs: number[] = [1];
