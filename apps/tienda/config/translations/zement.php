@@ -6,7 +6,8 @@
  * - Ficha: «Tu carrito contiene N de estos productos» cuenta todos los envases y colores, no el que
  *   se ve: pasa a «Ya tienes este producto en el carrito (N ud.)».
  * - Precios: «Impuestos incluidos» pasa a nombrar el IVA («IVA incluido», «inkl. MwSt.»…), que es
- *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos.
+ *   lo que el cliente busca; también la versión corta de las miniaturas y la de sin impuestos, y
+ *   «Total (sin IVA)» de la caja (compras sin IVA de empresas de la UE: módulo zementvat).
  * - Cadenas nuevas del tema: «Volver a <familia>», «Información adicional», «Sobre el producto»,
  *   «Ver carrito» (carrito lateral), el carrito (vacío, «cada uno», «Quitar») y los bloques de
  *   inicio de sesión y registro
@@ -32,6 +33,7 @@ return [
             'Save your project calculations' => 'Guardar los cálculos de tus proyectos',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Total (sin IVA)',
             'Personal Information' => 'Datos personales',
             'View cart' => 'Ver carrito',
             'Your cart is empty' => 'Tu carrito está vacío',
@@ -62,6 +64,7 @@ return [
     ],
     'en' => [
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Total (excl. VAT)',
             'View cart' => 'View cart',
             'Your cart is empty' => 'Your cart is empty',
             'Browse all products or go back to the shop home page.' => 'Browse all products or go back to the shop home page.',
@@ -93,6 +96,7 @@ return [
             'Save your project calculations' => 'Ihre Projektberechnungen speichern',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Gesamt (zzgl. MwSt.)',
             'View cart' => 'Warenkorb ansehen',
             'Your cart is empty' => 'Ihr Warenkorb ist leer',
             'Browse all products or go back to the shop home page.' => 'Sehen Sie sich alle Produkte an oder kehren Sie zur Startseite des Shops zurück.',
@@ -132,6 +136,7 @@ return [
             'Save your project calculations' => 'enregistrer les calculs de vos projets',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Total HT',
             'View cart' => 'Voir le panier',
             'Your cart is empty' => 'Votre panier est vide',
             'Browse all products or go back to the shop home page.' => 'Parcourez tous les produits ou revenez à l’accueil de la boutique.',
@@ -171,6 +176,7 @@ return [
             'Save your project calculations' => 'salvare i calcoli dei tuoi progetti',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Totale (IVA esclusa)',
             'View cart' => 'Vedi carrello',
             'Your cart is empty' => 'Il tuo carrello è vuoto',
             'Browse all products or go back to the shop home page.' => 'Sfoglia tutti i prodotti o torna alla home del negozio.',
@@ -210,6 +216,7 @@ return [
             'Save your project calculations' => 'zapisywać obliczenia swoich projektów',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Razem (bez VAT)',
             'View cart' => 'Zobacz koszyk',
             'Your cart is empty' => 'Twój koszyk jest pusty',
             'Browse all products or go back to the shop home page.' => 'Przejrzyj wszystkie produkty lub wróć na stronę główną sklepu.',
@@ -249,6 +256,7 @@ return [
             'Save your project calculations' => 'lagre beregningene for prosjektene dine',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Totalt (eks. mva)',
             'View cart' => 'Se handlekurven',
             'Your cart is empty' => 'Handlekurven din er tom',
             'Browse all products or go back to the shop home page.' => 'Se alle produktene eller gå tilbake til forsiden av butikken.',
@@ -288,6 +296,7 @@ return [
             'Save your project calculations' => 'tallentaa projektiesi laskelmat',
         ],
         'ShopThemeCheckout' => [
+            'Total (tax excl.)' => 'Yhteensä (ALV 0 %)',
             'View cart' => 'Näytä ostoskori',
             'Your cart is empty' => 'Ostoskorisi on tyhjä',
             'Browse all products or go back to the shop home page.' => 'Selaa kaikkia tuotteita tai palaa kaupan etusivulle.',

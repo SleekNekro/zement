@@ -4780,6 +4780,22 @@ a.zm-chip {
   color: var(--zm-color-muted);
 }
 
+/* IVA intracomunitario (módulo zementvat): aviso en el resumen del carrito y de la caja */
+.zm-vat-notice {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--zm-color-muted);
+  background: var(--zm-color-stone);
+  color: var(--zm-color-navy);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.zm-vat-notice--exempt {
+  border-left-color: var(--zm-color-gold);
+  font-weight: 600;
+}
+
 .product__actions-qty-add {
   display: flex;
   flex-wrap: wrap;

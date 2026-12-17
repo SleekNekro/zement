@@ -32,7 +32,8 @@
             {/if}
         </p>
 
-        {if $priceDisplay == 0 && $configuration.taxes_enabled}
+        {* Sin IVA aplicado (p. ej. empresa de la UE con NIF-IVA: zementvat), no se repite el precio. *}
+        {if $priceDisplay == 0 && $configuration.taxes_enabled && $product.price_amount > $product.price_tax_exc}
             <p class="zm-price__alt">{$product.price_tax_excluded} {l s='Tax excluded' d='Shop.Theme.Global'}</p>
         {/if}
 

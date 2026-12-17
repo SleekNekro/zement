@@ -281,6 +281,29 @@ Se aplican con `pnpm tienda:payments` ([`scripts/setup-payments.php`](scripts/se
 - **Pagos y transportistas:** PrestaShop guarda qué formas de pago se ofrecen con cada transportista. Un transportista creado por script no recibe ninguna, y entonces la caja dice «no hay métodos de pago disponibles». `pnpm tienda:payments` y `pnpm tienda:shipping` permiten cada módulo de pago instalado, activo o no, con todos los transportistas en uso ([`scripts/PaymentCarriers.php`](scripts/PaymentCarriers.php)). Si se instala el módulo del TPV, hay que volver a pasar `pnpm tienda:payments`.
 - Los medios que da el TPV son tarjeta y, si el banco lo incluye, Bizum (solo España). Los medios locales de otros países (iDEAL, BLIK, Klarna…) no están: ver [`AUDITORIA-COMERCIAL.md`](../../../docs/AUDITORIA-COMERCIAL.md) → C4.
 
+## IVA intracomunitario (17/12/2026)
+
+Decisión de Zement: las empresas de otro país de la UE con NIF-IVA válido compran al **0 %** (inversión del sujeto pasivo); el resto, al 21 % español. Se instala con `pnpm tienda:vat` ([`scripts/setup-vat.php`](scripts/setup-vat.php)); las reglas se prueban con `pnpm test:vat`.
+
+- **Módulo propio [`zementvat`](../modules/zementvat/):**
+  - Se engancha a `actionTaxManager`, el gancho del núcleo para elegir el impuesto de una dirección. `taxManager` es solo un alias: registrarlo crea un gancho que el núcleo no consulta.
+  - Va sin IVA si la dirección de entrega (`PS_TAX_ADDRESS_TYPE`) es de otro país de la UE y el NIF-IVA es válido en VIES. Vale el de la dirección de entrega o, si no lo tiene, el de la de facturación del mismo país. Sin IVA van los productos y el porte.
+  - No vale en España, fuera de la UE (Noruega, Suiza, Reino Unido…), sin NIF-IVA ni con un NIF-IVA de un país distinto al del destino ([`ZementVatRules`](../modules/zementvat/ZementVatRules.php)).
+- **VIES** ([`ZementVies`](../modules/zementvat/ZementVies.php), servicio de la Comisión Europea):
+  - Cada número se consulta una vez y se guarda en `zement_vat_check`: si es válido, 30 días; si no lo es, 1 día.
+  - Si VIES no responde, se cobra el IVA y se vuelve a intentar a los 15 minutos. Nunca se quita el IVA sin una respuesta positiva.
+  - La primera consulta puede tardar unos segundos (5,5 s en la prueba del 17/12/2026).
+- **Formulario de dirección:** si VIES dice que el NIF-IVA no es válido, el campo lo marca y no deja guardar hasta corregirlo o vaciarlo. Si VIES no responde, se guarda. El número se guarda en mayúsculas y sin espacios.
+- **Resumen del carrito y de la caja** (`displayCheckoutSummaryTop`), en los 8 idiomas:
+  - Si va sin IVA, avisa: «Compra sin IVA (0 %): inversión del sujeto pasivo, NIF-IVA …».
+  - Si VIES no ha respondido, avisa de que de momento se cobra el 21 %.
+- **Etiquetas de precio** (`actionPresentProduct`, `actionPresentProductListing`, `actionPresentCart`): para un cliente exento, «IVA incl.» pasa a «sin IVA» en fichas, listados y carrito, y el total de la caja a «Total (sin IVA)». Usa las cadenas «(tax excl.)» y «Total (tax excl.)» de [`translations/zement.php`](translations/zement.php). La ficha no repite el precio sin IVA cuando ya es el mismo ([`product-prices.tpl`](../theme/zement/templates/catalog/_partials/product-prices.tpl)).
+- **Pedido** (`actionValidateOrder`): el pedido exento lleva una nota privada, visible en el panel, para quien facture:
+  - Factura en Gespymes al 0 % con el NIF-IVA del cliente y la mención «Entrega intracomunitaria exenta (art. 25 de la Ley 37/1992 del IVA)».
+  - Declarar la venta en el modelo 349.
+  - La factura y el modelo 349 siguen fuera de la tienda: Gespymes no tiene API y la declaración la presenta la gestoría.
+- **IONOS (pendiente, sin tocar sin autorización):** subir `modules/zementvat`, instalarlo desde Módulos o con `setup-vat.php`, y comprobar que el hosting deja salir peticiones a `ec.europa.eu`. Sin salida a VIES, la tienda cobra siempre el IVA.
+
 ## Portes (15/12/2026)
 
 Se aplican con `pnpm tienda:shipping` ([`scripts/setup-shipping.php`](scripts/setup-shipping.php)), después de `pnpm tienda:catalog`. Las tarifas salen de la hoja de portes que dio Zement (`Zement_Portes_Espana_Europa.xlsx`, consulta del 14/12/2026, salida desde 12600) y están en [`modules/zementshipping/data/shipping.json`](../modules/zementshipping/data/shipping.json). Para cambiar una cifra: editar ese fichero y volver a ejecutar el comando, nunca en el panel.

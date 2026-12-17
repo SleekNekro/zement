@@ -115,7 +115,7 @@ Decisión del 16/12/2026: **no hay área de profesionales ni descuentos por tipo
   - Siguen: factura (Gespymes, sin API), contabilidad y 3c compras y márgenes.
   - Ver [`apps/tienda/config/README.md`](../apps/tienda/config/README.md).
 - **Impuestos.** IVA 21 % en España y reglas por país de la UE.
-  - Ventas intracomunitarias a empresas con NIF-IVA válido (inversión del sujeto pasivo): requiere comprobar el número en **VIES** (módulo) → fase 2 si no hay clientes UE en la v1.
+  - Ventas intracomunitarias a empresas con NIF-IVA válido: 0 % (inversión del sujeto pasivo; 17/12/2026). Lo aplica el módulo `zementvat`, que comprueba el número en **VIES**.
   - Ventas al público en la UE: valorar la ventanilla única de IVA (**OSS**) con la asesoría.
 
 ## 4. Detalles técnicos
