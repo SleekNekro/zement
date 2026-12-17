@@ -39,6 +39,8 @@ catalog/
 
    Sin `--safety` se importan solo las fichas técnicas y el producto se queda sin hojas de seguridad.
 
+   La carpeta de fichas tiene que llevar todas las fichas vigentes, como carpetas o PDF de verdad: la preparación (`stage_pdfs.py`) no entra en carpetas enlazadas (enlaces simbólicos) y un producto sin su PDF se queda sin ficha técnica en la tienda. Con la tanda del 09/12/2026 son la carpeta `ZEMENT FT` y, sustituyendo o añadiendo a las suyas, las carpetas sueltas `ZEMENT PRIME PU 2K`, `FEIN DIREKT PRO 2K` y `MITTEL DIREKT PRO 2K`. Al terminar, la importación debe avisar solo de que falta Zement Dune Fix.
+
    **Hojas de seguridad**: se llaman `HOJA DE SEGURIDAD <PRODUCTO> [<COLOR>] <IDIOMA>.pdf`. El producto se reconoce por el nombre de su ficha técnica; lo que sobra es el color (Color Lab y Zement Metallic traen una por color). Se adjuntan como `<clave>-sds-<idioma>.pdf` o `<clave>-sds--<color>-<idioma>.pdf`. En la ficha del producto salen bajo la ficha técnica: «Hoja de seguridad · PDF» con los demás idiomas, o «Hoja de seguridad:» y un enlace por color (en el idioma de la página, si no en inglés). Los colores de Color Lab vienen en español y se traducen en `import-catalog.php` (`SAFETY_COLORS`). El ZIP y el correo de la calculadora (`sheets`) las incluyen solas.
 
    Con la tanda del 09/12/2026 tienen hoja 38 productos; no la tienen los tres Kork, Protect Repel, Zement Dune Fix ni Metallic Direkt.
