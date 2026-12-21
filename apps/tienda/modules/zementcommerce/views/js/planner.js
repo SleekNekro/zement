@@ -72,6 +72,9 @@
     values.reduce((text, value) => text.replace('%s', value), S[key] ?? key);
   const coatsText = (count) => (Number(count) === 1 ? S.coatsOne : t('coatsN', count));
 
+  // Largo máximo de «Describe tu acabado».
+  const FINISH_WISH_MAX = 300;
+
   let nextId = 1;
   const newZone = (type = 'floor') => ({
     id: nextId++,
@@ -81,6 +84,7 @@
     mesh: '160',
     finish: null,
     finishMore: false,
+    finishWish: '',
     decor: 'none',
     decorColor: null,
     gloss: 'Matt',
@@ -122,6 +126,8 @@
         // Zonas guardadas antes de los pasos: con m², en el último; si no, en el primero.
         fresh.step = Number.isInteger(zone?.step) && zone.step >= 0 ? zone.step : area > 0 ? 99 : 0;
         fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
+        fresh.finishWish =
+          typeof fresh.finishWish === 'string' ? fresh.finishWish.slice(0, FINISH_WISH_MAX) : '';
         fresh.decorColor = variantKey(fresh.decor, fresh.decorColor);
         fresh.gloss = variantKey(rules.protection.aqua.product, fresh.gloss);
         return fresh;
@@ -486,6 +492,10 @@
   const photos = new Map();
   // Revisión de las observaciones: igual, solo en esta visita.
   const reviews = new Map();
+  // Acabado descrito por el cliente: lo que eligió Claude, igual, solo en esta visita.
+  const picks = new Map();
+  /** Lo que puede cambiar «Elegir por mí», para deshacerlo. */
+  const PICKED = ['finish', 'finishMore', 'gloss', 'decor', 'decorColor'];
 
   /** Los ajustes que puede cambiar Claude, para deshacerlos (el resto no se toca). */
   const PROPOSED = [
@@ -801,6 +811,126 @@
     )?.focus();
   };
 
+  const pickHtml = (zone) => {
+    const pick = picks.get(zone.id);
+    if (!pick) {
+      return '';
+    }
+    if (pick.status === 'working') {
+      return workingHtml(S.finishPickWorking);
+    }
+    if (pick.status === 'message') {
+      return `<p class="zm-pz__photo-message">${esc(pick.message)}</p>`;
+    }
+    return `<div class="zm-pz__photo-result">
+        ${
+          pick.changes.length > 0
+            ? `<ul class="zm-pz__review-list">${pick.changes
+                .map(
+                  (change) =>
+                    `<li><span class="zm-pz__review-change">${esc(changeText(change))}</span>${change.reason ? `<span class="zm-pz__photo-note">${esc(change.reason)}</span>` : ''}</li>`,
+                )
+                .join('')}</ul>`
+            : `<p class="zm-pz__photo-message">${esc(S.finishPickSame)}</p>`
+        }
+        ${pick.warnings.map((warning) => `<p class="zm-pz__photo-flag">${esc(warning)}</p>`).join('')}
+        ${pick.note ? `<p class="zm-pz__photo-note">${esc(pick.note)}</p>` : ''}
+        ${
+          pick.previous
+            ? `<div class="zm-pz__photo-actions">
+            <button type="button" class="btn btn-link btn-sm" data-zm-pick-undo>${esc(S.photoUndo)}</button>
+          </div>`
+            : ''
+        }
+      </div>`;
+  };
+
+  /**
+   * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
+   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Las
+   * tarjetas siguen debajo para cambiarlo. Sin clave de API no se ofrece.
+   */
+  const finishWishHtml = (zone) => {
+    if (!config.review) {
+      return '';
+    }
+    const working = picks.get(zone.id)?.status === 'working';
+    const id = `zm-finish-wish-${zone.id}`;
+    return `<div class="zm-pz__wish">
+        <label class="zm-pz__label" for="${id}">${esc(S.finishWish)}</label>
+        <textarea class="form-control zm-pz__textarea" id="${id}" name="finishWish" rows="2" maxlength="${FINISH_WISH_MAX}" aria-describedby="${id}-hint">${esc(zone.finishWish)}</textarea>
+        <span class="zm-pz__hint" id="${id}-hint">${esc(S.finishWishHint)}</span>
+        <button type="button" class="btn btn-primary btn-sm zm-pz__review-button" data-zm-finish-pick${working ? ' disabled' : ''}>${esc(S.finishPick)}</button>
+        <div class="zm-pz__photo-status" role="status" data-zm-pick-status>${pickHtml(zone)}</div>
+      </div>`;
+  };
+
+  const sendPick = async (zone) => {
+    if (zone.finishWish.trim().length < 3) {
+      picks.set(zone.id, { status: 'message', message: S.finishPickEmpty });
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] [name="finishWish"]`)?.focus();
+      return;
+    }
+    picks.set(zone.id, { status: 'working' });
+    render();
+    let pick;
+    try {
+      const current = resolved(zone);
+      const response = await fetch(config.review.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          token: window.prestashop?.static_token ?? '',
+          mode: 'finish',
+          notes: zone.finishWish,
+          zone: {
+            type: zone.type,
+            area: current.area,
+            support: zone.support,
+            finish: current.finish ?? '',
+            decor: zone.decor,
+            method: current.method ?? '',
+            gloss: zone.gloss,
+            facadeProtection: zone.facadeProtection,
+            poolSystem: zone.poolSystem,
+          },
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        pick = { status: 'message', message: data.error ?? S.reviewError };
+      } else {
+        const changes = (data.changes ?? []).filter((change) => PICKED.includes(change.field));
+        pick = {
+          status: 'done',
+          warnings: data.warnings ?? [],
+          note: data.note ?? '',
+          changes,
+          previous:
+            changes.length > 0 ? Object.fromEntries(PICKED.map((key) => [key, zone[key]])) : null,
+        };
+        changes.forEach((change) => {
+          zone[change.field] = change.value;
+          if (change.field === 'decor') {
+            zone.decorColor = null;
+          }
+          if (change.field === 'finish') {
+            zone.finishMore = false;
+          }
+        });
+      }
+    } catch {
+      pick = { status: 'message', message: S.reviewError };
+    }
+    if (!state.zones.includes(zone)) {
+      return;
+    }
+    picks.set(zone.id, pick);
+    render();
+    list.querySelector(`[data-zone="${zone.id}"] [data-zm-finish-pick]`)?.focus();
+  };
+
   /** Metallic Direkt sobre un acabado admitido: lleva su propia protección (pendiente). */
   const isMetallicDirekt = (zone) =>
     zone.decor === 'metallic-direkt' && rules.decor['metallic-direkt'].over.includes(zone.finish);
@@ -820,6 +950,7 @@
     fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
+      finishWishHtml(zone),
       lookPicker(
         zone,
         type,
@@ -2051,6 +2182,20 @@
       }
       return;
     }
+    if (zone && event.target.name === 'finishWish') {
+      // Igual que las observaciones: sin repintar, y lo ya elegido sin deshacer deja de mostrarse.
+      zone.finishWish = event.target.value;
+      save();
+      const pick = picks.get(zone.id);
+      if (pick && pick.status !== 'working' && !pick.previous) {
+        picks.delete(zone.id);
+        const status = event.target.closest('[data-zone]').querySelector('[data-zm-pick-status]');
+        if (status) {
+          status.textContent = '';
+        }
+      }
+      return;
+    }
     if (zone && event.target.type === 'number') {
       zone[event.target.name] = event.target.value;
       refresh();
@@ -2059,7 +2204,12 @@
 
   list.addEventListener('change', (event) => {
     const zone = zoneOf(event.target);
-    if (!zone || event.target.type === 'number' || event.target.name === 'notes') {
+    if (
+      !zone ||
+      event.target.type === 'number' ||
+      event.target.name === 'notes' ||
+      event.target.name === 'finishWish'
+    ) {
       return;
     }
     if (event.target.matches('[data-zm-photo]')) {
@@ -2173,6 +2323,19 @@
     }
     if (event.target.closest('[data-zm-review]')) {
       sendReview(zoneOf(event.target));
+      return;
+    }
+    if (event.target.closest('[data-zm-finish-pick]')) {
+      sendPick(zoneOf(event.target));
+      return;
+    }
+    const pickUndo = event.target.closest('[data-zm-pick-undo]');
+    if (pickUndo) {
+      const zone = zoneOf(pickUndo);
+      Object.assign(zone, picks.get(zone.id)?.previous ?? {});
+      picks.delete(zone.id);
+      render();
+      list.querySelector(`[data-zone="${zone.id}"] [name="finishWish"]`)?.focus();
       return;
     }
     const reviewAnswer = event.target.closest('[data-zm-review-ok], [data-zm-review-undo]');

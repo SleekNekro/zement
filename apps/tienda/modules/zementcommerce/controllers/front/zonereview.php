@@ -1,8 +1,9 @@
 <?php
 
 /**
- * Observaciones de una zona de la calculadora (POST desde views/js/planner.js, con el token de
- * la tienda): devuelve en JSON los avisos y cambios que propone ZementZoneReview.
+ * Observaciones de una zona de la calculadora, o la descripción de su acabado con `mode: finish`
+ * (POST desde views/js/planner.js, con el token de la tienda): devuelve en JSON los avisos y
+ * cambios que propone ZementZoneReview.
  */
 
 declare(strict_types=1);
@@ -27,7 +28,7 @@ class ZementCommerceZoneReviewModuleFrontController extends ModuleFrontControlle
         }
 
         try {
-            $result = $reviews->review($input['notes'], $input['zone']);
+            $result = $reviews->review($input['notes'], $input['zone'], ($input['mode'] ?? '') === 'finish' ? 'finish' : 'notes');
         } catch (ZementZoneReviewException $error) {
             $code = $error->getMessage();
             $this->json(['error' => $strings[$code] ?? $strings['reviewError'], 'code' => $code], $code === 'reviewLimit' ? 429 : 422);
