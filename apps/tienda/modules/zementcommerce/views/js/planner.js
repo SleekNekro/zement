@@ -39,7 +39,6 @@
   const PHOTO_ZONES = ZONE_TYPES.filter((type) => type !== 'pool');
   const SUPPORTS = ['tile', 'mineral', 'weak', 'board', 'unknown'];
   const DECORS = ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'];
-  const GLOSS = ['Matt', 'Satin', 'Gloss'];
   const number = new Intl.NumberFormat(config.locale, { maximumFractionDigits: 2 });
   const money = new Intl.NumberFormat(config.locale, {
     style: 'currency',
@@ -61,6 +60,14 @@
   // dos expresiones de una plantilla anidada, así que se une con join.
   const words = (...parts) => parts.filter((part) => part !== '').join(' ');
   const nameOf = (key) => products[key]?.name ?? key;
+  // Colores y acabados: la calculadora guarda la clave del catálogo («Matt», «Brass») y enseña
+  // el nombre en el idioma de la página («Mate», «Latón»), los dos de los envases del producto.
+  const packOf = (key, test) => (products[key]?.packs ?? []).find(test);
+  const variantName = (key, variant) =>
+    packOf(key, (pack) => pack.variant === variant)?.variantName ?? variant;
+  /** Clave de un color o acabado guardado antes con su nombre en español («Latón» → «Brass»). */
+  const variantKey = (key, value) =>
+    packOf(key, (pack) => pack.legacy !== undefined && pack.legacy === value)?.variant ?? value;
   const t = (key, ...values) =>
     values.reduce((text, value) => text.replace('%s', value), S[key] ?? key);
   const coatsText = (count) => (Number(count) === 1 ? S.coatsOne : t('coatsN', count));
@@ -112,6 +119,8 @@
         // Zonas guardadas antes de los pasos: con m², en el último; si no, en el primero.
         fresh.step = Number.isInteger(zone?.step) && zone.step >= 0 ? zone.step : area > 0 ? 99 : 0;
         fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
+        fresh.decorColor = variantKey(fresh.decor, fresh.decorColor);
+        fresh.gloss = variantKey(rules.protection.aqua.product, fresh.gloss);
         return fresh;
       });
       const margin = Number(saved.margin);
@@ -120,7 +129,14 @@
         margin: Number.isFinite(margin)
           ? Math.min(Math.max(margin, 0), rules.margin.max)
           : rules.margin.default,
-        removed: Array.isArray(saved.removed) ? saved.removed.map(String) : [],
+        removed: Array.isArray(saved.removed)
+          ? saved.removed.map((id) => {
+              const [key, variant, ...rest] = String(id).split('|');
+              return [key, variant === undefined ? undefined : variantKey(key, variant), ...rest]
+                .filter((part) => part !== undefined)
+                .join('|');
+            })
+          : [],
         adjust: saved.adjust && typeof saved.adjust === 'object' ? saved.adjust : {},
       };
     }
@@ -589,7 +605,7 @@
           : t('reinforcePrime2k', nameOf(rules.prep.prime2k.product)),
       finish: () => finishLabel(change.value),
       method: () => S[`method_${change.value}`],
-      gloss: () => S[`gloss_${change.value}`] ?? change.value,
+      gloss: () => variantName(rules.protection.aqua.product, change.value),
       decor: () => (change.value === 'none' ? S.decorNone : nameOf(change.value)),
       facadeProtection: () =>
         nameOf(
@@ -845,7 +861,7 @@
             select(
               'decorColor',
               S.color,
-              colors.map((c) => [c, c]),
+              colors.map((c) => [c, variantName(decor, c)]),
               zone.decorColor ?? colors[0],
             ),
           );
@@ -881,7 +897,7 @@
           select(
             'gloss',
             S.gloss,
-            GLOSS.filter((g) => aquaVariants.includes(g)).map((g) => [g, S[`gloss_${g}`] ?? g]),
+            aquaVariants.map((g) => [g, variantName(rules.protection.aqua.product, g)]),
             zone.gloss,
           ),
         );
@@ -947,7 +963,7 @@
         select(
           'gloss',
           S.gloss,
-          GLOSS.filter((g) => glosses.includes(g)).map((g) => [g, S[`gloss_${g}`] ?? g]),
+          glosses.map((g) => [g, variantName(rules.protection.pool.product, g)]),
           zone.gloss,
         ),
       );
@@ -961,7 +977,7 @@
       const qty =
         item.qty[0] === item.qty[1] ? fmt(item.qty[1]) : `${fmt(item.qty[0])}–${fmt(item.qty[1])}`;
       const coats = item.unit === 'm2' ? '' : coatsText(item.coats);
-      const variant = item.variant ? ' ' + item.variant : '';
+      const variant = item.variant ? ' ' + variantName(item.key, item.variant) : '';
 
       return `<li class="zm-pz__step"><span class="zm-pz__step-text"><span class="zm-pz__step-code">${esc(S[`step_${item.step}`])}</span>
         <span class="zm-pz__step-name">${esc(nameOf(item.key) + variant)}</span>
@@ -1476,7 +1492,7 @@
       <ul class="zm-planner__removed-list">${rows
         .map(
           (row) => `<li>
-          <span>${esc(row.product?.name ?? nameOf(row.key))}${row.variant ? ` · ${esc(S[`gloss_${row.variant}`] ?? row.variant)}` : ''}${row.mix ? ` · ${esc(S[`mix_${row.mix}`])}` : ''}</span>
+          <span>${esc(row.product?.name ?? nameOf(row.key))}${row.variant ? ` · ${esc(variantName(row.key, row.variant))}` : ''}${row.mix ? ` · ${esc(S[`mix_${row.mix}`])}` : ''}</span>
           <button type="button" class="btn btn-link zm-planner__restore" data-zm-restore="${esc(rowId(row))}">${esc(S.restoreProduct)}</button>
         </li>`,
         )
@@ -1496,7 +1512,7 @@
             words(`${fmt(row.need[0])}–${fmt(row.need[1])}`, unit),
           );
     const variant =
-      (row.variant ? ' · ' + (S[`gloss_${row.variant}`] ?? row.variant) : '') +
+      (row.variant ? ' · ' + variantName(row.key, row.variant) : '') +
       (row.mix ? ' · ' + S[`mix_${row.mix}`] : '');
     const image = product?.image
       ? `<img src="${esc(product.image)}" alt="" width="64" height="64" loading="lazy">`
@@ -1575,7 +1591,7 @@
       S.quoteTitle,
       ...rows.map(
         (row) =>
-          `${words(nameOf(row.key), row.variant ?? '')}: ${packText(row) || words(fmt(row.target), unitLabel(row.packUnit))}`,
+          `${words(nameOf(row.key), row.variant ? variantName(row.key, row.variant) : '')}: ${packText(row) || words(fmt(row.target), unitLabel(row.packUnit))}`,
       ),
       ...(notes.length > 0 ? [`${S.pdfNotes}: ${notes.join(' / ')}`] : []),
     ];
