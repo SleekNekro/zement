@@ -84,6 +84,8 @@
     mesh: '160',
     finish: null,
     finishMore: false,
+    // Cómo elige el acabado: «auto» (lo describe y elige Claude) o «manual» (tarjetas).
+    finishMode: 'auto',
     finishWish: '',
     decor: 'none',
     decorColor: null,
@@ -128,6 +130,7 @@
         fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
         fresh.finishWish =
           typeof fresh.finishWish === 'string' ? fresh.finishWish.slice(0, FINISH_WISH_MAX) : '';
+        fresh.finishMode = fresh.finishMode === 'manual' ? 'manual' : 'auto';
         fresh.decorColor = variantKey(fresh.decor, fresh.decorColor);
         fresh.gloss = variantKey(rules.protection.aqua.product, fresh.gloss);
         return fresh;
@@ -424,9 +427,8 @@
     const current = textureOf(zone.finish) ?? looks[0];
     const others = options.filter((key) => textureOf(key) === current);
     const isDefault = zone.finish === lookFinish(type, options, current);
-    return `${config.review ? `<p class="zm-pz__or" aria-hidden="true">${esc(S.finishOr)}</p>` : ''}
-    <fieldset class="zm-pz__finishes">
-      <legend class="zm-pz__label">${esc(config.review ? S.finishChoose : S.finish)}</legend>
+    return `<fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(S.finish)}</legend>
       <div class="zm-pz__finish-list">
         ${looks
           .map((texture) => {
@@ -848,9 +850,8 @@
 
   /**
    * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
-   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Va en un
-   * recuadro y, tras una «o», las tarjetas: son dos formas de elegir, no dos pasos. Sin clave de
-   * API no se ofrece.
+   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Se ve en
+   * el modo «Automático»; en «Manual», las tarjetas. Sin clave de API no se ofrece.
    */
   const finishWishHtml = (zone) => {
     if (!config.review) {
@@ -865,6 +866,27 @@
         <button type="button" class="btn btn-primary btn-sm zm-pz__review-button" data-zm-finish-pick${working ? ' disabled' : ''}>${esc(S.finishPick)}</button>
         <div class="zm-pz__photo-status" role="status" data-zm-pick-status>${pickHtml(zone)}</div>
       </div>`;
+  };
+
+  /** Automático o manual: solo se ve una de las dos formas de elegir el acabado. */
+  const finishModeHtml = (zone) => {
+    if (!config.review) {
+      return '';
+    }
+    return `<fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(S.finishMode)}</legend>
+      <div class="zm-pz__finish-list zm-pz__mode-list">
+        ${['auto', 'manual']
+          .map(
+            (mode) => `<label class="zm-pz__finish-option">
+            <input type="radio" class="visually-hidden" name="zone-finish-mode-${zone.id}" value="${mode}" data-field="finishMode"${mode === zone.finishMode ? ' checked' : ''}>
+            <span class="zm-pz__finish-title">${esc(S[`finishMode_${mode}`])}</span>
+            <span class="zm-pz__finish-text">${esc(S[`finishModeHint_${mode}`])}</span>
+          </label>`,
+          )
+          .join('')}
+      </div>
+    </fieldset>`;
   };
 
   const sendPick = async (zone) => {
@@ -952,12 +974,14 @@
     fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
-      finishWishHtml(zone),
-      lookPicker(
-        zone,
-        type,
-        type.finishes.filter((key) => products[key]),
-      ),
+      finishModeHtml(zone),
+      config.review && zone.finishMode === 'auto'
+        ? finishWishHtml(zone)
+        : lookPicker(
+            zone,
+            type,
+            type.finishes.filter((key) => products[key]),
+          ),
     );
     const water = rules.prep.waterLayer;
     if (
@@ -2247,7 +2271,7 @@
     render();
     list
       .querySelector(
-        ['type', 'support', 'finish', 'look'].includes(name)
+        ['type', 'support', 'finish', 'look', 'finishMode'].includes(name)
           ? `[data-zone="${zone.id}"] [data-field="${name}"]:checked`
           : `[data-zone="${zone.id}"] [name="${name}"]`,
       )

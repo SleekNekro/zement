@@ -1111,36 +1111,16 @@
   border-top: var(--zm-hairline) solid var(--zm-color-line);
 }
 
-/* «Describe tu acabado»: recuadro con texto libre y «Elegir por mí», alternativa a las tarjetas. */
+/* «Describe tu acabado» (modo automático): texto libre y «Elegir por mí». */
 .zm-pz__wish {
   display: grid;
   grid-column: 1 / -1;
   gap: 0.375rem;
-  padding: 1rem;
-  border: var(--zm-hairline) solid var(--zm-color-line);
-  background: var(--zm-color-white);
 }
 
-/* «o» entre las dos formas de elegir el acabado: filetes a los lados. */
-.zm-pz__or {
-  display: flex;
-  grid-column: 1 / -1;
-  gap: 0.75rem;
-  align-items: center;
-  margin: 0;
-  color: var(--zm-color-muted);
-  font-size: 0.75rem;
-  font-weight: var(--zm-weight-ui);
-  letter-spacing: var(--zm-tracking-label);
-  text-transform: uppercase;
-}
-
-.zm-pz__or::before,
-.zm-pz__or::after {
-  flex: 1;
-  height: var(--zm-hairline);
-  background: var(--zm-color-line);
-  content: '';
+/* Automático o manual: dos tarjetas a la par, también en móvil. */
+.zm-pz__mode-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .zm-pz__textarea {
