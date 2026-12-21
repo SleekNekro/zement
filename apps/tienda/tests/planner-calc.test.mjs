@@ -19,6 +19,7 @@ const pack = (id, size, price, extra = {}) => ({ id, size, price, unit: 'kg', ..
 const products = {
   'basis-grob-0-6-aqua-mix': { packs: [pack(1, 20, 111.14)] },
   'basis-0-4-aqua-mix': { packs: [pack(2, 20, 111.14)] },
+  'basis-grob-pro': { packs: [pack(14, 28, 152.5)] },
   'mittel-direkt-1k': { packs: [pack(3, 5, 46.83), pack(4, 20, 138.67)] },
   'fein-direkt-1k': { packs: [pack(5, 5, 62.5), pack(6, 15, 138.67)] },
   'mittel-0-2-aqua-mix': { packs: [pack(7, 5, 37.45), pack(8, 20, 111.14)] },
@@ -41,8 +42,6 @@ const zone = (overrides = {}) => ({
   gloss: 'Matt',
   decor: 'none',
   mesh: '160',
-  reinforce: '',
-  extraLayer: false,
   facadeProtection: 'repel',
   poolSystem: 'h1',
   ...overrides,
@@ -104,22 +103,56 @@ test('soporte mineral: imprimación diluida', () => {
 });
 
 test('malla: un 10 % más por el solape y sin margen de obra', () => {
-  const rows = list([{ support: 'weak', reinforce: 'prime2k' }], 20);
+  const rows = list([{ support: 'weak' }], 20);
   const mesh = row(rows, 'malla-160g');
   close(mesh.target, 20 * 1.1);
   assert.equal(mesh.overlap, 0.1);
-  const crossed = row(
-    list([{ support: 'weak', reinforce: 'prime2k', mesh: '160x2' }]),
-    'malla-160g',
-  );
-  close(crossed.target, 20 * 2 * 1.1);
 });
 
-test('Prime 2K: un saco de sílice por cada 25 kg de resina', () => {
-  const rows = list([{ area: 30, support: 'weak', reinforce: 'prime2k' }]);
-  const resin = row(rows, 'zement-prime-2k');
-  close(resin.target, 30 * 1 * 1.1);
-  assert.equal(row(rows, 'zement-quartz-sand').target, 2 * 25);
+test('fisuras: Basis Grob PRO ×2 con malla de 160 g en lugar de la base gruesa, sin tapaporos', () => {
+  const keys = (z) => calc.zonePlan(rules, zone(z)).lines.map((l) => [l.key, l.coats]);
+  // Suelo con Medio A+B: Prime, malla, PRO ×2 y el acabado directo (sin Latex Flex).
+  assert.deepEqual(keys({ support: 'weak', finish: 'mittel-direkt-2k' }).slice(0, 4), [
+    ['zement-prime', 1],
+    ['malla-160g', 1],
+    ['basis-grob-pro', 2],
+    ['mittel-direkt-2k', 2],
+  ]);
+  // Con Fino, la Base 0,4 sigue tras el PRO; pared lisa: el PRO va antes de su base.
+  const fine = keys({ support: 'weak', finish: 'fein-direkt-1k' }).map(([key]) => key);
+  assert.deepEqual(fine.slice(2, 4), ['basis-grob-pro', 'basis-0-4-aqua-mix']);
+  const wall = keys({ type: 'wall', support: 'weak', finish: 'fein-direkt-1k' }).map(([k]) => k);
+  assert.deepEqual(wall.slice(2, 4), ['basis-grob-pro', 'basis-0-4-aqua-mix']);
+  // Cantidad: 1,68 kg/m² por capa (1,2 de polvo + 0,48 de resina), kits de 20 + 8 kg.
+  const pro = row(list([{ support: 'weak' }]), 'basis-grob-pro');
+  close(pro.target, 20 * 2 * 1.68 * 1.1);
+  assert.equal(pro.purchase.items[0].count, 3);
+  // Ya no se elige refuerzo: ni Prime 2K ni Repair.
+  assert.ok(!fine.includes('zement-prime-2k') && !fine.includes('zement-repair-10'));
+});
+
+test('acabado rústico: Basis Grob visto en dos capas, sin otra base', () => {
+  const plan = calc.zonePlan(
+    rules,
+    zone({ support: 'mineral', finish: 'basis-grob-0-6-aqua-mix' }),
+  );
+  assert.deepEqual(
+    plan.lines.map((l) => [l.step, l.key]),
+    [
+      ['prep', 'zement-prime'],
+      ['finish', 'basis-grob-0-6-aqua-mix'],
+      ['seal', 'zement-seal-pore'],
+      ['protect', 'protect-aqua-2k'],
+    ],
+  );
+  assert.equal(plan.lines[1].coats, 2);
+  assert.ok(plan.notes.includes('noteRustic'));
+  // Sobre fisuras, la reparación sigue debajo.
+  const weak = calc.zonePlan(rules, zone({ support: 'weak', finish: 'basis-grob-0-6-aqua-mix' }));
+  assert.deepEqual(
+    weak.lines.filter((l) => l.step === 'base' || l.step === 'finish').map((l) => l.key),
+    ['basis-grob-pro', 'basis-grob-0-6-aqua-mix'],
+  );
 });
 
 test('zonas con el mismo producto se suman en una línea', () => {
@@ -281,15 +314,13 @@ test('tapaporos de Latex Flex 1:1 entre la base de polvo y un acabado A+B', () =
   }
 });
 
-test('Direkt Pro 2K: kit 14+1 y 1 o 2 manos a elegir', () => {
+test('Direkt Pro 2K: kit 14+1 y siempre una mano', () => {
   assert.deepEqual(rules.layers['mittel-direkt-pro-2k'].split, [14, 1]);
-  const one = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k' }));
-  assert.equal(one.lines.find((l) => l.key === 'mittel-direkt-pro-2k').coats, 1);
-  const two = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k', finishCoats: '2' }));
-  const line = two.lines.find((l) => l.key === 'mittel-direkt-pro-2k');
-  assert.equal(line.coats, 2);
-  assert.deepEqual(line.qty, [20 * 0.5 * 2, 20 * 1 * 2]);
-  // Un valor fuera de lo permitido vuelve a la mano por defecto.
-  const bad = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k', finishCoats: '5' }));
-  assert.equal(bad.lines.find((l) => l.key === 'mittel-direkt-pro-2k').coats, 1);
+  // Las manos ya no se eligen: un valor guardado de antes no cambia nada.
+  for (const finishCoats of [undefined, '2']) {
+    const plan = calc.zonePlan(rules, zone({ finish: 'mittel-direkt-pro-2k', finishCoats }));
+    const line = plan.lines.find((l) => l.key === 'mittel-direkt-pro-2k');
+    assert.equal(line.coats, 1);
+    assert.deepEqual(line.qty, [20 * 0.5, 20 * 1]);
+  }
 });

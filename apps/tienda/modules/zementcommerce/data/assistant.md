@@ -408,13 +408,18 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
 
 ```json
 {
- "version": "2026-12-14",
+ "version": "2026-12-21",
  "margin": {
   "default": 10,
   "max": 30,
   "source": "Manual, «Cómo leer las cantidades»: un margen del 10 % es una hipótesis de planificación, no un consumo oficial"
  },
  "layers": {
+  "basis-grob-pro": {
+   "rate": 1.68,
+   "basis": "resin",
+   "source": "Texto de Zement (17/12/2026), descripción de Basis Grob PRO: Basis Grob 0,6 Aqua Mix amasado solo con Zement Latex PRO, sin agua; 1,2 kg de polvo y 0,48 kg de resina por m² y capa (1,68 kg del kit de 20 + 8 kg); no necesita tapaporos de Latex Flex antes de Direkt 2K o Direkt Pro 2K"
+  },
   "basis-grob-0-6-aqua-mix": {
    "rate": 1.2,
    "basis": "powder",
@@ -504,11 +509,7 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     1
    ],
    "coats": 1,
-   "coatChoice": [
-    1,
-    2
-   ],
-   "source": "Manual (14/12/2026), cap. 6 y 11: Mittel o Fein Direkt Pro 2K, 0,5-1 kg A+B/m²/mano según espesor y planimetría; 1 o 2 manos según aspecto y regularización (las elige el cliente; por defecto 1); kit 14+1 = 15 kg; no se usa el consumo de la ficha (1,5 kg/mm), sino el del manual"
+   "source": "Manual (14/12/2026), cap. 6 y 11: Mittel o Fein Direkt Pro 2K, 0,5-1 kg A+B/m²/mano según espesor y planimetría; 1 o 2 manos según aspecto y regularización (la calculadora cuenta 1, decisión del 21/12/2026); kit 14+1 = 15 kg; no se usa el consumo de la ficha (1,5 kg/mm), sino el del manual"
   },
   "fein-direkt-pro-2k": {
    "rate": [
@@ -521,10 +522,6 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     1
    ],
    "coats": 1,
-   "coatChoice": [
-    1,
-    2
-   ],
    "source": "Manual (14/12/2026), cap. 6 y 11: como Mittel Direkt Pro 2K, 0,5-1 kg A+B/m²/mano, 1 o 2 manos según aspecto; kit 14+1 = 15 kg"
   }
  },
@@ -577,9 +574,23 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    "product": "basis-0-4-aqua-mix",
    "source": "Apdo. 4: la malla de 160 g/m² puede exigir una capa adicional de preparación antes del Medium o Fino"
   },
+  "crack": {
+   "product": "basis-grob-pro",
+   "coats": 2,
+   "replaces": "basis-grob-0-6-aqua-mix",
+   "mesh": "160",
+   "source": "Texto de Zement (17/12/2026): sobre soportes fisurados o inestables, Basis Grob PRO; se extiende la malla y se da una primera capa y, seca, una segunda que termina de tapar la malla. La calculadora lo pone sola cuando el soporte tiene fisuras (decisión del 21/12/2026): sustituye a la capa de Basis Grob 0,6 Aqua Mix de la zona o va antes de su base si no la lleva"
+  },
+  "rustic": {
+   "product": "basis-grob-0-6-aqua-mix",
+   "source": "Ficha de Basis Grob 0,6 Aqua Mix, «Efecto acabado»: con menos agua (amasado compacto) da un acabado homogéneo, sin aguas, rústico y muy resistente, y sirve como acabado visto. Como acabado, las dos capas de base gruesa del sistema quedan vistas y no lleva otra base (decisión del 21/12/2026); sobre fisuras sigue debajo la reparación (crack)"
+  },
   "fineBase": {
    "product": "basis-0-4-aqua-mix",
-   "after": "basis-grob-0-6-aqua-mix",
+   "after": [
+    "basis-grob-0-6-aqua-mix",
+    "basis-grob-pro"
+   ],
    "finishes": [
     "fein-direkt-1k",
     "fein-direkt-2k",
@@ -764,6 +775,10 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "coat": 24,
     "source": "Ficha: transitable en 24-48 horas"
    },
+   "basis-grob-pro": {
+    "coat": 24,
+    "source": "Texto de Zement (17/12/2026): la segunda capa, con la primera seca, normalmente al día siguiente; bien seca antes del acabado"
+   },
    "zement-repair-10": {
     "coat": 4,
     "next": 144,
@@ -877,11 +892,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "mittel-0-2-aqua-mix",
     "fein-0-02-0-06-aqua-mix",
     "mittel-direkt-pro-2k",
-    "fein-direkt-pro-2k"
+    "fein-direkt-pro-2k",
+    "basis-grob-0-6-aqua-mix"
    ],
    "finish": "mittel-direkt-1k",
    "method": "squeegee",
-   "reinforce": "prime2k",
    "decor": true,
    "source": "Apdos. 3 y 6 (A, B): preparación de polvo (Xtreme 2 + Base 1); acabado de pasta, A+B o polvo, 2 capas; MAX (Direkt Pro 2K) solo en suelo interior (Manual (10/12/2026), cap. 6)"
   },
@@ -906,11 +921,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "fein-direkt-1k",
     "mittel-direkt-1k",
     "fein-0-02-0-06-aqua-mix",
-    "mittel-0-2-aqua-mix"
+    "mittel-0-2-aqua-mix",
+    "basis-grob-0-6-aqua-mix"
    ],
    "finish": "fein-direkt-1k",
    "method": "spray",
-   "reinforce": "repair",
    "decor": true,
    "source": "Apdos. 3 y 6 (C, D): Base 2 + acabado 2; sobre azulejo, Xtreme 2 + Base 1 + acabado 2"
   },
@@ -935,11 +950,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
     "fein-direkt-1k",
     "mittel-direkt-1k",
     "fein-0-02-0-06-aqua-mix",
-    "mittel-0-2-aqua-mix"
+    "mittel-0-2-aqua-mix",
+    "basis-grob-0-6-aqua-mix"
    ],
    "finish": "fein-direkt-1k",
    "method": "spray",
-   "reinforce": "repair",
    "decor": true,
    "source": "Apdo. 6 (D): baño, acabado de pasta preferente; paredes, suelo y ducha se calculan por separado"
   },
@@ -962,7 +977,6 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finish": "fein-direkt-1k",
    "method": "squeegee",
-   "reinforce": "prime2k",
    "decor": false,
    "source": "Apdos. 3 y 6 (D): baño y ducha, acabado de pasta preferente (pasta o A+B en suelos); validar deslizamiento",
    "shower": true
@@ -980,11 +994,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finishes": [
     "mittel-0-2-aqua-mix",
-    "mittel-direkt-2k"
+    "mittel-direkt-2k",
+    "basis-grob-0-6-aqua-mix"
    ],
    "finish": "mittel-0-2-aqua-mix",
    "method": "squeegee",
-   "reinforce": "prime2k",
    "decor": false,
    "source": "Apdo. 6 (E, F): todo de polvo, o preparación de polvo con acabado A+B"
   },
@@ -1001,11 +1015,11 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finishes": [
     "mittel-0-2-aqua-mix",
-    "fein-0-02-0-06-aqua-mix"
+    "fein-0-02-0-06-aqua-mix",
+    "basis-grob-0-6-aqua-mix"
    ],
    "finish": "mittel-0-2-aqua-mix",
    "facade": true,
-   "reinforce": "repair",
    "decor": false,
    "source": "Apdo. 6 (G): Xtreme 1 + Base 1 + Medium 2 de polvo; hidrorrepelente o tapaporos según el protocolo de fachada"
   },
@@ -1028,7 +1042,6 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finish": "mittel-direkt-2k",
    "method": "squeegee",
-   "reinforce": "prime2k",
    "decor": false,
    "source": "Manual (10/12/2026), cap. 6: escaleras con base Xtreme y acabado Negra (continuidad de color en huellas y tabicas, descuelga menos) o Verde; MAX no en tabicas"
   },
@@ -1057,7 +1070,6 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finish": "fein-direkt-1k",
    "method": "roller",
-   "reinforce": "repair",
    "decor": false,
    "source": "Manual (10/12/2026), cap. 6: encimeras, lavabos y mobiliario en Roja o Verde, con dos o tres manos de Aqua Varnish; base rígida"
   },
@@ -1080,7 +1092,6 @@ Consumos en kg por m² y capa salvo que se diga otra cosa; «source» cita el ap
    ],
    "finish": "mittel-direkt-2k",
    "method": "squeegee",
-   "reinforce": "prime2k",
    "decor": false,
    "source": "Manual (10/12/2026), cap. 6: garajes con la preparación habitual, acabado Verde o Negra y tres manos de barniz"
   },

@@ -1005,6 +1005,61 @@
   }
 }
 
+/* «Otras opciones de producto»: los demás productos del aspecto elegido, plegados. */
+.zm-pz__finish-more {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: -0.5rem;
+}
+
+.zm-pz__finish-more-toggle {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--zm-color-navy);
+  font-size: 0.875rem;
+  font-weight: var(--zm-weight-ui);
+  text-decoration: underline;
+  text-decoration-thickness: var(--zm-hairline);
+  text-underline-offset: 0.2em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.zm-pz__finish-more-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.zm-pz__finish-more-toggle::after {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  content: '';
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform var(--zm-duration-fast) var(--zm-ease);
+}
+
+.zm-pz__finish-more[open] > .zm-pz__finish-more-toggle::after {
+  transform: translateY(0.125rem) rotate(-135deg);
+}
+
+.zm-pz__finish-more-toggle:focus-visible {
+  outline: 2px solid var(--zm-color-navy);
+  outline-offset: 4px;
+}
+
+.zm-pz__finish-more > .zm-pz__finishes {
+  margin-top: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zm-pz__finish-more-toggle::after {
+    transition: none;
+  }
+}
+
 .zm-pz__photo-status:empty {
   display: none;
 }
@@ -1054,6 +1109,13 @@
   gap: 0.375rem;
   padding-top: 1.25rem;
   border-top: var(--zm-hairline) solid var(--zm-color-line);
+}
+
+/* «Describe tu acabado»: texto libre y «Elegir por mí», encima de las tarjetas. */
+.zm-pz__wish {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.375rem;
 }
 
 .zm-pz__textarea {

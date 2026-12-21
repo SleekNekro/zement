@@ -56,19 +56,19 @@
     }
   };
 
-  const meshLines = (rules, zone, area, layers) => {
+  /** Malla de 160 o 80 g (`weight`) en `layers` capas. */
+  const meshLines = (rules, weight, area, layers) => {
     if (layers <= 0) {
       return [];
     }
-    const crossed = zone.mesh === '160x2';
     const mesh = rules.prep.mesh;
-    const key = mesh.products[zone.mesh === '80' ? '80' : '160'];
+    const key = mesh.products[weight === '80' ? '80' : '160'];
     // Paños solapados (≈10 cm): un 10 % más de malla por m². El solape ya es la reserva de la
     // malla, así que no lleva además el margen de obra.
     const overlap = mesh.overlap ?? 0;
 
     return [
-      line('reinforce', key, area, 1 + overlap, layers * (crossed ? 2 : 1), {
+      line('reinforce', key, area, 1 + overlap, layers, {
         unit: 'm2',
         overlap,
         noMargin: true,
@@ -137,7 +137,7 @@
         ),
       );
       const meshLayers = { first: 1, second: 1, both: 2 }[zone.h2Mesh] ?? 0;
-      lines.push(...meshLines(rules, zone, area, meshLayers));
+      lines.push(...meshLines(rules, zone.mesh, area, meshLayers));
       notes.push('noteH2');
       if (zone.poolVarnish) {
         lines.push(poolVarnishLine(rules, zone, area));
@@ -155,7 +155,7 @@
     return { lines, notes, pending, review: false, fill: rules.pool.fill ?? null };
   };
 
-  const prepLines = (rules, zone, area, config) => {
+  const prepLines = (rules, zone, area) => {
     const lines = [];
     const notes = [];
 
@@ -168,39 +168,41 @@
         line('prep', prime.product, area, prime.rate, 1, { water: prime.dilution, dilution: true }),
       );
     }
+    // Fisuras: la malla de la reparación (planner → prep → crack); la capa reforzada que la tapa
+    // va en la base (crackBase).
     if (zone.support === 'weak') {
       notes.push('noteWeak');
-      const route =
-        zone.reinforce === 'repair' || zone.reinforce === 'prime2k'
-          ? zone.reinforce
-          : config.reinforce;
-      if (route === 'repair') {
-        const repair = rules.prep.repair;
-        const water = (repair.water[0] + repair.water[1]) / 2;
-        lines.push(
-          line('reinforce', repair.product, area, repair.rate, repair.coats, {
-            water: [water, water],
-          }),
-          line('reinforce', repair.resin.product, area, repair.resin.rate, repair.coats, {
-            density: repair.resin.density,
-          }),
-        );
-      } else {
-        const prime2k = rules.prep.prime2k;
-        lines.push(line('reinforce', prime2k.product, area, prime2k.rate, prime2k.coats));
-      }
-      lines.push(...meshLines(rules, zone, area, 1));
-      if (zone.extraLayer) {
-        lines.push(layerLine(rules, 'base', rules.prep.coverMesh.product, 1, area));
-      } else if (zone.mesh !== '80') {
-        notes.push('noteMeshLayer');
-      }
+      lines.push(...meshLines(rules, rules.prep.crack.mesh, area, 1));
     }
     if (REVIEW_SUPPORTS.has(zone.support)) {
       notes.push('noteReview');
     }
 
     return { lines, notes };
+  };
+
+  /**
+   * Base de la zona según el soporte: sobre azulejo, la suya si la tiene; con fisuras, la
+   * reparación reforzada (planner → prep → crack) en lugar de la capa gruesa o, si la base no la
+   * lleva, antes de la base de azulejo o de la normal.
+   */
+  const supportBase = (rules, zone, config) => {
+    const tileBase = config.baseTile ?? config.base;
+    if (zone.support === 'tile') {
+      return tileBase;
+    }
+    const crack = rules.prep.crack;
+    if (zone.support !== 'weak' || !crack) {
+      return config.base;
+    }
+    const base = config.base.some(([key]) => key === crack.replaces) ? config.base : tileBase;
+    const repaired = base.map(([key, coats]) =>
+      key === crack.replaces ? [crack.product, crack.coats] : [key, coats],
+    );
+
+    return repaired.some(([key]) => key === crack.product)
+      ? repaired
+      : [[crack.product, crack.coats], ...repaired];
   };
 
   /**
@@ -213,9 +215,11 @@
       return layers;
     }
 
+    const after = [fine.after].flat();
+
     return layers.filter(
       ([key], i) =>
-        key !== fine.product || !layers.slice(0, i).some(([prev]) => prev === fine.after),
+        key !== fine.product || !layers.slice(0, i).some(([prev]) => after.includes(prev)),
     );
   };
 
@@ -228,14 +232,15 @@
       return poolLines(rules, zone, area);
     }
 
-    const { lines, notes } = prepLines(rules, zone, area, config);
+    const { lines, notes } = prepLines(rules, zone, area);
     const pending = [];
     const finish = config.finishes.includes(zone.finish) ? zone.finish : config.finish;
-    const base = baseLayers(
-      rules,
-      zone.support === 'tile' && config.baseTile ? config.baseTile : config.base,
-      finish,
-    );
+    // Acabado rústico (planner → prep → rustic): la base gruesa queda vista como acabado, sin otra
+    // base encima; sobre fisuras sigue debajo la reparación.
+    const isRustic = finish === rules.prep.rustic?.product;
+    const base = isRustic
+      ? supportBase(rules, zone, config).filter(([key]) => key === rules.prep.crack?.product)
+      : baseLayers(rules, supportBase(rules, zone, config), finish);
     const finishLayer = rules.layers[finish] ?? {};
 
     for (const [key, coats] of base) {
@@ -258,12 +263,7 @@
         }),
       );
     }
-    // Manos de acabado: las que elige el cliente si el producto lo permite (Direkt Pro 2K: 1 o 2).
-    const chosenCoats = Number(zone.finishCoats);
-    const finishCoats = finishLayer.coatChoice?.includes(chosenCoats)
-      ? chosenCoats
-      : (finishLayer.coats ?? 2);
-    lines.push(layerLine(rules, 'finish', finish, finishCoats, area));
+    lines.push(layerLine(rules, 'finish', finish, finishLayer.coats ?? 2, area));
     // Mano de aguas: una de pasta fina sobre un acabado A+B (planner → prep → waterLayer).
     const water = rules.prep.waterLayer;
     if (
@@ -311,6 +311,9 @@
       lines.push(aquaLine(rules, zone, area));
     }
 
+    if (isRustic) {
+      notes.push('noteRustic');
+    }
     if (zone.type === 'bath-floor') {
       notes.push('noteSlip');
     }
@@ -558,5 +561,5 @@
     return at === -1 ? [...list, row] : [...list.slice(0, at), row, ...list.slice(at)];
   };
 
-  window.ZementPlannerCalc = { zonePlan, shoppingList, choosePacks };
+  window.ZementPlannerCalc = { zonePlan, supportBase, shoppingList, choosePacks };
 })();

@@ -124,7 +124,7 @@ final class ZementPlanner
         $packs = $this->combinations($id, $single);
 
         if ($packs === [] && $single !== null) {
-            $packs[] = ['id' => 0, 'variant' => null] + $single;
+            $packs[] = ['id' => 0, 'variant' => null, 'variantName' => null] + $single;
         }
 
         foreach ($packs as &$pack) {
@@ -180,12 +180,15 @@ final class ZementPlanner
 
     /**
      * Combinaciones del producto: formato (nombre en el idioma, tamaño leído del nombre en
-     * español; sin atributo de formato, `$single`) y el otro atributo (color o acabado, iguales
-     * en todos los idiomas).
+     * español; sin atributo de formato, `$single`) y el otro atributo, color o acabado:
+     * `variant` es su clave estable, la del catálogo (catalog.json → variants, que es también
+     * el nombre en inglés: Matt, Brass…), y `variantName` el nombre en el idioma de la página
+     * («Mate», «Latón»…). La calculadora guarda la clave; `legacy` es el nombre en español que
+     * guardaba antes, para traducir a la clave los proyectos y enlaces de entonces.
      *
      * @param array{label: string, size: float, unit: string}|null $single
      *
-     * @return list<array{id: int, label: string, variant: string|null, size: float, unit: string}>
+     * @return list<array{id: int, label: string, variant: string|null, variantName: string|null, legacy?: string, size: float, unit: string}>
      */
     private function combinations(int $id, ?array $single): array
     {
@@ -193,13 +196,16 @@ final class ZementPlanner
         $formatGroup = (int) ($groups['format'] ?? 0);
         $idLang = (int) $this->context->language->id;
         $idEs = (int) Language::getIdByIso('es');
+        // Sin inglés instalado, la clave es el nombre en español.
+        $idEn = (int) Language::getIdByIso('en') ?: $idEs;
         $rows = Db::getInstance()->executeS(
-            'SELECT pa.id_product_attribute, a.id_attribute_group, al.name, es.name AS name_es
+            'SELECT pa.id_product_attribute, a.id_attribute_group, al.name, es.name AS name_es, en.name AS name_en
             FROM `' . _DB_PREFIX_ . 'product_attribute` pa
             JOIN `' . _DB_PREFIX_ . 'product_attribute_combination` pac ON pac.id_product_attribute = pa.id_product_attribute
             JOIN `' . _DB_PREFIX_ . 'attribute` a ON a.id_attribute = pac.id_attribute
             JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON al.id_attribute = a.id_attribute AND al.id_lang = ' . $idLang . '
             JOIN `' . _DB_PREFIX_ . 'attribute_lang` es ON es.id_attribute = a.id_attribute AND es.id_lang = ' . $idEs . '
+            LEFT JOIN `' . _DB_PREFIX_ . 'attribute_lang` en ON en.id_attribute = a.id_attribute AND en.id_lang = ' . $idEn . '
             WHERE pa.id_product = ' . $id . '
             ORDER BY a.position, pa.id_product_attribute'
         ) ?: [];
@@ -207,12 +213,17 @@ final class ZementPlanner
         $combinations = [];
         foreach ($rows as $row) {
             $combination = (int) $row['id_product_attribute'];
-            $combinations[$combination] ??= ['id' => $combination, 'label' => '', 'variant' => null];
+            $combinations[$combination] ??= ['id' => $combination, 'label' => '', 'variant' => null, 'variantName' => null];
             if ((int) $row['id_attribute_group'] === $formatGroup) {
                 $size = $this->size((string) $row['name_es']);
                 $combinations[$combination] = ['label' => (string) $row['name']] + ($size ?? []) + $combinations[$combination];
             } else {
-                $combinations[$combination]['variant'] = (string) $row['name_es'];
+                $key = (string) ($row['name_en'] ?? '') ?: (string) $row['name_es'];
+                $combinations[$combination]['variant'] = $key;
+                $combinations[$combination]['variantName'] = (string) $row['name'];
+                if ((string) $row['name_es'] !== $key) {
+                    $combinations[$combination]['legacy'] = (string) $row['name_es'];
+                }
             }
         }
 
