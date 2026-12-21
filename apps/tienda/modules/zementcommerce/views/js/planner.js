@@ -71,13 +71,11 @@
     type,
     area: '',
     support: 'mineral',
-    reinforce: null,
     mesh: '160',
-    extraLayer: false,
     finish: null,
+    finishMore: false,
     decor: 'none',
     decorColor: null,
-    method: null,
     gloss: 'Matt',
     facadeProtection: 'repel',
     poolSystem: 'h1',
@@ -104,9 +102,14 @@
           ...(zone && typeof zone === 'object' ? zone : {}),
           id: nextId++,
         };
+        // Ajustes que ya no elige el cliente (los fija la zona o el soporte).
         delete fresh.coats;
         delete fresh.repelCoats;
         delete fresh.h2Layers;
+        delete fresh.reinforce;
+        delete fresh.extraLayer;
+        delete fresh.method;
+        delete fresh.finishCoats;
         const area = Number(fresh.area);
         fresh.area = area > 0 ? Math.min(area, 100000) : '';
         // Zonas guardadas antes de los pasos: con m², en el último; si no, en el primero.
@@ -249,7 +252,7 @@
     }
   };
 
-  /** Zona con los valores por defecto de su tipo (acabado, método de barniz, refuerzo). */
+  /** Zona con los valores de su tipo (acabado por defecto y forma de aplicar el barniz). */
   const resolved = (zone) => {
     const type = rules.zones[zone.type] ?? rules.zones.floor;
     if (type.pool) {
@@ -261,16 +264,14 @@
       : available.includes(type.finish)
         ? type.finish
         : (available[0] ?? type.finish);
-    const method = rules.protection.aqua.methods[zone.method]
-      ? zone.method
-      : (type.method ?? 'squeegee');
+    // El barniz se aplica como dice la zona (suelo, quitaguas; pared, pistola…): no se pregunta.
+    const method = rules.protection.aqua.methods[type.method] ? type.method : 'squeegee';
 
     return {
       ...zone,
       area: Number(zone.area) || 0,
       finish,
       method,
-      reinforce: zone.reinforce ?? type.reinforce,
       h2Mm: h2FirstMm(zone.h2Mm),
     };
   };
@@ -288,7 +289,7 @@
     ...new Set((products[key]?.packs ?? []).map((pack) => pack.variant).filter(Boolean)),
   ];
 
-  const WIDE = new Set(['support', 'reinforce', 'poolSystem']);
+  const WIDE = new Set(['support', 'poolSystem']);
 
   const select = (name, label, options, value, hint = '') => `
     <label class="zm-pz__field${WIDE.has(name) ? ' zm-pz__field--wide' : ''}">
@@ -316,13 +317,23 @@
     return words(nameOf(key), '·', S[`basis_${basis}`] ?? '');
   };
 
+  /** Aspecto de un acabado por su clave: Fino, Medio o Rústico (la base gruesa vista). */
+  const textureOf = (key) =>
+    key?.startsWith('fein-')
+      ? 'fein'
+      : key?.startsWith('mittel-')
+        ? 'mittel'
+        : key?.startsWith('basis-grob-')
+          ? 'grob'
+          : null;
+
   /**
    * Cómo se explica un acabado al cliente: su textura (lo que se ve: Fino o Medio) y su familia
    * (cómo se mezcla y para qué sirve), sacadas de la clave del producto. Sin textos para alguna
    * de las dos, null: se enseña solo el nombre del producto.
    */
   const finishParts = (key) => {
-    const texture = key.startsWith('fein-') ? 'fein' : key.startsWith('mittel-') ? 'mittel' : null;
+    const texture = textureOf(key);
     const family = key.includes('-pro-2k')
       ? 'pro'
       : key.includes('-direkt-2k')
@@ -337,9 +348,9 @@
       : null;
   };
 
-  /** El acabado en tarjetas: textura y familia en palabras, y la que se recomienda para la zona. */
+  /** Productos de un aspecto en tarjetas: familia en palabras y el que se recomienda para la zona. */
   const finishPicker = (zone, type, options) => `<fieldset class="zm-pz__finishes">
-      <legend class="zm-pz__label">${esc(S.finish)}</legend>
+      <legend class="zm-pz__label">${esc(S.finishProduct)}</legend>
       <div class="zm-pz__finish-list">
         ${options
           .map((key) => {
@@ -363,6 +374,60 @@
           .join('')}
       </div>
     </fieldset>`;
+
+  /**
+   * Producto que pone la calculadora para un aspecto (Fino o Medio) en la zona: el recomendado si
+   * es de ese aspecto; si no, el de su misma familia; si no, el primero que ofrece la zona.
+   */
+  const lookFinish = (type, options, texture) => {
+    const same = options.filter((key) => textureOf(key) === texture);
+    const family = finishParts(type.finish)?.family;
+
+    return (
+      same.find((key) => key === type.finish) ??
+      same.find((key) => family && finishParts(key)?.family === family) ??
+      same[0] ??
+      null
+    );
+  };
+
+  /**
+   * El acabado: el cliente elige el aspecto (Fino o Medio) y la zona pone el producto. Cambiar de
+   * producto dentro del mismo aspecto queda en «Otras opciones» (abierto si ya se cambió).
+   */
+  const lookPicker = (zone, type, options) => {
+    const looks = ['fein', 'mittel', 'grob'].filter((texture) =>
+      options.some((key) => textureOf(key) === texture),
+    );
+    const current = textureOf(zone.finish) ?? looks[0];
+    const others = options.filter((key) => textureOf(key) === current);
+    const isDefault = zone.finish === lookFinish(type, options, current);
+    return `<fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(S.finish)}</legend>
+      <div class="zm-pz__finish-list">
+        ${looks
+          .map((texture) => {
+            const key = texture === current ? zone.finish : lookFinish(type, options, texture);
+            return `<label class="zm-pz__finish-option">
+            <input type="radio" class="visually-hidden" name="zone-look-${zone.id}" value="${texture}" data-field="look"${texture === current ? ' checked' : ''}>
+            ${textureOf(type.finish) === texture ? `<span class="zm-pz__finish-badge">${esc(S.finishRecommended)}</span>` : ''}
+            <span class="zm-pz__finish-title">${esc(S[`finishTexture_${texture}`])}</span>
+            <span class="zm-pz__finish-text">${esc(S[`finishTextureHint_${texture}`])}</span>
+            <span class="zm-pz__finish-name">${esc(nameOf(key))}</span>
+          </label>`;
+          })
+          .join('')}
+      </div>
+    </fieldset>
+    ${
+      others.length > 1
+        ? `<details class="zm-pz__finish-more" data-zm-finish-more${zone.finishMore || !isDefault ? ' open' : ''}>
+      <summary class="zm-pz__finish-more-toggle">${esc(S.finishMore)}</summary>
+      ${finishPicker(zone, type, others)}
+    </details>`
+        : ''
+    }`;
+  };
 
   // Iconos de cada tipo de zona (24 px, trazo de 1,5 como el resto de iconos de la calculadora).
   const ZONE_ICONS = {
@@ -410,10 +475,7 @@
   const PROPOSED = [
     'type',
     'support',
-    'reinforce',
-    'extraLayer',
     'finish',
-    'method',
     'gloss',
     'decor',
     'decorColor',
@@ -426,9 +488,9 @@
       Object.assign(zone, previous);
     }
   };
-  /** Otro tipo de zona: acabado, protección y refuerzo vuelven a los de ese tipo. */
+  /** Otro tipo de zona: el acabado y el decorativo vuelven a los de ese tipo. */
   const setType = (zone, type) => {
-    Object.assign(zone, { type, finish: null, method: null, reinforce: null, decor: 'none' });
+    Object.assign(zone, { type, finish: null, finishMore: false, decor: 'none' });
   };
 
   /** Mientras Claude trabaja: barra que avanza sin fin (quieta si se reduce el movimiento). */
@@ -573,22 +635,10 @@
   };
 
   const changeText = (change) => {
-    if (change.field === 'extraLayer') {
-      return S.reviewChange_extraLayer;
-    }
     const labels = {
       type: () => S[`zone_${change.value}`],
       support: () => S[`support_${change.value}`],
-      reinforce: () =>
-        change.value === 'repair'
-          ? t(
-              'reinforceRepair',
-              nameOf(rules.prep.repair.product),
-              nameOf(rules.prep.repair.resin.product),
-            )
-          : t('reinforcePrime2k', nameOf(rules.prep.prime2k.product)),
       finish: () => finishLabel(change.value),
-      method: () => S[`method_${change.value}`],
       gloss: () => S[`gloss_${change.value}`] ?? change.value,
       decor: () => (change.value === 'none' ? S.decorNone : nameOf(change.value)),
       facadeProtection: () =>
@@ -685,8 +735,6 @@
             type: zone.type,
             area: Number(zone.area) || 0,
             support: zone.support,
-            reinforce: zone.reinforce ?? '',
-            extraLayer: zone.extraLayer === true,
             finish: resolved(zone).finish ?? '',
             decor: zone.decor,
             method: resolved(zone).method ?? '',
@@ -715,9 +763,7 @@
           setType(zone, type.value);
         }
         changes.forEach((change) => {
-          if (change.field === 'extraLayer') {
-            zone.extraLayer = true;
-          } else if (change.field !== 'type') {
+          if (change.field !== 'type') {
             zone[change.field] = change.value;
           }
           if (change.field === 'decor') {
@@ -754,64 +800,16 @@
       </div>`,
     ];
 
-    if (zone.support === 'weak') {
-      fields.push(
-        select(
-          'reinforce',
-          S.reinforce,
-          [
-            ['prime2k', t('reinforcePrime2k', nameOf(rules.prep.prime2k.product))],
-            [
-              'repair',
-              t(
-                'reinforceRepair',
-                nameOf(rules.prep.repair.product),
-                nameOf(rules.prep.repair.resin.product),
-              ),
-            ],
-          ],
-          zone.reinforce,
-        ),
-        select(
-          'mesh',
-          S.mesh,
-          [
-            ['160', t('mesh160', nameOf(rules.prep.mesh.products['160']))],
-            ['80', t('mesh80', nameOf(rules.prep.mesh.products['80']))],
-            ['160x2', S.mesh160x2],
-          ],
-          zone.mesh,
-        ),
-        checkbox(
-          'extraLayer',
-          t('extraLayer', nameOf(rules.prep.coverMesh.product)),
-          zone.extraLayer,
-        ),
-      );
-    }
-
     const support = fields.join('');
     fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
-      finishPicker(
+      lookPicker(
         zone,
         type,
         type.finishes.filter((key) => products[key]),
       ),
     );
-    const coatChoice = rules.layers[zone.finish]?.coatChoice;
-    if (coatChoice) {
-      fields.push(
-        select(
-          'finishCoats',
-          S.finishCoats,
-          coatChoice.map((n) => [String(n), coatsText(n)]),
-          String(zone.finishCoats ?? rules.layers[zone.finish].coats),
-          S.finishCoatsHint,
-        ),
-      );
-    }
     const water = rules.prep.waterLayer;
     if (
       water?.over.includes(zone.finish) &&
@@ -866,16 +864,7 @@
         ),
       );
     } else if (!isMetallicDirekt(zone)) {
-      const methods = rules.protection.aqua.methods;
       const aquaVariants = variantsOf(rules.protection.aqua.product);
-      fields.push(
-        select(
-          'method',
-          t('varnishMethod', nameOf(rules.protection.aqua.product)),
-          Object.keys(methods).map((m) => [m, S[`method_${m}`]]),
-          zone.method,
-        ),
-      );
       if (aquaVariants.length > 0) {
         fields.push(
           select(
@@ -1002,7 +991,8 @@
   const fineBaseText = (layers, finish) => {
     const fine = rules.prep.fineBase;
     const keys = layers.map(([key]) => key);
-    if (!fine || !keys.includes(fine.after) || !keys.includes(fine.product)) {
+    const after = [fine?.after].flat();
+    if (!fine || !keys.some((key) => after.includes(key)) || !keys.includes(fine.product)) {
       return '';
     }
 
@@ -1048,11 +1038,15 @@
           'whyYour_finish',
           nameOf(zone.finish),
           // El Pro va en 1 o 2 manos: su texto propio sustituye al de las dos capas finas.
-          zone.finish.includes('-pro-') ? S.whyMax : S.whyFinish,
+          zone.finish.includes('-pro-')
+            ? S.whyMax
+            : zone.finish === rules.prep.rustic?.product
+              ? S.whyRustic
+              : S.whyFinish,
           zone.waterLayer && rules.prep.waterLayer?.over.includes(zone.finish)
             ? t('whyWaterLayer', nameOf(rules.prep.waterLayer.product))
             : '',
-          fineBaseText(tile ? type.baseTile : type.base, zone.finish),
+          fineBaseText(calc.supportBase(rules, zone, type), zone.finish),
           plan.lines.some((l) => l.step === 'seal' && l.key === rules.prep.sealer?.product)
             ? t('whySealer', nameOf(rules.prep.sealer.product))
             : '',
@@ -2075,10 +2069,17 @@
     if (name === 'decor') {
       zone.decorColor = null;
     }
+    if (name === 'look') {
+      // Fino o Medio: el producto de ese aspecto que corresponde a la zona.
+      const type = rules.zones[zone.type] ?? rules.zones.floor;
+      const options = type.finishes.filter((key) => products[key]);
+      zone.finish = lookFinish(type, options, zone.look) ?? zone.finish;
+      delete zone.look;
+    }
     render();
     list
       .querySelector(
-        name === 'type' || name === 'support' || name === 'finish'
+        ['type', 'support', 'finish', 'look'].includes(name)
           ? `[data-zone="${zone.id}"] [data-field="${name}"]:checked`
           : `[data-zone="${zone.id}"] [name="${name}"]`,
       )
@@ -2089,9 +2090,11 @@
   list.addEventListener(
     'toggle',
     (event) => {
-      const zone = event.target.matches?.('[data-zm-seq]') ? zoneOf(event.target) : null;
+      const zone = event.target.matches?.('[data-zm-seq], [data-zm-finish-more]')
+        ? zoneOf(event.target)
+        : null;
       if (zone) {
-        zone.seqOpen = event.target.open;
+        zone[event.target.matches('[data-zm-seq]') ? 'seqOpen' : 'finishMore'] = event.target.open;
         save();
       }
     },

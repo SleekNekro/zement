@@ -39,11 +39,8 @@ final class ZementZoneReview
     private const CHANGES = [
         'type' => ['floor', 'wall', 'bath-wall', 'bath-floor', 'floor-out', 'facade', 'stairs', 'worktop', 'garage', 'pool'],
         'support' => ['tile', 'mineral', 'weak', 'board', 'unknown'],
-        'reinforce' => ['prime2k', 'repair'],
-        'extraLayer' => ['true'],
         // Acabado: los admitidos por el tipo de zona (reglas de la calculadora, data/commerce.json).
-        'finish' => ['mittel-direkt-1k', 'fein-direkt-1k', 'mittel-direkt-2k', 'fein-direkt-2k', 'mittel-0-2-aqua-mix', 'fein-0-02-0-06-aqua-mix'],
-        'method' => ['squeegee', 'roller', 'spray'],
+        'finish' => ['mittel-direkt-1k', 'fein-direkt-1k', 'mittel-direkt-2k', 'fein-direkt-2k', 'mittel-0-2-aqua-mix', 'fein-0-02-0-06-aqua-mix', 'basis-grob-0-6-aqua-mix'],
         'gloss' => ['Matt', 'Satin', 'Gloss'],
         'decor' => ['none', 'metallic-direkt', 'zement-metallic', 'metallic-lasur'],
         'facadeProtection' => ['repel', 'seal'],
@@ -83,11 +80,8 @@ final class ZementZoneReview
         - "warnings": up to 3 short, concrete points from the manual that the customer must keep in mind for this zone because of what they wrote (preparation, curing or waiting times, joints, heating start-up, ventilation…). Only things that follow from the notes; do not repeat generic advice; empty when there is nothing to add.
         - "changes": changes to the zone settings that the notes clearly call for, each with a one-sentence "reason". Allowed fields and values:
           - "type": the kind of zone, when the notes make clear it is not the one selected: "floor" (interior floor, not a bathroom), "wall" (interior wall, not a bathroom), "bath-wall" (bathroom or shower wall), "bath-floor" (bathroom floor or shower), "floor-out" (exterior floor, terrace, balcony), "facade" (exterior wall of a building), "stairs" (a staircase, treads and risers), "worktop" (kitchen worktop, washbasin or furniture), "garage" (garage floor with vehicles), "pool" (swimming pool).
-          - "support": "tile" (tiles, marble, terrazzo), "mineral" (sound mortar, concrete, render or plaster), "weak" (crumbling, dusty, hollow or patched mortar; fine stable cracks), "board" (plasterboard, wood, panels) or "unknown" (needs the technical team).
-          - "reinforce" (only when the support is or becomes "weak"): "prime2k" (consolidate with the 2K primer) or "repair" (repair mortar with resin).
-          - "extraLayer": "true" (an extra layer of base with mesh, only on a weak support).
-          - "finish": another finish from the options of the zone type (use its key), when the notes ask for a look, texture or performance that another finish meets better according to the manual (finer or coarser texture, ready-to-use paste, two-component A+B for heavy traffic or exterior), or when the current finish is not recommended for what they describe.
-          - "method": how the Protect Aqua 2K varnish is applied: "squeegee" (floors), "roller" (small walls), "spray" (walls). Not for façades or pools.
+          - "support": "tile" (tiles, marble, terrazzo), "mineral" (sound mortar, concrete, render or plaster), "weak" (crumbling, dusty, hollow or patched mortar; fine stable cracks; the calculator then adds the reinforced Basis Grob PRO repair with mesh by itself), "board" (plasterboard, wood, panels) or "unknown" (needs the technical team).
+          - "finish": another finish from the options of the zone type (use its key), when the notes ask for a look, texture or performance that another finish meets better according to the manual (finer or coarser texture, a rustic look with the exposed Basis Grob, ready-to-use paste, two-component A+B for heavy traffic or exterior), or when the current finish is not recommended for what they describe.
           - "gloss": "Matt", "Satin" or "Gloss", when the notes ask for a different sheen.
           - "decor": "none", "metallic-direkt", "zement-metallic" or "metallic-lasur", only in zone types that allow decor, when the notes ask for a metallic effect or to remove it.
           - "facadeProtection" (façades only): "repel" (water repellent, keeps the look) or "seal" (pore sealer).
@@ -146,7 +140,7 @@ final class ZementZoneReview
      *
      * @param array<string, mixed> $input
      *
-     * @return array{type: string, area: float, support: string, reinforce: string, extraLayer: bool, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string}
+     * @return array{type: string, area: float, support: string, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string}
      */
     private function zone(array $input): array
     {
@@ -160,8 +154,6 @@ final class ZementZoneReview
             'type' => isset(self::ZONES[$type]) ? $type : 'floor',
             'area' => max(0.0, min(100000.0, (float) ($input['area'] ?? 0))),
             'support' => in_array($support, self::CHANGES['support'], true) ? $support : 'mineral',
-            'reinforce' => in_array($pick('reinforce'), self::CHANGES['reinforce'], true) ? $pick('reinforce') : '',
-            'extraLayer' => ($input['extraLayer'] ?? false) === true,
             'finish' => $pick('finish'),
             'decor' => $pick('decor') ?: 'none',
             'method' => $pick('method'),
@@ -203,7 +195,7 @@ final class ZementZoneReview
                 'finishes' => array_combine($rule['finishes'], array_map(self::productName(...), $rule['finishes'])),
                 'decor' => empty($rule['decor']) ? ['none'] : self::CHANGES['decor'],
                 'protection' => empty($rule['facade'])
-                    ? 'varnish Protect Aqua 2K: method squeegee|roller|spray, gloss Matt|Satin|Gloss'
+                    ? 'varnish Protect Aqua 2K (applied as the zone type requires): gloss Matt|Satin|Gloss'
                     : 'facadeProtection repel (Protect Repel) | seal (Zement Seal Pore)',
             ];
         }
@@ -212,7 +204,7 @@ final class ZementZoneReview
     }
 
     /**
-     * @param array{type: string, area: float, support: string, reinforce: string, extraLayer: bool, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string} $zone
+     * @param array{type: string, area: float, support: string, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string} $zone
      *
      * @return array{review: bool, warnings: list<string>, changes: list<array{field: string, value: string, reason: string}>, note: string}
      */
@@ -226,8 +218,6 @@ final class ZementZoneReview
             'zone' => self::ZONES[$zone['type']],
             'area_m2' => $zone['area'],
             'support' => $zone['support'],
-            'reinforce' => $zone['reinforce'] ?: null,
-            'extraLayer' => $zone['extraLayer'],
             'finish' => $zone['finish'] ? self::productName($zone['finish']) . ' (' . $zone['finish'] . ')' : null,
             'decor' => $zone['decor'],
             'varnishMethod' => $zone['method'] ?: null,
@@ -327,7 +317,7 @@ final class ZementZoneReview
      * soporte pasa a «no lo sé» (la calculadora no da el sistema sin que lo vea el equipo).
      *
      * @param array<string, mixed> $answer
-     * @param array{type: string, area: float, support: string, reinforce: string, extraLayer: bool, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string} $zone
+     * @param array{type: string, area: float, support: string, finish: string, decor: string, method: string, gloss: string, facadeProtection: string, poolSystem: string} $zone
      *
      * @return array{review: bool, warnings: list<string>, changes: list<array{field: string, value: string, reason: string}>, note: string}
      */
@@ -359,8 +349,8 @@ final class ZementZoneReview
         $allowed = static fn (string $field): bool => match ($field) {
             'type' => true,
             'poolSystem' => $isPool,
-            'support', 'reinforce', 'extraLayer', 'finish' => !$isPool,
-            'method', 'gloss' => !$isPool && !$isFacade,
+            'support', 'finish' => !$isPool,
+            'gloss' => !$isPool && !$isFacade,
             'facadeProtection' => $isFacade,
             'decor' => !$isPool && !empty($rule['decor']),
             default => false,
@@ -379,8 +369,7 @@ final class ZementZoneReview
             // Con otro tipo de zona, los ajustes vuelven a los de ese tipo: no hay valor actual.
             $current = match (true) {
                 $field === 'type' => $zone['type'],
-                $field === 'extraLayer' => $zone['extraLayer'] ? 'true' : '',
-                $typeChanged && in_array($field, ['finish', 'method', 'reinforce', 'decor'], true) => '',
+                $typeChanged && in_array($field, ['finish', 'decor'], true) => '',
                 default => (string) ($zone[$field] ?? ''),
             };
             if ($value === $current) {
@@ -399,11 +388,6 @@ final class ZementZoneReview
         if ($review && !$isPool && $zone['support'] !== 'unknown') {
             $changes['support'] ??= ['field' => 'support', 'value' => 'unknown', 'reason' => ''];
             $changes['support']['value'] = 'unknown';
-        }
-        // Refuerzo y capa extra solo sobre un soporte débil.
-        $support = $changes['support']['value'] ?? $zone['support'];
-        if ($support !== 'weak') {
-            unset($changes['reinforce'], $changes['extraLayer']);
         }
 
         $warnings = array_values(array_filter(array_map(
@@ -497,7 +481,6 @@ final class ZementZoneReview
                 'changes' => [
                     ['field' => 'type', 'value' => 'bath-floor', 'reason' => 'Cuentas que es el suelo del baño, con plato de ducha.'],
                     ['field' => 'support', 'value' => 'weak', 'reason' => 'Cuentas que el mortero se desprende al rascarlo.'],
-                    ['field' => 'reinforce', 'value' => 'repair', 'reason' => 'Hay zonas huecas que hay que reparar.'],
                 ],
                 'note' => $note,
             ],
