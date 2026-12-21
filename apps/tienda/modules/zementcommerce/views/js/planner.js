@@ -84,6 +84,8 @@
     mesh: '160',
     finish: null,
     finishMore: false,
+    // Cómo elige el acabado: «auto» (lo describe y elige Claude) o «manual» (tarjetas).
+    finishMode: 'auto',
     finishWish: '',
     decor: 'none',
     decorColor: null,
@@ -128,6 +130,7 @@
         fresh.notes = typeof fresh.notes === 'string' ? fresh.notes.slice(0, 500) : '';
         fresh.finishWish =
           typeof fresh.finishWish === 'string' ? fresh.finishWish.slice(0, FINISH_WISH_MAX) : '';
+        fresh.finishMode = fresh.finishMode === 'manual' ? 'manual' : 'auto';
         fresh.decorColor = variantKey(fresh.decor, fresh.decorColor);
         fresh.gloss = variantKey(rules.protection.aqua.product, fresh.gloss);
         return fresh;
@@ -847,8 +850,8 @@
 
   /**
    * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
-   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Las
-   * tarjetas siguen debajo para cambiarlo. Sin clave de API no se ofrece.
+   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Se ve en
+   * el modo «Automático» (que también decide el decorativo y el brillo); en «Manual», las tarjetas. Sin clave de API no se ofrece.
    */
   const finishWishHtml = (zone) => {
     if (!config.review) {
@@ -858,11 +861,35 @@
     const id = `zm-finish-wish-${zone.id}`;
     return `<div class="zm-pz__wish">
         <label class="zm-pz__label" for="${id}">${esc(S.finishWish)}</label>
-        <textarea class="form-control zm-pz__textarea" id="${id}" name="finishWish" rows="2" maxlength="${FINISH_WISH_MAX}" aria-describedby="${id}-hint">${esc(zone.finishWish)}</textarea>
+        <textarea class="form-control zm-pz__textarea" id="${id}" name="finishWish" rows="5" maxlength="${FINISH_WISH_MAX}" placeholder="${esc(S.finishWishExample)}" aria-describedby="${id}-hint">${esc(zone.finishWish)}</textarea>
         <span class="zm-pz__hint" id="${id}-hint">${esc(S.finishWishHint)}</span>
         <button type="button" class="btn btn-primary btn-sm zm-pz__review-button" data-zm-finish-pick${working ? ' disabled' : ''}>${esc(S.finishPick)}</button>
         <div class="zm-pz__photo-status" role="status" data-zm-pick-status>${pickHtml(zone)}</div>
       </div>`;
+  };
+
+  /** Modo automático: acabado, decorativo y brillo los elige Claude a partir de la descripción. */
+  const isAutoFinish = (zone) => Boolean(config.review) && zone.finishMode === 'auto';
+
+  /** Automático o manual: solo se ve una de las dos formas de elegir el acabado. */
+  const finishModeHtml = (zone) => {
+    if (!config.review) {
+      return '';
+    }
+    return `<fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(S.finishMode)}</legend>
+      <div class="zm-pz__finish-list zm-pz__mode-list">
+        ${['auto', 'manual']
+          .map(
+            (mode) => `<label class="zm-pz__finish-option">
+            <input type="radio" class="visually-hidden" name="zone-finish-mode-${zone.id}" value="${mode}" data-field="finishMode"${mode === zone.finishMode ? ' checked' : ''}>
+            <span class="zm-pz__finish-title">${esc(S[`finishMode_${mode}`])}</span>
+            <span class="zm-pz__finish-text">${esc(S[`finishModeHint_${mode}`])}</span>
+          </label>`,
+          )
+          .join('')}
+      </div>
+    </fieldset>`;
   };
 
   const sendPick = async (zone) => {
@@ -950,12 +977,14 @@
     fields.length = 0;
     fields.push(
       sectionHtml(S.sectionFinish),
-      finishWishHtml(zone),
-      lookPicker(
-        zone,
-        type,
-        type.finishes.filter((key) => products[key]),
-      ),
+      finishModeHtml(zone),
+      isAutoFinish(zone)
+        ? finishWishHtml(zone)
+        : lookPicker(
+            zone,
+            type,
+            type.finishes.filter((key) => products[key]),
+          ),
     );
     const water = rules.prep.waterLayer;
     if (
@@ -974,15 +1003,18 @@
             (key !== 'metallic-direkt' || rules.decor[key].over.includes(zone.finish))),
       );
       const decor = allowed.includes(zone.decor) ? zone.decor : 'none';
-      fields.push(
-        select(
-          'decor',
-          S.decor,
-          allowed.map((key) => [key, key === 'none' ? S.decorNone : nameOf(key)]),
-          decor,
-          decor === 'none' ? '' : S[`decorHint_${decor}`],
-        ),
-      );
+      // En automático, el decorativo también sale de la descripción; solo queda elegir el color.
+      if (!isAutoFinish(zone)) {
+        fields.push(
+          select(
+            'decor',
+            S.decor,
+            allowed.map((key) => [key, key === 'none' ? S.decorNone : nameOf(key)]),
+            decor,
+            decor === 'none' ? '' : S[`decorHint_${decor}`],
+          ),
+        );
+      }
       if (decor !== 'none') {
         const colors = variantsOf(decor);
         if (colors.length > 0) {
@@ -1010,7 +1042,8 @@
           zone.facadeProtection,
         ),
       );
-    } else if (!isMetallicDirekt(zone)) {
+    } else if (!isMetallicDirekt(zone) && !isAutoFinish(zone)) {
+      // En automático, el brillo también sale de la descripción.
       const aquaVariants = variantsOf(rules.protection.aqua.product);
       if (aquaVariants.length > 0) {
         fields.push(
@@ -2245,7 +2278,7 @@
     render();
     list
       .querySelector(
-        ['type', 'support', 'finish', 'look'].includes(name)
+        ['type', 'support', 'finish', 'look', 'finishMode'].includes(name)
           ? `[data-zone="${zone.id}"] [data-field="${name}"]:checked`
           : `[data-zone="${zone.id}"] [name="${name}"]`,
       )
