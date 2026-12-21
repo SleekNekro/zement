@@ -851,7 +851,7 @@
   /**
    * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
    * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Se ve en
-   * el modo «Automático» (que también decide el efecto decorativo); en «Manual», las tarjetas. Sin clave de API no se ofrece.
+   * el modo «Automático» (que también decide el decorativo y el brillo); en «Manual», las tarjetas. Sin clave de API no se ofrece.
    */
   const finishWishHtml = (zone) => {
     if (!config.review) {
@@ -861,14 +861,14 @@
     const id = `zm-finish-wish-${zone.id}`;
     return `<div class="zm-pz__wish">
         <label class="zm-pz__label" for="${id}">${esc(S.finishWish)}</label>
-        <textarea class="form-control zm-pz__textarea" id="${id}" name="finishWish" rows="2" maxlength="${FINISH_WISH_MAX}" aria-describedby="${id}-hint">${esc(zone.finishWish)}</textarea>
+        <textarea class="form-control zm-pz__textarea" id="${id}" name="finishWish" rows="5" maxlength="${FINISH_WISH_MAX}" placeholder="${esc(S.finishWishExample)}" aria-describedby="${id}-hint">${esc(zone.finishWish)}</textarea>
         <span class="zm-pz__hint" id="${id}-hint">${esc(S.finishWishHint)}</span>
         <button type="button" class="btn btn-primary btn-sm zm-pz__review-button" data-zm-finish-pick${working ? ' disabled' : ''}>${esc(S.finishPick)}</button>
         <div class="zm-pz__photo-status" role="status" data-zm-pick-status>${pickHtml(zone)}</div>
       </div>`;
   };
 
-  /** Modo automático: el acabado y el decorativo los elige Claude a partir de la descripción. */
+  /** Modo automático: acabado, decorativo y brillo los elige Claude a partir de la descripción. */
   const isAutoFinish = (zone) => Boolean(config.review) && zone.finishMode === 'auto';
 
   /** Automático o manual: solo se ve una de las dos formas de elegir el acabado. */
@@ -1042,7 +1042,8 @@
           zone.facadeProtection,
         ),
       );
-    } else if (!isMetallicDirekt(zone)) {
+    } else if (!isMetallicDirekt(zone) && !isAutoFinish(zone)) {
+      // En automático, el brillo también sale de la descripción.
       const aquaVariants = variantsOf(rules.protection.aqua.product);
       if (aquaVariants.length > 0) {
         fields.push(
