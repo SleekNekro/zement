@@ -851,7 +851,7 @@
   /**
    * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
    * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Se ve en
-   * el modo «Automático»; en «Manual», las tarjetas. Sin clave de API no se ofrece.
+   * el modo «Automático» (que también decide el efecto decorativo); en «Manual», las tarjetas. Sin clave de API no se ofrece.
    */
   const finishWishHtml = (zone) => {
     if (!config.review) {
@@ -867,6 +867,9 @@
         <div class="zm-pz__photo-status" role="status" data-zm-pick-status>${pickHtml(zone)}</div>
       </div>`;
   };
+
+  /** Modo automático: el acabado y el decorativo los elige Claude a partir de la descripción. */
+  const isAutoFinish = (zone) => Boolean(config.review) && zone.finishMode === 'auto';
 
   /** Automático o manual: solo se ve una de las dos formas de elegir el acabado. */
   const finishModeHtml = (zone) => {
@@ -975,7 +978,7 @@
     fields.push(
       sectionHtml(S.sectionFinish),
       finishModeHtml(zone),
-      config.review && zone.finishMode === 'auto'
+      isAutoFinish(zone)
         ? finishWishHtml(zone)
         : lookPicker(
             zone,
@@ -1000,15 +1003,18 @@
             (key !== 'metallic-direkt' || rules.decor[key].over.includes(zone.finish))),
       );
       const decor = allowed.includes(zone.decor) ? zone.decor : 'none';
-      fields.push(
-        select(
-          'decor',
-          S.decor,
-          allowed.map((key) => [key, key === 'none' ? S.decorNone : nameOf(key)]),
-          decor,
-          decor === 'none' ? '' : S[`decorHint_${decor}`],
-        ),
-      );
+      // En automático, el decorativo también sale de la descripción; solo queda elegir el color.
+      if (!isAutoFinish(zone)) {
+        fields.push(
+          select(
+            'decor',
+            S.decor,
+            allowed.map((key) => [key, key === 'none' ? S.decorNone : nameOf(key)]),
+            decor,
+            decor === 'none' ? '' : S[`decorHint_${decor}`],
+          ),
+        );
+      }
       if (decor !== 'none') {
         const colors = variantsOf(decor);
         if (colors.length > 0) {
