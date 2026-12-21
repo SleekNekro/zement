@@ -424,8 +424,9 @@
     const current = textureOf(zone.finish) ?? looks[0];
     const others = options.filter((key) => textureOf(key) === current);
     const isDefault = zone.finish === lookFinish(type, options, current);
-    return `<fieldset class="zm-pz__finishes">
-      <legend class="zm-pz__label">${esc(S.finish)}</legend>
+    return `${config.review ? `<p class="zm-pz__or" aria-hidden="true">${esc(S.finishOr)}</p>` : ''}
+    <fieldset class="zm-pz__finishes">
+      <legend class="zm-pz__label">${esc(config.review ? S.finishChoose : S.finish)}</legend>
       <div class="zm-pz__finish-list">
         ${looks
           .map((texture) => {
@@ -847,8 +848,9 @@
 
   /**
    * «Describe tu acabado»: el cliente lo cuenta con sus palabras y, con «Elegir por mí», Claude
-   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Las
-   * tarjetas siguen debajo para cambiarlo. Sin clave de API no se ofrece.
+   * elige el aspecto y el producto de la zona (y el brillo o el decorativo si los pide). Va en un
+   * recuadro y, tras una «o», las tarjetas: son dos formas de elegir, no dos pasos. Sin clave de
+   * API no se ofrece.
    */
   const finishWishHtml = (zone) => {
     if (!config.review) {
